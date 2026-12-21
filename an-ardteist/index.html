@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ga"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An Ardteist as Gaeilge - ECS</title>
+<meta name="claude:search" content="Bilingual Irish/English home page for Leaving Cert study sites at ECS, in Irish. Every Leaving Cert subject is drawn as a coloured copybook; Irish-language versions are added subject by subject, and until then each opens the English site. A Gaeilge/English switch changes the whole page. Also called the Leaving Cert Irish-medium hub or Ardteist as Gaeilge.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, clear study companion for a 12-year-old in a Gaelcholáiste; few words, big targets
+   IDEA the school bag: every subject is its own copybook, labelled in Irish with the English underneath
+   PICTURE a desk of twelve bright copybook covers, each with a name label and a subject drawing, which open the sites
+   COLOUR deep lab-teal header and desk (shared with the subject sites), indicator-yellow toggle, one cover colour per subject
+   TYPE Fraunces display + Lexend text, as on the subject sites
+   LAYOUT sticky header with language switch, short title band, copybook grid, then a three-step "how to use" row and footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c171a);--ink:light-dark(#122127,#e6eff1);--soft:light-dark(#566a70,#9db3b8);--line:light-dark(#dbe6e8,#22353a);--card:light-dark(#f3f8f9,#132226);--deep:light-dark(#10343d,#0b262d);--desk:light-dark(#e7f0f1,#101f23);--gold:#ffc83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:22px}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:20px;margin-right:auto;display:flex;align-items:center;gap:10px}
+.tog[hidden]{display:none}.tog{display:flex;border:2px solid #ffffff55;border-radius:999px;overflow:hidden}
+.tog button{background:none;border:0;color:#fff;padding:8px 16px;min-height:44px;font-weight:600}
+.tog button[aria-pressed=true]{background:var(--gold);color:#14201b}
+.hero{background:var(--deep);color:#fff;padding-block:28px 30px}
+.hero p{max-width:62ch;margin:10px 0 0;color:#d3e6ea}
+.alt{display:block;font-size:.86em;font-style:italic;font-weight:400;opacity:.78}
+.desk{background:var(--desk);padding-block:clamp(24px,4vw,48px)}
+.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.book{position:relative;display:flex;flex-direction:column;border-radius:6px 14px 14px 6px;background:var(--c);color:#fff;padding:18px 18px 18px 34px;min-height:300px;box-shadow:0 1px 0 #0000001a,0 14px 24px -14px #00000080;transition:transform .2s}
+.book::before{content:"";position:absolute;inset:0 auto 0 0;width:18px;border-radius:6px 0 0 6px;background:linear-gradient(90deg,#00000038,#0000 70%),repeating-linear-gradient(180deg,#ffffff30 0 2px,#0000 2px 26px)}
+.book::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#ffffff26,#0000 45%);pointer-events:none}
+.book.live:hover{transform:translateY(-4px) rotate(-.6deg)}
+.label{position:relative;z-index:1;background:#fffdf6;color:#1b2326;border-radius:8px;padding:10px 14px 12px;box-shadow:0 2px 0 #00000026}
+.label small{display:block;font-size:13px;color:#5b6468;border-bottom:1px solid #c9ccc8;padding-bottom:2px;margin-bottom:6px}
+.label h3{color:#1b2326}
+.label .alt{color:#4d5659;opacity:1;font-family:Lexend,system-ui,sans-serif;font-size:15px;letter-spacing:0;margin-top:3px}
+.pic{position:relative;z-index:1;flex:1;display:grid;place-items:center;padding:14px 0}
+.pic svg{width:min(120px,60%);height:auto}
+.acts{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px}
+.go{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:999px;background:#fff;color:#14201b;font-weight:700;text-decoration:none;text-align:center}
+.go.sec{flex:0 1 auto;background:#ffffff26;color:#fff;border:2px solid #ffffff80;font-weight:600}
+.go:hover{background:var(--gold);color:#14201b;border-color:var(--gold)}
+.soon{display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:999px;border:2px dashed #ffffffa8;font-weight:600}
+.book.wait .pic svg{opacity:.55}
+.note{margin:18px 0 0;font-size:15px;color:var(--soft)}
+.how{padding-block:clamp(28px,4vw,52px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;margin-bottom:4px}
+.steps .alt{color:var(--soft);opacity:1}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--soft)}
+@media(min-width:1100px){.books{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.books{grid-template-columns:minmax(0,1fr)}.book{min-height:0}.pic svg{width:84px}}
+@media(prefers-reduced-motion:reduce){.book{transition:none}.book.live:hover{transform:none}}
+.brand .home{color:inherit;font-weight:700;text-decoration:none;border:2px solid currentColor;border-radius:999px;padding:2px 12px;margin-left:10px;font-size:15px}.brand .home:hover{opacity:.8}</style><style>
+.lang{position:relative;z-index:30;margin-left:auto;display:flex;align-items:center;font:600 14px Lexend,system-ui,sans-serif}
+.lang .seg{display:inline-flex;border:1px solid #ffffff40;border-radius:999px;background:#0b262dcc;overflow:hidden}
+.lang .seg>*{font:inherit;color:#d5e4e7;background:none;border:0;padding:6px 13px;min-height:34px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-decoration:none}
+.lang .seg [aria-pressed=true]{background:#ffc83d;color:#14201b}.lang .seg button[data-l][aria-pressed=true]{cursor:default}
+.lang .seg button:not([aria-pressed=true]):hover{background:#ffffff14;color:#fff}
+.lang .seg .dd::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);opacity:.75}
+.lang .seg .dd[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+.lang :focus-visible{outline:3px solid #ffc83d;outline-offset:2px}
+.lang ul{position:absolute;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;min-width:236px;background:#fffdf6;border-radius:14px;box-shadow:0 10px 24px #0007}
+.lang ul[hidden]{display:none}
+.lang li.sep{height:1px;margin:4px 8px;background:#dbe6e8}.lang li.tr button{width:100%;text-align:left;font:600 16px/1.25 Lexend,system-ui,sans-serif;border:0;background:none;cursor:pointer}.lang li a,.lang li.tr button{display:block;padding:9px 12px;border-radius:9px;color:#1b2326;text-decoration:none;font-size:16px;line-height:1.25}
+.lang li small{display:block;font-weight:400;font-size:13px;color:#5b6a6e}
+.lang li a:hover,.lang li a:focus-visible,.lang li.tr button:hover,.lang li.tr button:focus-visible{background:#e3f0f1;outline:none}
+</style></head><body><nav aria-label="Príomhleathanaigh" style="background:#081f26;color:#fff;font:15px/1.3 Lexend,system-ui,sans-serif"><div style="max-width:1240px;margin:0 auto;padding:2px max(4px,calc(4vw - 12px));display:flex;flex-wrap:wrap"><a href="../" style="display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;font-weight:600;white-space:nowrap;text-decoration:none;color:#fff">Abhaile</a><a href="../an-tsraith-shoisearach/" style="display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;font-weight:600;white-space:nowrap;text-decoration:none;color:#fff">An tSraith Shóisearach</a><span aria-current="page" style="display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;font-weight:600;white-space:nowrap;text-decoration:none;color:#ffc83d">An Ardteist as Gaeilge</span><div class="lang" role="group" aria-label="Teanga / Language"><div class="seg"><button type="button" data-l="ga" lang="ga">Gaeilge</button><button type="button" class="dd" lang="en" aria-expanded="false" aria-controls="langmenu" aria-haspopup="true">English</button></div><ul id="langmenu" hidden><li class="tr"><button type="button" lang="en">This page in English<small lang="ga">Aistrigh an leathanach seo go Béarla</small></button></li><li class="sep" role="presentation"></li><li><a href="../leaving-cert/" lang="en">Leaving Cert<small lang="ga">An Ardteist i mBéarla</small></a></li><li><a href="../junior-cycle/" lang="en">Junior Cycle<small lang="ga">An tSraith Shóisearach i mBéarla</small></a></li><li><a href="../" lang="en">ECS Subject Resources<small lang="ga">An leathanach tosaigh</small></a></li></ul></div></div></nav>
+<header class="top"><div class="wrap">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="5" width="18" height="22" rx="2" fill="#ffc83d"/><rect x="9" y="3" width="18" height="22" rx="2" fill="#5cc3d1" stroke="#10343d" stroke-width="1.5"/><rect x="12" y="7" width="12" height="5" rx="1" fill="#fff"/></svg><span id="brand">LC</span><a href="../" class="home" id="home">ECS</a></div>
+<div class="tog" hidden aria-hidden="true"><button id="b-ga" data-l="ga">Gaeilge</button><button id="b-en" data-l="en">English</button></div>
+</div></header>
+<section class="hero"><div class="wrap"><h1 id="h1"></h1><p id="intro"></p></div></section>
+<main>
+<section class="desk"><div class="wrap"><div class="books" id="books"></div><p class="note" id="note"></p></div></section>
+<section class="how"><div class="wrap"><h2 id="howH"></h2><ol class="steps" id="steps"></ol></div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>{
+const BOOK="<path d=\"M16 26c16-6 30-6 44 4v82c-14-10-28-10-44-4z\" fill=\"#fff\"/><path d=\"M104 26c-16-6-30-6-44 4v82c14-10 28-10 44-4z\" fill=\"#fff\" opacity=\".85\"/><path d=\"M26 44h24M26 56h24M26 68h20M70 44h24M70 56h24M70 68h18\" stroke=\"var(--c)\" stroke-width=\"4\" stroke-linecap=\"round\"/>",CHAT="<path d=\"M14 18h80a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H50L28 96V78H14a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z\" fill=\"#fff\"/><path d=\"M24 38h60M24 52h44\" stroke=\"var(--c)\" stroke-width=\"6\" stroke-linecap=\"round\"/>";
+const SUBJ=[
+{id:"cunt",c:"#4f5d75",ga:"Cuntasa\u00edocht",en:"Accounting",links:{ga:"",en:"https://claude.ai/artifact/A37Mwy4WnpXgsrGC6BfRac"},pic:BOOK},
+{id:"talmh",c:"#2f7d32",ga:"Eola\u00edocht Talmha\u00edochta",en:"Agricultural Science",links:{ga:"",en:"https://claude.ai/artifact/PYQEA1Mi7JxUKfw3FngZtR"},pic:BOOK},
+{id:"matf",c:"#1d4f91",ga:"Matamaitic Fheidhmeach",en:"Applied Maths",links:{ga:"",en:"https://claude.ai/artifact/VuSsNKbBJsxyAnHrngLcQo"},pic:BOOK},
+{id:"eal",c:"#a82f68",ga:"Eala\u00edn",en:"Art",links:{ga:"",en:"https://claude.ai/artifact/QkdMqV6f7jFfmF9qjAYa7G"},pic:BOOK},
+{id:"bith",c:"#127a63",ga:"Bitheola\u00edocht",en:"Biology",links:{ga:"",en:"https://claude.ai/artifact/McCyYMPRDmYSZE99jc55Cm"},pic:BOOK},
+{id:"gno",c:"#c2412d",ga:"Gn\u00f3",en:"Business",links:{ga:"",en:"https://claude.ai/artifact/Dtkg5i8333iJGcW2ECRc5S"},pic:BOOK},
+{id:"gairm",c:"#8f3f97",ga:"Gairmeacha",en:"Careers",links:{ga:"",en:"https://claude.ai/artifact/2wPCCAuN9ciDBHNqyc6pCA"},pic:BOOK},
+{id:"ceim",c:"#0e6a78",ga:"Ceimic",en:"Chemistry",links:{ga:"",en:"https://claude.ai/artifact/4TbvMMnKoRj7ZcQMHNf1mj"},pic:BOOK},
+{id:"riomh",c:"#2a6fd6",ga:"R\u00edomheola\u00edocht",en:"Computer Science",links:{ga:"",en:"https://claude.ai/artifact/LWnv39B1kuVGAPdVcLq88q"},pic:BOOK},
+{id:"foirg5",c:"#a8641a",ga:"Staid\u00e9ar Foirgn\u00edochta, 5\u00fa Bliain",en:"Construction Studies, 5th Year",links:{ga:"",en:"https://claude.ai/artifact/1XrxSKC1fCGvoGNqUGrsHF"},pic:BOOK},
+{id:"foirg6",c:"#8a5212",ga:"Staid\u00e9ar Foirgn\u00edochta, 6\u00fa Bliain",en:"Construction Studies, 6th Year",links:{ga:"",en:"https://claude.ai/artifact/7tWLYhQ2q6ThfnLbeG3M5J"},pic:BOOK},
+{id:"dgc",c:"#3d4650",ga:"Dearadh agus Grafaic Chumars\u00e1ide",en:"Design and Communication Graphics",links:{ga:"",en:"https://claude.ai/artifact/7Bz3byNGHV65LJ8k1YhTed"},pic:BOOK},
+{id:"inn5",c:"#b4501c",ga:"Innealt\u00f3ireacht, 5\u00fa Bliain",en:"Engineering, 5th Year",links:{ga:"",en:"https://claude.ai/artifact/42ZdwJ9Uo7MkJqoNG1DuMi"},pic:BOOK},
+{id:"inn6",c:"#923f12",ga:"Innealt\u00f3ireacht, 6\u00fa Bliain",en:"Engineering, 6th Year",links:{ga:"",en:"https://claude.ai/artifact/8PrrvRZ2qauK9EL5K4oABW"},pic:BOOK},
+{id:"tir5",c:"#2f7d32",ga:"T\u00edreola\u00edocht, 5\u00fa Bliain",en:"Geography, 5th Year",links:{ga:"",en:"https://claude.ai/artifact/2kMuj5DUqbDmU7LfreaWJC"},pic:BOOK},
+{id:"tir6",c:"#24622a",ga:"T\u00edreola\u00edocht, 6\u00fa Bliain",en:"Geography, 6th Year",links:{ga:"",en:"https://claude.ai/artifact/8Buc5rp88JoiarTVSn82UD"},pic:BOOK},
+{id:"stair",c:"#a8641a",ga:"Stair",en:"History",links:{ga:"",en:"https://claude.ai/artifact/QrvLBR9yL2iHxtgMBtsxSa"},pic:BOOK},
+{id:"eacb",c:"#c2412d",ga:"Eacnama\u00edocht Bhaile",en:"Home Economics",links:{ga:"",en:"https://claude.ai/artifact/8XZvwuQJFWUzKSvy1y27Cs"},pic:BOOK},
+{id:"lcvp",c:"#6a4fb3",ga:"Nascmhod\u00fail GCAC, 6\u00fa Bliain",en:"LCVP Link Modules, 6th Year",links:{ga:"",en:"https://claude.ai/artifact/QMuaLo1NGKUZvU8UxvAea7"},pic:BOOK},
+{id:"spo",c:"#6a4fb3",ga:"Saol, Pobal agus Obair",en:"Life, Community and Work",links:{ga:"",en:"https://claude.ai/artifact/Rcq1FF3nMiYqwtAvSZ5uAr"},pic:BOOK},
+{id:"mata",c:"#1d4f91",ga:"Matamaitic",en:"Maths",links:{ga:"https://claude.ai/artifact/MawcEAFxTfDmVCqSCPRfrh",en:"https://claude.ai/artifact/WoPSVn8n4j7BUDezbGanqX"},pic:BOOK},
+{id:"ceol",c:"#9a2f55",ga:"Ceol",en:"Music",links:{ga:"",en:"https://claude.ai/artifact/5JQRhXfrqBhY1koEaMtkgY"},pic:BOOK},
+{id:"corp5",c:"#127a63",ga:"Corpoideachas, 5\u00fa Bliain",en:"PE, 5th Year",links:{ga:"",en:"https://claude.ai/artifact/AtCey4bi5iTbYmutUiCbDZ"},pic:BOOK},
+{id:"corp6",c:"#0d5f4c",ga:"Corpoideachas, 6\u00fa Bliain",en:"PE, 6th Year",links:{ga:"",en:"https://claude.ai/artifact/UGD5zTSck7b2xwVbskcH6T"},pic:BOOK},
+{id:"fis",c:"#0e6a78",ga:"Fisic",en:"Physics",links:{ga:"https://claude.ai/artifact/RwuvdDNM9Vwr19APiKqMyd",en:"https://claude.ai/artifact/CVE9WBBeqYV6DSrfFjiER9"},pic:BOOK},
+{id:"rel",c:"#9a2f55",ga:"Oideachas Reiligi\u00fanach",en:"Religious Education",links:{ga:"",en:"https://claude.ai/artifact/8DjwDJcUqNiNrf4jwNFWaX"},pic:BOOK},
+{id:"gae",c:"#127a63",ga:"Gaeilge",en:"Irish",links:{one:"https://claude.ai/artifact/6HFeVyTY4t2sagnDCZkecs"},both:true,pic:CHAT},
+{id:"bea",c:"#6a4fb3",ga:"B\u00e9arla",en:"English",links:{one:"https://claude.ai/artifact/Pg3XaWnVGu7iFZaMaXAEtZ"},pic:CHAT},
+{id:"fra",c:"#2a6fd6",ga:"Fraincis",en:"French",links:{one:"https://claude.ai/artifact/4MKetq729YRngfTuBoFihj"},note:{ga:"Mínithe as Béarla, Fraincis le fuaim",en:"Explained in English, French with sound"},pic:CHAT},
+{id:"ger",c:"#3d4650",ga:"Gearm\u00e1inis",en:"German",links:{one:"https://claude.ai/artifact/Bc85CnnsXELzGmrfvDteGn"},note:{ga:"Mínithe as Béarla, Gearmáinis le fuaim",en:"Explained in English, German with sound"},pic:CHAT},
+{id:"rus",c:"#b4501c",ga:"R\u00faisis",en:"Russian",links:{one:"https://claude.ai/artifact/Jp43enqm3CbNJmSNBqwUP7"},note:{ga:"Mínithe as Béarla, Rúisis le fuaim",en:"Explained in English, Russian with sound"},pic:CHAT},
+{id:"ukr",c:"#1d4f91",ga:"\u00dacr\u00e1inis",en:"Ukrainian",links:{one:"https://claude.ai/artifact/KcBKzVuMtcWUw5m6LME3AC"},note:{ga:"Mínithe as Béarla, Úcráinis le fuaim",en:"Explained in English, Ukrainian with sound"},pic:CHAT}
+];
+const S={
+ga:{brand:"An Ardteist as Gaeilge",h1:"An Ardteist as Gaeilge",intro:"Roghnaigh ábhar chun a shuíomh staidéir a oscailt. Tá na leaganacha Gaeilge á n-ullmhú, ábhar ar ábhar. Go dtí go mbeidh leagan Gaeilge réidh, osclaíonn an cnaipe an leagan Béarla.",
+ subj:"Ábhar",open:"Oscail as Gaeilge",other:"English",soon:"Ag teacht go luath",oneOpen:"Oscail an suíomh",oneNote:"As Béarla amháin",bothNote:"As Gaeilge agus as Béarla",
+ note:"Leid: is féidir leat an teanga a athrú ar gach suíomh freisin.",howH:"Conas é a úsáid",
+ steps:[["Roghnaigh ábhar","Brúigh ar chóipleabhar thuas."],["Foghlaim agus imir","Cártaí cuimhne, tráth na gceist agus cluichí i ngach topaic."],["Athraigh an teanga","Úsáid an cnaipe Gaeilge / English nuair is gá."]],
+ foot:"Suíomhanna staidéir bunaithe ar shonraíochtaí na hArdteistiméireachta (CNCM). Seiceáil le do mhúinteoir cé na topaicí atá á ndéanamh i do rang."},
+en:{brand:"Leaving Cert in Irish",h1:"Leaving Cert in Irish",intro:"Pick a subject to open its study site. The Irish versions are being prepared, subject by subject. Until a subject's Irish version is ready, the button opens the English version.",
+ subj:"Subject",open:"Open in English",other:"Gaeilge",soon:"Coming soon",oneOpen:"Open the site",oneNote:"English only",bothNote:"In Irish and English",
+ note:"Tip: you can switch language inside each site too.",howH:"How to use it",
+ steps:[["Pick a subject","Tap a copybook above."],["Learn and play","Flashcards, quizzes and games in every topic."],["Switch language","Use the Gaeilge / English button whenever you need."]],
+ foot:"Study sites based on the Leaving Certificate specifications (NCCA). Check with the teacher which topics your class is doing."}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let L="ga";try{L=localStorage.getItem("lc-hub-lang")||"ga"}catch(e){}
+if(!S[L])L="ga";
+function tile(s){
+ const t=S[L],o=L==="ga"?"en":"ga";
+ const name=s[L],altName=s[o];
+ let acts,live=false;
+ if("one" in s.links){
+  live=!!s.links.one;
+  acts=live?`<a class="go" href="${esc(s.links.one)}" target="_blank" rel="noopener">${t.oneOpen}</a>`:`<span class="soon">${t.soon}</span>`;
+ }else{
+  const m=s.links[L],x=s.links[o];live=!!(m||x);
+  acts=live?(m?`<a class="go" href="${esc(m)}" target="_blank" rel="noopener" lang="${L}">${t.open}</a>`:"")+(x?`<a class="go sec" href="${esc(x)}" target="_blank" rel="noopener" lang="${o}">${t.other}</a>`:""):`<span class="soon">${t.soon}</span>`;
+ }
+ const sub=(!("one" in s.links)&&!s.links.ga)?`<span class="alt">${L==="ga"?"Leagan Gaeilge ag teacht go luath":"Irish version coming soon"}</span>`:s.note?`<span class="alt">${esc(s.note[L])}</span>`:s.both?`<span class="alt">${t.bothNote}</span>`:"one" in s.links?`<span class="alt" lang="en">${t.oneNote}</span>`:`<span class="alt" lang="${o}">${esc(altName)}</span>`;
+ return `<article class="book ${live?"live":"wait"}" style="--c:${s.c}" id="${s.id}">
+ <div class="label"><small>${t.subj}</small><h3 lang="${s.both?L:"one" in s.links?"en":L}">${esc(s.both?name:"one" in s.links?s.en:name)}</h3>${sub}</div>
+ <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true">${s.pic}</svg></div>
+ <div class="acts">${acts}</div></article>`;
+}
+function render(){
+ const t=S[L];
+ document.documentElement.lang=L;
+ document.title=t.brand;
+ $("brand").textContent=t.brand;$("home").textContent=L==="ga"?"Abhaile":"Home";$("h1").textContent=t.h1;$("intro").textContent=t.intro;
+ $("note").textContent=t.note;$("howH").textContent=t.howH;$("foot").textContent=t.foot;
+ $("books").innerHTML=SUBJ.map(tile).join("");
+ $("steps").innerHTML=t.steps.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join("");
+ for(const b of document.querySelectorAll(".tog button"))b.setAttribute("aria-pressed",b.dataset.l===L);
+}
+for(const b of document.querySelectorAll(".tog button"))b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("lc-hub-lang",L)}catch(e){}render()});
+render();
+}</script>
+<script>
+/* One small language switch in the top bar. Gaeilge / "This page in English" translate this page's labels
+   (through the page's own hidden toggle); the English menu also links to the English pages. */
+{const L=document.querySelector(".lang"),dd=L.querySelector(".dd"),ga=L.querySelector("[data-l=ga]"),m=L.querySelector("ul"),tr=m.querySelector(".tr"),sep=m.querySelector(".sep");
+const cur=()=>document.getElementById("b-en").getAttribute("aria-pressed")==="true"?"en":"ga";
+const sync=()=>{const en=cur()==="en";ga.setAttribute("aria-pressed",String(!en));dd.setAttribute("aria-pressed",String(en));tr.hidden=sep.hidden=en};
+const set=o=>{m.hidden=!o;dd.setAttribute("aria-expanded",String(o))};
+ga.addEventListener("click",()=>{if(cur()!=="ga")document.getElementById("b-ga").click();set(false)});
+tr.querySelector("button").addEventListener("click",()=>{document.getElementById("b-en").click();set(false);dd.focus()});
+dd.addEventListener("click",()=>{const o=m.hidden;set(o);if(o)m.querySelector("li:not([hidden]) a,li:not([hidden]) button").focus()});
+m.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});
+document.addEventListener("click",e=>{if(!L.contains(e.target))set(false)});
+L.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden){set(false);dd.focus()}});
+L.addEventListener("focusout",e=>{if(!L.contains(e.relatedTarget))set(false)});
+new MutationObserver(sync).observe(document.getElementById("b-en"),{attributes:true,attributeFilter:["aria-pressed"]});sync();}
+</script><script src="../yerra-links.js"></script></body></html>
