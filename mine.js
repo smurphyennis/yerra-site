@@ -1,4 +1,4 @@
-/* My subjects (favourites and recently opened), the first-visit "how to use" card,
+/* My subjects (favourites and recently opened), the "how to use" card,
    the English / Gaeilge switch at the top right, and the teacher links. Everything is kept in this browser only. */
 {
 const doc=document,m=doc.querySelector("main"),nav=m&&m.querySelector("nav");
@@ -8,7 +8,7 @@ const name=id=>{const s=SUB.find(x=>x[1]===id);if(s)return s[0];const b=[...doc.
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const FAV="ecs-fav",REC="ecs-recent",HOW="ecs-how-seen";
+const FAV="ecs-fav",REC="ecs-recent";
 
 const st=doc.createElement("style");st.textContent=`
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin:-10px 0 26px}
@@ -84,7 +84,7 @@ L.addEventListener("focusout",e=>{if(!L.contains(e.relatedTarget))lset(false)});
 }
 
 
-/* first-visit card */
+/* "How to use" card: closed until its button is pressed */
 const how=doc.createElement("section");how.className="how";how.setAttribute("aria-labelledby","how-h");
 how.innerHTML=`<h2 id="how-h" tabindex="-1">New here? How to use this site</h2><ol>
 <li><b>Pick your year</b>Press Junior Cycle, Leaving Cert or your programme to see every subject.</li>
@@ -95,11 +95,10 @@ how.innerHTML=`<h2 id="how-h" tabindex="-1">New here? How to use this site</h2><
 const hb=tools.querySelector("[data-how]");hb.setAttribute("aria-expanded","false");
 const isOpen=()=>how.isConnected&&!how.hidden;
 const sync=()=>{const o=isOpen();hb.setAttribute("aria-expanded",String(o));hb.textContent=o?"Hide how to use this site":"How to use this site"};
-const showHow=f=>{how.hidden=false;tools.after(how);sync();if(f){how.classList.remove("flash");void how.offsetWidth;how.classList.add("flash");how.querySelector("h2").focus({preventScroll:true});how.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})}};
-const hideHow=()=>{how.hidden=true;put(HOW,1);sync()};
+const showHow=()=>{how.hidden=false;tools.after(how);sync();how.classList.remove("flash");void how.offsetWidth;how.classList.add("flash");how.querySelector("h2").focus({preventScroll:true});how.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})};
+const hideHow=()=>{how.hidden=true;sync()};
 how.querySelector(".x").onclick=()=>{hideHow();hb.focus()};
-hb.onclick=()=>{isOpen()?hideHow():showHow(1)};
-if(!get(HOW,0))showHow(0);
+hb.onclick=()=>{isOpen()?hideHow():showHow()};
 
 /* my subjects */
 const my=doc.createElement("section");my.className="my";my.setAttribute("aria-labelledby","my-h");
