@@ -17,7 +17,7 @@ What is here
   jcsp/                    JCSP hub
   an-tsraith-shoisearach/  Junior Cycle as Gaeilge hub
   an-ardteist/             Leaving Cert as Gaeilge hub
-  one folder per subject   e.g. leaving-cert-maths/, junior-cycle-science/ (79 subject
+  one folder per subject   e.g. leaving-cert-maths/, junior-cycle-science/ (80 subject
   or tool page             and tool pages, each with its own pictures and scripts)
   yerra-links.js           link helper (see below)
   yerra-count.js           counts presses on links that still go to claude.ai

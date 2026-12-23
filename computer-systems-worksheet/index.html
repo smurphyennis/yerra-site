@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>Computer Systems &amp; Logic Gates — Leaving Certificate CS Interactive Worksheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic UI state tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .display-title strong { font-weight: 600; }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .section-heading strong { font-weight: 600; }
+
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .prose-lead {
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .code-inline {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      background: var(--surface-container-high);
+      padding: 0.1em 0.35em;
+      color: var(--on-surface);
+    }
+
+    /* Header & Telemetry Bar */
+    .workspace-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .metric-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+    .metric-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .metric-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section jump bar */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--rule);
+    }
+    .nav-jump {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-jump.is-active {
+      border-bottom: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .nav-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Sections */
+    .worksheet-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule);
+    }
+    .worksheet-section:last-of-type {
+      border-bottom: 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .tag-pill.is-done {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    /* Buttons (Carbon) */
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 0;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-compact {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    /* Flat gray layers */
+    .layer {
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    .layer-nested {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+
+    /* Module 1: Von Neumann Explorer */
+    .explorer-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .schematic-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--background);
+      border: var(--rule);
+    }
+    .vn-node {
+      cursor: pointer;
+    }
+    .vn-node rect.node-box {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .vn-node:hover rect.node-box {
+      fill: var(--surface-container-high);
+      stroke: var(--on-surface);
+    }
+    .vn-node.is-selected rect.node-box {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .vn-node text {
+      pointer-events: none;
+    }
+
+    .inspector-panel {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-left: var(--indicator);
+    }
+    .inspector-facts {
+      display: grid;
+      gap: var(--space-sm);
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+    }
+    .fact-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Practice Check Grids */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .field-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-left: 3px solid transparent;
+    }
+    .field-card.state-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .field-card.state-incorrect {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .carbon-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .carbon-select:focus-visible {
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .feedback-note {
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .feedback-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .status-pass { color: var(--positive); }
+    .status-fail { color: var(--error); }
+    .status-neutral { color: var(--on-surface-variant); }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Module 2: FDE Simulator & Sequence Check */
+    .fde-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .register-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .reg-cell {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .reg-cell.is-updated {
+      border-bottom: var(--indicator);
+      background: var(--primary-container);
+    }
+    .reg-val {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .step-timeline {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .step-row {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm);
+      background: var(--background);
+      border: var(--rule);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+    }
+    .step-row:hover {
+      background: var(--surface-container-high);
+    }
+    .step-row.is-active {
+      border-left: 3px solid var(--primary);
+      background: var(--primary-container);
+    }
+    .step-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+    .step-row.is-active .step-badge {
+      color: var(--on-primary-container);
+    }
+
+    /* Ordering Exercise */
+    .order-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .order-item {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      border-left: 3px solid transparent;
+    }
+    .order-item.state-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .order-item.state-incorrect {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .order-pos {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .order-controls {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .icon-btn {
+      appearance: none;
+      min-width: 44px;
+      min-height: 44px;
+      background: var(--background);
+      border: var(--rule);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Module 3: Logic Gates Workbench & Truth Tables */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .gate-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--rule);
+    }
+    .gate-tab {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .gate-tab:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .gate-tab.is-active {
+      border-bottom: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .signal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+    .bit-toggle-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .bit-btn {
+      appearance: none;
+      min-width: 88px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--rule);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .bit-btn.is-high {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .gate-svg-frame {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gate-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+    }
+
+    /* Tables (Carbon) */
+    .carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      background: var(--background);
+    }
+    .carbon-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+      border-bottom: var(--rule);
+    }
+    .carbon-table td {
+      padding: var(--space-xs) var(--space-md);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      border-bottom: var(--rule);
+      height: 46px;
+    }
+    .carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .carbon-table tbody tr.is-highlighted {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Truth Table Exercises */
+    .tt-exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .tt-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+    .tt-card.tt-wide {
+      grid-column: 1 / -1;
+    }
+    .tt-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .tt-cell-btn {
+      appearance: none;
+      min-width: 56px;
+      min-height: 40px;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .tt-cell-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tt-cell-btn.val-1 {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .tt-cell-btn.val-0 {
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .tt-cell-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .tt-cell-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Module 4: Exam Quiz */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      border-left: 3px solid transparent;
+    }
+    .quiz-card.state-correct {
+      border-left-color: var(--positive);
+    }
+    .quiz-card.state-incorrect {
+      border-left-color: var(--error);
+    }
+    .quiz-q-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .quiz-question-text {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0;
+      max-width: 72ch;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      appearance: none;
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt-btn.is-chosen {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-correct-choice {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong-choice {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .quiz-explanation {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .quiz-explanation.is-pass { border-left-color: var(--positive); }
+    .quiz-explanation.is-fail { border-left-color: var(--error); }
+
+    /* Status notice */
+    .inline-notice {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      display: none;
+    }
+    .inline-notice.is-visible { display: block; }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+
+    /* Container queries */
+    .container-wrap { container-type: inline-size; }
+    @container (max-width: 740px) {
+      .explorer-split,
+      .fde-layout,
+      .workbench-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Mobile page breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .explorer-split,
+      .fde-layout,
+      .workbench-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .fact-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .order-item {
+        grid-template-columns: 36px minmax(0, 1fr);
+      }
+      .order-controls {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<script>
+window.notebookAppApi={
+  setAppState:async s=>{localStorage.setItem("lccs-worksheet",JSON.stringify(s))},
+  getAppState:async()=>JSON.parse(localStorage.getItem("lccs-worksheet")||"null"),
+  triggerFileDownload:f=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.content],{type:f.contentType}));a.download=f.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+};
+</script>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER & LIVE TELEMETRY -->
+    <header class="workspace-header">
+      <div class="header-top">
+        <div>
+          <p class="mono-label">Leaving Certificate Computer Science · Interactive Worksheet &amp; Quiz</p>
+          <h1 class="display-title">Computer Systems &amp; <strong>Logic Gates</strong></h1>
+          <p class="prose-lead">
+            Inspect the Von Neumann architecture, step through the Fetch–Decode–Execute cycle, test Boolean gates live, and verify your readiness with instant-feedback exam problems. Progress saves automatically.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary btn-compact" onclick="exportSummary()">Export summary</button>
+          <button type="button" id="reset-all-btn" class="btn btn-ghost btn-compact" onclick="handleResetAll(this)">Reset worksheet</button>
+        </div>
+      </div>
+
+      <div id="global-notice" class="inline-notice" role="status" aria-live="polite"></div>
+
+      <div class="telemetry-strip" aria-label="Worksheet progress summary">
+        <div class="metric-tile key-tile">
+          <span class="mono-label">Total Mastery Score</span>
+          <span id="stat-total-score" class="metric-value">0 / 44</span>
+          <span id="stat-total-pct" class="metric-sub">0% verified across 4 modules</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">Architecture &amp; Registers</span>
+          <span id="stat-m1-score" class="metric-value">0 / 8</span>
+          <span class="metric-sub">Roles &amp; bus checks</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">FDE Cycle Sequence</span>
+          <span id="stat-m2-score" class="metric-value">0 / 6</span>
+          <span class="metric-sub">6 micro-steps ordered</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">Truth Tables</span>
+          <span id="stat-m3-score" class="metric-value">0 / 20</span>
+          <span class="metric-sub">NAND, NOR &amp; compound gates</span>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">Exam Quiz</span>
+          <span id="stat-m4-score" class="metric-value">0 / 10</span>
+          <span class="metric-sub">Higher Level practice</span>
+        </div>
+      </div>
+
+      <nav class="section-nav" aria-label="Worksheet modules">
+        <button type="button" class="nav-jump is-active" data-target="sec-architecture" onclick="jumpToSection('sec-architecture', this)">
+          <span class="nav-num">01</span> Von Neumann &amp; CPU
+        </button>
+        <button type="button" class="nav-jump" data-target="sec-fde" onclick="jumpToSection('sec-fde', this)">
+          <span class="nav-num">02</span> Fetch–Decode–Execute
+        </button>
+        <button type="button" class="nav-jump" data-target="sec-logic" onclick="jumpToSection('sec-logic', this)">
+          <span class="nav-num">03</span> Logic Gates &amp; Truth Tables
+        </button>
+        <button type="button" class="nav-jump" data-target="sec-quiz" onclick="jumpToSection('sec-quiz', this)">
+          <span class="nav-num">04</span> Exam Practice Quiz
+        </button>
+      </nav>
+    </header>
+
+    <!-- MODULE 1: VON NEUMANN ARCHITECTURE, CPU & REGISTERS -->
+    <section id="sec-architecture" class="worksheet-section container-wrap">
+      <div class="section-head">
+        <div>
+          <p class="mono-label">Module 01 · Architecture &amp; Hardware</p>
+          <h2 class="section-heading">Von Neumann Architecture, <strong>CPU &amp; Registers</strong></h2>
+        </div>
+        <span id="badge-m1" class="tag-pill">0 / 8 verified</span>
+      </div>
+
+      <p class="prose-lead">
+        In the Von Neumann stored-program model, both program instructions and the data they process reside together in a single shared memory unit. Select any component in the schematic to inspect its Leaving Certificate role.
+      </p>
+
+      <div class="explorer-split">
+        <div class="schematic-box">
+          <span class="mono-label">Interactive System Schematic — Click a component</span>
+          <svg class="schematic-svg" viewBox="0 0 760 400" role="img" aria-label="Von Neumann Architecture Schematic showing Input, CPU with Control Unit, ALU, Registers, System Buses, Main Memory, and Output">
+            <!-- Input Box -->
+            <g class="vn-node" id="node-input" tabindex="0" role="button" aria-label="Inspect Input Devices" onclick="selectVnComponent('input')" onkeydown="handleNodeKey(event, 'input')">
+              <rect class="node-box" x="18" y="128" width="110" height="84"></rect>
+              <text x="73" y="164" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Input</text>
+              <text x="73" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Keyboard / Mouse</text>
+            </g>
+
+            <!-- Output Box -->
+            <g class="vn-node" id="node-output" tabindex="0" role="button" aria-label="Inspect Output Devices" onclick="selectVnComponent('output')" onkeydown="handleNodeKey(event, 'output')">
+              <rect class="node-box" x="632" y="128" width="110" height="84"></rect>
+              <text x="687" y="164" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Output</text>
+              <text x="687" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Monitor / Speaker</text>
+            </g>
+
+            <!-- CPU Boundary -->
+            <rect x="164" y="20" width="432" height="236" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+            <text x="178" y="42" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">CENTRAL PROCESSING UNIT (CPU)</text>
+
+            <!-- Control Unit -->
+            <g class="vn-node is-selected" id="node-cu" tabindex="0" role="button" aria-label="Inspect Control Unit" onclick="selectVnComponent('cu')" onkeydown="handleNodeKey(event, 'cu')">
+              <rect class="node-box" x="180" y="56" width="190" height="92"></rect>
+              <text x="275" y="80" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Control Unit (CU)</text>
+              <text x="275" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Fetch · Decode · Coordinate</text>
+              <text x="275" y="132" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface)">Clock &amp; Control Signals</text>
+            </g>
+
+            <!-- PC Register -->
+            <g class="vn-node" id="node-pc" tabindex="0" role="button" aria-label="Inspect Program Counter" onclick="selectVnComponent('pc')" onkeydown="handleNodeKey(event, 'pc')">
+              <rect class="node-box" x="180" y="158" width="90" height="44"></rect>
+              <text x="225" y="177" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">PC</text>
+              <text x="225" y="192" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="var(--on-surface-variant)">Next Address</text>
+            </g>
+
+            <!-- MAR Register -->
+            <g class="vn-node" id="node-mar" tabindex="0" role="button" aria-label="Inspect Memory Address Register" onclick="selectVnComponent('mar')" onkeydown="handleNodeKey(event, 'mar')">
+              <rect class="node-box" x="180" y="208" width="130" height="38"></rect>
+              <text x="245" y="226" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="var(--on-surface)">MAR</text>
+              <text x="245" y="239" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Memory Address Reg</text>
+            </g>
+
+            <!-- CIR Register -->
+            <g class="vn-node" id="node-cir" tabindex="0" role="button" aria-label="Inspect Current Instruction Register" onclick="selectVnComponent('cir')" onkeydown="handleNodeKey(event, 'cir')">
+              <rect class="node-box" x="280" y="158" width="90" height="44"></rect>
+              <text x="325" y="177" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">CIR</text>
+              <text x="325" y="192" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="var(--on-surface-variant)">Current Instr</text>
+            </g>
+
+            <!-- ALU -->
+            <g class="vn-node" id="node-alu" tabindex="0" role="button" aria-label="Inspect Arithmetic Logic Unit" onclick="selectVnComponent('alu')" onkeydown="handleNodeKey(event, 'alu')">
+              <rect class="node-box" x="390" y="56" width="190" height="92"></rect>
+              <text x="485" y="80" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Arithmetic Logic Unit</text>
+              <text x="485" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Arithmetic · Relational · Boolean</text>
+              <text x="485" y="132" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface)">+ − &lt; = AND OR NOT</text>
+            </g>
+
+            <!-- ACC Register -->
+            <g class="vn-node" id="node-acc" tabindex="0" role="button" aria-label="Inspect Accumulator" onclick="selectVnComponent('acc')" onkeydown="handleNodeKey(event, 'acc')">
+              <rect class="node-box" x="390" y="158" width="190" height="44"></rect>
+              <text x="485" y="177" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">ACC (Accumulator)</text>
+              <text x="485" y="192" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="var(--on-surface-variant)">Intermediate ALU Results</text>
+            </g>
+
+            <!-- MDR Register -->
+            <g class="vn-node" id="node-mdr" tabindex="0" role="button" aria-label="Inspect Memory Data Register" onclick="selectVnComponent('mdr')" onkeydown="handleNodeKey(event, 'mdr')">
+              <rect class="node-box" x="450" y="208" width="130" height="38"></rect>
+              <text x="515" y="226" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="var(--on-surface)">MDR</text>
+              <text x="515" y="239" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Memory Data Reg</text>
+            </g>
+
+            <!-- Cache Chip -->
+            <g class="vn-node" id="node-cache" tabindex="0" role="button" aria-label="Inspect Cache Memory" onclick="selectVnComponent('cache')" onkeydown="handleNodeKey(event, 'cache')">
+              <rect class="node-box" x="322" y="208" width="116" height="38"></rect>
+              <text x="380" y="226" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">CACHE</text>
+              <text x="380" y="239" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Fast Local Buffer</text>
+            </g>
+
+            <!-- Buses -->
+            <g class="vn-node" id="node-bus" tabindex="0" role="button" aria-label="Inspect System Buses" onclick="selectVnComponent('bus')" onkeydown="handleNodeKey(event, 'bus')">
+              <rect class="node-box" x="210" y="268" width="340" height="34"></rect>
+              <text x="380" y="289" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">SYSTEM BUSES: Address ↓ · Data ↕ · Control ↕</text>
+            </g>
+
+            <!-- Main Memory -->
+            <g class="vn-node" id="node-memory" tabindex="0" role="button" aria-label="Inspect Main Memory" onclick="selectVnComponent('memory')" onkeydown="handleNodeKey(event, 'memory')">
+              <rect class="node-box" x="164" y="316" width="432" height="66"></rect>
+              <text x="380" y="344" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Main Memory (RAM — Shared Programs &amp; Data)</text>
+              <text x="380" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--on-surface-variant)">Von Neumann Stored-Program Concept</text>
+            </g>
+
+            <!-- Connecting Lines -->
+            <line x1="128" y1="170" x2="164" y2="170" stroke="var(--primary)" stroke-width="2"></line>
+            <line x1="596" y1="170" x2="632" y2="170" stroke="var(--primary)" stroke-width="2"></line>
+            <line x1="245" y1="246" x2="245" y2="268" stroke="var(--on-surface)" stroke-width="1.5"></line>
+            <line x1="515" y1="246" x2="515" y2="268" stroke="var(--on-surface)" stroke-width="1.5"></line>
+            <line x1="245" y1="302" x2="245" y2="316" stroke="var(--on-surface)" stroke-width="1.5"></line>
+            <line x1="515" y1="302" x2="515" y2="316" stroke="var(--on-surface)" stroke-width="1.5"></line>
+          </svg>
+        </div>
+
+        <aside class="inspector-panel" aria-live="polite">
+          <div>
+            <p class="mono-label" id="vn-category">CPU Component</p>
+            <h3 class="sub-heading" id="vn-title" style="margin-top: var(--space-xs);">Control Unit (CU)</h3>
+            <p id="vn-desc" style="margin: 0;">Directs and coordinates most operations in the CPU by fetching, decoding, and executing instructions in sequence. Sends control signals to memory, the ALU, and input/output devices.</p>
+          </div>
+          <div class="inspector-facts">
+            <div class="fact-row">
+              <span class="mono-label">Location</span>
+              <span id="vn-location">Inside the CPU</span>
+            </div>
+            <div class="fact-row">
+              <span class="mono-label">Exam Distinction</span>
+              <span id="vn-exam-tip">Do not confuse CU with ALU: the CU coordinates operations, whereas the ALU performs calculations and logical comparisons.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Practice Check 1A: Register & Component Match -->
+      <div>
+        <h3 class="sub-heading">Practice Check 1A — Match Each CPU Register &amp; Unit to Its Role (5 marks)</h3>
+        <div class="practice-grid" id="m1a-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Practice Check 1B: Bus & Architecture Questions -->
+      <div>
+        <h3 class="sub-heading">Practice Check 1B — System Buses &amp; Performance Factors (3 marks)</h3>
+        <div class="practice-grid" id="m1b-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-primary" onclick="checkModule1()">Check Module 1 answers</button>
+        <button type="button" class="btn btn-ghost" onclick="resetModule1()">Clear Module 1</button>
+        <span id="m1-summary" class="mono-label">Select an option for each item, then check.</span>
+      </div>
+    </section>
+
+    <!-- MODULE 2: FETCH-DECODE-EXECUTE CYCLE -->
+    <section id="sec-fde" class="worksheet-section container-wrap">
+      <div class="section-head">
+        <div>
+          <p class="mono-label">Module 02 · Instruction Execution</p>
+          <h2 class="section-heading">The Fetch–Decode–Execute <strong>Cycle</strong></h2>
+        </div>
+        <span id="badge-m2" class="tag-pill">0 / 6 verified</span>
+      </div>
+
+      <p class="prose-lead">
+        Step through a live CPU trace below to see how registers and buses cooperate to run a stored instruction (<span class="code-inline">ADD 105</span>), then order the six Leaving Certificate micro-steps correctly.
+      </p>
+
+      <div class="fde-layout">
+        <!-- Live Step Simulator -->
+        <div class="layer">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <span class="mono-label">Live CPU Micro-Trace Simulator</span>
+            <span id="fde-phase-tag" class="tag-pill">Step 1 of 6 · FETCH</span>
+          </div>
+
+          <div class="register-board" style="margin-bottom: var(--space-md);">
+            <div class="reg-cell" id="sim-pc-cell">
+              <span class="mono-label">PC</span>
+              <span class="reg-val" id="sim-pc">001</span>
+            </div>
+            <div class="reg-cell" id="sim-mar-cell">
+              <span class="mono-label">MAR</span>
+              <span class="reg-val" id="sim-mar">000</span>
+            </div>
+            <div class="reg-cell" id="sim-mdr-cell">
+              <span class="mono-label">MDR</span>
+              <span class="reg-val" id="sim-mdr">—</span>
+            </div>
+            <div class="reg-cell" id="sim-cir-cell">
+              <span class="mono-label">CIR</span>
+              <span class="reg-val" id="sim-cir">—</span>
+            </div>
+            <div class="reg-cell" id="sim-acc-cell">
+              <span class="mono-label">ACC</span>
+              <span class="reg-val" id="sim-acc">014</span>
+            </div>
+          </div>
+
+          <div class="layer-nested" style="margin-bottom: var(--space-md);">
+            <span class="mono-label">Active Operation</span>
+            <p id="sim-explain" style="margin: var(--space-xs) 0 0 0; font-size: 0.9rem;">
+              Address 001 in the Program Counter (PC) is ready to be copied to the Memory Address Register (MAR).
+            </p>
+          </div>
+
+          <div class="action-bar">
+            <button type="button" class="btn btn-ghost btn-compact" id="sim-prev-btn" onclick="stepFdeSim(-1)">Previous step</button>
+            <button type="button" class="btn btn-primary btn-compact" id="sim-next-btn" onclick="stepFdeSim(1)">Next step</button>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="setFdeSim(0)">Restart trace</button>
+          </div>
+        </div>
+
+        <!-- Step Selector List -->
+        <div class="layer">
+          <span class="mono-label" style="display: block; margin-bottom: var(--space-sm);">Trace Stages (Click any stage to inspect)</span>
+          <div class="step-timeline" id="sim-timeline">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Ordering Problem -->
+      <div>
+        <h3 class="sub-heading">Practice Problem 2 — Order the 6 Steps of the Fetch–Decode–Execute Cycle (6 marks)</h3>
+        <p class="field-hint" style="margin-bottom: var(--space-sm);">
+          Use the Up (↑) and Down (↓) buttons to arrange the six register-level steps from Step 1 (start of Fetch) to Step 6 (Execute complete).
+        </p>
+
+        <div class="order-list" id="fde-order-list">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="action-bar" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="checkFdeOrder()">Check FDE sequence</button>
+          <button type="button" class="btn btn-ghost" onclick="shuffleFdeOrder()">Reset shuffled order</button>
+          <span id="m2-summary" class="mono-label">Arrange steps 1 to 6, then verify.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: LOGIC GATES & INTERACTIVE TRUTH TABLES -->
+    <section id="sec-logic" class="worksheet-section container-wrap">
+      <div class="section-head">
+        <div>
+          <p class="mono-label">Module 03 · Boolean Logic</p>
+          <h2 class="section-heading">Logic Gates &amp; <strong>Truth Table Exercises</strong></h2>
+        </div>
+        <span id="badge-m3" class="tag-pill">0 / 20 verified</span>
+      </div>
+
+      <p class="prose-lead">
+        Experiment with the five core Leaving Certificate logic gates below, then complete the four interactive truth tables with instant cell-by-cell checking—including the 3-input compound expression from the 2022 Higher Level paper.
+      </p>
+
+      <!-- Live Gate Workbench -->
+      <div class="layer">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <span class="mono-label">Interactive 5-Gate Signal Workbench</span>
+          <div class="gate-tabs" role="tablist" aria-label="Select logic gate">
+            <button type="button" class="gate-tab is-active" data-gate="AND" onclick="selectWorkbenchGate('AND')">AND</button>
+            <button type="button" class="gate-tab" data-gate="OR" onclick="selectWorkbenchGate('OR')">OR</button>
+            <button type="button" class="gate-tab" data-gate="NOT" onclick="selectWorkbenchGate('NOT')">NOT</button>
+            <button type="button" class="gate-tab" data-gate="NAND" onclick="selectWorkbenchGate('NAND')">NAND</button>
+            <button type="button" class="gate-tab" data-gate="NOR" onclick="selectWorkbenchGate('NOR')">NOR</button>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="signal-controls">
+              <div class="bit-toggle-group">
+                <span class="mono-label">Input A</span>
+                <button type="button" id="wb-btn-a" class="bit-btn" onclick="toggleWorkbenchInput('a')">
+                  <span>A = 0</span>
+                  <span>LOW</span>
+                </button>
+              </div>
+              <div class="bit-toggle-group" id="wb-group-b">
+                <span class="mono-label">Input B</span>
+                <button type="button" id="wb-btn-b" class="bit-btn" onclick="toggleWorkbenchInput('b')">
+                  <span>B = 0</span>
+                  <span>LOW</span>
+                </button>
+              </div>
+              <div class="layer-nested" style="padding: var(--space-sm) var(--space-md); min-height: 44px; display: flex; flex-direction: column; justify-content: center;">
+                <span class="mono-label">Live Output Q</span>
+                <span id="wb-output-readout" style="font-family: var(--font-label); font-weight: 600; font-size: 1rem;">Q = 0</span>
+              </div>
+            </div>
+
+            <div class="gate-svg-frame">
+              <svg id="wb-gate-svg" class="gate-svg" viewBox="0 0 380 170" role="img" aria-label="Interactive logic gate diagram"></svg>
+            </div>
+
+            <p id="wb-gate-rule" style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);"></p>
+          </div>
+
+          <div>
+            <span class="mono-label" style="display: block; margin-bottom: var(--space-xs);">Reference Truth Table (Active input row highlighted)</span>
+            <table class="carbon-table" id="wb-ref-table">
+              <!-- Rendered by JS -->
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Truth Table Exercises -->
+      <div>
+        <h3 class="sub-heading">Interactive Truth Table Exercises (20 marks total)</h3>
+        <p class="field-hint" style="margin-bottom: var(--space-md);">
+          Click any cell in the Output column to cycle between <span class="code-inline">?</span>, <span class="code-inline">0</span>, and <span class="code-inline">1</span>. Click <strong>Check table</strong> to verify each row immediately.
+        </p>
+
+        <div class="tt-exercise-grid" id="tt-exercises-container">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: LEAVING CERT EXAM-STYLE QUIZ -->
+    <section id="sec-quiz" class="worksheet-section container-wrap">
+      <div class="section-head">
+        <div>
+          <p class="mono-label">Module 04 · Exam Readiness</p>
+          <h2 class="section-heading">Leaving Cert <strong>Multiple-Choice Quiz</strong></h2>
+        </div>
+        <span id="badge-m4" class="tag-pill">0 / 10 verified</span>
+      </div>
+
+      <div class="quiz-controls">
+        <p class="prose-lead">
+          Ten Higher Level exam-style questions grounded in past State Examinations Commission and pre-Leaving marking schemes. Selecting an answer gives immediate feedback.
+        </p>
+        <div class="action-bar">
+          <button type="button" id="quiz-filter-btn" class="btn btn-secondary btn-compact" onclick="toggleQuizFilter()">Show missed / unanswered only</button>
+          <button type="button" class="btn btn-ghost btn-compact" onclick="resetQuiz()">Clear quiz</button>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="sources-footer">
+      <span class="mono-label">Curriculum &amp; Marking Scheme Grounding</span>
+      <p style="margin: 0;">
+        Content and exam problems are grounded in the Leaving Certificate Computer Science Specification and Higher Level past papers &amp; marking schemes (State Examinations Commission 2022, 2023, 2024, 2025; DEB Pre-Leaving Certificate Marking Schemes 2022, 2023, 2024).
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS (Backticks used for all strings for apostrophe/quote safety)
+       ========================================================================= */
+
+    const VN_COMPONENTS = {
+      cu: {
+        category: `CPU Component`,
+        title: `Control Unit (CU)`,
+        desc: `Directs and coordinates most operations in the CPU by fetching, decoding, and executing instructions sequentially. It sends control signals to memory, the ALU, and input/output devices.`,
+        location: `Inside the CPU`,
+        examTip: `Do not confuse CU with ALU: the CU coordinates and decodes instructions; the ALU performs arithmetic and logical operations.`
+      },
+      alu: {
+        category: `CPU Component`,
+        title: `Arithmetic Logic Unit (ALU)`,
+        desc: `An electronic circuit inside the CPU that performs arithmetic operations (+, −), relational comparisons (<, =, >), and Boolean/logical operations (AND, OR, NOT).`,
+        location: `Inside the CPU`,
+        examTip: `2025 Marking Scheme awards 1 mark each for naming arithmetic, relational, and Boolean operations.`
+      },
+      pc: {
+        category: `CPU Register`,
+        title: `Program Counter (PC)`,
+        desc: `Holds the memory address of the next instruction to be fetched and executed. Increments by 1 after each fetch so instructions run in order.`,
+        location: `Control Unit (CPU)`,
+        examTip: `2023 Marking Scheme: PC stores the address of the next instruction (in CU), whereas ACC stores data being operated on (in ALU).`
+      },
+      mar: {
+        category: `CPU Register`,
+        title: `Memory Address Register (MAR)`,
+        desc: `Stores the memory address from which data or an instruction will be fetched to the CPU, or the address to which data will be sent and stored.`,
+        location: `CPU Memory Interface`,
+        examTip: `MAR connects directly to the Address Bus and always holds a location (address), never the instruction itself.`
+      },
+      mdr: {
+        category: `CPU Register`,
+        title: `Memory Data Register (MDR)`,
+        desc: `Holds the actual data or instruction being transferred to or from main memory along the data bus.`,
+        location: `CPU Memory Interface`,
+        examTip: `During a fetch, memory places the instruction onto the Data Bus, which loads directly into the MDR.`
+      },
+      cir: {
+        category: `CPU Register`,
+        title: `Current Instruction Register (CIR)`,
+        desc: `Receives a copy of the instruction from the MDR and holds it while the Control Unit decodes and executes it.`,
+        location: `Control Unit (CPU)`,
+        examTip: `Holds the instruction currently being decoded/executed, freeing the MDR for subsequent data transfers.`
+      },
+      acc: {
+        category: `CPU Register`,
+        title: `Accumulator (ACC)`,
+        desc: `A register inside the ALU that stores data to be operated on and holds intermediate arithmetic and logic results.`,
+        location: `Arithmetic Logic Unit (CPU)`,
+        examTip: `Frequently paired with PC in "explain one difference" exam questions (address of next instruction vs. data being operated on).`
+      },
+      cache: {
+        category: `CPU Fast Storage`,
+        title: `Cache Memory`,
+        desc: `Small, high-speed memory located inside or very close to the CPU that stores frequently accessed instructions and data to reduce latency.`,
+        location: `On-chip / Adjacent to CPU`,
+        examTip: `Larger cache size improves CPU performance because the processor waits less often for slower RAM reads.`
+      },
+      bus: {
+        category: `Communication Pathway`,
+        title: `System Buses (Address, Data, Control)`,
+        desc: `Wires carrying signals between CPU, memory, and I/O: the Address Bus specifies memory locations, the Data Bus transfers instructions/data, and the Control Bus coordinates timing and read/write signals.`,
+        location: `Connects CPU, Memory & I/O`,
+        examTip: `Address Bus is unidirectional (CPU → Memory); Data Bus and Control Bus are bidirectional.`
+      },
+      memory: {
+        category: `Von Neumann Stored-Program`,
+        title: `Main Memory (RAM)`,
+        desc: `A single shared primary memory unit storing both program instructions and the data they operate on, accessed by the CPU for reading and writing during execution.`,
+        location: `Primary Storage`,
+        examTip: `Sharing one memory for both code and data is the defining hallmark of Von Neumann architecture.`
+      },
+      input: {
+        category: `Peripheral Hardware`,
+        title: `Input Devices`,
+        desc: `Hardware that converts user actions or physical signals into binary data for the computer to process (e.g., keyboard, mouse, microphone, scanner).`,
+        location: `External / System I/O`,
+        examTip: `In 2025 MS, any valid hardware example such as keyboard or mouse earns full marks.`
+      },
+      output: {
+        category: `Peripheral Hardware`,
+        title: `Output Devices`,
+        desc: `Hardware that takes processed digital data from the computer and presents it to the user in human-readable or physical form (e.g., monitor, printer, speaker).`,
+        location: `External / System I/O`,
+        examTip: `Remember: define "output device" clearly before giving two distinct examples when asked in Section A/B.`
+      }
+    };
+
+    const M1A_QUESTIONS = [
+      {
+        id: `m1a_pc`,
+        label: `Program Counter (PC)`,
+        hint: `Located in the Control Unit`,
+        options: [
+          `Stores intermediate arithmetic and logical calculation results`,
+          `Holds the memory address of the next instruction to be executed`,
+          `Holds the actual data transferred to or from RAM`,
+          `Performs addition, subtraction, and Boolean comparisons`,
+          `Directs and coordinates CPU, memory, and I/O responses`
+        ],
+        correct: 1,
+        explain: `The PC keeps track of the memory address of the next instruction to be fetched.`
+      },
+      {
+        id: `m1a_mar`,
+        label: `Memory Address Register (MAR)`,
+        hint: `Connected to the Address Bus`,
+        options: [
+          `Holds the memory address of the next instruction to be executed`,
+          `Holds the instruction currently being decoded in the CU`,
+          `Stores the memory address to read from or write data to`,
+          `Stores frequently accessed data to reduce latency`,
+          `Stores intermediate arithmetic and logical calculation results`
+        ],
+        correct: 2,
+        explain: `The MAR holds the target RAM address sent along the address bus.`
+      },
+      {
+        id: `m1a_mdr`,
+        label: `Memory Data Register (MDR)`,
+        hint: `Connected to the Data Bus`,
+        options: [
+          `Holds the data or instruction just fetched from or going to memory`,
+          `Stores the memory address to read from or write data to`,
+          `Generates consistent timing pulses to synchronise the CPU`,
+          `Stores intermediate arithmetic and logical calculation results`,
+          `Holds the memory address of the next instruction to be executed`
+        ],
+        correct: 0,
+        explain: `The MDR acts as a buffer for the actual data/instruction moving on the data bus.`
+      },
+      {
+        id: `m1a_acc`,
+        label: `Accumulator (ACC)`,
+        hint: `Located inside the ALU`,
+        options: [
+          `Holds the memory address of the next instruction to be executed`,
+          `Directs and coordinates CPU, memory, and I/O responses`,
+          `Holds the data or instruction just fetched from or going to memory`,
+          `Stores data to be operated on and intermediate ALU results`,
+          `Stores the memory address to read from or write data to`
+        ],
+        correct: 3,
+        explain: `The ACC sits inside the ALU and holds working values and calculation results.`
+      },
+      {
+        id: `m1a_cu`,
+        label: `Control Unit (CU)`,
+        hint: `Orchestrates the fetch-decode-execute cycle`,
+        options: [
+          `Performs arithmetic, relational, and Boolean operations only`,
+          `Stores data to be operated on and intermediate ALU results`,
+          `Holds the memory address of the next instruction to be executed`,
+          `Holds the data or instruction just fetched from or going to memory`,
+          `Directs and coordinates CPU operations, decoding instructions and sending control signals`
+        ],
+        correct: 4,
+        explain: `The CU coordinates CPU, memory, and I/O operations and decodes instructions.`
+      }
+    ];
+
+    const M1B_QUESTIONS = [
+      {
+        id: `m1b_vn`,
+        label: `Von Neumann Stored-Program Concept`,
+        hint: `How memory is structured`,
+        options: [
+          `Program instructions are stored only on external secondary disks`,
+          `A single shared memory stores both program instructions and data`,
+          `The CPU uses completely separate physical memories for code and data`,
+          `Instructions are fed manually one by one without being stored in RAM`
+        ],
+        correct: 1,
+        explain: `Von Neumann architecture shares one primary memory unit for both instructions and data.`
+      },
+      {
+        id: `m1b_bus`,
+        label: `Address Bus vs. Data Bus`,
+        hint: `How MAR and MDR communicate with RAM`,
+        options: [
+          `Data Bus carries memory addresses; Address Bus carries clock pulses`,
+          `Both buses only carry control signals from the ALU to output devices`,
+          `Address Bus specifies memory locations (from MAR); Data Bus transfers data/instructions (via MDR)`,
+          `Address Bus connects RAM directly to the Accumulator`
+        ],
+        correct: 2,
+        explain: `The Address Bus carries the address from MAR; the Data Bus transfers the actual contents to/from MDR.`
+      },
+      {
+        id: `m1b_clock`,
+        label: `Processor Clock Speed & Units`,
+        hint: `Rate of the fetch-decode-execute cycle`,
+        options: [
+          `Number of fetch-decode-execute cycles per second, measured in Hertz (MHz / GHz)`,
+          `Total storage capacity of main RAM, measured in Gigabytes (GB)`,
+          `Number of bits stored in the Accumulator, measured in Bytes`,
+          `Speed of secondary SSD storage transfer, measured in Watts`
+        ],
+        correct: 0,
+        explain: `Clock speed determines how many cycles the CPU executes per second, measured in Hz / MHz / GHz.`
+      }
+    ];
+
+    const FDE_SIM_STEPS = [
+      {
+        phase: `FETCH · 1/6`,
+        pc: `001`, mar: `001`, mdr: `—`, cir: `—`, acc: `014`,
+        updated: [`mar`],
+        text: `1. PC → MAR: The address 001 held in the Program Counter (PC) is copied into the Memory Address Register (MAR).`
+      },
+      {
+        phase: `FETCH · 2/6`,
+        pc: `002`, mar: `001`, mdr: `—`, cir: `—`, acc: `014`,
+        updated: [`pc`],
+        text: `2. Increment PC: The Program Counter is incremented by 1 (001 → 002) so it now points to the next instruction.`
+      },
+      {
+        phase: `FETCH · 3/6`,
+        pc: `002`, mar: `001`, mdr: `—`, cir: `—`, acc: `014`,
+        updated: [`mar`],
+        text: `3. Address Bus Lookup: The CPU sends address 001 from the MAR along the Address Bus to Main Memory with a read signal.`
+      },
+      {
+        phase: `FETCH · 4/6`,
+        pc: `002`, mar: `001`, mdr: `ADD 105`, cir: `—`, acc: `014`,
+        updated: [`mdr`],
+        text: `4. Data Bus → MDR: The instruction (ADD 105) stored at address 001 travels along the Data Bus into the Memory Data Register (MDR).`
+      },
+      {
+        phase: `DECODE · 5/6`,
+        pc: `002`, mar: `001`, mdr: `ADD 105`, cir: `ADD 105`, acc: `014`,
+        updated: [`cir`],
+        text: `5. MDR → CIR & Decode: The instruction is copied from MDR into the Current Instruction Register (CIR), where the Control Unit decodes it.`
+      },
+      {
+        phase: `EXECUTE · 6/6`,
+        pc: `002`, mar: `105`, mdr: `006`, cir: `ADD 105`, acc: `020`,
+        updated: [`acc`],
+        text: `6. Execute → ACC: Operand 006 from address 105 is added by the ALU to ACC (14 + 6 = 20), storing 020 in the Accumulator.`
+      }
+    ];
+
+    const FDE_CORRECT_STEPS = [
+      { id: `fde_1`, text: `Copy the memory address held in the Program Counter (PC) into the Memory Address Register (MAR).` },
+      { id: `fde_2`, text: `Increment the Program Counter (PC) by 1 so it holds the address of the next instruction.` },
+      { id: `fde_3`, text: `Send a read signal and the MAR address along the Address Bus to Main Memory.` },
+      { id: `fde_4`, text: `Transfer the instruction from that memory address along the Data Bus into the Memory Data Register (MDR).` },
+      { id: `fde_5`, text: `Copy the instruction from the MDR into the Current Instruction Register (CIR) and decode it in the Control Unit.` },
+      { id: `fde_6`, text: `Execute the decoded instruction (e.g., ALU performs calculation and stores result in the Accumulator, ACC).` }
+    ];
+    const FDE_DEFAULT_SHUFFLE = [`fde_3`, `fde_1`, `fde_5`, `fde_2`, `fde_6`, `fde_4`];
+
+    const GATE_DATA = {
+      AND: {
+        name: `AND Gate`,
+        inputs: 2,
+        expr: `Q = A AND B`,
+        rule: `Output Q is 1 only when BOTH input A is 1 AND input B is 1.`,
+        fn: function(a, b) { return (a && b) ? 1 : 0; },
+        rows: [
+          [0, 0, 0], [0, 1, 0], [1, 0, 0], [1, 1, 1]
+        ]
+      },
+      OR: {
+        name: `OR Gate`,
+        inputs: 2,
+        expr: `Q = A OR B`,
+        rule: `Output Q is 1 when EITHER input A is 1 OR input B is 1 (or both are 1).`,
+        fn: function(a, b) { return (a || b) ? 1 : 0; },
+        rows: [
+          [0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 1]
+        ]
+      },
+      NOT: {
+        name: `NOT Gate (Inverter)`,
+        inputs: 1,
+        expr: `Q = NOT A`,
+        rule: `Output Q inverts the single input A: 0 becomes 1, and 1 becomes 0.`,
+        fn: function(a) { return a ? 0 : 1; },
+        rows: [
+          [0, 1], [1, 0]
+        ]
+      },
+      NAND: {
+        name: `NAND Gate (NOT-AND)`,
+        inputs: 2,
+        expr: `Q = NOT (A AND B)`,
+        rule: `Inverse of AND: Output Q is 0 only when BOTH A = 1 and B = 1; otherwise Q is 1.`,
+        fn: function(a, b) { return (a && b) ? 0 : 1; },
+        rows: [
+          [0, 0, 1], [0, 1, 1], [1, 0, 1], [1, 1, 0]
+        ]
+      },
+      NOR: {
+        name: `NOR Gate (NOT-OR)`,
+        inputs: 2,
+        expr: `Q = NOT (A OR B)`,
+        rule: `Inverse of OR: Output Q is 1 only when BOTH A = 0 and B = 0; otherwise Q is 0.`,
+        fn: function(a, b) { return (a || b) ? 0 : 1; },
+        rows: [
+          [0, 0, 1], [0, 1, 0], [1, 0, 0], [1, 1, 0]
+        ]
+      }
+    };
+
+    const TRUTH_EXERCISES = [
+      {
+        id: `tt_nand`,
+        title: `Exercise 1 — A NAND B`,
+        subtitle: `4 marks · Opposite of AND`,
+        cols: [`A`, `B`],
+        outLabel: `A NAND B`,
+        wide: false,
+        rows: [
+          { inputs: [0, 0], expected: 1 },
+          { inputs: [0, 1], expected: 1 },
+          { inputs: [1, 0], expected: 1 },
+          { inputs: [1, 1], expected: 0 }
+        ],
+        hint: `Compute (A AND B) first, then flip the bit: only 1 AND 1 flips from 1 to 0.`
+      },
+      {
+        id: `tt_nor`,
+        title: `Exercise 2 — A NOR B`,
+        subtitle: `4 marks · Opposite of OR`,
+        cols: [`A`, `B`],
+        outLabel: `A NOR B`,
+        wide: false,
+        rows: [
+          { inputs: [0, 0], expected: 1 },
+          { inputs: [0, 1], expected: 0 },
+          { inputs: [1, 0], expected: 0 },
+          { inputs: [1, 1], expected: 0 }
+        ],
+        hint: `Compute (A OR B) first, then flip the bit: only 0 OR 0 flips from 0 to 1.`
+      },
+      {
+        id: `tt_not_and`,
+        title: `Exercise 3 — (NOT A) AND B`,
+        subtitle: `4 marks · Combined NOT + AND`,
+        cols: [`A`, `B`],
+        outLabel: `(NOT A) AND B`,
+        wide: false,
+        rows: [
+          { inputs: [0, 0], expected: 0 },
+          { inputs: [0, 1], expected: 1 },
+          { inputs: [1, 0], expected: 0 },
+          { inputs: [1, 1], expected: 0 }
+        ],
+        hint: `Output is 1 only when A is 0 (so NOT A is 1) AND B is 1.`
+      },
+      {
+        id: `tt_lc2022`,
+        title: `Exercise 4 — A AND (B OR C)  [LC 2022 HL Question 4]`,
+        subtitle: `8 marks · 3-input compound truth table`,
+        cols: [`A`, `B`, `C`],
+        helperCol: `B OR C`,
+        outLabel: `A AND (B OR C)`,
+        wide: true,
+        rows: [
+          { inputs: [0, 0, 0], helper: 0, expected: 0 },
+          { inputs: [0, 0, 1], helper: 1, expected: 0 },
+          { inputs: [0, 1, 0], helper: 1, expected: 0 },
+          { inputs: [0, 1, 1], helper: 1, expected: 0 },
+          { inputs: [1, 0, 0], helper: 0, expected: 0 },
+          { inputs: [1, 0, 1], helper: 1, expected: 1 },
+          { inputs: [1, 1, 0], helper: 1, expected: 1 },
+          { inputs: [1, 1, 1], helper: 1, expected: 1 }
+        ],
+        hint: `Evaluate the bracket (B OR C) first. Whenever A is 0, A AND (...) must be 0. When A is 1, the output equals (B OR C).`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        topic: `Von Neumann`,
+        question: `What is the defining principle of the stored-program concept in Von Neumann architecture?`,
+        options: [
+          `Only input devices can access main RAM while the CPU is executing code`,
+          `Both program instructions and the data they process are held together in a single shared memory unit`,
+          `Instructions are stored in the Accumulator while data stays on a secondary hard drive`,
+          `The Control Unit physically separates instructions and data into two unconnected memory chips`
+        ],
+        correct: 1,
+        explain: `In Von Neumann architecture, a single shared memory unit holds both program instructions and data for reading and writing.`
+      },
+      {
+        id: `q2`,
+        topic: `Registers (2023 MS)`,
+        question: `Which statement accurately explains a key difference between the Program Counter (PC) and the Accumulator (ACC)?`,
+        options: [
+          `The PC holds the address of the next instruction (in the CU), while the ACC stores data being operated on (in the ALU)`,
+          `The PC stores arithmetic results, while the ACC holds the next instruction address`,
+          `The PC is located inside the ALU, while the ACC is located inside main RAM`,
+          `The PC is only used for output devices, while the ACC controls the system clock`
+        ],
+        correct: 0,
+        explain: `2023 Marking Scheme: The PC contains the address of the next instruction to be executed (in the CU), whereas the ACC stores data to be operated on (in the ALU).`
+      },
+      {
+        id: `q3`,
+        topic: `ALU (2025 MS)`,
+        question: `According to the Leaving Certificate marking scheme, which three types of operations are performed by the Arithmetic Logic Unit (ALU)?`,
+        options: [
+          `Memory addressing, clock pulse generation, and disk scheduling`,
+          `Instruction fetching, decoding, and secondary storage swapping`,
+          `Arithmetic operations, relational operations, and Boolean operations`,
+          `User interface rendering, file access control, and network routing`
+        ],
+        correct: 2,
+        explain: `2025 Marking Scheme: The ALU performs arithmetic (+, −), relational (<, =, >), and Boolean (AND, OR, NOT) operations.`
+      },
+      {
+        id: `q4`,
+        topic: `Control Unit (2023 MS)`,
+        question: `What is the overall purpose of the Control Unit (CU) within the CPU?`,
+        options: [
+          `To store frequently accessed files permanently when the power is turned off`,
+          `To perform floating-point multiplication and division exclusively`,
+          `To translate high-level Python source code into HTML pages`,
+          `To direct and coordinate CPU operations, decoding instructions and instructing memory, ALU, and I/O devices`
+        ],
+        correct: 3,
+        explain: `2023 Marking Scheme: The CU directs and coordinates operations in the computer, instructing memory, ALU, and input/output devices on how to respond.`
+      },
+      {
+        id: `q5`,
+        topic: `MAR & MDR`,
+        question: `During the Fetch stage, once the Memory Address Register (MAR) sends an address along the Address Bus, where does the retrieved instruction arrive in the CPU?`,
+        options: [
+          `Directly into the Accumulator (ACC) via the Control Bus`,
+          `Into the Memory Data Register (MDR) via the Data Bus`,
+          `Back into the Program Counter (PC) to overwrite the next address`,
+          `Directly into Cache without passing through any CPU register`
+        ],
+        correct: 1,
+        explain: `The instruction stored at the target RAM address is sent back along the Data Bus into the Memory Data Register (MDR), then copied to the CIR.`
+      },
+      {
+        id: `q6`,
+        topic: `CPU Performance (2025 MS)`,
+        question: `What is meant by the "clock speed" of a processor, and what unit is commonly used to measure it?`,
+        options: [
+          `The number of registers inside the ALU, measured in Kilobytes (KB)`,
+          `The latency of the Monitor refresh rate, measured in Pixels`,
+          `The speed at which the fetch–decode–execute cycle happens, measured in Hertz (MHz / GHz)`,
+          `The total size of the RAM module, measured in Gigabytes (GB)`
+        ],
+        correct: 2,
+        explain: `2025 Marking Scheme: Clock speed is the rate at which the fetch-decode-execute cycle runs, measured in Hertz (MHz / GHz).`
+      },
+      {
+        id: `q7`,
+        topic: `Cache Memory (2025 MS)`,
+        question: `Why does a CPU include Cache memory?`,
+        options: [
+          `To store frequently accessed data and instructions close to the CPU, reducing latency and improving speed`,
+          `To permanently back up the operating system when the computer shuts down`,
+          `To convert alternating current (AC) into direct current (DC)`,
+          `To act as an external output buffer for printers and speakers`
+        ],
+        correct: 0,
+        explain: `2025 Marking Scheme: Cache stores frequently accessed data and instructions close to the CPU to reduce memory latency.`
+      },
+      {
+        id: `q8`,
+        topic: `Logic Gates`,
+        question: `A two-input logic gate outputs 1 ONLY when both input A = 0 AND input B = 0, and outputs 0 for every other input combination. Which gate is it?`,
+        options: [
+          `NAND gate`,
+          `AND gate`,
+          `OR gate`,
+          `NOR gate`
+        ],
+        correct: 3,
+        explain: `NOR is NOT(A OR B). Because (0 OR 0) = 0, its inverse is 1; all other combinations produce (A OR B) = 1, whose inverse is 0.`
+      },
+      {
+        id: `q9`,
+        topic: `Compound Logic (2022 MS)`,
+        question: `Evaluate the compound Boolean expression A AND (B OR C) when A = 1, B = 0, and C = 1.`,
+        options: [
+          `0`,
+          `1`,
+          `Only defined if B = 1 as well`,
+          `Cannot be evaluated without a NOT gate`
+        ],
+        correct: 1,
+        explain: `First evaluate (B OR C): (0 OR 1) = 1. Then evaluate A AND 1: (1 AND 1) = 1.`
+      },
+      {
+        id: `q10`,
+        topic: `Half-Adder (2022/2023 DEB)`,
+        question: `In logic gate circuitry, what is the purpose of a half-adder?`,
+        options: [
+          `To invert a single bit from 0 to 1 or from 1 to 0`,
+          `To store the next instruction address inside the Control Unit`,
+          `To add two single binary bits together, producing a Sum bit and a Carry bit`,
+          `To select one of eight memory addresses on the Address Bus`
+        ],
+        correct: 2,
+        explain: `2023 DEB Marking Scheme: A half-adder allows for the addition of two bits so that both the Sum and Carry outputs can be produced.`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE (Persisted via window.notebookAppApi)
+       ========================================================================= */
+
+    function createInitialState() {
+      return {
+        selectedVn: `cu`,
+        simStep: 0,
+        m1aAnswers: {},
+        m1bAnswers: {},
+        m1Checked: false,
+        fdeOrder: FDE_DEFAULT_SHUFFLE.slice(),
+        fdeChecked: false,
+        wbGate: `AND`,
+        wbA: 0,
+        wbB: 0,
+        ttValues: {
+          tt_nand: [null, null, null, null],
+          tt_nor: [null, null, null, null],
+          tt_not_and: [null, null, null, null],
+          tt_lc2022: [null, null, null, null, null, null, null, null]
+        },
+        ttChecked: {
+          tt_nand: false,
+          tt_nor: false,
+          tt_not_and: false,
+          tt_lc2022: false
+        },
+        ttShowHint: {},
+        quizAnswers: {},
+        quizFilterMissed: false
+      };
+    }
+
+    let appState = createInitialState();
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent resilience if host rejects oversized payload
+      }
+    }
+
+    /* =========================================================================
+       NAVIGATION & GLOBAL CONTROLS
+       ========================================================================= */
+
+    function jumpToSection(sectionId, btn) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      const tabs = document.querySelectorAll(`.nav-jump`);
+      for (let i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove(`is-active`);
+      }
+      if (btn) btn.classList.add(`is-active`);
+    }
+
+    function showGlobalNotice(message) {
+      const el = document.getElementById(`global-notice`);
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add(`is-visible`);
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-ghost`);
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Click again to confirm reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.classList.add(`btn-ghost`);
+            btn.textContent = `Reset worksheet`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.classList.add(`btn-ghost`);
+      btn.textContent = `Reset worksheet`;
+
+      appState = createInitialState();
+      renderAll();
+      showGlobalNotice(`Worksheet reset to initial state.`);
+      persistState();
+    }
+
+    function exportSummary() {
+      const scores = computeScores();
+      const lines = [
+        `LEAVING CERTIFICATE COMPUTER SCIENCE — WORKSHEET SUMMARY`,
+        `=========================================================`,
+        `Total Mastery Score: ${scores.total} / 44 (${Math.round((scores.total / 44) * 100)}%)`,
+        `Module 1 (Architecture & Registers): ${scores.m1} / 8`,
+        `Module 2 (Fetch-Decode-Execute Order): ${scores.m2} / 6`,
+        `Module 3 (Truth Table Exercises): ${scores.m3} / 20`,
+        `Module 4 (Exam Practice Quiz): ${scores.m4} / 10`,
+        ``,
+        `Exam Quiz Breakdown:`
+      ];
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        const q = QUIZ_QUESTIONS[i];
+        const chosen = appState.quizAnswers[q.id];
+        const status = chosen === undefined ? `Unanswered` : (chosen === q.correct ? `Correct` : `Incorrect`);
+        lines.push(`Q${i + 1} [${q.topic}]: ${status}`);
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `lccs-computer-systems-summary.txt`
+        });
+        showGlobalNotice(`Exported worksheet summary as lccs-computer-systems-summary.txt.`);
+      } else {
+        showGlobalNotice(`Summary prepared: ${scores.total} / 44 total verified.`);
+      }
+    }
+
+    /* =========================================================================
+       MODULE 1: VON NEUMANN EXPLORER & CHECKS
+       ========================================================================= */
+
+    function selectVnComponent(key) {
+      if (!VN_COMPONENTS[key]) return;
+      appState.selectedVn = key;
+      renderVnInspector();
+      persistState();
+    }
+
+    function handleNodeKey(ev, key) {
+      if (ev.key === `Enter` || ev.key === ` `) {
+        ev.preventDefault();
+        selectVnComponent(key);
+      }
+    }
+
+    function renderVnInspector() {
+      const key = appState.selectedVn || `cu`;
+      const data = VN_COMPONENTS[key] || VN_COMPONENTS.cu;
+      const nodes = document.querySelectorAll(`.vn-node`);
+      for (let i = 0; i < nodes.length; i++) {
+        nodes[i].classList.remove(`is-selected`);
+      }
+      const activeNode = document.getElementById(`node-${key}`);
+      if (activeNode) activeNode.classList.add(`is-selected`);
+
+      const catEl = document.getElementById(`vn-category`);
+      const titleEl = document.getElementById(`vn-title`);
+      const descEl = document.getElementById(`vn-desc`);
+      const locEl = document.getElementById(`vn-location`);
+      const tipEl = document.getElementById(`vn-exam-tip`);
+      if (catEl) catEl.textContent = data.category;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (locEl) locEl.textContent = data.location;
+      if (tipEl) tipEl.textContent = data.examTip;
+    }
+
+    function renderModule1Questions() {
+      renderSelectCards(`m1a-grid`, M1A_QUESTIONS, appState.m1aAnswers, `m1a`);
+      renderSelectCards(`m1b-grid`, M1B_QUESTIONS, appState.m1bAnswers, `m1b`);
+
+      const summaryEl = document.getElementById(`m1-summary`);
+      if (summaryEl) {
+        if (appState.m1Checked) {
+          const s = computeScores().m1;
+          summaryEl.textContent = `Module 1 verified: ${s} / 8 correct.`;
+        } else {
+          summaryEl.textContent = `Select an option for each item, then check.`;
+        }
+      }
+    }
+
+    function renderSelectCards(containerId, list, answerMap, groupName) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      let html = ``;
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        const selectedVal = answerMap[item.id];
+        const hasVal = selectedVal !== undefined && selectedVal !== ``;
+        const isCorrect = hasVal && Number(selectedVal) === item.correct;
+        let cardClass = `field-card`;
+        if (appState.m1Checked) {
+          cardClass += isCorrect ? ` state-correct` : ` state-incorrect`;
+        }
+
+        html += `<div class="${cardClass}">`;
+        html += `<label class="field-label" for="sel-${item.id}">${item.label}</label>`;
+        html += `<p class="field-hint">${item.hint}</p>`;
+        html += `<select id="sel-${item.id}" class="carbon-select" onchange="updateModule1Answer('${groupName}', '${item.id}', this.value)">`;
+        html += `<option value="">Choose description…</option>`;
+        for (let j = 0; j < item.options.length; j++) {
+          const selAttr = hasVal && Number(selectedVal) === j ? ` selected` : ``;
+          html += `<option value="${j}"${selAttr}>${item.options[j]}</option>`;
+        }
+        html += `</select>`;
+
+        if (appState.m1Checked) {
+          if (isCorrect) {
+            html += `<p class="feedback-note"><span class="feedback-status status-pass">Verified · 1/1</span> — ${item.explain}</p>`;
+          } else {
+            html += `<p class="feedback-note"><span class="feedback-status status-fail">Check again · 0/1</span> — ${item.explain}</p>`;
+          }
+        }
+        html += `</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function updateModule1Answer(groupName, itemId, val) {
+      if (groupName === `m1a`) {
+        appState.m1aAnswers[itemId] = val === `` ? undefined : Number(val);
+      } else {
+        appState.m1bAnswers[itemId] = val === `` ? undefined : Number(val);
+      }
+      if (appState.m1Checked) {
+        renderModule1Questions();
+      }
+      updateScoreTelemetry();
+      persistState();
+    }
+
+    function checkModule1() {
+      appState.m1Checked = true;
+      renderModule1Questions();
+      updateScoreTelemetry();
+      persistState();
+    }
+
+    function resetModule1() {
+      appState.m1aAnswers = {};
+      appState.m1bAnswers = {};
+      appState.m1Checked = false;
+      renderModule1Questions();
+      updateScoreTelemetry();
+      persistState();
+    }
+
+    /* =========================================================================
+       MODULE 2: FETCH-DECODE-EXECUTE SIMULATOR & SEQUENCE ORDERING
+       ========================================================================= */
+
+    function stepFdeSim(delta) {
+      const next = Math.max(0, Math.min(FDE_SIM_STEPS.length - 1, appState.simStep + delta));
+      setFdeSim(next);
+    }
+
+    function setFdeSim(idx) {
+      appState.simStep = Math.max(0, Math.min(FDE_SIM_STEPS.length - 1, idx));
+      renderFdeSim();
+      persistState();
+    }
+
+    function renderFdeSim() {
+      const step = FDE_SIM_STEPS[appState.simStep] || FDE_SIM_STEPS[0];
+      const tag = document.getElementById(`fde-phase-tag`);
+      if (tag) tag.textContent = step.phase;
+
+      const fields = [`pc`, `mar`, `mdr`, `cir`, `acc`];
+      for (let i = 0; i < fields.length; i++) {
+        const f = fields[i];
+        const valEl = document.getElementById(`sim-${f}`);
+        const cellEl = document.getElementById(`sim-${f}-cell`);
+        if (valEl) valEl.textContent = step[f];
+        if (cellEl) {
+          if (step.updated.indexOf(f) !== -1) {
+            cellEl.classList.add(`is-updated`);
+          } else {
+            cellEl.classList.remove(`is-updated`);
+          }
+        }
+      }
+
+      const expEl = document.getElementById(`sim-explain`);
+      if (expEl) expEl.textContent = step.text;
+
+      const prevBtn = document.getElementById(`sim-prev-btn`);
+      const nextBtn = document.getElementById(`sim-next-btn`);
+      if (prevBtn) prevBtn.disabled = appState.simStep === 0;
+      if (nextBtn) nextBtn.disabled = appState.simStep === FDE_SIM_STEPS.length - 1;
+
+      const timeline = document.getElementById(`sim-timeline`);
+      if (timeline) {
+        let html = ``;
+        for (let i = 0; i < FDE_SIM_STEPS.length; i++) {
+          const st = FDE_SIM_STEPS[i];
+          const activeClass = i === appState.simStep ? ` is-active` : ``;
+          html += `<button type="button" class="step-row${activeClass}" onclick="setFdeSim(${i})">`;
+          html += `<span class="step-badge">${i + 1}/6</span>`;
+          html += `<span style="font-size: 0.875rem;">${st.text}</span>`;
+          html += `</button>`;
+        }
+        timeline.innerHTML = html;
+      }
+    }
+
+    function moveFdeItem(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= appState.fdeOrder.length) return;
+      const copy = appState.fdeOrder.slice();
+      const tmp = copy[index];
+      copy[index] = copy[target];
+      copy[target] = tmp;
+      appState.fdeOrder = copy;
+      renderFdeOrderList();
+      updateScoreTelemetry();
+      persistState();
+    }
+
+    function checkFdeOrder() {
+      appState.fdeChecked = true;
+      renderFdeOrderList();
+      updateScoreTelemetry();
+      persistState();
+    }
+
+    function shuffleFdeOrder() {
+      appState.fdeOrder = FDE_DEFAULT_SHUFFLE.slice();
+      appState.fdeChecked = false;
+      renderFdeOrderList();
+      updateScoreTelemetry();
+      persistState();
+    }
+
+    function renderFdeOrderList() {
+      const listEl = document.getElementById(`fde-order-list`);
+      if (!listEl) return;
+
+      const stepMap = {};
+      for (let i = 0; i < FDE_CORRECT_STEPS.length; i++) {
+        stepMap[FDE_CORRECT_STEPS[i].id] = FDE_CORRECT_STEPS[i];
+      }
+
+      let html = ``;
+      for (let i = 0; i < appState.fdeOrder.length; i++) {
+        const id = appState.fdeOrder[i];
+        const stepObj = stepMap[id];
+        const expectedId = FDE_CORRECT_STEPS[i].id;
+        const isPosCorrect = id === expectedId;
+
+        let itemClass = `order-item`;
+        if (appState.fdeChecked) {
+          itemClass += isPosCorrect ? ` state-correct` : ` state-incorrect`;
+        }
+
+        html += `<div class="${itemClass}">`;
+        html += `<span class="order-pos">#${i + 1}</span>`;
+        html += `<div>`;
+        html += `<div style="font-size: 0.9375rem;">${stepObj ? stepObj.text : ``}</div>`;
+        if (appState.fdeChecked) {
+          if (isPosCorrect) {
+            html += `<div class="feedback-status status-pass" style="margin-top: var(--space-xs);">Correct position</div>`;
+          } else {
+            const actualIndex = FDE_CORRECT_STEPS.findIndex(function(s) { return s.id === id; }) + 1;
+            html += `<div class="feedback-status status-fail" style="margin-top: var(--space-xs);">Belongs at Step #${actualIndex}</div>`;
+          }
+        }
+        html += `</div>`;
+        html += `<div class="order-controls">`;
+        html += `<button type="button" class="icon-btn" aria-label="Move step up" onclick="moveFdeItem(${i}, -1)"${i === 0 ? ` disabled` : ``}>↑</button>`;
+        html += `<button type="button" class="icon-btn" aria-label="Move step down" onclick="moveFdeItem(${i}, 1)"${i === appState.fdeOrder.length - 1 ? ` disabled` : ``}>↓</button>`;
+        html += `</div>`;
+        html += `</div>`;
+      }
+      listEl.innerHTML = html;
+
+      const summaryEl = document.getElementById(`m2-summary`);
+      if (summaryEl) {
+        if (appState.fdeChecked) {
+          const s = computeScores().m2;
+          summaryEl.textContent = s === 6
+            ? `6 / 6 steps in exact Leaving Cert sequence.`
+            : `${s} / 6 positions correct — move highlighted steps and re-check.`;
+        } else {
+          summaryEl.textContent = `Arrange steps 1 to 6, then verify.`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       MODULE 3: LOGIC GATE WORKBENCH & TRUTH TABLE EXERCISES
+       ========================================================================= */
+
+    function selectWorkbenchGate(gateKey) {
+      if (!GATE_DATA[gateKey]) return;
+      appState.wbGate = gateKey;
+      renderWorkbench();
+      persistState();
+    }
+
+    function toggleWorkbenchInput(which) {
+      if (which === `a`) {
+        appState.wbA = appState.wbA ? 0 : 1;
+      } else {
+        appState.wbB = appState.wbB ? 0 : 1;
+      }
+      renderWorkbench();
+      persistState();
+    }
+
+    function renderWorkbench() {
+      const gateKey = appState.wbGate || `AND`;
+      const gate = GATE_DATA[gateKey] || GATE_DATA.AND;
+      const a = appState.wbA ? 1 : 0;
+      const b = appState.wbB ? 1 : 0;
+      const q = gate.inputs === 1 ? gate.fn(a) : gate.fn(a, b);
+
+      const tabs = document.querySelectorAll(`.gate-tab`);
+      for (let i = 0; i < tabs.length; i++) {
+        if (tabs[i].dataset.gate === gateKey) {
+          tabs[i].classList.add(`is-active`);
+        } else {
+          tabs[i].classList.remove(`is-active`);
+        }
+      }
+
+      const btnA = document.getElementById(`wb-btn-a`);
+      const btnB = document.getElementById(`wb-btn-b`);
+      const grpB = document.getElementById(`wb-group-b`);
+      const outEl = document.getElementById(`wb-output-readout`);
+      const ruleEl = document.getElementById(`wb-gate-rule`);
+
+      if (btnA) {
+        btnA.classList.toggle(`is-high`, a === 1);
+        btnA.innerHTML = `<span>A = ${a}</span><span>${a ? `HIGH` : `LOW`}</span>`;
+      }
+      if (grpB) {
+        grpB.style.display = gate.inputs === 1 ? `none` : `flex`;
+      }
+      if (btnB) {
+        btnB.classList.toggle(`is-high`, b === 1);
+        btnB.innerHTML = `<span>B = ${b}</span><span>${b ? `HIGH` : `LOW`}</span>`;
+      }
+      if (outEl) {
+        outEl.textContent = `Q = ${q} (${q ? `HIGH` : `LOW`})`;
+        outEl.style.color = q ? `var(--primary)` : `var(--on-surface)`;
+      }
+      if (ruleEl) {
+        ruleEl.textContent = `${gate.name} (${gate.expr}): ${gate.rule}`;
+      }
+
+      renderGateSvg(gateKey, a, b, q);
+      renderWorkbenchTable(gate, a, b);
+    }
+
+    function renderGateSvg(gateKey, a, b, q) {
+      const svg = document.getElementById(`wb-gate-svg`);
+      if (!svg) return;
+
+      const colorA = a ? `var(--primary)` : `var(--outline)`;
+      const colorB = b ? `var(--primary)` : `var(--outline)`;
+      const colorQ = q ? `var(--primary)` : `var(--outline)`;
+      const wA = a ? 3 : 2;
+      const wB = b ? 3 : 2;
+      const wQ = q ? 3 : 2;
+
+      let shapeMarkup = ``;
+      let wiresMarkup = ``;
+
+      if (gateKey === `NOT`) {
+        wiresMarkup += `<line x1="25" y1="85" x2="125" y2="85" stroke="${colorA}" stroke-width="${wA}"></line>`;
+        wiresMarkup += `<text x="12" y="89" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="${colorA}">A=${a}</text>`;
+        shapeMarkup += `<polygon points="125,45 125,125 225,85" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2.5"></polygon>`;
+        shapeMarkup += `<circle cx="233" cy="85" r="7" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"></circle>`;
+        wiresMarkup += `<line x1="240" y1="85" x2="335" y2="85" stroke="${colorQ}" stroke-width="${wQ}"></line>`;
+        wiresMarkup += `<text x="342" y="89" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="${colorQ}">Q=${q}</text>`;
+      } else {
+        wiresMarkup += `<line x1="25" y1="60" x2="132" y2="60" stroke="${colorA}" stroke-width="${wA}"></line>`;
+        wiresMarkup += `<line x1="25" y1="110" x2="132" y2="110" stroke="${colorB}" stroke-width="${wB}"></line>`;
+        wiresMarkup += `<text x="10" y="64" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="${colorA}">A=${a}</text>`;
+        wiresMarkup += `<text x="10" y="114" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="${colorB}">B=${b}</text>`;
+
+        if (gateKey === `AND` || gateKey === `NAND`) {
+          shapeMarkup += `<path d="M 125 40 L 185 40 A 45 45 0 0 1 185 130 L 125 130 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2.5"></path>`;
+          if (gateKey === `NAND`) {
+            shapeMarkup += `<circle cx="238" cy="85" r="7" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"></circle>`;
+            wiresMarkup += `<line x1="245" y1="85" x2="335" y2="85" stroke="${colorQ}" stroke-width="${wQ}"></line>`;
+          } else {
+            wiresMarkup += `<line x1="230" y1="85" x2="335" y2="85" stroke="${colorQ}" stroke-width="${wQ}"></line>`;
+          }
+        } else {
+          shapeMarkup += `<path d="M 118 40 Q 145 85 118 130 L 175 130 Q 218 125 235 85 Q 218 45 175 40 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2.5"></path>`;
+          if (gateKey === `NOR`) {
+            shapeMarkup += `<circle cx="243" cy="85" r="7" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"></circle>`;
+            wiresMarkup += `<line x1="250" y1="85" x2="335" y2="85" stroke="${colorQ}" stroke-width="${wQ}"></line>`;
+          } else {
+            wiresMarkup += `<line x1="235" y1="85" x2="335" y2="85" stroke="${colorQ}" stroke-width="${wQ}"></line>`;
+          }
+        }
+        wiresMarkup += `<text x="342" y="89" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="${colorQ}">Q=${q}</text>`;
+      }
+
+      shapeMarkup += `<text x="176" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">${gateKey}</text>`;
+      svg.innerHTML = wiresMarkup + shapeMarkup;
+    }
+
+    function renderWorkbenchTable(gate, a, b) {
+      const table = document.getElementById(`wb-ref-table`);
+      if (!table) return;
+
+      let html = `<thead><tr><th>A</th>`;
+      if (gate.inputs === 2) html += `<th>B</th>`;
+      html += `<th>${gate.expr}</th></tr></thead><tbody>`;
+
+      for (let i = 0; i < gate.rows.length; i++) {
+        const r = gate.rows[i];
+        const isMatch = gate.inputs === 1 ? (r[0] === a) : (r[0] === a && r[1] === b);
+        html += `<tr class="${isMatch ? `is-highlighted` : ``}">`;
+        html += `<td>${r[0]}</td>`;
+        if (gate.inputs === 2) html += `<td>${r[1]}</td>`;
+        html += `<td>${r[r.length - 1]}</td>`;
+        html += `</tr>`;
+      }
+      html += `</tbody>`;
+      table.innerHTML = html;
+    }
+
+    /* Truth Table Exercises */
+    function cycleTruthCell(exId, rowIdx) {
+      const vals = appState.ttValues[exId];
+      if (!vals) return;
+      const cur = vals[rowIdx];
+      if (cur === null || cur === undefined) {
+        vals[rowIdx] = 0;
+      } else if (cur === 0) {
+        vals[rowIdx] = 1;
+      } else {
+        vals[rowIdx] = null;
+      }
+      renderTruthExercises();
+      updateScoreTelemetry();
+      persistState();
+    }
+
+    function checkTruthExercise(exId) {
+      appState.ttChecked[exId] = true;
+      renderTruthExercises();
+      updateScoreTelemetry();
+      persistState();
+    }
+
+    function resetTruthExercise(exId) {
+      const ex = TRUTH_EXERCISES.find(function(item) { return item.id === exId; });
+      if (!ex) return;
+      appState.ttValues[exId] = ex.rows.map(function() { return null; });
+      appState.ttChecked[exId] = false;
+      renderTruthExercises();
+      updateScoreTelemetry();
+      persistState();
+    }
+
+    function toggleTruthHint(exId) {
+      appState.ttShowHint[exId] = !appState.ttShowHint[exId];
+      renderTruthExercises();
+      persistState();
+    }
+
+    function renderTruthExercises() {
+      const container = document.getElementById(`tt-exercises-container`);
+      if (!container) return;
+      let html = ``;
+
+      for (let i = 0; i < TRUTH_EXERCISES.length; i++) {
+        const ex = TRUTH_EXERCISES[i];
+        const vals = appState.ttValues[ex.id] || [];
+        const checked = !!appState.ttChecked[ex.id];
+        const showHint = !!appState.ttShowHint[ex.id];
+
+        let correctCount = 0;
+        let filledCount = 0;
+        for (let r = 0; r < ex.rows.length; r++) {
+          if (vals[r] !== null && vals[r] !== undefined) filledCount++;
+          if (vals[r] === ex.rows[r].expected) correctCount++;
+        }
+
+        html += `<div class="tt-card${ex.wide ? ` tt-wide` : ``}">`;
+        html += `<div class="tt-header">`;
+        html += `<div><h4 class="sub-heading" style="margin-bottom: var(--space-xs);">${ex.title}</h4><span class="mono-label">${ex.subtitle}</span></div>`;
+        if (checked) {
+          const badgeClass = correctCount === ex.rows.length ? `tag-pill is-done` : `tag-pill`;
+          html += `<span class="${badgeClass}">${correctCount} / ${ex.rows.length} correct</span>`;
+        } else {
+          html += `<span class="tag-pill">${filledCount} / ${ex.rows.length} filled</span>`;
+        }
+        html += `</div>`;
+
+        html += `<table class="carbon-table"><thead><tr>`;
+        for (let c = 0; c < ex.cols.length; c++) {
+          html += `<th>${ex.cols[c]}</th>`;
+        }
+        if (ex.helperCol && showHint) {
+          html += `<th>${ex.helperCol} (Helper)</th>`;
+        }
+        html += `<th>${ex.outLabel}</th>`;
+        html += `</tr></thead><tbody>`;
+
+        for (let r = 0; r < ex.rows.length; r++) {
+          const row = ex.rows[r];
+          const userVal = vals[r];
+          let btnClass = `tt-cell-btn`;
+          let labelText = `?`;
+
+          if (userVal === 0) {
+            btnClass += ` val-0`;
+            labelText = `0`;
+          } else if (userVal === 1) {
+            btnClass += ` val-1`;
+            labelText = `1`;
+          }
+
+          if (checked) {
+            if (userVal === row.expected) {
+              btnClass += ` is-correct`;
+              labelText = `${userVal} ✓`;
+            } else {
+              btnClass += ` is-wrong`;
+              labelText = userVal === null || userVal === undefined ? `? ✗` : `${userVal} ✗`;
+            }
+          }
+
+          html += `<tr>`;
+          for (let c = 0; c < row.inputs.length; c++) {
+            html += `<td>${row.inputs[c]}</td>`;
+          }
+          if (ex.helperCol && showHint) {
+            html += `<td style="color: var(--on-surface-variant);">${row.helper}</td>`;
+          }
+          html += `<td><button type="button" class="${btnClass}" aria-label="Row ${r + 1} output, currently ${labelText}" onclick="cycleTruthCell('${ex.id}', ${r})">${labelText}</button></td>`;
+          html += `</tr>`;
+        }
+        html += `</tbody></table>`;
+
+        if (showHint) {
+          html += `<div class="layer-nested" style="font-size: 0.8125rem; padding: var(--space-sm) var(--space-md);"><strong>Method tip:</strong> ${ex.hint}</div>`;
+        }
+
+        html += `<div class="action-bar">`;
+        html += `<button type="button" class="btn btn-primary btn-compact" onclick="checkTruthExercise('${ex.id}')">Check table</button>`;
+        html += `<button type="button" class="btn btn-secondary btn-compact" onclick="toggleTruthHint('${ex.id}')">${showHint ? `Hide hint` : `Show hint`}</button>`;
+        html += `<button type="button" class="btn btn-ghost btn-compact" onclick="resetTruthExercise('${ex.id}')">Clear</button>`;
+        html += `</div>`;
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    /* =========================================================================
+       MODULE 4: LEAVING CERT EXAM QUIZ
+       ========================================================================= */
+
+    function selectQuizOption(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateScoreTelemetry();
+      persistState();
+    }
+
+    function toggleQuizFilter() {
+      appState.quizFilterMissed = !appState.quizFilterMissed;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz() {
+      appState.quizAnswers = {};
+      appState.quizFilterMissed = false;
+      renderQuiz();
+      updateScoreTelemetry();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const filterBtn = document.getElementById(`quiz-filter-btn`);
+      if (filterBtn) {
+        filterBtn.textContent = appState.quizFilterMissed ? `Show all 10 questions` : `Show missed / unanswered only`;
+      }
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+      let renderedCount = 0;
+
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        const q = QUIZ_QUESTIONS[i];
+        const chosen = appState.quizAnswers[q.id];
+        const answered = chosen !== undefined;
+        const isCorrect = answered && chosen === q.correct;
+
+        if (appState.quizFilterMissed && isCorrect) continue;
+        renderedCount++;
+
+        let cardClass = `quiz-card`;
+        if (answered) {
+          cardClass += isCorrect ? ` state-correct` : ` state-incorrect`;
+        }
+
+        html += `<article class="${cardClass}">`;
+        html += `<div class="quiz-q-head">`;
+        html += `<span class="mono-label">Question ${i + 1} of ${QUIZ_QUESTIONS.length} · ${q.topic}</span>`;
+        if (answered) {
+          html += `<span class="feedback-status ${isCorrect ? `status-pass` : `status-fail`}">${isCorrect ? `Correct · 1/1 mark` : `Incorrect · 0/1 mark`}</span>`;
+        } else {
+          html += `<span class="feedback-status status-neutral">Not answered</span>`;
+        }
+        html += `</div>`;
+
+        html += `<p class="quiz-question-text">${q.question}</p>`;
+        html += `<div class="quiz-options">`;
+        for (let j = 0; j < q.options.length; j++) {
+          let optClass = `quiz-opt-btn`;
+          if (answered) {
+            if (j === q.correct) {
+              optClass += ` is-correct-choice`;
+            } else if (j === chosen && chosen !== q.correct) {
+              optClass += ` is-wrong-choice`;
+            }
+          }
+          html += `<button type="button" class="${optClass}" onclick="selectQuizOption('${q.id}', ${j})">`;
+          html += `<span class="opt-letter">${letters[j]}</span>`;
+          html += `<span>${q.options[j]}</span>`;
+          html += `</button>`;
+        }
+        html += `</div>`;
+
+        if (answered) {
+          html += `<div class="quiz-explanation ${isCorrect ? `is-pass` : `is-fail`}">`;
+          html += `<strong>${isCorrect ? `Verified:` : `Marking Scheme Note:`}</strong> ${q.explain}`;
+          html += `</div>`;
+        }
+
+        html += `</article>`;
+      }
+
+      if (renderedCount === 0) {
+        html = `<div class="layer"><p style="margin: 0;">All 10 exam quiz questions are answered correctly. Click <strong>Show all 10 questions</strong> to review every question.</p></div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    /* =========================================================================
+       SCORE TELEMETRY
+       ========================================================================= */
+
+    function computeScores() {
+      let m1 = 0;
+      if (appState.m1Checked) {
+        for (let i = 0; i < M1A_QUESTIONS.length; i++) {
+          const q = M1A_QUESTIONS[i];
+          if (appState.m1aAnswers[q.id] === q.correct) m1++;
+        }
+        for (let i = 0; i < M1B_QUESTIONS.length; i++) {
+          const q = M1B_QUESTIONS[i];
+          if (appState.m1bAnswers[q.id] === q.correct) m1++;
+        }
+      }
+
+      let m2 = 0;
+      if (appState.fdeChecked) {
+        for (let i = 0; i < FDE_CORRECT_STEPS.length; i++) {
+          if (appState.fdeOrder[i] === FDE_CORRECT_STEPS[i].id) m2++;
+        }
+      }
+
+      let m3 = 0;
+      for (let i = 0; i < TRUTH_EXERCISES.length; i++) {
+        const ex = TRUTH_EXERCISES[i];
+        if (appState.ttChecked[ex.id]) {
+          const vals = appState.ttValues[ex.id] || [];
+          for (let r = 0; r < ex.rows.length; r++) {
+            if (vals[r] === ex.rows[r].expected) m3++;
+          }
+        }
+      }
+
+      let m4 = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        const q = QUIZ_QUESTIONS[i];
+        if (appState.quizAnswers[q.id] === q.correct) m4++;
+      }
+
+      return {
+        m1: m1,
+        m2: m2,
+        m3: m3,
+        m4: m4,
+        total: m1 + m2 + m3 + m4
+      };
+    }
+
+    function updateScoreTelemetry() {
+      const s = computeScores();
+      const pct = Math.round((s.total / 44) * 100);
+
+      const totalEl = document.getElementById(`stat-total-score`);
+      const pctEl = document.getElementById(`stat-total-pct`);
+      const m1El = document.getElementById(`stat-m1-score`);
+      const m2El = document.getElementById(`stat-m2-score`);
+      const m3El = document.getElementById(`stat-m3-score`);
+      const m4El = document.getElementById(`stat-m4-score`);
+
+      if (totalEl) totalEl.textContent = `${s.total} / 44`;
+      if (pctEl) pctEl.textContent = `${pct}% verified across 4 modules`;
+      if (m1El) m1El.textContent = `${s.m1} / 8`;
+      if (m2El) m2El.textContent = `${s.m2} / 6`;
+      if (m3El) m3El.textContent = `${s.m3} / 20`;
+      if (m4El) m4El.textContent = `${s.m4} / 10`;
+
+      const b1 = document.getElementById(`badge-m1`);
+      const b2 = document.getElementById(`badge-m2`);
+      const b3 = document.getElementById(`badge-m3`);
+      const b4 = document.getElementById(`badge-m4`);
+
+      if (b1) {
+        b1.textContent = `${s.m1} / 8 verified`;
+        b1.classList.toggle(`is-done`, s.m1 === 8);
+      }
+      if (b2) {
+        b2.textContent = `${s.m2} / 6 verified`;
+        b2.classList.toggle(`is-done`, s.m2 === 6);
+      }
+      if (b3) {
+        b3.textContent = `${s.m3} / 20 verified`;
+        b3.classList.toggle(`is-done`, s.m3 === 20);
+      }
+      if (b4) {
+        b4.textContent = `${s.m4} / 10 verified`;
+        b4.classList.toggle(`is-done`, s.m4 === 10);
+      }
+    }
+
+    function renderAll() {
+      renderVnInspector();
+      renderModule1Questions();
+      renderFdeSim();
+      renderFdeOrderList();
+      renderWorkbench();
+      renderTruthExercises();
+      renderQuiz();
+      updateScoreTelemetry();
+    }
+
+    /* =========================================================================
+       BOOT & STATE RESTORATION
+       ========================================================================= */
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            const base = createInitialState();
+            appState = {
+              selectedVn: saved.selectedVn || base.selectedVn,
+              simStep: typeof saved.simStep === `number` ? saved.simStep : base.simStep,
+              m1aAnswers: saved.m1aAnswers || base.m1aAnswers,
+              m1bAnswers: saved.m1bAnswers || base.m1bAnswers,
+              m1Checked: !!saved.m1Checked,
+              fdeOrder: Array.isArray(saved.fdeOrder) && saved.fdeOrder.length === 6 ? saved.fdeOrder : base.fdeOrder,
+              fdeChecked: !!saved.fdeChecked,
+              wbGate: saved.wbGate || base.wbGate,
+              wbA: saved.wbA ? 1 : 0,
+              wbB: saved.wbB ? 1 : 0,
+              ttValues: saved.ttValues || base.ttValues,
+              ttChecked: saved.ttChecked || base.ttChecked,
+              ttShowHint: saved.ttShowHint || base.ttShowHint,
+              quizAnswers: saved.quizAnswers || base.quizAnswers,
+              quizFilterMissed: !!saved.quizFilterMissed
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to clean initial state
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>
