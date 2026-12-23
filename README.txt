@@ -1,6 +1,7 @@
 Yerra site: front page, hub pages and subject pages
 ===================================================
-Built from the live claude.ai pages. Subject and tool pages copied 23 December 2026.
+This repo is the only place to edit the site. It was first copied from claude.ai
+pages, which since 23 December 2026 only show a "This page has moved" note.
 
 Upload everything in this folder to the top level of the yerra.ie web space
 (the folder that serves https://yerra.ie/). It is a plain static site: no
@@ -32,8 +33,10 @@ Links
   and menus build, is sent to the yerra.ie copy instead. When a page moves
   across, it gets its own folder and one line in that list.
 
-  The claude.ai copies are still up. A change to a page has to be made in both
-  places.
+  The old claude.ai pages now only show a note with a button to the matching
+  page here. Change pages here only, and don't rebuild from claude.ai. The last
+  versions of the old pages are saved in the project files, in
+  claude-ai-backup-2026-12-23.
 
 Previewing on a computer
   Opening index.html by double-clicking works, but the cleanest check is a
