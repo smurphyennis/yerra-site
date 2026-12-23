@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JC English</title>
+<meta name="claude:search" content="Interactive Junior Cycle English study site for first years. Topics across oral language, reading, writing and a language toolkit, with flashcards, quizzes, matching, ordering and sorting games, spot-the-word tasks and close-reading passages written for the site. Literary terms, poetry, drama, film, persuasive and descriptive writing, grammar, punctuation and spelling.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>/* VOICE everyday study companion for a 12-year-old: clear, warm, encouraging
+   IDEA a school library: every topic is a book on the shelf, its spine filling with colour as you learn
+   PICTURE the home hero is a bookshelf of every topic, one shelf per strand
+   COLOUR warm paper ground, deep ink-navy fields, bookmark-red accent, four strand colours
+   TYPE Fraunces display + Lexend text (made for easy reading)
+   LAYOUT header, shelf full width, then strands as card grids; topic page: spine, title, tabs, activity */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#14120f);--ink:light-dark(#1d1f2b,#ece8df);--soft:light-dark(#5f6170,#a9a69c);--line:light-dark(#e6dfd0,#2f2b25);--card:light-dark(#f8f3e8,#1e1b17);--green:light-dark(#1f3a68,#8fb0e8);--deep:light-dark(#1b2440,#10162a);--gold:#f2b84b;--red:#c2413a;--s1:#167a74;--s2:#2a4f9c;--s3:#b23a35;--s4:#8a6a12;--ok:#1a8f4c;--bad:#c62f2f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;padding-block:8px}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.hdrlinks{display:flex;gap:6px}
+.hdrlinks a{color:#fff;text-decoration:none;border:2px solid #ffffff44;border-radius:999px;padding:6px 12px;font-size:15px;font-weight:600}
+.hdrlinks a:hover{background:#ffffff1c}
+@media(max-width:600px){.hdrlinks a:not(:first-child){display:none}}
+.hero{background:var(--deep);color:#fff;padding-block:28px 34px}
+.hero p{max-width:62ch;margin:10px 0 0;color:#d6dcef}
+.shelf{margin-top:24px;display:grid;gap:14px}
+.srow{display:flex;align-items:flex-end;gap:5px;padding:0 10px;border-bottom:10px solid #8a6a43;border-radius:2px;min-height:170px;box-shadow:0 6px 0 -2px #00000044}
+.slab{flex:none;align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:600;color:#c9d0e6;letter-spacing:.04em;text-transform:uppercase;margin-right:4px}
+.sp{position:relative;flex:0 0 auto;width:46px;border-radius:5px 5px 2px 2px;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;padding:8px 0 12px;overflow:hidden;box-shadow:inset -5px 0 0 #00000026,inset 3px 0 0 #ffffff22;transition:transform .15s}
+.sp:hover,.sp:focus-visible{transform:translateY(-6px);outline:3px solid var(--gold);outline-offset:1px}
+.sp .num{font-size:11px;opacity:.85;position:relative;z-index:1}
+.sp .nm{writing-mode:vertical-rl;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:13px;line-height:1.15;margin-top:6px;max-height:calc(100% - 26px);max-width:40px;overflow:hidden;position:relative;z-index:1}
+.sp i{position:absolute;left:0;right:0;bottom:0;background:#ffffff38}
+.sp::after{content:"";position:absolute;left:0;right:0;top:18px;height:3px;background:#ffffff44}
+.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s4{background:var(--s4)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stat{background:#ffffff18;border-radius:10px;padding:8px 14px;font-size:15px}
+.stat b{font-size:22px;display:block}
+main{padding-block:28px 60px}
+.strand{margin-top:34px}
+.strand h2{display:flex;gap:12px;align-items:center}
+.strand h2 i{width:14px;height:28px;border-radius:4px;flex:none}
+.strand p.lead{color:var(--soft);margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:110px;text-decoration:none}
+.card:hover{border-color:var(--green)}
+.card .lo{font-size:13px;color:var(--soft)}
+.card .meter{margin-top:auto;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.card .meter i{display:block;height:100%;background:var(--gold)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.tool{background:var(--deep);color:#fff;border:0;border-radius:14px;padding:18px;text-align:left;text-decoration:none;min-height:96px}
+.tool b{font-family:Fraunces,Georgia,serif;font-size:21px;display:block}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;color:var(--green);min-height:44px}
+.thead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:14px}
+.thead .sp{height:84px;width:40px}.thead .sp:hover{transform:none;outline:0}
+.chip{display:inline-block;font-size:13px;border-radius:999px;padding:3px 10px;background:var(--card);border:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;border-bottom:2px solid var(--line);margin-bottom:20px}
+.tabs button{flex:none;background:none;border:0;border-radius:10px 10px 0 0;padding:10px 14px;min-height:44px;font-weight:600;color:var(--soft)}
+.tabs button[aria-selected=true]{background:light-dark(#1f3a68,#34528a);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.sum{padding-left:20px;margin:10px 0 0}ul.sum li{margin-bottom:12px}
+.tip{margin-top:18px;padding:14px 16px;border-radius:12px;background:light-dark(#fff1d6,#2b2414);border-left:6px solid var(--gold)}
+.tip b{display:block;font-family:Fraunces,Georgia,serif;font-size:18px}
+.terms{display:grid;gap:10px;margin-top:10px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.term b{color:var(--green);font-size:17px}
+.term p{margin:2px 0 0}
+.ex{color:var(--soft);font-style:italic;font-size:15px}
+.ex::before{content:"e.g. ";font-style:normal}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td b{color:var(--green)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.btn{background:light-dark(#1f3a68,#34528a);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:600}
+.btn.ghost{background:none;color:var(--green);border:2px solid var(--green)}
+.btn:focus-visible,.card:focus-visible,.tabs button:focus-visible,.opt:focus-visible,.dz:focus-visible,.dg:focus-visible,.wd:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.flash{perspective:1000px;max-width:580px;margin:0 auto}
+.fc{position:relative;height:300px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.on{transform:rotateY(180deg)}
+.fc>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:10px}
+.fc .f{background:var(--deep);color:#fff}
+.fc .f b{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,5vw,38px)}
+.fc .b{background:var(--gold);color:#1d1f2b;transform:rotateY(180deg)}
+.fc .b b{font-size:19px;font-weight:600}
+.fc .b span{font-style:italic}
+.count{text-align:center;color:var(--soft);margin-top:10px}
+.q{font-size:20px;font-weight:600;margin:6px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.opt:hover{border-color:var(--green)}
+.opt.ok{background:#1a8f4c22;border-color:var(--ok)}
+.opt.no{background:#c62f2f1c;border-color:var(--bad)}
+.why{margin:8px 0 12px;color:var(--ink);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.big{font-family:Fraunces,Georgia,serif;font-size:56px;line-height:1;color:var(--green)}
+.dg{touch-action:none;user-select:none;-webkit-user-select:none;background:var(--bg);border:2px solid var(--green);border-radius:12px;padding:10px 14px;min-height:46px;font-weight:600;text-align:left}
+.dg.sel{background:var(--gold);border-color:var(--gold);color:#1d1f2b}
+.dg.done{border-color:var(--ok);background:#1a8f4c22;cursor:default}
+.dragimg{position:fixed;z-index:99;pointer-events:none;opacity:.9;box-shadow:0 8px 20px #0004}
+.dz{border:2px dashed var(--soft);border-radius:12px;padding:10px 14px;min-height:46px;background:var(--bg)}
+.dz.ok{border-style:solid;border-color:var(--ok);background:#1a8f4c22}
+.dz.hot{border-color:var(--gold);background:#f2b70522}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;align-items:start}
+.match>div{display:grid;gap:10px}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.bucket{min-height:170px;display:flex;flex-direction:column;gap:8px}
+.bucket h3{font-size:18px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.order{display:grid;gap:8px;counter-reset:o}
+.order .dg{display:flex;gap:10px;align-items:center}
+.order .dg::before{counter-increment:o;content:counter(o);font-weight:800;color:var(--green);width:1.4em;flex:none}
+.order .dg.ok{border-color:var(--ok);background:#1a8f4c22}.order .dg.no{border-color:var(--bad);background:#c62f2f1c}
+.passage{margin:0 0 16px;padding:18px 20px;border-left:6px solid var(--gold);background:var(--card);border-radius:0 14px 14px 0;font-size:18px;line-height:1.75;max-width:760px}
+.passage p{margin:0 0 12px}.passage p:last-child{margin:0}
+.passage h3{margin-bottom:8px}
+.wd{border-radius:5px;padding:2px 1px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.wd:hover{background:var(--line)}
+.wd.on{background:var(--gold);color:#1d1f2b}
+.wd.ok{background:#1a8f4c33;box-shadow:inset 0 -3px 0 var(--ok)}
+.wd.no{background:#c62f2f26;box-shadow:inset 0 -3px 0 var(--bad);text-decoration:line-through}
+.wd.miss{box-shadow:inset 0 0 0 2px var(--ok)}
+.srcq{border-top:1px solid var(--line);padding:14px 0}
+.srcq .opts{max-width:760px}
+.ans{margin-top:8px;padding:10px 12px;background:#1a8f4c18;border-radius:10px}
+details summary{cursor:pointer;font-weight:600;color:var(--green);min-height:36px}
+input[type=search],select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input[type=search]{width:min(100%,420px)}
+.scroll{overflow-x:auto}
+.note{font-size:14px;color:var(--soft)}
+.prose{max-width:780px}.prose h2{margin:28px 0 8px}.prose li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--soft)}
+@media(max-width:600px){.match{gap:8px}.dg,.dz{font-size:15px;padding:8px 10px}table{font-size:14px}.srow{min-height:150px;gap:3px;padding:0 4px;overflow-x:auto}.sp{width:38px}.sp .nm{font-size:11px;max-width:32px}.passage{font-size:17px;padding:14px}}
+@media(prefers-reduced-motion:reduce){.fc{transition:none}.shake{animation:none}.sp{transition:none}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
+</style></head><body><style>#mainnav{background:#081f26;font:15px/1.3 Lexend,system-ui,sans-serif;display:flex;flex-wrap:wrap;padding:2px max(4px,calc(4vw - 12px))}#mainnav a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;white-space:nowrap;text-decoration:none;color:#fff}</style><nav id="mainnav" aria-label="Main pages"><a href="https://yerra.ie/" target="_blank" rel="noopener">Home</a><a href="https://yerra.ie/junior-cycle/" target="_blank" rel="noopener" style="color:#ffc83d">Junior Cycle</a><a href="https://yerra.ie/leaving-cert/" target="_blank" rel="noopener">Leaving Cert</a></nav>
+<header class="top" id="hdr"></header><div  id="app"></div>
+<script>{const T=globalThis.JT=[];
+// Course guide page: [heading, [paragraph or [list items]]]
+const COURSE=[
+["Three strands, learned together",["JC English has three strands: *oral language* (listening and speaking), *reading* and *writing*. They are taught together, not one after another. A lesson on a poem might have you reading it, talking about it in a group and then writing your own.","Each strand has the same three parts, called elements:",["Communicating as a listener, speaker, reader and writer.","Exploring and using language: reading and responding to novels, poems, plays, films and other texts.","Understanding the content and structure of language: grammar, sentences, punctuation, spelling and register."],"On this site the grammar, punctuation and spelling topics are on their own shelf, the *Language toolkit*, because you use them in all three strands."]],
+["The texts you study",["Over the three years you will study at least one novel, a play, a film, and a good number of poems, plus lots of shorter texts such as articles, speeches, ads and short stories. In first year your teacher chooses the texts. For second and third year there is a list of set texts from the Department of Education. Students taking the Higher level exam also study a Shakespeare play.","This site does not teach any particular book. It teaches the skills and words you need for any book, using short passages written specially for it."]],
+["Classroom-Based Assessments (CBAs)",["There are two CBAs. Your teacher marks them in class and they appear on your Junior Cycle report.",["*CBA 1: Oral Communication*, usually in second year. You choose a topic or issue that interests you, research it, and present it to your class, on your own or in a group. You can use slides, objects or pictures. See the topic *Giving a talk*.","*CBA 2: The Collection of the Student's Texts*, usually in third year. Through second and third year you keep the best of your writing in a collection. You then choose some pieces in different genres and reflect on how you wrote them. See the topic *Planning, drafting and editing*."],"Your teacher will give you the exact dates and rules for your class."]],
+["The final exam",["At the end of third year there is one written English exam of two hours, at Higher or Ordinary level. You get short unseen texts, such as an extract from a story, a poem or an article, and you answer questions on them. You also write longer pieces, such as a story, an article or a speech, and you answer questions on the novel, play, poems and film you studied in class.","Most of the marks go to how well you read and how clearly you write, so the skills on this site matter more than memorising facts."]],
+["How to use this site",[["Start with a topic your class is doing now. Read the *Learn* tab, then try the flashcards.","Do the *Quiz* until you get 8 out of 10 or better.","*Spot it* and *Close reading* train your eye for language. Do them slowly.","The spine of each book on the shelf fills up as you finish the activities in that topic.","Ten minutes a few times a week works better than one long session."]]]
+];
+// Strand 1: Oral language
+// terms: [term, meaning, example]; quiz: [q, [correct, wrong, wrong, wrong], why]
+// steps: {h, x:[in the right order]}; sort: {h, c:[boxes], items:[[text, box index]]}
+// spot: [{h, p:"text with [targets]", why}]; read: {h, p:[paras], mc:[[q,[correct,...],why]], open:[[q, sample]]}
+T.push({
+id:"listening",s:1,lo:["OL1","OL4","OL6","OL8"],short:"Listening",
+t:"Active listening",
+sum:[
+"Hearing is something your ears do. *Listening* is something your brain does: you pay attention, think about what is said, and remember the important parts.",
+"An active listener looks at the speaker, keeps still, and shows they are following, for example by nodding.",
+"Listen first for the *gist*: what is this mostly about, and why is the person telling it? Then listen for the details that support it.",
+"Notice *how* something is said as well as what is said. Tone of voice, pace, pauses and stress on certain words all add meaning.",
+"When you take notes while listening, write key words, not full sentences. Use arrows, numbers and abbreviations.",
+"Good listeners ask questions afterwards that show they heard. 'You said the river flooded twice. What changed after the second time?' is better than 'Can you say that again?'"
+],
+tip:"In class discussions, try to *build on* what the last person said before giving your own point: 'Building on what Aoife said…'. It shows you were listening, and it makes the discussion better.",
+terms:[
+["gist","The main idea or overall point of what you hear or read.","The gist of the talk: our school should plant more trees."],
+["active listening","Listening with full attention and showing that you are following.","Nodding, keeping eye contact and asking a question at the end."],
+["purpose","Why the speaker is speaking: to inform, persuade, entertain, explain or describe.","A weather forecast's purpose is to inform."],
+["audience","The people a speaker or writer is addressing.","A talk for six-year-olds needs simpler words than one for adults."],
+["tone","The feeling in someone's voice or words, such as angry, calm, excited or sarcastic.","'Oh, brilliant,' she said in a flat, sarcastic tone."],
+["key words","The most important words that carry the meaning. Good for notes.","Notes: flood 2019 → new wall → no flood since."],
+["paraphrase","Saying what someone said in your own words, without changing the meaning.","'So you mean the wall has kept the town dry?'"],
+["body language","Messages sent by the face, hands and posture rather than words.","Folded arms can look bored or defensive."]
+],
+quiz:[
+["What is the *gist* of a talk?",["Its main idea","Its longest sentence","The speaker's name","The first word"]],
+["Which is a sign of active listening?",["Looking at the speaker and nodding","Checking your phone","Planning what you will have for lunch","Talking to the person beside you"]],
+["Which note is best for taking notes while listening?",["flood 2019 → new wall","There was a really big flood in the year 2019 and after that they","FLOOD!!!!","I can't remember"],"Notes should use key words and short symbols so you can keep up with the speaker."],
+["A speaker says 'Oh, great' in a slow, flat voice after missing the bus. What is the tone?",["Sarcastic","Delighted","Curious","Frightened"],"The words sound positive, but the voice and the situation tell you the speaker means the opposite."],
+["What does it mean to *paraphrase*?",["Say the same idea in your own words","Copy the speaker word for word","Disagree with the speaker","Make the talk shorter by leaving out the ending"]],
+["A news report on the radio mainly aims to…",["inform","entertain with jokes","sell you something","tell a fairy tale"]],
+["Which question best shows you listened carefully?",["'You said the wall cost a lot. Was it worth it?'","'What?'","'Can you start again?'","'Is it nearly over?'"]],
+["Which of these is *body language*?",["Rolling your eyes","Saying 'I agree'","Writing a note","Reading aloud"]]
+],
+sort:{h:"Good listening habit, or poor listening habit?",c:["Good habit","Poor habit"],items:[
+["Look at the speaker",0],["Write key words",0],["Ask a question about the talk",0],["Wait until they finish",0],["Notice the tone of voice",0],
+["Interrupt to tell your own story",1],["Doodle and look out the window",1],["Write down every single word",1],["Decide it is boring before it starts",1],["Whisper to a friend",1]]},
+read:{h:"Transcript: a school radio report",p:[
+"*This is a transcript, the written version of something spoken. Read it as if you are hearing it.*",
+"Good morning, everyone, and welcome to Corridor FM. First up: the lost property box. Right now, it holds forty-two jumpers, eleven lunch boxes, and, I'm not making this up, one trombone. If any of that is yours, please, please collect it by Friday. On Friday afternoon everything goes to the charity shop. Yes, even the trombone.",
+"Now for some good news. The under-fourteen girls' team won their semi-final on Tuesday, three goals to two, with a goal in the very last minute. The final is next Thursday, and the bus leaves at one o'clock sharp. Bring a flag, bring your voice, and bring a coat, because the forecast is grim.",
+"That's all from me. Back tomorrow, same time, same corridor."
+],
+mc:[
+["What is the main purpose of this report?",["To give students school news and reminders","To sell a trombone","To review a match in detail","To complain about the weather"]],
+["What must students do by Friday?",["Collect their lost property","Buy a flag","Pay for the bus","Return a trombone to the music room"]],
+["Why does the speaker add 'I'm not making this up'?",["To show the trombone is surprising but true, and to add humour","Because the speaker forgot the list","To sound angry","To end the report"],"It adds a joke and catches the listener's attention, because a trombone is an unusual thing to lose."],
+["Which detail tells you the match was exciting?",["A goal in the very last minute","The bus leaves at one","The forecast is grim","It is the under-fourteen team"]],
+["Why does the speaker repeat the word 'bring' three times?",["To make the message lively and easy to remember","Because they made a mistake","To fill time","To show they are bored"],"Repeating a word in a list of three gives speech a strong rhythm. Listeners remember it."]
+],
+open:[["Write the gist of this report in one sentence of no more than 20 words.","The school radio reminds students to collect lost property by Friday and to support the girls' team in next Thursday's final."],
+["If you were listening, which two facts would you write down as notes? Why those two?","Lost property: collect by Fri. Final: next Thurs, bus 1 pm. These are the facts I need to act on. The jokes are fun, but I do not need to remember them."]]}
+});
+T.push({
+id:"giving-a-talk",s:1,lo:["OL5","OL6","OL7","OL9"],short:"Giving a talk",
+t:"Giving a talk",
+sum:[
+"A good talk has a clear *purpose* (to inform, persuade or entertain) and is planned for its *audience*.",
+"Structure it like a sandwich: an *opening* that grabs attention, a *middle* with two or three main points, and a *conclusion* that sums up and leaves the audience with something to think about.",
+"Strong openings include a question, a surprising fact, a short story (anecdote) or a bold statement.",
+"Your voice is your main tool. Think about *pace* (speed), *volume*, *pitch* (high or low) and *pause*. A pause before an important point makes people listen.",
+"Use cue cards with key words only. Do not read a full script aloud: look up and make eye contact.",
+"Slides or objects should support you, not replace you: a few words and a clear picture are better than a wall of text.",
+"Your *Oral Communication* CBA in second year is a talk like this on a topic you choose, so practising now really helps."
+],
+tip:"Practise out loud at least three times, once in front of someone. Time it. Most people talk faster when they are nervous, so plan to slow down.",
+terms:[
+["opening hook","The first lines of a talk, meant to grab the audience's attention.","'Every day, Ireland throws away enough food to fill 50 buses.'"],
+["anecdote","A short, real-life story used to make a point.","'Last summer, my little brother got lost at the beach…'"],
+["pace","How fast or slowly you speak.","Slow down for the most important sentence."],
+["pause","A short silence used for effect or to let a point sink in.","'And the winner was… [pause] nobody.'"],
+["projection","Speaking loudly and clearly enough for the back of the room to hear, without shouting.","Speak to the person in the back row."],
+["eye contact","Looking at the audience while you speak.","Look at different parts of the room, not only at your cards."],
+["cue card","A small card with key words to remind you of your points.","Card 2: plastic in the sea → turtle story → 8 million tonnes"],
+["visual aid","A picture, object, chart or slide that supports a talk.","Holding up a real hurley when talking about the GAA."],
+["conclusion","The ending of a talk: it sums up and leaves a final thought.","'So next time you reach for a plastic bottle, think of that turtle.'"]
+],
+quiz:[
+["Which is the strongest opening for a talk on sleep?",["'Teenagers need nine hours of sleep a night. How many did you get last night?'","'My talk is about sleep.'","'Um, OK, so, sleep.'","'I didn't have time to prepare this.'"],"A fact plus a question to the audience pulls them in at once."],
+["What should be written on a cue card?",["Key words and short reminders","The whole talk, word for word","Nothing at all","A picture of yourself"]],
+["Why pause before an important point?",["It builds suspense and makes people listen","Because you forgot the words","To make the talk longer","It is a rule of the exam"]],
+["What is *pace*?",["The speed at which you speak","How loud you are","Where you stand","How many slides you have"]],
+["A talk's conclusion should…",["sum up and leave a final thought","introduce a brand-new topic","just stop suddenly","repeat the title three times"]],
+["Which slide is best?",["A clear photo and five key words","A full page of small text","Ten different fonts and colours","A blank slide"]],
+["Which is an *anecdote*?",["A short story from your own life that makes a point","A list of statistics","A dictionary definition","A picture on a slide"]],
+["The Oral Communication CBA is usually done in…",["second year","first year, in the first week","sixth year","primary school"]]
+],
+steps:{h:"Put the stages of preparing a talk in a sensible order.",x:["Choose a topic that interests you","Think about your audience and purpose","Research and gather facts and stories","Plan the opening, main points and conclusion","Make cue cards and any visual aids","Practise out loud and time it","Give the talk, then reflect on what went well"]},
+sort:{h:"Is this mainly about your voice, or about your body?",c:["Voice","Body"],items:[["Pace",0],["Volume",0],["Pitch",0],["Pause",0],["Projection",0],["Eye contact",1],["Posture",1],["Hand gestures",1],["Facial expression",1],["Where you stand",1]]},
+spot:[{h:"This is the opening of a talk. Tap the two sentences that make the best hooks.",p:"Good morning, everyone. [Imagine waking up and finding the sea outside your front door.] That is what happened to a village in Bangladesh last year. [By 2050, scientists think, a hundred million more people could face the same morning.] Today I want to talk about rising sea levels.",why:"The first hook asks the audience to imagine something dramatic. The second gives a startling statistic. 'Good morning, everyone' is polite but does not hook anyone."}]
+});
+T.push({
+id:"discussion-debate",s:1,lo:["OL1","OL2","OL3","OL10"],short:"Discussion and debate",
+t:"Discussion and debate",
+sum:[
+"In a *discussion* people share ideas to understand something better. Nobody has to win. In a *debate* two teams argue for and against a *motion*, and the audience or judges decide who argued best.",
+"The *proposition* team argues for the motion. The *opposition* team argues against it.",
+"A strong argument has a *point*, a *reason* and *evidence* (a fact, example or quote).",
+"*Rebuttal* means answering the other side's argument and showing why it is weak. Always attack the argument, never the person.",
+"In group work, take turns, include quieter people, and use phrases that keep things polite even when you disagree.",
+"Changing your mind because of a good argument is a strength, not a weakness."
+],
+tip:"Useful phrases: 'I see your point, but…', 'Could you give an example?', 'I'd like to add…', 'Building on that…', 'I respectfully disagree because…'.",
+terms:[
+["motion","The statement that a debate is about.","'This house believes homework should be banned.'"],
+["proposition","The team that argues for the motion.","They argue homework should be banned."],
+["opposition","The team that argues against the motion.","They argue homework should stay."],
+["rebuttal","Answering and weakening the other side's argument.","'They say homework is stressful, but a short task each night reduces stress before exams.'"],
+["evidence","Facts, examples, statistics or quotes that support a point.","'A survey of our year found 70% study better with set homework.'"],
+["counter-argument","An argument against your own view, which you then answer.","'Some say uniforms are expensive; however, one uniform costs less than many outfits.'"],
+["chairperson","The person who runs a debate or meeting and keeps order.","'I now call on the first speaker for the opposition.'"],
+["consensus","General agreement reached by a group.","After discussion the group reached consensus on the class trip."]
+],
+quiz:[
+["The motion is 'School should start at 10 a.m.'. Which team argues that it should?",["The proposition","The opposition","The chairperson","The audience"]],
+["What is *rebuttal*?",["Answering and weakening the other side's point","Repeating your own point louder","Thanking the judges","Choosing the motion"]],
+["Which is the most polite way to disagree?",["'I see your point, but I think…'","'That's stupid.'","'Whatever.'","'You're wrong and you know it.'"]],
+["Which is *evidence*?",["'Nine out of ten dentists agree.'","'I just think so.'","'Everyone knows that.'","'Because.'"]],
+["A strong argument has…",["a point, a reason and evidence","only a loud voice","a long list of insults","no reasons, to save time"]],
+["How is a discussion different from a debate?",["In a discussion nobody has to win","A discussion has two teams and judges","A debate has no motion","A discussion is always written"]],
+["What does a *chairperson* do?",["Runs the debate and keeps order","Argues for the motion","Writes the motion on the board only","Gives the final speech for one team"]],
+["A good group discussion member will…",["invite a quieter member to give their view","talk for the whole time","stay silent to avoid mistakes","change the topic often"]]
+],
+sort:{h:"Motion: 'Mobile phones should be allowed in class.' Sort each argument.",c:["For the motion","Against the motion"],items:[
+["Students can look up words and facts quickly",0],["Phones can be used for calculators and timers",0],["It teaches students to use technology responsibly",0],["Parents can reach students in an emergency",0],
+["Notifications distract students from learning",1],["Some students may film others without permission",1],["Not every family can afford a smartphone",1],["The school already has computers for research",1]]},
+steps:{h:"Put the parts of a good debating speech in order.",x:["Greet the chairperson, judges and audience","State the motion and which side you are on","Give your first point, with a reason and evidence","Give your second point, with a reason and evidence","Rebut a point made by the other team","Sum up why your side should win"]}
+});
+T.push({
+id:"register",s:1,lo:["OL12","OL13","R13","W12"],short:"Register",
+t:"Register: formal and informal",
+sum:[
+"*Register* is the kind of language you choose to suit your audience, purpose and situation. You do it every day without thinking: you talk differently to your friends and to your principal.",
+"*Formal* register uses full sentences, polite phrases and standard English. No slang, and fewer contractions (*do not* instead of *don't*).",
+"*Informal* register is relaxed and chatty. It can use slang, contractions, jokes and short sentences.",
+"*Slang* is very informal language used by a group, often young people. It changes fast and varies by place: *grand*, *deadly* and *gas* are Irish favourites.",
+"*Jargon* is the special vocabulary of a job, sport or hobby. It is fine for experts but can confuse others.",
+"Neither register is better. The skill is choosing the right one for the moment, and switching between them."
+],
+tip:"Before you write, ask: *Who is reading this, and why?* An email to a teacher, a speech to the class and a text to a friend all need a different register.",
+terms:[
+["register","The level of formality of language, chosen to suit audience, purpose and situation.","'Dear Ms Byrne' (formal) and 'Hiya!' (informal)."],
+["formal","Careful, polite language with full sentences and standard words.","'I would be grateful if you could reply at your earliest convenience.'"],
+["informal","Relaxed, everyday language used with friends and family.","'Any chance you could text me back?'"],
+["slang","Very informal words used by a group, often changing over time.","'That match was deadly.'"],
+["contraction","Two words joined with an apostrophe to show missing letters.","*can't* = cannot, *we'll* = we will"],
+["jargon","Special words used by a particular group, job or hobby.","Gamers: 'respawn', 'lag', 'nerf'."],
+["dialect","A form of a language used in a particular place, with its own words and grammar.","'Ye' for 'you' when speaking to more than one person."],
+["colloquial","Language used in ordinary conversation.","'I'm wrecked after training.'"]
+],
+quiz:[
+["Which is most suitable for a letter to a county council?",["'I am writing to express my concern about the condition of the footpath.'","'The footpath is a total joke, sort it out.'","'Hey council, what's the story with the path?'","'Footpath = bad. Fix pls.'"]],
+["Which sentence uses *slang*?",["'The concert was class.'","'The concert was excellent.'","'The concert was well organised.'","'The concert began at eight.'"]],
+["What is a *contraction*?",["Two words joined with an apostrophe, like *don't*","A very long word","A word from another language","A full stop and a comma together"]],
+["Why might *jargon* be a problem in a talk to your class?",["The audience may not understand the special words","It is always rude","It makes the talk too short","It is not real English"]],
+["Which situation needs a *formal* register?",["A job interview","A group chat with friends","Teasing your brother","Shouting at a match"]],
+["Change to formal: 'Gonna be late, sorry!'",["'I apologise, but I will be late.'","'Soz, late!'","'Gonna be late lol.'","'Late. Sorry. Bye.'"]],
+["Which is true about register?",["Good speakers switch register to suit the situation","Informal language is always wrong","Formal language is always better","Register only matters in writing"]],
+["'I'm wrecked after training' is…",["colloquial","formal","jargon","a dialect from Australia"]]
+],
+sort:{h:"Formal or informal?",c:["Formal","Informal"],items:[
+["Yours sincerely",0],["I would like to request…",0],["Furthermore",0],["I am writing to inform you…",0],["Thank you for your consideration",0],
+["Hiya!",1],["That's class",1],["C u later",1],["No bother",1],["Gonna",1]]},
+spot:[{h:"This email to a principal has slipped into informal register. Tap every informal word or phrase.",p:"Dear Mr Kelly,\nI am writing on behalf of the first-year class. We would like to ask whether the school could [like, totally] update the water fountains, because the current ones are [kinda gross.] Many students have to bring bottles from home, which is [a pain.] We would be grateful if you could consider our request.\n[Cheers,]\nRóisín Murphy, Class Captain",why:"Like, totally and kinda are slang. Gross and a pain are colloquial. Cheers is an informal sign-off: Yours sincerely suits a letter that starts with a name."}]
+});
+// Strand 2: Reading (part 1): strategies, story, character and setting, theme tone and mood
+T.push({
+id:"reading-strategies",s:2,lo:["R1","R2","R3","R10"],short:"Reading strategies",
+t:"Reading strategies",
+sum:[
+"Good readers do not just read words. They use *strategies*: tricks for understanding and remembering what they read.",
+"*Skimming* is reading quickly for the general idea: look at the title, headings, first lines of paragraphs and pictures.",
+"*Scanning* is searching quickly for one particular fact, like a date, a name or a number, without reading every word.",
+"*Predicting* means guessing what will happen next, or what a text will be about, using clues. *Inferring* means working out what the writer suggests but does not say directly: reading between the lines.",
+"*Summarising* means picking out the main points and putting them briefly in your own words.",
+"When you meet a new word, use the *context* (the words around it) to guess its meaning, then check in a dictionary. A thesaurus gives you words with similar meanings."
+],
+tip:"In the exam, read the questions *before* you read the passage. Then you know what to look out for. Underline key words as you go.",
+terms:[
+["skimming","Reading quickly to get the general idea.","Glancing over a newspaper page to see what each article is about."],
+["scanning","Looking quickly through a text for a specific piece of information.","Finding the time of the next bus on a timetable."],
+["predicting","Using clues to guess what will happen or what a text is about.","The title 'The Last Day of Summer' suggests something is ending."],
+["inference","A conclusion you reach from clues, when the writer does not say it directly.","'She slammed the door' lets you infer she is angry."],
+["summary","A short version of a text giving only the main points, in your own words.","A five-line summary of a two-page article."],
+["context clue","Words around an unfamiliar word that help you work out its meaning.","'The arid desert had not seen rain for years': arid must mean very dry."],
+["fluency","Reading smoothly, in phrases, with expression, not word by word.","Reading a poem aloud so that it sounds natural."],
+["thesaurus","A book or website that lists words with similar meanings.","Synonyms for 'happy': cheerful, glad, delighted."]
+],
+quiz:[
+["You need the date of a concert from a long poster. Which strategy do you use?",["Scanning","Skimming the whole thing three times","Summarising","Predicting"]],
+["'Tom kept checking his watch and tapping his foot.' What can you *infer*?",["Tom is impatient or nervous","Tom is asleep","Tom has a new watch","Tom is a dancer"],"The writer never says 'impatient', but the actions are clues."],
+["What is *skimming*?",["Reading quickly for the general idea","Reading every word slowly","Looking for one fact","Reading backwards"]],
+["'The boy was *famished*; he had not eaten since breakfast.' *Famished* most likely means…",["very hungry","very tired","very angry","very cold"],"The context clue is 'had not eaten since breakfast'."],
+["A good summary…",["gives the main points in your own words","copies out the whole text","adds your own opinion on every line","includes every small detail"]],
+["Which helps you *predict* what a story is about?",["The title and the cover picture","The page numbers","The barcode","The font size"]],
+["What does a thesaurus give you?",["Words with similar meanings","The history of a word only","Maps","Rhymes only"]],
+["Best first step in an exam comprehension:",["Read the questions, then the passage","Start writing straight away","Read only the last line","Skip the passage completely"]]
+],
+sort:{h:"Which strategy is the reader using?",c:["Skimming","Scanning","Inferring"],items:[
+["Reading the headings to get the gist",0],["Glancing at the first line of each paragraph",0],["Looking at the pictures and captions first",0],
+["Running a finger down a list to find your name",1],["Hunting for the year in a history article",1],["Finding the price on a menu",1],
+["Deciding a character is lonely from what they do",2],["Guessing the weather from 'she pulled her hood up'",2],["Working out how a character feels from their silence",2]]},
+read:{h:"The Notice",p:[
+"The notice appeared on the gate of the old handball alley on a Monday morning. It was printed on official paper and tied on with plastic cable ties, as if whoever had put it there expected someone to try to tear it down.",
+"Nadia read it twice. Words like *development* and *planning permission* jumped out at her. She looked past it at the green walls, at the faded chalk lines where her brother had taught her to play, at the crack in the corner that everyone called 'the Lucky Spot'.",
+"By lunchtime, half the class had heard. By the end of school, someone had started a group chat called *Save the Alley*. By teatime, it had ninety-three members, and Nadia, who had never in her life spoken in front of more than six people, had somehow agreed to speak at the council meeting."
+],
+mc:[
+["What does the notice most likely say?",["That the alley may be replaced by a new building","That a handball match is on","That the alley has been painted","That the school is closing early"],"The words 'development' and 'planning permission' are clues: you infer that something is going to be built."],
+["Why are the cable ties a significant detail?",["They suggest someone expects people to be upset and tear it down","They show the notice is cheap","They prove the alley is safe","They are just decoration"]],
+["What does the 'Lucky Spot' tell us about the alley?",["It has memories and meaning for the young people who play there","It is dangerous","It is brand new","It belongs to the council"]],
+["The last paragraph repeats 'By lunchtime… By the end of school… By teatime'. What is the effect?",["It shows how fast the news and the protest spread","It tells us the exact clock time","It slows the story down","It shows Nadia is bored"],"Repeating the pattern builds speed and excitement."],
+["What can you infer about Nadia from the final sentence?",["She is shy but cares so much that she will be brave","She loves public speaking","She does not care about the alley","She works for the council"]]
+],
+open:[["Predict what might happen at the council meeting. Use one clue from the text.","I think Nadia will be nervous but will speak well, because the story stresses how much the alley means to her (her brother taught her there). The big group chat suggests many people may turn up to support her."],
+["Summarise the passage in two sentences.","A notice on the old handball alley shows that it may be developed. News spreads fast, a campaign starts, and shy Nadia agrees to speak at the council meeting."]]}
+});
+T.push({
+id:"plot-structure",s:2,lo:["R6","R7","R9"],short:"Plot and structure",
+t:"Plot and structure",
+sum:[
+"The *plot* is the chain of events in a story: what happens, and how one thing leads to another.",
+"Most stories follow a shape: *exposition* (introduces characters and setting), *rising action* (problems build), *climax* (the moment of greatest tension), *falling action* (things begin to settle) and *resolution* (how it ends).",
+"Every plot needs *conflict*: a problem or struggle. It can be between people, between a person and nature or society, or inside a character's own mind.",
+"Writers do not always tell events in time order. A *flashback* jumps back to the past. *Foreshadowing* drops hints about what will happen later.",
+"A *cliffhanger* ends a chapter at a tense moment so you keep reading. A *twist* is an unexpected turn in the plot.",
+"A *key moment* is a scene that changes things: a decision, a discovery or a turning point. Exam questions often ask you to choose one and explain why it matters."
+],
+tip:"When you write about a key moment, say *what happens*, *why it matters to the story*, and *how the writer makes it powerful* (for example, short sentences, dialogue or description).",
+terms:[
+["plot","The sequence of events in a story.","Girl finds map → follows it → finds lost cousin."],
+["exposition","The opening, where characters, setting and situation are introduced.","'Ella had lived above the chipper for eleven years.'"],
+["rising action","The part where problems build up and tension grows.","The storm grows worse and the phone has no signal."],
+["climax","The point of greatest tension, the turning point.","The boat capsizes just as the lifeboat appears."],
+["resolution","The ending, where the conflict is sorted out (or not).","The family move house, sad but together."],
+["conflict","The problem or struggle that drives a story.","Two friends both want to be captain."],
+["flashback","A scene that goes back to an earlier time.","'She remembered the day her grandfather taught her to fish.'"],
+["foreshadowing","A hint about something that will happen later.","'Nobody noticed the small crack in the dam.'"],
+["cliffhanger","Ending a chapter or episode at a tense, unresolved moment.","'Then the lights went out.'"],
+["narrator","The voice that tells the story.","'I' in a first-person story."]
+],
+quiz:[
+["Which part of a story introduces the characters and setting?",["Exposition","Climax","Resolution","Falling action"]],
+["What is the *climax*?",["The moment of greatest tension","The first page","The list of characters","The title"]],
+["'Nobody noticed the small crack in the dam.' This is an example of…",["foreshadowing","resolution","a flashback","exposition"],"It hints that the dam will break later."],
+["A chapter ending with 'Then the lights went out.' is a…",["cliffhanger","summary","resolution","glossary"]],
+["A character battling their own fear has…",["internal conflict","no conflict","external conflict with a storm","a flashback"]],
+["What is a *flashback*?",["A scene from an earlier time","A camera flash","The final chapter","A hint about the future"]],
+["Which is the best explanation of why a key moment matters?",["It changes how the main character sees her family","It is on page 50","It is a long chapter","It has the word 'suddenly' in it"]],
+["The part of the plot just after the climax is the…",["falling action","exposition","rising action","title"]]
+],
+steps:{h:"Put the stages of a story's plot in order.",x:["Exposition: we meet the characters and setting","Rising action: a problem appears and grows","Climax: the moment of greatest tension","Falling action: the results of the climax","Resolution: the story ends"]},
+read:{h:"The Last Ferry",p:[
+"Every evening at six, the ferry left the island, and every evening Cian watched it from the pier with his hands in his pockets. His mother said he would go to the mainland for secondary school 'when the time was right'. The time, it seemed, was never right.",
+"On the last Friday of August, a letter arrived. Cian read it on the stairs, then again in the kitchen, then a third time on the pier. He had a place. The ferry's horn sounded across the harbour.",
+"He thought of his mother's face. He thought of the empty seat at the table. The ropes were already being untied.",
+"Cian ran."
+],
+mc:[
+["Which paragraph is mainly *exposition*?",["The first","The second","The third","The last"]],
+["What is the central conflict?",["Cian wants to leave for school but worries about leaving his mother","Cian is afraid of boats","Cian has lost the letter","Cian argues with the ferry captain"]],
+["What is the effect of the final one-word paragraph?",["It creates a sudden, dramatic climax and leaves us wondering","It explains everything clearly","It is a mistake by the writer","It slows the story down"],"Short sentences, alone on a line, hit hard and create tension."],
+["Which phrase *builds tension* before the climax?",["'The ropes were already being untied.'","'Every evening at six'","'with his hands in his pockets'","'on the stairs'"]],
+["The ending is open. What does that mean?",["We do not know for certain what Cian decides","The story has a happy ending","The ferry sinks","Cian goes to bed"]]
+],
+open:[["Do you think Cian is running *towards* the ferry or *away* from it? Use the text to support your view.","I think he runs towards it. He has watched the ferry every evening, and the horn and the ropes make it feel like his last chance. But 'he thought of his mother's face' suggests he could also be running home, which is why the ending is so tense."]]}
+});
+T.push({
+id:"character-setting",s:2,lo:["R6","R7","R8","W8"],short:"Character and setting",
+t:"Character and setting",
+sum:[
+"The *protagonist* is the main character. The *antagonist* is the character or force that works against them.",
+"*Characterisation* is how a writer shows us what a character is like: through what they *say*, *do*, *think*, how they *look*, and how *others react* to them.",
+"Good writers *show, don't tell*. Instead of 'Sam was nervous', they write 'Sam picked at the label on his bottle until it was in shreds'.",
+"A character's *motivation* is what drives them: what they want or fear. Characters who change over a story are *dynamic*. Those who stay the same are *static*.",
+"The *setting* is where and when a story happens. It includes the place, the time, the weather and the society.",
+"Setting creates *atmosphere* (or *mood*): the feeling a place gives the reader, such as eerie, peaceful or tense."
+],
+tip:"Use a quick plan for character answers: *trait* (she is loyal), *evidence* (a short quote or event), *explain* (what it shows and why it matters).",
+terms:[
+["protagonist","The main character of a story.","The girl who sets out to find her missing dog."],
+["antagonist","The character or force that opposes the protagonist.","The bully, the storm or the strict uncle."],
+["characterisation","The ways a writer shows what a character is like.","Speech, actions, thoughts, looks and how others react."],
+["motivation","The reason a character acts as they do.","He lies because he is afraid of being left out."],
+["dynamic character","A character who changes during the story.","A selfish boy who learns to help others."],
+["trait","A quality of a character's personality.","Brave, jealous, kind, stubborn."],
+["setting","Where and when a story takes place.","A fishing village in Donegal in winter, 1950s."],
+["atmosphere","The feeling or mood a setting creates.","An empty school at night feels eerie."],
+["show, don't tell","Revealing feelings or traits through details and actions instead of stating them.","'Her hands shook as she opened the envelope.'"]
+],
+quiz:[
+["Which sentence *shows* rather than *tells*?",["'He stared at the floor and didn't answer.'","'He was sad.'","'He felt very, very sad.'","'He was a sad person.'"]],
+["What is a character's *motivation*?",["The reason they act as they do","Their hair colour","Where they live","Their age"]],
+["The *antagonist* is…",["the character or force working against the main character","always the narrator","the person who wrote the book","the setting"]],
+["Which is part of the *setting*?",["A stormy night in a lighthouse","The hero's bravery","The final twist","A list of chapters"]],
+["A character who learns and changes is called…",["dynamic","static","flat","a narrator"]],
+["'The corridor was silent except for the drip of a tap.' The atmosphere is…",["eerie and tense","cheerful and busy","funny","boring and safe"]],
+["Which is a *trait*?",["Generous","Tuesday","Dublin","Chapter three"]],
+["How can a writer reveal character through *other characters*?",["By showing how others react to them","By listing their height","By giving the chapter a title","By using a big font"]]
+],
+sort:{h:"Is this about character or setting?",c:["Character","Setting"],items:[
+["Her laugh was loud and sudden",0],["He never looked anyone in the eye",0],["She gave away her last biscuit",0],["His voice shook when he lied",0],
+["Rain hammered the tin roof",1],["A crowded market in 1920s Cork",1],["The lane was lit by one flickering lamp",1],["Snow had covered the football pitch",1]]},
+spot:[{h:"Tap each detail that *shows* you what Mrs Doyle is like.",p:"Mrs Doyle lived at number nine. [She swept her front step twice a day, even in the rain.] Children who kicked a ball near her roses got a look that could curdle milk. Yet every Halloween [she left a basket of apples by the gate,] and [she was the first to knock when the Murphys' baby was sick.] The houses on the street were small and grey, with narrow gardens.",why:"Sweeping twice a day shows she is careful and house-proud. The apples and the visit show a kind side under the strict outside. The last sentence describes the setting, not her character."}],
+read:{h:"New Girl",p:[
+"Ana arrived on a Tuesday, in the middle of a maths class. She wore a coat two sizes too big and held her bag strap with both hands. When Ms Quinn asked her to introduce herself, she said her name so quietly that the teacher had to ask twice.",
+"At lunch she sat at the end of a bench and unwrapped a sandwich she did not eat. Jake from the hurling team threw a ball near her, on purpose, to see what she would do. She caught it with one hand, without looking up, and dropped it gently back at his feet.",
+"Nobody threw a ball near her again."
+],
+mc:[
+["What does 'held her bag strap with both hands' suggest about Ana?",["She is nervous","She is cold","She is angry with Jake","She is bored"]],
+["Why does the writer say her coat was 'two sizes too big'?",["It hints she may be new to the area or from a family with less money, and makes her seem small","To tell us about fashion","Because the weather is warm","It has no purpose"]],
+["What does the ball-catching moment reveal?",["She is quietly confident and skilful","She is clumsy","She wants to join the team","She is unkind"],"It is a key moment: her action surprises everyone and changes how they see her."],
+["Which method of characterisation is mostly used here?",["Actions and appearance","Long speeches","Her diary","A list of her traits"]],
+["What is the effect of the last line standing alone?",["It shows her action earned instant respect, and it is humorous","It starts a new story","It describes the setting","It tells us Jake left school"]]
+],
+open:[["Write a paragraph about Ana's character using trait, evidence, explain.","Ana is shy but quietly strong. She speaks so quietly that the teacher has to ask twice, and she sits at the end of the bench alone. However, when Jake tests her, she catches the ball without looking up. This shows a calm confidence under the shyness, and it makes the reader respect her at once."]]}
+});
+T.push({
+id:"theme-tone-mood",s:2,lo:["R7","R8","R11","W8"],short:"Theme, tone, mood",
+t:"Theme, tone and mood",
+sum:[
+"A *theme* is a big idea that a text explores, such as friendship, loss, growing up, belonging, courage, prejudice or the power of nature.",
+"A theme is not one word: write it as a message. 'Friendship' is a topic; 'True friends stand by you when it costs them something' is a theme.",
+"*Tone* is the writer's or speaker's attitude, shown through word choice: for example, angry, playful, sarcastic, serious, nostalgic or hopeful.",
+"*Mood* is the feeling the reader gets. A writer's tone helps to create the mood.",
+"Tone and mood can *shift* during a text, for example from cheerful to sad. Spotting the shift, and the words that cause it, is a great exam point.",
+"Writers often show a theme through a *symbol*: an object that stands for a bigger idea, like a locked door for secrets or a bird for freedom."
+],
+tip:"Useful tone words: *nostalgic, bitter, playful, admiring, critical, regretful, bleak, hopeful, sarcastic, tender, defiant, urgent*. Learn five and use them.",
+terms:[
+["theme","A central idea or message explored in a text.","Growing up means letting go of some things you love."],
+["tone","The attitude of the writer or speaker, shown through word choice.","A nostalgic tone looks back fondly on the past."],
+["mood","The feeling a text creates in the reader.","A tense, frightening mood in a ghost story."],
+["symbol","An object, colour or action that stands for a bigger idea.","A white dove as a symbol of peace."],
+["nostalgic","Looking back fondly, and a little sadly, at the past.","'Those long summers on Gran's farm…'"],
+["sarcastic","Saying the opposite of what you mean, often to mock.","'Oh great, another Monday.'"],
+["shift","A change in tone or mood during a text.","The poem moves from joy at a birth to worry about the future."],
+["message","What a writer wants us to learn or think about.","We should judge people by actions, not looks."]
+],
+quiz:[
+["Which is written as a *theme*, not just a topic?",["'Courage can be quiet as well as loud.'","'Courage'","'Dogs'","'Chapter 4'"]],
+["'Oh wonderful, it's raining on sports day.' The tone is…",["sarcastic","admiring","nostalgic","frightened"]],
+["What is the difference between tone and mood?",["Tone is the writer's attitude; mood is the reader's feeling","They are the same thing","Mood is about weather only","Tone is the title"]],
+["A locked diary in a story could be a symbol of…",["secrets","speed","weather","maths"]],
+["'I still remember the smell of Gran's kitchen, the radio, the warm bread…' The tone is…",["nostalgic","angry","sarcastic","urgent"]],
+["Which word describes a hopeless, gloomy mood?",["Bleak","Playful","Cheerful","Excited"]],
+["A *shift* in tone is…",["a change in attitude partway through","a spelling mistake","a new chapter number","a typing error"]],
+["Which is a common theme in stories for young people?",["Growing up and finding where you belong","Long division","The price of petrol","Train timetables"]]
+],
+sort:{h:"Which tone fits each line best?",c:["Hopeful","Angry","Nostalgic"],items:[
+["'Tomorrow, maybe, the sun will find us.'",0],["'We can still fix this, together.'",0],["'Every seed is a small promise.'",0],
+["'How dare they cut down the only tree on our street!'",1],["'I am sick of being ignored.'",1],["'This is a disgrace, and someone must answer for it.'",1],
+["'Back then, the summers went on forever.'",2],["'I still have the ticket from that first match.'",2],["'Gran's kitchen always smelled of toast.'",2]]},
+read:{h:"The Swing",p:[
+"*A poem written for this site.*",
+"The swing still hangs in Granda's yard, / its chains gone orange-brown. / I used to fly so high on it / I'd see the whole of town.",
+"He'd push and count, and push and count, / and call me 'astronaut'; / the sky was mine at every swing, / or that was what I thought.",
+"The house is sold. The gate is locked. / A stranger's car is there. / The swing moves on its own today / in someone else's air."
+],
+mc:[
+["What is the tone of the first two stanzas?",["Nostalgic and warm","Angry","Sarcastic","Frightened"]],
+["Where does the tone *shift*?",["In the third stanza","In the first line","In the second line","It never shifts"],"'The house is sold' marks a sudden change to sadness and loss."],
+["What could the swing *symbolise*?",["Childhood and the speaker's bond with Granda","A new car","Winter sports","The council"]],
+["Which phrase best shows the speaker no longer belongs there?",["'in someone else's air'","'its chains gone orange-brown'","'push and count'","'the whole of town'"]],
+["What is a theme of this poem?",["Loss and how places hold our memories","How to build a swing","Space travel","Selling cars"]]
+],
+open:[["How does the poet make the last line effective?","The swing moving 'on its own' is eerie and sad, as if it misses the child. 'Someone else's air' shows that even the air no longer belongs to the speaker. The rhyme with 'there' closes the poem with a quiet, final feeling of loss."]]}
+});
+// Strand 2: Reading (part 2): poetry sound and form, figurative language, drama, film, media
+T.push({
+id:"poetry-sound",s:2,lo:["OL8","R4","R8","R11"],short:"Poetry: sound",
+t:"Poetry: sound and form",
+sum:[
+"Poems are made to be heard. Read them aloud, and listen to how the sounds add to the meaning.",
+"*Rhyme* is when words end with the same sound (*light / night*). A *rhyme scheme* is the pattern, written with letters: ABAB, AABB and so on.",
+"*Rhythm* is the beat of a poem, made by stressed and unstressed syllables. A fast rhythm can feel exciting; a slow one can feel calm or sad.",
+"*Alliteration* repeats the same first sound in words close together (*the cold, crisp, clear morning*). *Assonance* repeats vowel sounds (*the low moan of the old road*). *Sibilance* repeats *s* and *sh* sounds, often soft or sinister.",
+"*Onomatopoeia* is a word that sounds like what it means: *buzz, crash, sizzle, hiss*.",
+"Poems are arranged in *stanzas* (verses). Some forms have rules: a *haiku* has 3 lines of 5, 7 and 5 syllables; a *limerick* is a funny 5-line poem rhyming AABBA; a *sonnet* has 14 lines. *Free verse* has no fixed rhyme or rhythm."
+],
+tip:"Do not just name a technique. Say what it *does*. Not 'there is alliteration' but 'the harsh *c* sounds in *cold, cruel cliffs* make the place sound hostile'.",
+terms:[
+["rhyme","Words with the same ending sound.","*stone / alone*"],
+["rhyme scheme","The pattern of rhymes in a poem, shown with letters.","ABAB: lines 1 and 3 rhyme, lines 2 and 4 rhyme."],
+["rhythm","The beat or pace of a poem.","The steady rhythm of a poem about a train."],
+["alliteration","The same first sound repeated in words close together.","*Big, bold, brave* Brendan."],
+["assonance","Repeated vowel sounds in words close together.","*The rain in the lane again.*"],
+["sibilance","Repeated *s*, *sh* or soft *c* sounds.","*The sea sighed softly on the sand.*"],
+["onomatopoeia","A word that imitates the sound it describes.","*The fire crackled and hissed.*"],
+["stanza","A group of lines in a poem, like a paragraph.","A poem of four stanzas, each four lines long."],
+["haiku","A three-line poem of 5, 7 and 5 syllables, often about nature.","*Frost on the window / a robin waits on the wall / breakfast is late now*"],
+["free verse","Poetry with no regular rhyme or rhythm.","Many modern poems are in free verse."]
+],
+quiz:[
+["*The wind whistled wildly* is an example of…",["alliteration","onomatopoeia","a simile","free verse"]],
+["Which word is *onomatopoeia*?",["Sizzle","Table","Happy","Quickly"]],
+["Lines end: *day, sun, play, fun*. The rhyme scheme is…",["ABAB","AABB","ABBA","AAAA"],"*day* and *play* (A) rhyme; *sun* and *fun* (B) rhyme, so ABAB."],
+["How many syllables are in the lines of a haiku?",["5, 7, 5","7, 7, 7","10 each","It has no rules"]],
+["What is a *stanza*?",["A group of lines in a poem","A rhyming word","A type of comma","The title of a poem"]],
+["*The snake slid silently through the grass* uses mainly…",["sibilance","onomatopoeia","a metaphor","rhyme"]],
+["How many lines does a *sonnet* have?",["14","5","3","20"]],
+["Which comment is best?",["'The harsh *k* sounds in *cracked, cold cliffs* make the place feel dangerous.'","'There is alliteration.'","'The poet uses lots of words.'","'It rhymes, which is good.'"]],
+["A poem with no regular rhyme or rhythm is in…",["free verse","a limerick","a sonnet","a haiku"]]
+],
+sort:{h:"Which sound technique is it?",c:["Alliteration","Onomatopoeia","Assonance"],items:[
+["Peter's pet parrot",0],["Daring, dashing Dara",0],["Cold, crisp, clean",0],
+["Splash!",1],["The bees buzzed",1],["Thud",1],
+["Hear the deep green sea",2],["The light of the fire is high",2],["Cool blue moon",2]]},
+spot:[{h:"Tap every example of *onomatopoeia* in this verse.",p:"The kettle starts to [hiss] and [hum], / the toaster gives a [ping]; / the back door [bangs], the dog comes in, / and Monday starts to sing.",why:"Hiss, hum, ping and bangs all sound like the noises they describe. Sing is a sound word, but it does not imitate a sound."},
+{h:"Tap the words that create *alliteration* in each line.",p:"The [wild] [wet] [wind] came over the hill, / it [rattled] the [roof] and the [rain] fell still; / the [lonely] [lane] was empty and grey, / and nobody walked that way."}],
+read:{h:"Night Shift",p:[
+"*A poem written for this site, about a nurse coming home at dawn.*",
+"While the town is a hush of curtains, / she drives home through the grey, / past the bakery's breath of warm bread / and the milk van on its way.",
+"Her shoes are full of corridors, / her hands still hold the night: / a hundred bleeps, a thousand steps, / and one small life put right.",
+"She turns the key. The kettle clicks. / The house is soft and slow. / She sleeps while all the world wakes up, / and most will never know."
+],
+mc:[
+["What is the rhyme scheme of each stanza?",["ABCB","AABB","ABAB","No rhyme"],"Only lines 2 and 4 rhyme: grey/way, night/right, slow/know."],
+["Which phrase uses *onomatopoeia*?",["'The kettle clicks'","'her hands still hold'","'a hush of curtains'","'most will never know'"]],
+["'Her shoes are full of corridors' suggests…",["she has walked miles of hospital corridors and is exhausted","her shoes are too big","she is lost","she works in a shoe shop"],"It is a metaphor: the corridors cannot really be in her shoes."],
+["What is the effect of 'a hundred bleeps, a thousand steps'?",["The big numbers show how busy and tiring the shift was","It is a maths problem","It slows the poem to a stop","It describes the bakery"]],
+["What does the final line suggest?",["Her important work is mostly unseen and unthanked","She has a secret","She is going on holiday","She has lost her keys"]]
+],
+open:[["Pick one sound technique in the poem and explain its effect.","'While the town is a hush of curtains' uses sibilance and soft sounds (*hush, curtains*). It makes the town sound quiet and sleepy, which contrasts with how hard the nurse has just worked."],
+["What is the tone of the poem? Give a reason.","The tone is admiring and gentle. The poet shows respect for the nurse's hard, hidden work ('one small life put right'), and the soft sounds of the last stanza give a calm, tender feeling."]]}
+});
+T.push({
+id:"figurative-language",s:2,lo:["R4","R8","R11","W5"],short:"Figurative language",
+t:"Imagery and figurative language",
+sum:[
+"*Imagery* is language that creates pictures in your mind. It can appeal to any of the five senses: sight, sound, smell, taste and touch.",
+"*Figurative language* says something that is not literally true, to make a comparison or a strong effect.",
+"A *simile* compares two things using *like* or *as*: *her voice was as sharp as broken glass*.",
+"A *metaphor* says one thing *is* another: *the classroom was a zoo*. An *extended metaphor* keeps the comparison going for several lines.",
+"*Personification* gives human qualities to something that is not human: *the wind howled at the door*.",
+"*Hyperbole* is deliberate exaggeration (*I've told you a million times*). An *oxymoron* puts two opposite words together (*deafening silence*)."
+],
+tip:"When you spot a simile or metaphor, ask: *What two things are being compared, and what do they have in common?* That shared quality is what the writer wants you to notice.",
+terms:[
+["imagery","Descriptive language that appeals to the senses.","*The salty, rotting smell of seaweed on the harbour wall.*"],
+["simile","A comparison using *like* or *as*.","*He ran like a hare.*"],
+["metaphor","A comparison saying one thing *is* another.","*Time is a thief.*"],
+["personification","Giving human qualities to a non-human thing.","*The old car groaned up the hill.*"],
+["hyperbole","Deliberate exaggeration for effect.","*My bag weighs a tonne.*"],
+["oxymoron","Two opposite words placed together.","*a deafening silence*"],
+["literal","The plain, actual meaning of words.","*It is raining* (literally water falling)."],
+["figurative","Not literal: used imaginatively for effect.","*It's raining cats and dogs.*"],
+["extended metaphor","A metaphor continued over several lines or a whole text.","School as a ship: the captain, the crew, the storms of exams."]
+],
+quiz:[
+["*The moon was a silver coin* is a…",["metaphor","simile","oxymoron","hyperbole"]],
+["*The moon was like a silver coin* is a…",["simile","metaphor","personification","onomatopoeia"],"It uses *like*, so it is a simile."],
+["*The trees whispered secrets* is an example of…",["personification","hyperbole","alliteration","an oxymoron"]],
+["*I'm so hungry I could eat a horse* is…",["hyperbole","a simile","literal","an oxymoron"]],
+["Which is an *oxymoron*?",["bittersweet","bright light","happy dog","fast car"]],
+["*The smell of burnt toast filled the kitchen* appeals to which sense?",["Smell","Touch","Taste only","None"]],
+["In *her words were daggers*, what quality is shared?",["Her words hurt, like sharp blades","Her words were made of metal","She was holding a weapon","Her words were long"]],
+["What is the *literal* meaning of 'break a leg'?",["To actually break a bone in your leg","Good luck","To dance well","To run quickly"]]
+],
+sort:{h:"Simile, metaphor or personification?",c:["Simile","Metaphor","Personification"],items:[
+["Her smile was as bright as the sun",0],["He swam like a fish",0],["The snow lay like a blanket",0],
+["The stadium was a cauldron of noise",1],["My brother is a night owl",1],["Life is a rollercoaster",1],
+["The engine coughed and died",2],["The flowers danced in the breeze",2],["The alarm clock screamed at me",2]]},
+spot:[{h:"Tap the *similes* in this description.",p:"The storm arrived in the afternoon. Clouds rolled in [like black smoke from a chimney,] and the waves rose [as high as houses.] The fishing boats bobbed in the harbour, tied tight to the wall. By evening the rain was falling [like handfuls of gravel thrown at the windows.]"},
+{h:"Tap every example of *personification*.",p:"The old house had been empty for years. Its windows [stared] blankly at the road, and its front door [sulked] on one hinge. When the wind came, the chimney [moaned] and the stairs [complained] under every step. Ivy covered most of the back wall."}],
+read:{h:"The Match",p:[
+"The pitch was a sheet of green glass under the floodlights. Twelve minutes left, and we were three points down.",
+"The ball came to me like a gift I did not want. My legs were made of wet sand. The crowd's roar was a wave that lifted me and dropped me at the same time. I could hear my own heartbeat louder than the whistle.",
+"I looked up. The posts stood waiting, patient and white, like two old friends who had always known I would come."
+],
+mc:[
+["'The pitch was a sheet of green glass' is a metaphor. What does it suggest?",["The grass is smooth, shiny and maybe slippery under the lights","The pitch is broken","It is made of real glass","It is a dull colour"]],
+["'My legs were made of wet sand' shows that the narrator feels…",["weak and heavy with nerves","strong and fast","cold","sleepy"]],
+["Which line contains *personification*?",["'The posts stood waiting, patient and white'","'Twelve minutes left'","'we were three points down'","'I looked up'"]],
+["'I could hear my own heartbeat louder than the whistle' is an example of…",["hyperbole that shows how nervous he is","a simile","onomatopoeia","a fact"]],
+["How does the mood change in the last paragraph?",["From panic to calm confidence","From calm to panic","From happy to bored","It does not change"],"The posts are described as patient old friends, which feels reassuring."]
+],
+open:[["Choose your favourite image from the passage and explain why it works.","'The crowd's roar was a wave that lifted me and dropped me at the same time.' A wave is huge and powerful, like the noise. 'Lifted and dropped' shows the crowd both encourages the player and adds pressure, which captures how it feels to be watched in a big moment."]]}
+});
+T.push({
+id:"drama",s:2,lo:["OL8","R6","R7","R9"],short:"Drama",
+t:"Drama",
+sum:[
+"A play is written to be *performed*, not just read. Always imagine it on a stage, with actors, lighting and an audience.",
+"The writer of a play is a *playwright*. A play is divided into *acts*, and acts into *scenes*.",
+"*Dialogue* is the conversation between characters. A *monologue* is one character speaking for a long time to others. A *soliloquy* is a character speaking their thoughts aloud alone on stage.",
+"*Stage directions*, usually in italics or brackets, tell actors how to move or speak, and describe the set, lighting and sound.",
+"*Dramatic irony* is when the audience knows something a character does not. It creates tension or humour.",
+"Higher level students also study a Shakespeare play. The same skills apply: character, conflict, key moments and how the language works on stage."
+],
+tip:"When writing about a scene, mention *staging*: how lighting, sound, costume or a pause could make it more powerful. It shows you understand drama as performance.",
+terms:[
+["playwright","A person who writes plays.","The playwright wrote the play in 1990."],
+["act / scene","The main parts a play is divided into, and the smaller parts within them.","Act 2, Scene 3"],
+["dialogue","Conversation between characters.","MAEVE: Where were you? / LIAM: Out."],
+["stage directions","Instructions in a script about movement, voice, set, lighting or sound.","*(She turns away and stares out of the window.)*"],
+["monologue","A long speech by one character to other characters.","A father's speech to his family at the dinner table."],
+["soliloquy","A speech where a character, alone, speaks their thoughts aloud.","A character alone on stage, deciding whether to tell the truth."],
+["aside","A short comment to the audience that other characters do not hear.","*(Aside)* If only he knew where the money really went."],
+["dramatic irony","When the audience knows something a character does not.","We know the letter is fake, but the hero believes it."],
+["props","Objects used by actors on stage.","A suitcase, a phone, a cup of tea."],
+["cast","All the actors in a play, or the list of characters.","The cast list shows eight characters."]
+],
+quiz:[
+["What are *stage directions*?",["Instructions about how to move, speak, and set the stage","The words characters say to each other","The title of the play","The ticket prices"]],
+["A character alone on stage speaks their private thoughts. This is a…",["soliloquy","dialogue","prop","cast list"]],
+["The audience knows the cake is poisoned, but the character eats it happily. This is…",["dramatic irony","a soliloquy","a stage direction","an aside"]],
+["Who writes a play?",["A playwright","A director only","A narrator","A stage manager"]],
+["An *aside* is…",["a short remark to the audience that other characters cannot hear","a scene change","a costume","the last line of a play"]],
+["Which is a *prop*?",["A letter a character reads on stage","The lighting","The audience","The interval"]],
+["Why does a play have stage directions in italics or brackets?",["So actors know they are not lines to speak","To make it look nice","Because they are not important","To show they are questions"]],
+["Plays are divided into…",["acts and scenes","chapters and verses","stanzas and lines","paragraphs only"]]
+],
+sort:{h:"Is this a line of dialogue or a stage direction?",c:["Dialogue","Stage direction"],items:[
+["Where have you been all night?",0],["I told you, I was at Sinéad's.",0],["Don't lie to me.",0],["Fine. Believe what you want.",0],
+["(She slams the door.)",1],["(Lights fade to blue.)",1],["(A long pause.)",1],["(Rain is heard on the window.)",1]]},
+read:{h:"Scene: The Phone",p:[
+"*A short scene written for this site.*",
+"*(A kitchen, late evening. A single lamp is on. DAD sits at the table with a pile of bills. ORLA, 13, enters quietly, holding her phone behind her back.)*",
+"DAD: *(not looking up)* You're up late.",
+"ORLA: Just getting water.",
+"DAD: Your school rang today.",
+"*(ORLA freezes. A long pause. The fridge hums.)*",
+"ORLA: *(too brightly)* Oh? What about?",
+"DAD: *(finally looking up)* They said you won the writing competition. *(He smiles.)* Why didn't you tell me?",
+"*(ORLA slowly brings the phone out from behind her back. On the screen is a message she has been too nervous to send: 'Dad, I won.')*"
+],
+mc:[
+["What atmosphere do the opening stage directions create?",["Quiet and tense, with only one lamp on","Loud and cheerful","Scary and violent","Busy and crowded"]],
+["Why does Orla 'freeze' when Dad mentions the school?",["She thinks she might be in trouble","She is cold","She has dropped her water","She does not hear him"],"The audience, like Orla, expects bad news. This builds tension."],
+["What does '*(too brightly)*' tell the actor?",["To sound falsely cheerful, as if hiding worry","To shine a torch","To shout","To speak very slowly"]],
+["What is the effect of the pause and the humming fridge?",["The silence makes the tension almost unbearable","It shows the fridge is broken","It is a joke","It changes the setting"]],
+["Why is the ending effective?",["It flips the tension into warmth, and the phone shows she wanted to share the news","It leaves Dad angry","Nothing happens","It introduces a new character"]]
+],
+open:[["Why do you think Orla had not told her dad? Use the stage directions as evidence.","The bills on the table suggest Dad is worried about money, so Orla may not have wanted to bother him. Holding the phone behind her back, and the unsent message, show she was nervous or shy about sharing good news about herself."],
+["If you were directing this scene, how would you use lighting at the end?","I would let the lamp grow slightly brighter, or add a warm light from the phone screen on both their faces, to show the mood changing from tense to warm."]]}
+});
+T.push({
+id:"film",s:2,lo:["OL8","R9","R11"],short:"Film",
+t:"Film",
+sum:[
+"A film tells its story through pictures and sound as well as words. The way it is filmed and edited creates meaning.",
+"*Camera shots*: an *establishing shot* shows the setting; a *long shot* shows a whole person in their surroundings; a *medium shot* shows the person from the waist up; a *close-up* shows a face or object in detail, often to show emotion.",
+"*Camera angles*: a *low angle* looks up at a character and makes them seem powerful; a *high angle* looks down and makes them seem small or weak.",
+"*Sound*: *diegetic* sound exists in the world of the film (dialogue, footsteps, a radio). *Non-diegetic* sound is added for the audience (the soundtrack, a narrator's voice).",
+"*Lighting* sets the mood: *high-key* lighting is bright and cheerful; *low-key* lighting has deep shadows, used in thrillers and horror.",
+"*Editing* joins shots together. A *montage* is a series of quick shots showing time passing or a lot happening."
+],
+tip:"Use the formula *technique + example + effect*: 'A low-angle shot of the coach on the sideline makes him seem powerful and frightening to the young players.'",
+terms:[
+["establishing shot","A wide shot, usually at the start of a scene, showing where it takes place.","A city skyline at night before we cut inside a flat."],
+["close-up","A shot showing a face or object in detail.","A tear running down a character's face."],
+["long shot","A shot showing a whole figure in its surroundings.","A tiny figure walking across an empty beach."],
+["low-angle shot","A shot from below, making a character look powerful.","Looking up at a giant robot."],
+["high-angle shot","A shot from above, making a character look small or weak.","Looking down at a lost child in a crowd."],
+["diegetic sound","Sound that the characters can hear.","A car horn, dialogue, music from a radio in the scene."],
+["non-diegetic sound","Sound added for the audience only.","The soundtrack swelling during a sad scene."],
+["low-key lighting","Dim lighting with strong shadows, for tension or mystery.","A dark alley lit by one streetlight."],
+["montage","A series of short shots edited together to show time passing.","A training montage before the big race."],
+["director","The person in charge of how a film is made and filmed.","The director chose to shoot in black and white."]
+],
+quiz:[
+["Which shot is best for showing a character's emotion?",["Close-up","Establishing shot","Long shot","Aerial shot"]],
+["A low-angle shot usually makes a character seem…",["powerful","weak","funny","far away"]],
+["Background music that the characters cannot hear is…",["non-diegetic sound","diegetic sound","dialogue","a sound effect in the scene"]],
+["A training sequence of quick clips over weeks is a…",["montage","close-up","soliloquy","high-angle shot"]],
+["Dark shadows and a single light suggest…",["low-key lighting, creating tension","high-key lighting, creating joy","a montage","an establishing shot"]],
+["What does an *establishing shot* do?",["Shows where a scene takes place","Shows a character's eyes","Plays the soundtrack","Ends the film"]],
+["A radio playing in the character's car is…",["diegetic sound","non-diegetic sound","a voice-over","the soundtrack"]],
+["Best analysis of a film technique:",["'A high-angle shot shows the boy alone in the yard, making him seem small and vulnerable.'","'There is a camera.'","'The film is good.'","'I liked the colours.'"]]
+],
+sort:{h:"Diegetic or non-diegetic sound?",c:["Diegetic (characters can hear it)","Non-diegetic (added for the audience)"],items:[
+["Two characters talking",0],["A dog barking in the yard",0],["A song on the car radio",0],["Rain on the window",0],
+["Dramatic orchestral music",1],["A narrator's voice-over",1],["A sad piano tune at the funeral",1],["A sudden scary chord",1]]},
+read:{h:"Shot list: Opening of a short film",p:[
+"*Imagine this short film, planned for this site. Each line is a shot.*",
+"Shot 1. Establishing shot. A grey housing estate at dawn, rain falling. Low-key lighting. Non-diegetic sound: a single slow piano note.",
+"Shot 2. Long shot. A girl, about twelve, walks alone along the footpath carrying a large black case.",
+"Shot 3. Close-up. Her hand grips the handle of the case. Her knuckles are white.",
+"Shot 4. High-angle shot. She stops outside a huge building with glass doors. She looks tiny.",
+"Shot 5. Close-up. Her face. She takes a deep breath. Diegetic sound: muffled music from inside.",
+"Shot 6. The doors open. Warm, golden light spills out. The piano music swells."
+],
+mc:[
+["What mood does Shot 1 create?",["Gloomy and lonely","Joyful and busy","Funny","Frightening and violent"]],
+["What does the close-up in Shot 3 reveal?",["She is nervous","She is lost","She is angry","She is cold only"]],
+["Why does the director use a high-angle shot in Shot 4?",["To make her seem small and the challenge big","To show the sky","To make her look powerful","To end the film"]],
+["The muffled music in Shot 5 is diegetic. What does that mean here?",["She can hear it coming from the building","Only the audience hears it","It is a narrator","It is the end credits"]],
+["What does the change in lighting in Shot 6 suggest?",["Hope: something good is waiting for her","Danger","That it is night","That the film is over"],"Moving from grey, low-key light to warm golden light signals a shift in mood."]
+],
+open:[["What do you think is in the case, and where is she going? Use the shots as evidence.","I think it is a musical instrument, maybe a cello, and she is going to an audition or concert. The case is large and black, there is music from inside the building, and she is nervous (white knuckles, deep breath)."]]}
+});
+T.push({
+id:"media-nonfiction",s:2,lo:["R2","R3","R9","R12","OL7"],short:"Media",
+t:"Media and non-fiction",
+sum:[
+"*Non-fiction* is writing about real life: news reports, articles, speeches, blogs, biographies, reviews, leaflets and ads.",
+"Always ask four questions: *Who made it? Who is it for (audience)? Why was it made (purpose)? How does it try to affect me?*",
+"A *fact* can be checked and proved. An *opinion* is a personal view or belief. Many texts mix the two, so read carefully.",
+"*Bias* is a one-sided view that leaves out or plays down the other side. Watch for loaded words that push you to feel a certain way.",
+"News reports answer the *5 Ws*: who, what, where, when, why (and how). They use a *headline*, often a *subheading*, and the most important facts come first.",
+"*Advertisements* use techniques such as slogans, celebrity endorsement, appealing images, the bandwagon effect ('everyone has one') and emotive language."
+],
+tip:"Online, check the *source*: Who wrote it? Is it a trusted news organisation? Is it dated? Can you find the same facts in another reliable place?",
+terms:[
+["fact","Something that can be checked and proved to be true.","Dublin is the capital of Ireland."],
+["opinion","A personal belief or view that cannot be proved.","Dublin is the best city in the world."],
+["bias","A one-sided view that unfairly favours one side.","A report that only interviews fans of one team."],
+["headline","The title of a news story, short and eye-catching.","*Local Hero Saves Swan from Canal*"],
+["5 Ws","Who, what, where, when, why: the key facts of a news story.","Who: two students. What: found a fossil. Where: Clare. When: Saturday."],
+["slogan","A short, catchy phrase used in advertising.","*Fresh from the farm to your fork.*"],
+["bandwagon","A technique suggesting you should join in because everyone else is.","*Join over a million happy customers!*"],
+["emotive language","Words chosen to stir strong feelings.","*Helpless, starving puppies abandoned in the cold.*"],
+["target audience","The group of people a text is aimed at.","A toy ad aimed at children aged 5 to 8."],
+["misinformation","False or misleading information, shared whether or not people know it is false.","A made-up 'fact' shared widely online."]
+],
+quiz:[
+["Which is a *fact*?",["The Shannon is the longest river in Ireland.","Summer is the best season.","Cats are nicer than dogs.","This is the funniest film ever."]],
+["Which is an *opinion*?",["Pizza is the tastiest food.","Water boils at 100°C at sea level.","There are 24 hours in a day.","Ireland has 32 counties."]],
+["'Join thousands of teens who already love SnackBar!' uses…",["the bandwagon technique","a fact","a counter-argument","a soliloquy"]],
+["What are the 5 Ws?",["Who, what, where, when, why","Write, wait, watch, wonder, win","Words, writers, works, worlds, ways","None of these"]],
+["A report about a match only quotes one team's fans. This shows…",["bias","balance","a slogan","onomatopoeia"]],
+["*Helpless, shivering puppies need YOU* is an example of…",["emotive language","a statistic","a headline only","neutral language"]],
+["In a news report, the most important facts come…",["first","last","in the middle","in the photo caption only"]],
+["Best way to check an online 'fact'?",["Look for it on other trusted sources","Believe it if it has many likes","Share it first, check later","Trust it if it has a photo"]]
+],
+sort:{h:"Fact or opinion?",c:["Fact","Opinion"],items:[
+["The Cliffs of Moher are in Co. Clare",0],["The school opened in 1975",0],["Hurling is played with a sliotar",0],["The match finished 2–1",0],["Water freezes at 0°C",0],
+["Hurling is the most exciting sport",1],["The school uniform is ugly",1],["That match was a disgrace",1],["Winter is depressing",1],["Everyone should visit Clare",1]]},
+spot:[{h:"Tap every word or phrase that shows *bias* or *emotive language* in this report.",p:"Last night, [greedy] developers revealed plans to [bulldoze] our [beloved] local park. The plans would replace the playground with 40 apartments. At a meeting attended by 120 people, residents [bravely] spoke out against this [shameful] scheme. The council will make its decision in March.",why:"Words such as greedy, bulldoze, beloved, bravely and shameful show how the writer feels. A balanced report would use neutral words such as developers, replace, residents and plan, and would include the developers' side."}],
+read:{h:"Article: Should Schools Ban Mobile Phones?",p:[
+"*A short article written for this site.*",
+"Last September, Ardmore Community School introduced a phone ban. Students now place their phones in lockers at 8:50 a.m. and collect them at 3:40 p.m.",
+"According to the principal, Ms Ní Bhriain, reports of online bullying during school hours dropped from 14 to 3 in the first term. 'Lunchtime is louder now,' she said. 'Students are actually talking to each other.'",
+"Not everyone is convinced. Parent Declan Shaw says the ban is 'old-fashioned' and that 'students should learn to manage technology, not hide from it'. Some students also say they miss listening to music at break.",
+"The school will review the policy in June."
+],
+mc:[
+["What is the main purpose of this article?",["To inform readers about a phone ban and different views on it","To sell phones","To tell a funny story","To advertise lockers"]],
+["Which is a *fact* from the article?",["Reports of online bullying dropped from 14 to 3","The ban is old-fashioned","Lunchtime is better now","Students should learn to manage technology"]],
+["Is the article balanced? Why?",["Yes: it gives views for and against the ban","No: it only supports the ban","No: it only attacks the ban","It gives no views at all"]],
+["Why does the writer include quotes from real people?",["To make the report more believable and show different opinions","To make it longer","To confuse the reader","To fill up space"]],
+["Which of the 5 Ws does the first paragraph answer?",["Who, what, when","Why only","None","Where only"]]
+],
+open:[["Write a better headline for this article in six words or fewer.","*Phone Ban Splits School Opinion* or *Pocket the Phones? School Tests Ban*."],
+["Do you agree with the ban? Give one reason and one piece of evidence from the article.","I partly agree. The drop in bullying reports from 14 to 3 is strong evidence that the ban helps. But I also think Declan Shaw makes a fair point that students need to learn to use phones sensibly."]]}
+});
+// Strand 3: Writing (part 1): the writing process, descriptive writing, short stories, persuasive writing
+T.push({
+id:"writing-process",s:3,lo:["W1","W2","W6","W13"],short:"Planning and editing",
+t:"Planning, drafting and editing",
+sum:[
+"Good writing is almost never right first time. Writers go through a *process*: plan, draft, revise, edit and publish.",
+"Before you start, think *PAF*: *Purpose* (why am I writing?), *Audience* (who will read it?) and *Form* (what kind of text: a story, letter, speech, article?).",
+"*Plan* with a mind map, a list or a quick paragraph plan. Even two minutes of planning in an exam makes your answer clearer.",
+"*Revising* means improving the content: adding detail, cutting what is boring, reordering paragraphs, choosing stronger words.",
+"*Editing* (proofreading) means fixing the surface: spelling, punctuation, grammar and paragraphing.",
+"Read your work *aloud*. Your ear catches mistakes your eye misses. Feedback from a classmate or teacher helps you see your writing as a reader does.",
+"Keep your best pieces. In second and third year you build a *collection* of your texts, and choose some of them for your second CBA."
+],
+tip:"In the exam, spend about one-tenth of your time planning and the last few minutes reading back over your work. Fixing three spelling mistakes is quicker than writing three more lines.",
+terms:[
+["PAF","Purpose, Audience, Form: three questions to ask before writing.","Persuade · classmates · speech"],
+["draft","An early version of a piece of writing.","My first draft was too short and had no ending."],
+["revise","Improve the content and structure of a draft.","I added a flashback and cut a boring paragraph."],
+["edit / proofread","Check and correct spelling, punctuation and grammar.","I fixed *their* to *there* and added full stops."],
+["mind map","A plan with the main idea in the centre and ideas branching out.","'Summer' in the middle with branches: beach, job, Gaeltacht."],
+["feedback","Comments on your work that help you improve it.","'Your opening is great, but the ending feels rushed.'"],
+["redraft","Write a new, improved version after feedback.","My second draft has a stronger opening."],
+["reflection","Thinking and writing about how you wrote something and what you learned.","'I learned that short sentences build tension.'"]
+],
+quiz:[
+["What does PAF stand for?",["Purpose, Audience, Form","Plan, Act, Finish","Paragraph, Adjective, Full stop","Point, Argue, Finish"]],
+["Fixing spelling and punctuation is called…",["editing","planning","brainstorming","publishing"]],
+["Adding detail and reordering paragraphs is…",["revising","proofreading","publishing","copying"]],
+["Why read your work aloud?",["You hear mistakes and clumsy sentences more easily","It makes it longer","Teachers require it in the exam hall","It is a waste of time"]],
+["Which is the most useful feedback?",["'Your opening hooks me, but add more detail about the setting.'","'Good.'","'Bad.'","'I don't like it.'"]],
+["Before writing a letter to a newspaper, the *audience* is…",["the editor and readers of the newspaper","your best friend","your diary","the postman"]],
+["How long should you plan in an exam answer?",["A short time, about a tenth of the time for that answer","Not at all","Half the time","The whole time"]],
+["What is a *draft*?",["An early version of a piece of writing","The final, published version","A type of poem","A punctuation mark"]]
+],
+steps:{h:"Put the stages of the writing process in order.",x:["Think about purpose, audience and form","Brainstorm and plan your ideas","Write a first draft","Get feedback from a reader","Revise: improve content and structure","Edit: correct spelling, punctuation and grammar","Publish or hand in the final version"]},
+sort:{h:"Is this revising (content) or editing (surface)?",c:["Revising","Editing"],items:[
+["Add a stronger opening line",0],["Cut a paragraph that repeats itself",0],["Move the flashback earlier",0],["Add a description of the setting",0],
+["Correct *alot* to *a lot*",1],["Add a missing full stop",1],["Fix *there* to *their*",1],["Add a capital letter to a name",1]]},
+spot:[{h:"Be the editor. Tap the eight mistakes in this paragraph.",p:"Last [saturday] me and my cousin went to [kerry.] We stayed in a small cottage near the sea and [their] was a beach [rite] beside it. Every morning we [swimmed] in the waves, even though the water was [freezeing.] It was the best holiday [i] ever [had,] I want to go back next year.",why:"Saturday and Kerry need capital letters; their should be there; rite should be right; swimmed should be swam; freezing has no e; I is always a capital; and had, needs a full stop or a semicolon because it joins two full sentences."}]
+});
+T.push({
+id:"descriptive-writing",s:3,lo:["W3","W4","W5","W10"],short:"Descriptive writing",
+t:"Descriptive writing",
+sum:[
+"Descriptive writing paints a picture in words. The aim is to make the reader *see, hear, smell, taste and feel* a place, person or moment.",
+"Use all *five senses*, not just sight. Smells and sounds are often the most powerful.",
+"Choose *precise nouns* and *vivid verbs*: not 'the dog went down the road' but 'the terrier scuttled down the lane'.",
+"Use adjectives and adverbs carefully. One well-chosen word beats three ordinary ones.",
+"Add *figurative language* (simile, metaphor, personification), but do not overload every sentence.",
+"*Structure* your description: zoom in like a camera from wide to close, move through time (dawn to dusk), or follow a path through a place.",
+"Vary your sentences: a long, flowing sentence followed by a short one creates rhythm and impact."
+],
+tip:"A good trick: describe the same place at two different times (a beach in July and in January). The contrast gives your piece a natural shape and an ending.",
+terms:[
+["five senses","Sight, sound, smell, taste and touch.","*The tang of vinegar, the hiss of the fryer, the heat on my face.*"],
+["vivid verb","A precise, lively action word.","*scuttled, gulped, trudged, flickered* instead of *went* or *ate*"],
+["precise noun","An exact naming word.","*terrier* instead of *dog*, *oak* instead of *tree*"],
+["adjective","A word that describes a noun.","the *rusty* gate"],
+["sensory detail","A detail that appeals to one of the senses.","*the sticky handrail on the bus*"],
+["zoom structure","Describing from wide to close, like a camera zooming in.","The beach → a family → a child → a crab in her bucket."],
+["contrast","Putting opposite things side by side to make both stand out.","A silent library and a noisy yard outside."],
+["sentence variety","Mixing long and short sentences for rhythm and effect.","*The wind dragged the clouds across the bay. Then: silence.*"]
+],
+quiz:[
+["Which is the most vivid?",["The cat crept along the wall.","The cat went along the wall.","The cat was on the wall.","There was a cat."]],
+["*The tang of salt* appeals to which sense?",["Taste or smell","Sight","Hearing","Touch only"]],
+["Which is a *precise noun*?",["sycamore","tree","thing","stuff"]],
+["What is a *zoom* structure?",["Describing from a wide view to a close detail","Writing very quickly","Using only short sentences","Starting at the ending"]],
+["Which sentence uses *sound* imagery?",["The gate creaked and a crow cawed overhead.","The sky was blue.","The bread was soft.","The road was long."]],
+["Why mix long and short sentences?",["To create rhythm and make key moments stand out","To use up space","Because it is a rule","To confuse the reader"]],
+["Which is overloaded with adjectives?",["The big, huge, giant, enormous, massive dog","The enormous dog","The dog loomed","The Great Dane"]],
+["Best replacement for *said* in 'she *said* angrily'?",["snapped","talked","went","did"]]
+],
+sort:{h:"Which sense does each detail appeal to?",c:["Sight","Sound","Smell / taste","Touch"],items:[
+["Neon signs blinking pink",0],["A sky streaked with orange",0],
+["The rattle of a shopping trolley",1],["Gulls screeching over the bins",1],
+["Burnt sugar from the candyfloss stall",2],["Salt and vinegar on cold chips",2],
+["Gritty sand between my toes",3],["An icy wind on my cheeks",3]]},
+spot:[{h:"Tap every *vivid verb* in this description.",p:"The market [woke] early. Traders [hauled] crates off their vans and [slapped] fish onto beds of ice. A small boy [darted] between the stalls while gulls [wheeled] overhead. The smell of coffee [drifted] from a van on the corner."}],
+read:{h:"Model: The Chipper at Night",p:[
+"*A short descriptive piece written for this site. Notice how it uses the senses.*",
+"The chipper glows like a lantern at the end of the street. Inside, the air is thick and warm and smells of vinegar and hot oil. The fryer hisses every time a basket drops, a sound like a wave breaking on gravel.",
+"A queue curls past the fridge of fizzy drinks: two lads in football jerseys, a nurse still in her scrubs, a grandad holding a small girl's hand. Nobody talks much. Everyone watches the man behind the counter, who shakes salt like he is conducting an orchestra.",
+"Outside, rain needles the pavement. The door opens, and the smell rushes out into the cold to find you."
+],
+mc:[
+["Which sense does 'thick and warm' appeal to?",["Touch","Sight","Taste","Hearing"]],
+["'The fryer hisses… like a wave breaking on gravel' is…",["a simile with sound imagery","a metaphor about the sea","a fact","a list"]],
+["Why does the writer list the people in the queue?",["To show that all kinds of people come to the chipper","To fill the space","To tell us their names","To make a joke about football"]],
+["'Rain needles the pavement' uses which technique?",["Metaphor, using 'needles' as a vivid verb","Onomatopoeia","Alliteration","Hyperbole"]],
+["How does the last sentence end the piece well?",["It personifies the smell and pulls the reader in","It explains the price of chips","It introduces a new character","It ends with a question"]]
+],
+open:[["Write three sentences describing your kitchen at breakfast time. Use at least three senses.","*Example:* The kettle rattles towards the boil while the radio mutters the news. Toast pops up, golden and smelling faintly burnt. The tiles are cold under my bare feet, and my little sister's cereal crunches like gravel."]]}
+});
+T.push({
+id:"short-story",s:3,lo:["W3","W5","W7","W9"],short:"Short stories",
+t:"Writing a short story",
+sum:[
+"A short story is short, so keep it focused: one main character, one main problem, one or two settings, a short period of time.",
+"*Hook* the reader in the first line: start in the middle of the action, with dialogue, with a mystery, or with a striking description.",
+"Choose a *point of view*. *First person* ('I') feels personal and close. *Third person* ('she', 'he', 'they') lets you describe more widely.",
+"Build up to a *climax*, then end in a satisfying way: a twist, a resolution, or an open ending that makes the reader think.",
+"Use *dialogue* to show character and move the story on, but keep it short. Each new speaker gets a new line, inside speech marks.",
+"*Show, don't tell*: let actions, details and dialogue reveal feelings.",
+"Avoid weak endings like 'and then I woke up and it was all a dream'."
+],
+tip:"Plan your ending *before* you start. Knowing where you are going makes the whole story tighter and stops it rambling.",
+terms:[
+["hook","An opening line that grabs the reader's attention.","*The day the sea turned purple, nobody went to school.*"],
+["in medias res","Starting a story in the middle of the action.","*I was halfway up the drainpipe when the light came on.*"],
+["first person","Narrating as 'I', from inside one character.","*I knew I shouldn't open the box.*"],
+["third person","Narrating as 'he', 'she' or 'they', from outside.","*She knew she shouldn't open the box.*"],
+["dialogue","Characters' spoken words, shown in speech marks.","*'Run!' shouted Maya.*"],
+["twist","A surprising turn in the plot, often at the end.","The detective turns out to be the thief."],
+["open ending","An ending that leaves the reader to decide what happens.","*She looked at the letter, and picked up the pen.*"],
+["pacing","How fast or slowly a story moves.","Short sentences speed up an action scene."]
+],
+quiz:[
+["Which is the best opening hook?",["'The day the sea turned purple, nobody went to school.'","'Once upon a time there was a boy.'","'This is my story.'","'I woke up and had breakfast.'"]],
+["*I could hear my heart pounding.* This is written in…",["first person","third person","second person","stage directions"]],
+["Starting a story in the middle of the action is called…",["in medias res","a flashback","a resolution","a summary"]],
+["Which ending is weakest?",["'Then I woke up and it was all a dream.'","An unexpected twist the clues prepared for","An open ending that makes the reader think","A resolution where the character has changed"]],
+["How should dialogue be laid out?",["A new line for each new speaker, with speech marks","All speakers in one paragraph","Without punctuation","In capital letters"]],
+["Why keep a short story focused on one main problem?",["There is not space to develop many problems well","It is a rule of English","To make it boring","Long stories are not allowed"]],
+["To speed up an action scene, use…",["short, sharp sentences","very long descriptions","a list of facts","many adjectives"]],
+["What is *pacing*?",["How fast or slowly the story moves","The number of pages","The font size","How many characters there are"]]
+],
+steps:{h:"Put this story plan in order.",x:["Hook: Saoirse finds a key in the sand with her name scratched on it","Exposition: she is on holiday at her late gran's cottage","Rising action: the key fits none of the doors in the cottage","Climax: she finds a locked box hidden in the garden shed wall","Falling action: inside are letters her gran wrote to her","Resolution: she reads the last letter on the beach where she found the key"]},
+spot:[{h:"Tap the sentences that *show* rather than *tell*.",p:"Conor was scared. [His hand shook as he reached for the handle.] The house was creepy. [Somewhere upstairs, a floorboard creaked, then stopped.] He was very nervous. [He counted to three, twice, before he pushed the door.]",why:"The tapped sentences let the reader work out the feeling from actions and details. The others simply name the feeling."}],
+read:{h:"Model opening: The Lift",p:[
+"*An opening written for this site. Notice the hook and the pacing.*",
+"The lift stopped between the fourth and fifth floors, and the lights went out.",
+"For a moment, nobody breathed. Then the old man in the corner laughed: a short, dry laugh, like paper tearing.",
+"'Well,' he said. 'I've been waiting thirty years for this.'",
+"I pressed myself against the cold metal wall. I had only got in to deliver a parcel."
+],
+mc:[
+["Which technique does the first line use?",["Starting in the middle of the action","A flashback","A summary of the plot","A description of the weather"]],
+["What point of view is used?",["First person","Third person","Second person","No narrator"]],
+["What is the effect of the old man's line of dialogue?",["It creates mystery and a sense of threat","It explains everything","It makes the story boring","It ends the story"]],
+["'Like paper tearing' is a…",["simile that makes the laugh sound dry and unsettling","metaphor about books","fact","stage direction"]],
+["Why is the last sentence effective?",["It shows the narrator is ordinary and trapped by chance, making us fear for them","It tells us the ending","It is a joke","It describes the weather"]]
+],
+open:[["Write the next three sentences of this story. Use one piece of dialogue.","*Example:* 'Waiting for what?' I asked, though I wasn't sure I wanted to know. He didn't answer. Instead, I heard the soft click of something being unlocked in the dark."]]}
+});
+T.push({
+id:"persuasive-writing",s:3,lo:["W3","W4","OL5","OL7"],short:"Persuasive writing",
+t:"Persuasive writing and speeches",
+sum:[
+"Persuasive writing tries to make the reader or listener agree with you or do something. Speeches, opinion articles, letters to the editor and ads are all persuasive.",
+"State your view clearly at the start, give two or three strong points with evidence, deal with the other side, and finish with a powerful ending.",
+"Learn the persuasive techniques. A handy way to remember many of them is *AFOREST*: *A*lliteration, *F*acts, *O*pinions, *R*hetorical questions, *E*motive language, *S*tatistics, *T*riplets (rule of three).",
+"Also use *direct address* ('you'), *inclusive language* ('we', 'us', 'together'), *anecdotes*, *repetition* and *expert opinion*.",
+"Acknowledge a *counter-argument* and then rebut it. It makes you sound fair and confident.",
+"Match the register to your audience. A speech to classmates can be lively and personal; a letter to a minister should be formal."
+],
+tip:"End a speech with a *call to action*: tell the audience exactly what to do next. 'Sign the petition at the door today.'",
+terms:[
+["rhetorical question","A question asked for effect, not for an answer.","*Do we really want to live on a rubbish dump?*"],
+["emotive language","Words chosen to stir strong emotions.","*innocent, devastating, heartbreaking, cruel*"],
+["statistic","A fact given in numbers.","*Eight out of ten students say they feel tired in the morning.*"],
+["rule of three","Grouping ideas in threes for rhythm and impact.","*It is cheaper, cleaner and kinder.*"],
+["direct address","Speaking straight to the audience as 'you'.","*You can make a difference.*"],
+["inclusive language","Using 'we' and 'us' to make the audience feel part of the cause.","*Together, we can change this.*"],
+["anecdote","A short personal story used to make a point.","*Last week, my little brother cried because…*"],
+["counter-argument","The opposing view, which you mention and then answer.","*Some say it is too expensive. However…*"],
+["call to action","An ending that tells the audience what to do.","*Sign the petition today.*"],
+["expert opinion","A quote or view from someone with special knowledge.","*Dr Ní Fhaoláin, a sleep scientist, says…*"]
+],
+quiz:[
+["*Can we really stand by and do nothing?* is a…",["rhetorical question","statistic","counter-argument","fact"]],
+["*It's fast, it's free and it's fun* uses…",["the rule of three","a counter-argument","an anecdote","a statistic"]],
+["Which is *inclusive language*?",["'Together, we can fix this.'","'You must fix this.'","'They should fix this.'","'It was fixed.'"]],
+["Why include a counter-argument?",["It shows you are fair, and lets you knock down the other side","It helps the other side win","It fills space","It is a rule"]],
+["*73% of teens say they sleep less than eight hours* is a…",["statistic","rhetorical question","anecdote","slogan"]],
+["Which is the strongest call to action?",["'Sign the petition at the door before you leave today.'","'Think about it, maybe.'","'That's my speech.'","'Thanks for listening, I guess.'"]],
+["What does AFOREST help you remember?",["Persuasive techniques","Punctuation rules","Poetry forms","Camera shots"]],
+["Which technique uses a short story from your own life?",["Anecdote","Statistic","Alliteration","Triplet"]]
+],
+sort:{h:"Name the persuasive technique.",c:["Rhetorical question","Rule of three","Emotive language","Statistic"],items:[
+["Is this the future we want for our children?",0],["Why should we pay more for less?",0],
+["Clean, green and keen",1],["We need more parks, more trees and more cycle lanes",1],
+["Helpless animals left to suffer",2],["A heartbreaking, shameful waste",2],
+["Over 60% of plastic is never recycled",3],["Two in five students skip breakfast",3]]},
+spot:[{h:"This is the opening of a speech. Tap every *rhetorical question*, *statistic* and example of *direct address*.",p:"Good morning, everyone. [How would you feel] if your school day started at seven? Sleep scientists say teenagers need around nine hours of sleep a night, but [one survey found that most get fewer than seven.] We are tired, we are grumpy, and we are not learning. [Isn't it time] for a later start? [You deserve] a school day that works with your body, not against it.",why:"How would you feel… and Isn't it time… are rhetorical questions. The survey result is a statistic. You deserve is direct address. Notice also the rule of three in tired, grumpy and not learning."}],
+read:{h:"Model speech: Give Us Back the Yard",p:[
+"*A short speech written for this site, by a student to a school assembly.*",
+"Principal, teachers, fellow students: when was the last time you ran? Not for a bus. Not in PE. Just ran, because you felt like it?",
+"Since the new car park was built, our yard has shrunk by half. Two hundred students now share a space the size of a tennis court. Footballs hit windows, younger students get pushed, and most of us just stand by the wall and look at our phones.",
+"Some will say the car park was needed, and they are right: teachers need somewhere to park. But a school is for students first. There is a grass area behind the science block that nobody uses. Fence it, put in two benches and a set of goals, and we will have somewhere to breathe again.",
+"I am asking for one thing: let the student council present a plan to the board next month. Give us the chance. Give us the space. Give us back the yard."
+],
+mc:[
+["How does the speaker open the speech?",["With direct address and a rhetorical question","With a statistic","With a joke","With a quote from a famous person"]],
+["Which line is a *statistic*?",["'Two hundred students now share a space the size of a tennis court'","'when was the last time you ran?'","'Give us the chance'","'a school is for students first'"]],
+["How does the speaker deal with the counter-argument?",["Agrees teachers need parking, but offers another solution","Ignores it completely","Insults the teachers","Gives up the argument"]],
+["What technique is used in the last line?",["Repetition and the rule of three","Onomatopoeia","A flashback","A simile"]],
+["What is the *call to action*?",["Let the student council present a plan to the board","Knock down the car park","Ban phones in the yard","Buy new footballs"]]
+],
+open:[["Write a two-sentence opening for a speech arguing that your school should have a vegetable garden. Use two techniques.","*Example:* Imagine biting into a tomato you grew yourself, right here in our school. Gardens make us healthier, calmer and closer as a community, so why don't we have one? (Direct address, the rule of three and a rhetorical question.)"]]}
+});
+// Strand 3: Writing (part 2): informative and functional writing, personal writing, writing about texts
+T.push({
+id:"functional-writing",s:3,lo:["W3","W4","W12","R12"],short:"Letters and reports",
+t:"Letters, emails, reports and instructions",
+sum:[
+"Functional writing gets a job done: it informs, explains, requests, complains or instructs. Clarity matters more than fancy language.",
+"A *formal letter* has: your address (top right), the date, the recipient's name and address (left), a greeting (*Dear Ms Walsh*), a clear purpose in the first paragraph, the details in the middle, and a polite close.",
+"Use *Yours sincerely* if you named the person (*Dear Ms Walsh*) and *Yours faithfully* if you did not (*Dear Sir or Madam*).",
+"A *formal email* needs a clear subject line, a greeting, short paragraphs and a polite sign-off. No emojis or text-speak.",
+"A *report* has a title, an introduction saying what it is about, headings for each section, facts and findings, and recommendations at the end. It uses a neutral, objective tone.",
+"*Instructions* list steps in order, use numbers or bullet points, and start with *imperative* verbs: *Mix, Pour, Click, Turn*."
+],
+tip:"In the first sentence of a formal letter or email, say exactly why you are writing: 'I am writing to request…', 'I am writing to complain about…'.",
+terms:[
+["formal letter","A letter in formal register, with a fixed layout, to an organisation or person you do not know well.","A letter to the county council about a broken streetlight."],
+["Yours sincerely","The close used when you began with the person's name.","*Dear Mr Byrne… Yours sincerely*"],
+["Yours faithfully","The close used when you began with *Dear Sir or Madam*.","*Dear Sir or Madam… Yours faithfully*"],
+["subject line","A short line telling the reader what an email is about.","*Subject: Request for a school tour on 12 May*"],
+["report","A structured, factual text that presents findings and recommendations.","A report on how students travel to school."],
+["recommendation","A suggestion for action, usually at the end of a report.","*We recommend adding a second bike shelter.*"],
+["imperative verb","A verb that gives a command.","*Stir* the mixture. *Press* the button."],
+["objective","Based on facts, not personal feelings.","*Forty students cycle to school.* (not *Cycling is the best!*)"]
+],
+quiz:[
+["You begin *Dear Sir or Madam*. You end…",["Yours faithfully","Yours sincerely","See ya","Love from"]],
+["You begin *Dear Ms Walsh*. You end…",["Yours sincerely","Yours faithfully","Cheers","Bye for now"]],
+["Which is the best first sentence for a complaint letter?",["'I am writing to complain about the late delivery of my order.'","'Hi, how are you?'","'You are terrible.'","'This is a letter.'"]],
+["Which word is an *imperative verb*?",["Whisk","Slowly","Bowl","Carefully"]],
+["Where do *recommendations* usually go in a report?",["At the end","In the title","Before the introduction","Nowhere"]],
+["Which subject line is best?",["Subject: Lost jacket at the GAA pitch on Saturday","Subject: hi","Subject: !!!!!","No subject"]],
+["Which sentence is *objective*?",["'Sixty per cent of students bring a packed lunch.'","'The canteen food is disgusting.'","'Packed lunches are the best.'","'Everyone hates soup.'"]],
+["Instructions are clearest when they…",["list numbered steps in order","are one long paragraph","use lots of slang","start with a story"]]
+],
+steps:{h:"Put the parts of a formal letter in order, from top to bottom.",x:["Your address","The date","The recipient's name and address","The greeting: Dear Ms Walsh,","Opening paragraph: why you are writing","Middle paragraphs: the details","Closing paragraph: what you would like to happen","Yours sincerely, and your signature and name"]},
+sort:{h:"Is each line from a formal letter, a report, or a set of instructions?",c:["Formal letter","Report","Instructions"],items:[
+["I am writing to request information about…",0],["I look forward to hearing from you.",0],["Yours faithfully,",0],
+["Findings: 40% of students walk to school.",1],["Recommendation: install a second bike rack.",1],["Introduction: this report examines…",1],
+["Preheat the oven to 180°C.",2],["Press the green button twice.",2],["Cut along the dotted line.",2]]},
+read:{h:"Model: a formal email",p:[
+"*An email written for this site.*",
+"*Subject: Request to use the school hall for a charity table quiz*",
+"Dear Ms O'Connor,",
+"I am writing on behalf of the 1st Year Student Council to ask whether we could use the school hall for a charity table quiz on Friday 14 March, from 7 p.m. to 9 p.m.",
+"All money raised will go to the local food bank. We expect around 80 people. Two teachers, Mr Lynch and Ms Doyle, have agreed to supervise, and we will set up and tidy the hall ourselves.",
+"We would be very grateful if you could let us know by the end of February, so that we have time to sell tickets.",
+"Yours sincerely,",
+"Aoife Brennan, 1st Year Student Council"
+],
+mc:[
+["What is the purpose of this email?",["To request permission to use the hall","To complain about the hall","To sell tickets","To thank a teacher"]],
+["Why is *Yours sincerely* correct here?",["She greeted Ms O'Connor by name","She did not know the name","It is always used","It is informal"]],
+["Which detail helps persuade the principal to say yes?",["Two teachers have agreed to supervise","The quiz is on a Friday","The hall is big","Aoife wrote it"]],
+["What makes the register formal?",["Polite phrases, full sentences and no slang","Emojis and abbreviations","Very short sentences only","Jokes"]],
+["Why does she give a deadline for a reply?",["So there is time to sell tickets","To be rude","Because the email is late","To end the email"]]
+],
+open:[["Write the first two sentences of a formal email to your local library asking for a class visit.","*Example:* Dear Mr Farrell, I am writing on behalf of my 1st year English class to ask whether we could visit the library on a Wednesday morning in April. We would like to learn how to find books and research tools for our projects."]]}
+});
+T.push({
+id:"personal-writing",s:3,lo:["W3","W4","W9","W13"],short:"Personal writing",
+t:"Personal writing: diaries, blogs and personal essays",
+sum:[
+"Personal writing is about *you*: your experiences, thoughts, feelings and opinions. Your own *voice* is the most important thing.",
+"A *diary* entry is private and informal. It is written in the first person, usually in the past tense about the day, and is very honest about feelings.",
+"A *blog* post is public and usually chatty. It has a catchy title, speaks directly to readers, and may ask them questions or invite comments.",
+"A *personal essay* explores an experience or idea in more depth. It mixes *anecdote* (what happened) with *reflection* (what it meant, what you learned).",
+"Be *specific*. 'My grandad's hands smelled of turf and Polo mints' is far stronger than 'I loved my grandad'.",
+"*Reflection* is what lifts personal writing. Ask: *Why does this memory matter? How did it change me? What do I understand now that I didn't then?*"
+],
+tip:"A good personal essay often ends by returning to its opening image, with a new meaning. It gives the reader a satisfying sense of a full circle.",
+terms:[
+["voice","The personality that comes through in a piece of writing.","A funny, chatty voice or a quiet, thoughtful one."],
+["diary entry","A private, dated, first-person record of events and feelings.","*Tuesday 4 March. Today was a disaster…*"],
+["blog post","An online article, often personal and chatty, written for readers.","*5 Things I Learned at the Gaeltacht*"],
+["personal essay","A thoughtful piece about an experience, mixing story and reflection.","An essay about moving house and leaving friends."],
+["reflection","Thinking about the meaning of an experience.","*Looking back, I realise she was scared too.*"],
+["specific detail","An exact, concrete detail rather than a general one.","*a chipped blue mug* instead of *a cup*"],
+["full circle","Ending by returning to the opening image or idea.","Begin and end with the same walk to the bus stop."],
+["first person","Writing as 'I'.","*I never expected to cry at a hurling match.*"]
+],
+quiz:[
+["Which line is most likely from a *diary*?",["'Dear Diary, I can't believe what happened in maths today.'","'Subscribe for more posts every Friday!'","'This report examines…'","'Dear Sir or Madam'"]],
+["What lifts a personal essay above a simple story?",["Reflection on what the experience meant","More characters","A longer title","Lots of statistics"]],
+["Which detail is most *specific*?",["'Grandad's hands smelled of turf and Polo mints.'","'Grandad was nice.'","'I liked my grandad.'","'He was a good person.'"]],
+["A blog post is usually…",["public and chatty, speaking to readers","completely private","written in formal register","a list of facts only"]],
+["Which is *reflection*?",["'Looking back, I realise I was more afraid of failing than of the water.'","'We got to the beach at ten.'","'The sky was blue.'","'There were five of us.'"]],
+["What is a writer's *voice*?",["The personality that comes through in the writing","How loudly they read","Their accent","The title"]],
+["Ending by returning to your opening image is called…",["full circle","a cliffhanger","rebuttal","a montage"]],
+["Which is the best blog title?",["'Why I Will Never Again Camp in a Field Full of Cows'","'Blog'","'My Post'","'Untitled'"]]
+],
+sort:{h:"Diary or blog?",c:["Diary","Blog"],items:[
+["Private, just for me",0],["Starts with the date",0],["I wouldn't tell anyone this, but…",0],["Honest secrets",0],
+["Catchy title to attract readers",1],["Let me know in the comments!",1],["Written for the public",1],["Here are my top five tips",1]]},
+read:{h:"Model: The Bus Stop",p:[
+"*A short personal essay written for this site.*",
+"For six years, my dad walked me to the bus stop. Every morning, rain or shine, he wore the same green raincoat and said the same thing: 'Head up, eyes open, be kind.' I used to roll my eyes. Some mornings I pretended I didn't know him.",
+"On my first day of secondary school, I told him I'd walk on my own. He nodded, a bit too quickly, and went back inside.",
+"Halfway down the road, I turned round. He was at the front window, still in the green raincoat, pretending to water a plant.",
+"I walk to a different bus stop now. Every morning I say it to myself under my breath: head up, eyes open, be kind. I never thought those six words would be the thing I'd carry with me."
+],
+mc:[
+["What kind of personal writing is this?",["A personal essay mixing anecdote and reflection","A diary entry","A formal letter","A news report"]],
+["What does Dad 'pretending to water a plant' show?",["He wanted to watch her go and was emotional about it","He loves gardening","He was busy","He forgot about her"]],
+["Which line is mostly *reflection*?",["'I never thought those six words would be the thing I'd carry with me.'","'He nodded, a bit too quickly'","'he wore the same green raincoat'","'Halfway down the road, I turned round.'"]],
+["How does the ending come *full circle*?",["She repeats her dad's words from the opening","She meets the bus driver","She gets a new raincoat","It starts a new story"]],
+["The detail 'a bit too quickly' suggests…",["Dad was hiding his feelings","Dad was in a hurry to go to work","Dad was angry","Dad didn't hear her"]]
+],
+open:[["Think of a small daily habit in your family. Write three sentences about it, using one specific detail and one sentence of reflection.","*Example:* Every Sunday my mam burns the first pancake and eats it herself, standing at the cooker. She calls it 'the cook's tax'. I used to think it was just a joke, but now I see she always gives us the best and keeps the worst for herself."]]}
+});
+T.push({
+id:"writing-about-texts",s:3,lo:["W7","W8","R4","R7"],short:"Writing about texts",
+t:"Writing about texts: PEE paragraphs",
+sum:[
+"When you answer a question on a poem, story, play or film, you need to *prove* what you say. A great way to do that is a *PEE* paragraph: *Point, Evidence, Explain*.",
+"*Point*: answer the question directly in one clear sentence. *'The poet presents the city as lonely.'*",
+"*Evidence*: support it with a short quotation or a specific reference to an event. Keep quotations short: a few words is often enough.",
+"*Explain*: say *how* the evidence proves your point. Zoom in on a key word. Name the technique and its effect.",
+"Some teachers add *L* for *Link* (PEEL): link back to the question, or to a bigger idea or theme.",
+"Use the *present tense* when writing about texts: *'The writer shows…', 'Ana catches the ball…'*. Put titles of poems in inverted commas and titles of books and films in italics or underlined."
+],
+tip:"Explaining is where the marks are. A strong answer often spends twice as long explaining as quoting. Try: *The word '…' suggests…*, *This makes the reader feel…*",
+terms:[
+["PEE","Point, Evidence, Explain: a structure for analytical paragraphs.","Point → quote → how it proves the point."],
+["point","A clear statement that answers the question.","*The writer makes the alley seem precious to Nadia.*"],
+["evidence","A quotation or reference that supports your point.","*'the faded chalk lines where her brother had taught her'*"],
+["explain","Show how your evidence proves your point.","*The memory of her brother shows the alley holds family history.*"],
+["quotation","Exact words from the text, inside quotation marks.","*The poet calls the sea 'a grey, unfriendly giant'.*"],
+["reference","Mentioning an event or detail without quoting it word for word.","*When Cian runs to the pier at the end…*"],
+["embedding","Fitting a short quotation smoothly into your own sentence.","*The narrator's legs are 'made of wet sand', showing his fear.*"],
+["critical vocabulary","Words for discussing texts, such as theme, tone, imagery and characterisation.","*The imagery creates a bleak mood.*"]
+],
+quiz:[
+["What does PEE stand for?",["Point, Evidence, Explain","Plan, Edit, End","Paragraph, Example, Ending","Poem, Essay, Extract"]],
+["Which is the best *point*?",["'The poet presents winter as harsh and dangerous.'","'This poem is about winter.'","'I liked the poem.'","'There are four stanzas.'"]],
+["Which shows a well *embedded* quotation?",["'The sea is described as 'a grey, unfriendly giant', which makes it threatening.'","'Quote: grey unfriendly giant.'","'The poem says some stuff about the sea.'","'A grey, unfriendly giant. That is the quote.'"]],
+["Which tense is usually used when writing about texts?",["Present","Future","Past perfect","Any tense, mixed"]],
+["The *explain* part should…",["show how the evidence proves the point","repeat the quotation","give a new point","summarise the whole plot"]],
+["How long should most quotations be?",["Short: a few words to a line","A whole page","At least three paragraphs","No quotations are allowed"]],
+["Which is *critical vocabulary*?",["imagery","nice","good stuff","thing"]],
+["How should you write the title of a novel in your answer?",["In italics or underlined","In capital letters","In brackets","No need to write it"]]
+],
+steps:{h:"Put this PEE paragraph in order. The question: How does the writer show that Ana is not what she seems?",x:["The writer shows that Ana is much stronger and more confident than she first appears.","At first she speaks 'so quietly that the teacher had to ask twice'.","However, when Jake tests her, she catches the ball 'with one hand, without looking up'.","The phrase 'without looking up' suggests that she is completely calm and unafraid.","This surprises both Jake and the reader, and it changes how everyone sees her."]},
+sort:{h:"Is each sentence a Point, Evidence or an Explanation?",c:["Point","Evidence","Explain"],items:[
+["The poet presents the city at night as lonely.",0],["The narrator grows braver as the story goes on.",0],
+["The streets are 'empty as a held breath'.",1],["At the end she 'walked in without knocking'.",1],
+["The simile suggests the whole city is waiting, tense and silent.",2],["Not knocking shows she now feels she belongs.",2]]},
+read:{h:"Practise: choose the best evidence",p:[
+"*A short extract written for this site.*",
+"Mrs Kavanagh's shop had been on the corner for forty years. The shelves were crooked and the lino curled at the edges, but nobody minded. She knew every child's name and every dog's name too. When the big supermarket opened on the bypass, she put a hand-written sign in the window: *Still here. Still open. Still glad to see you.*",
+"By Christmas, the shop was busier than it had been in years."
+],
+mc:[
+["Point: *Mrs Kavanagh has a warm, personal relationship with her customers.* Which evidence fits best?",["'She knew every child's name and every dog's name too.'","'The shelves were crooked'","'on the corner for forty years'","'the big supermarket opened on the bypass'"]],
+["Point: *Mrs Kavanagh is determined not to give up.* Which evidence fits best?",["'Still here. Still open. Still glad to see you.'","'the lino curled at the edges'","'nobody minded'","'By Christmas'"]],
+["Which is the best *explanation* of the sign?",["The repetition of 'Still' sounds steady and stubborn, showing she will not be beaten by the supermarket.","The sign is in the window.","It is a sign.","She wrote it by hand."]],
+["What does 'nobody minded' suggest about the community?",["They value her kindness more than a modern shop","They did not notice the shop","They were angry","They never visited"]],
+["What is a theme of this extract?",["Community and loyalty","Space travel","Sport","Fashion"]]
+],
+open:[["Write a full PEE paragraph answering: What impression do you get of Mrs Kavanagh?","*Example:* Mrs Kavanagh comes across as a kind and determined shopkeeper. She knows 'every child's name and every dog's name too', which shows how much she cares about her customers as people. When the supermarket opens, her sign, 'Still here. Still open. Still glad to see you', uses repetition to sound calm and steady. It shows that she will not give up, and the busy Christmas proves the community is loyal to her in return."]]}
+});
+// Strand 4: Language toolkit (part 1): word classes, sentences, paragraphs and connectives
+T.push({
+id:"word-classes",s:4,lo:["R11","W10","OL13"],short:"Word classes",
+t:"Word classes (parts of speech)",
+sum:[
+"Every word in a sentence has a job. These jobs are called *word classes* or *parts of speech*.",
+"*Nouns* name things: people, places, objects, ideas (*girl, Galway, phone, courage*). *Proper nouns* are names and start with a capital (*Seán, Croke Park*).",
+"*Verbs* are doing or being words (*run, think, is, became*). *Adjectives* describe nouns (*a muddy pitch*). *Adverbs* describe verbs, often ending in *-ly* (*she ran quickly*).",
+"*Pronouns* replace nouns (*he, she, they, it, we*). *Prepositions* show position or time (*under, after, between, on*).",
+"*Conjunctions* join words or clauses (*and, but, because, although, so*). *Determiners* come before a noun (*the, a, this, some, my*).",
+"The same word can do different jobs: in *a fast car* 'fast' is an adjective; in *she ran fast* it is an adverb. Look at what the word is doing."
+],
+tip:"Knowing word classes helps you *talk about* writing: 'The poet uses harsh verbs like *ripped* and *slashed*' is a sharper comment than 'the poet uses good words'.",
+terms:[
+["noun","A word that names a person, place, thing or idea.","*hurley, Sligo, happiness, teacher*"],
+["proper noun","The name of a particular person, place or thing, with a capital letter.","*Áine, the Liffey, Monday*"],
+["verb","A doing or being word.","*jump, think, is, seemed*"],
+["adjective","A word that describes a noun.","*the ancient, crumbling castle*"],
+["adverb","A word that describes a verb (how, when, where), or an adjective.","*She sang softly. He arrived late.*"],
+["pronoun","A word that stands in for a noun.","*Ciara lost her bag. She found it later.*"],
+["preposition","A word showing position, direction or time.","*under the bridge, after lunch, into the sea*"],
+["conjunction","A word that joins words or clauses.","*and, but, because, although, unless*"],
+["determiner","A word before a noun that tells which or how many.","*the, a, this, those, every, my*"]
+],
+quiz:[
+["In *The tired dog slept*, which word is the adjective?",["tired","dog","slept","The"]],
+["In *She whispered softly*, *softly* is…",["an adverb","an adjective","a noun","a pronoun"]],
+["Which is a *proper noun*?",["Kilkenny","city","river","school"]],
+["In *The cat hid under the bed*, *under* is a…",["preposition","verb","conjunction","adjective"]],
+["Which word is a *conjunction*?",["because","quickly","table","blue"]],
+["In *Liam lost his keys, so he climbed in the window*, which words are pronouns?",["his, he","Liam, keys","lost, climbed","so, in"]],
+["*Courage* is a…",["noun (an idea)","verb","adjective","adverb"]],
+["In *She is a fast runner*, *fast* is an adjective. In *She runs fast*, *fast* is…",["an adverb","a noun","a pronoun","a preposition"]]
+],
+sort:{h:"Sort each word into its word class.",c:["Noun","Verb","Adjective","Adverb"],items:[
+["lighthouse",0],["friendship",0],["Dublin",0],
+["gallop",1],["whispered",1],["became",1],
+["gloomy",2],["enormous",2],["fragile",2],
+["silently",3],["yesterday",3],["eagerly",3]]},
+spot:[{h:"Set 1: Tap every *adjective*.",p:"The [old] fisherman sat on the [wet] pier and mended his [torn] net. A [curious] seal watched him from the [grey] water."},
+{h:"Set 2: Tap every *verb*.",p:"The bell [rang]. Students [grabbed] their bags and [raced] for the door. Ms Healy [sighed] and [wiped] the board."},
+{h:"Set 3: Tap every *adverb*.",p:"The fox moved [silently] across the garden. It paused, sniffed the air [carefully], and [then] ran [away] [quickly] when a light came on [suddenly]."}]
+});
+T.push({
+id:"sentences",s:4,lo:["R11","W10","W12","OL13"],short:"Sentences",
+t:"Sentences and clauses",
+sum:[
+"A *sentence* makes complete sense on its own. It starts with a capital letter and ends with a full stop, question mark or exclamation mark.",
+"Every sentence needs a *subject* (who or what) and a *verb* (what they do or are). *The dog barked.*",
+"A *clause* is a group of words with a subject and a verb. A *main clause* makes sense alone. A *subordinate clause* does not: *because it was raining*.",
+"A *simple sentence* has one main clause. A *compound sentence* joins two main clauses with *and, but, or, so*. A *complex sentence* has a main clause and at least one subordinate clause.",
+"A *fragment* is an incomplete sentence (*Because I was late.*). A *run-on* (comma splice) jams two sentences together with only a comma. Both are common mistakes in exam answers.",
+"Sentences also have *types*: statements, questions, commands and exclamations."
+],
+tip:"Start some sentences with a subordinate clause for variety: *Although she was exhausted, she kept running.* Remember the comma after it.",
+terms:[
+["sentence","A group of words that makes complete sense, with a capital letter and end punctuation.","*The match was cancelled.*"],
+["subject","Who or what the sentence is about, usually doing the verb.","*The referee* blew the whistle."],
+["clause","A group of words containing a subject and a verb.","*she smiled*"],
+["main clause","A clause that makes sense on its own.","*I stayed inside* because it rained."],
+["subordinate clause","A clause that does not make sense on its own.","I stayed inside *because it rained*."],
+["simple sentence","One main clause.","*The bus was late.*"],
+["compound sentence","Two main clauses joined by *and, but, or* or *so*.","*The bus was late, so I walked.*"],
+["complex sentence","A main clause plus one or more subordinate clauses.","*Although the bus was late, I got to school on time.*"],
+["fragment","An incomplete sentence missing a subject, verb or main clause.","*Running down the road.*"],
+["run-on / comma splice","Two sentences wrongly joined with only a comma.","*I love hurling, it is fast.* ✗"]
+],
+quiz:[
+["Which is a *simple* sentence?",["The rain stopped.","The rain stopped and we went out.","When the rain stopped, we went out.","Because the rain stopped."]],
+["Which is a *complex* sentence?",["Although it was cold, we swam.","We swam.","We swam and we laughed.","Swimming in the cold."]],
+["Which is a *fragment*?",["Because I forgot my lunch.","I forgot my lunch.","I forgot my lunch, so I was hungry.","Did you forget your lunch?"]],
+["How do you fix *I love hurling, it is so fast.*?",["I love hurling because it is so fast.","I love hurling, it, is so fast.","I love, hurling it is so fast.","Leave it as it is."]],
+["In *The old bridge collapsed*, what is the subject?",["The old bridge","collapsed","old","The"]],
+["*Close the door.* is which type of sentence?",["A command","A question","A statement","An exclamation"]],
+["Which word joins two main clauses in a compound sentence?",["but","although","because","when"]],
+["Which subordinate clause is correctly placed and punctuated?",["When the bell rang, we ran outside.","When the bell rang we, ran outside.","When, the bell rang we ran outside.","we ran outside When the bell rang."]]
+],
+sort:{h:"Simple, compound or complex?",c:["Simple","Compound","Complex"],items:[
+["The ferry left at six.",0],["My sister plays the fiddle.",0],["Snow fell all night.",0],
+["I called him, but he didn't answer.",1],["We were tired, so we went home.",1],["You can have tea or you can have juice.",1],
+["Although it was late, nobody wanted to leave.",2],["The girl who won the race is my cousin.",2],["If it rains, the match will be cancelled.",2]]},
+spot:[{h:"This paragraph has four *comma splices*. Tap the comma where each one should be a full stop.",p:"The museum was huge[,] we got lost twice. There was a whole room of Viking swords, axes and helmets. My favourite was the bog body[,] it was creepy but amazing. We had lunch in the park[,] the ducks stole half my sandwich. On the bus home everyone was tired[,] even the teacher fell asleep.",why:"Each tapped comma joins two complete sentences. Use a full stop (or a semicolon, or a joining word like 'and' or 'because'). The comma in 'swords, axes and helmets' is correct: it separates items in a list."}]
+});
+T.push({
+id:"paragraphs",s:4,lo:["W1","W10","W12","R12"],short:"Paragraphs",
+t:"Paragraphs and connectives",
+sum:[
+"A *paragraph* is a group of sentences about one main idea. Paragraphs make writing easier to read and follow.",
+"Many paragraphs begin with a *topic sentence* that tells the reader what the paragraph is about.",
+"Start a new paragraph when there is a change of *Time, Place, Topic* or *Person speaking*. Remember it as *TiPToP*.",
+"*Connectives* (linking words) join ideas and guide the reader: *firstly, however, therefore, meanwhile, for example, in conclusion*.",
+"Different connectives do different jobs: adding (*furthermore*), contrasting (*however*), cause and effect (*therefore*), time (*later*), example (*for instance*), concluding (*finally*).",
+"In handwriting, show a new paragraph by indenting the first line or leaving a clear line."
+],
+tip:"Vary your connectives. If every paragraph starts with *Also*, swap some for *In addition*, *What is more* or *On top of that*.",
+terms:[
+["paragraph","A group of sentences about one main idea.","One paragraph about the beach, the next about the journey home."],
+["topic sentence","The sentence, usually first, that states the paragraph's main idea.","*School uniforms save families money.*"],
+["TiPToP","New paragraph for a change of Time, Place, Topic or Person.","*Later that night…* (change of time)"],
+["connective","A word or phrase that links ideas.","*however, therefore, meanwhile*"],
+["contrast connective","Shows a different or opposite idea.","*however, on the other hand, whereas*"],
+["cause-and-effect connective","Shows that one thing leads to another.","*therefore, as a result, consequently*"],
+["sequence connective","Shows order or time.","*firstly, next, after that, finally*"],
+["indent","Starting the first line of a paragraph a little in from the margin.","Used in handwritten and printed texts."]
+],
+quiz:[
+["What does TiPToP stand for?",["Time, Place, Topic, Person","Title, Paragraph, Topic, Point","Tense, Punctuation, Tone, Paragraph","Tip, Point, Top, Plan"]],
+["Which connective shows *contrast*?",["However","Furthermore","Firstly","Therefore"]],
+["Which connective shows *cause and effect*?",["As a result","Meanwhile","For example","In addition"]],
+["What is a *topic sentence*?",["A sentence stating the main idea of a paragraph","The last sentence of a story","The title","A question"]],
+["You switch from describing breakfast to the walk to school. You should…",["start a new paragraph","keep going in the same paragraph","start a new chapter","use a comma"]],
+["Which connective adds a similar point?",["Furthermore","However","Although","Instead"]],
+["In a story, a new character starts speaking. You should…",["start a new line","continue on the same line","use brackets","leave it out"]],
+["Which connective introduces an example?",["For instance","Therefore","Finally","Despite"]]
+],
+sort:{h:"What job does each connective do?",c:["Adding","Contrasting","Cause and effect","Time / order"],items:[
+["Furthermore",0],["In addition",0],["Also",0],
+["However",1],["On the other hand",1],["Whereas",1],
+["Therefore",2],["As a result",2],["Consequently",2],
+["Meanwhile",3],["Afterwards",3],["Finally",3]]},
+steps:{h:"These sentences make one paragraph. Put them in the best order.",x:["Homework should be limited to one hour a night for first years.","Firstly, students need time for sport, music and rest.","Furthermore, long homework often leads to rushed, careless work.","For example, in our class survey most students said they rush the last task.","Therefore, a one-hour limit would mean better homework, not less learning."]}
+});
+// Strand 4: Language toolkit (part 2): punctuation, apostrophes and speech, spelling, tense and agreement
+T.push({
+id:"punctuation",s:4,lo:["W11","R11"],short:"Punctuation",
+t:"Capital letters, full stops and commas",
+sum:[
+"Punctuation is like traffic signals for readers: it tells them when to stop, pause and change direction.",
+"Use a *capital letter* to start a sentence, for the word *I*, and for proper nouns: names of people, places, days, months, languages, titles and brands (*Monday, June, Irish, Cork, Croke Park*).",
+"End a sentence with a *full stop*, a *question mark* (for a direct question) or an *exclamation mark* (for strong feeling, used sparingly!).",
+"Use *commas* to separate items in a list: *hurleys, helmets and sliotars*. There is usually no comma before *and* in a short list.",
+"Use a comma after an opening phrase or subordinate clause: *After the match, we went for chips.*",
+"Use commas around extra information in the middle of a sentence: *My cousin, who lives in Mayo, is a brilliant singer.* If you can lift the words out and the sentence still works, they need commas.",
+"Never use a comma alone to join two full sentences. That is a comma splice."
+],
+tip:"Read your sentence aloud. Where you naturally pause for breath, check whether a comma is needed. Where you stop completely, use a full stop.",
+terms:[
+["capital letter","Used to start sentences and for I and proper nouns.","*On Tuesday, Niamh and I went to Galway.*"],
+["full stop","Marks the end of a sentence that is a statement.","*The shop was closed.*"],
+["question mark","Ends a direct question.","*Where are you going?*"],
+["exclamation mark","Shows strong feeling or surprise. Use it sparingly.","*Watch out!*"],
+["list comma","Separates items in a list.","*apples, pears, plums and grapes*"],
+["parenthetical commas","A pair of commas around extra information.","*Mr Lyons, our coach, was furious.*"],
+["comma after an opener","A comma after an introductory word, phrase or clause.","*However, it was too late.*"],
+["comma splice","The mistake of joining two sentences with only a comma.","*It rained, we got wet.* ✗"]
+],
+quiz:[
+["Which needs a capital letter?",["wednesday","table","happy","running"]],
+["Which is punctuated correctly?",["We bought bread, milk, eggs and butter.","We bought, bread milk eggs, and butter.","We bought bread milk eggs and butter,","We, bought bread, milk, eggs, and, butter."]],
+["Which is correct?",["My aunt, who is a vet, has six dogs.","My aunt who, is a vet has six dogs.","My aunt who is a vet, has, six dogs.","My, aunt who is a vet has six dogs."]],
+["Which is correct?",["After lunch, we went to the beach.","After, lunch we went to the beach.","After lunch we, went to the beach.","After lunch we went, to the beach."]],
+["*Where is my phone* needs…",["a question mark","a full stop","an exclamation mark","a comma"]],
+["Which sentence uses capital letters correctly?",["Last summer I visited Kerry with my friend Ciara.","last Summer i visited kerry with my Friend ciara.","Last Summer I Visited Kerry With My Friend Ciara.","last summer I visited Kerry with my friend ciara."]],
+["Which is a comma splice?",["It was late, we went home.","It was late, so we went home.","It was late. We went home.","Because it was late, we went home."]],
+["How many exclamation marks should you use?",["One, and only when it is really needed","Three for extra effect!!!","One on every sentence","None, ever"]]
+],
+sort:{h:"Does it need a capital letter?",c:["Capital letter","No capital letter"],items:[
+["march (the month)",0],["french (the language)",0],["croke park",0],["i (the word)",0],["christmas",0],
+["autumn",1],["teacher",1],["river",1],["mountain",1],["breakfast",1]]},
+spot:[{h:"Tap the seven words that need a capital letter.",p:"Last [june,] my family drove from [cork] to [donegal.] [i] slept most of the way. On [saturday] we climbed [errigal] with my cousin [aisling] and her dog. It rained the whole time.",why:"June and Saturday are a month and a day. Cork, Donegal and Errigal are places. Aisling is a name. And the word I is always a capital."}]
+});
+T.push({
+id:"apostrophes-speech",s:4,lo:["W11","R11"],short:"Apostrophes",
+t:"Apostrophes, speech marks, colons and semicolons",
+sum:[
+"*Apostrophes* have two jobs. *Contraction*: they show missing letters (*do not → don't, it is → it's*). *Possession*: they show that something belongs to someone (*Sarah's bike*).",
+"For one owner, add *'s* (*the dog's bowl*). For a plural owner ending in *s*, add just the apostrophe (*the dogs' bowls*). For plurals not ending in *s*, add *'s* (*the children's toys*).",
+"Never use an apostrophe for a simple plural: *apples*, not *apple's*. And *its* (belonging to it) has no apostrophe; *it's* always means *it is* or *it has*.",
+"*Speech marks* (inverted commas) go around the exact words spoken. Punctuation goes inside: *'Wait for me,' said Jack.* Start a new line for each new speaker.",
+"A *colon* (:) introduces a list, an explanation or a quotation: *You need three things: a pen, a ruler and patience.*",
+"A *semicolon* (;) joins two closely linked full sentences: *The bus was late; we missed the start.*"
+],
+tip:"The apostrophe test: if you can say *it is* or *it has*, write *it's*. If not, write *its*. *The dog wagged its tail.*",
+terms:[
+["apostrophe of contraction","Shows where letters are missing.","*can't, they're, I'll, wouldn't*"],
+["apostrophe of possession","Shows that something belongs to someone.","*Aoife's jacket, the team's coach*"],
+["plural possessive","Apostrophe after the s when there are many owners.","*the players' boots*"],
+["its / it's","*its* = belonging to it; *it's* = it is or it has.","*It's cold. The cat licked its paw.*"],
+["speech marks","Marks around the exact words someone says.","*'I'm starving,' groaned Dara.*"],
+["reporting clause","The part that tells who is speaking.","'Run!' *shouted Maya*."],
+["colon","Introduces a list, an explanation or a quotation.","*Pack the essentials: a coat, a torch and snacks.*"],
+["semicolon","Joins two closely linked full sentences.","*I love summer; the evenings are so long.*"],
+["brackets","Enclose extra information.","*The match (the final) is on Sunday.*"]
+],
+quiz:[
+["Which is correct?",["The dog wagged its tail.","The dog wagged it's tail.","The dog wagged its' tail.","The dog wagged i'ts tail."]],
+["Which is correct?",["It's raining again.","Its raining again.","Its' raining again.","It is' raining again."]],
+["The bags belonging to *one* girl:",["the girl's bags","the girls' bags","the girls bags","the girl bag's"]],
+["The bags belonging to *several* girls:",["the girls' bags","the girl's bags","the girls's bag","the girls bag's"]],
+["Which is punctuated correctly?",["'I'm hungry,' said Tom.","'I'm hungry' said Tom.","'I'm hungry', said Tom.","I'm hungry, 'said Tom.'"]],
+["Which correctly uses a colon?",["Bring three things: a pen, a copy and a calculator.","Bring: three things a pen a copy and a calculator.","Bring three: things, a pen.","Bring three things a pen: a copy."]],
+["Which correctly uses a semicolon?",["The shop was shut; we went home.","The shop; was shut we went home.","The shop was; shut we went home.","; The shop was shut we went home."]],
+["Which is wrong?",["Fresh apple's for sale","Sarah's bike","the children's toys","They're late"],"*Apples* is a plain plural, so it needs no apostrophe."]
+],
+sort:{h:"Is the apostrophe for contraction or possession?",c:["Contraction (missing letters)","Possession (belongs to)"],items:[
+["don't",0],["we'll",0],["she's going",0],["couldn't",0],["they're",0],
+["Niamh's phone",1],["the cat's whiskers",1],["the teachers' room",1],["Ireland's coast",1],["the men's team",1]]},
+spot:[{h:"Tap the seven apostrophe mistakes.",p:"[Its] my brother's birthday on Sunday. We're having a party in my [aunts] garden. Mam has ordered [pizza's] from the shop [Ive] always liked, and my cousin's band is playing. The dog will be hiding under [it's] favourite bush, as usual. [Theyre] all coming at three, so we [dont] have much time.",why:"Its should be It's (it is). Aunts should be aunt's (belonging to her). Ive, Theyre and dont need apostrophes for missing letters: I've, They're, don't. The bush belongs to the dog, so it is its bush, with no apostrophe. And pizza's should be pizzas, a plain plural."}]
+});
+T.push({
+id:"spelling",s:4,lo:["W11","R10"],short:"Spelling",
+t:"Spelling and commonly confused words",
+sum:[
+"Some words sound the same but are spelled differently and mean different things. These *homophones* cause the most mistakes.",
+"*there* (a place: over there) · *their* (belonging to them) · *they're* (they are).",
+"*your* (belonging to you) · *you're* (you are). *to* (towards; to go) · *too* (also, or too much) · *two* (2).",
+"*where* (place) · *were* (past of are) · *wear* (clothes). *whose* (belonging to who) · *who's* (who is). *affect* is usually a verb, *effect* usually a noun.",
+"Useful rules: *i before e except after c* when it sounds like *ee* (*believe, receive*); drop the silent *e* before *-ing* (*make → making*); double the final consonant after a short vowel (*run → running, hop → hopping*).",
+"Keep a list of your own tricky words. *Look, say, cover, write, check* is a simple way to learn them. Mnemonics help too: *necessary* has one Collar and two Sleeves."
+],
+tip:"Spell-check will not catch homophones. *Their going too the match* has no 'spelling mistakes' for a computer, but three for an examiner.",
+terms:[
+["homophone","Words that sound the same but have different spellings and meanings.","*there / their / they're*"],
+["there / their / they're","A place / belonging to them / they are.","*They're leaving their bags over there.*"],
+["your / you're","Belonging to you / you are.","*You're forgetting your coat.*"],
+["to / too / two","Towards or part of a verb / also or excessive / the number 2.","*Two of us went to the shop too.*"],
+["where / were / wear","A place / past of 'are' / to have clothes on.","*Where were you going to wear that?*"],
+["affect / effect","*Affect* is usually a verb (to change); *effect* is usually a noun (a result).","*The rain affected the match. The effect was a draw.*"],
+["mnemonic","A memory trick.","*Big Elephants Can Always Understand Small Elephants* = because"],
+["silent letter","A letter that is written but not pronounced.","*knife, write, island, Wednesday*"]
+],
+quiz:[
+["*___ going to the match after school.*",["They're","Their","There","Thier"]],
+["*The students left ___ bags in the hall.*",["their","there","they're","thier"]],
+["*Is this ___ jacket?*",["your","you're","yore","you"]],
+["*It's ___ cold to swim.*",["too","to","two","tow"]],
+["*___ did you put my keys?*",["Where","Were","Wear","We're"]],
+["*The new rule had a big ___ on the school.*",["effect","affect","affekt","effeckt"]],
+["Which is spelled correctly?",["necessary","neccessary","necesary","neccesary"]],
+["Which is spelled correctly?",["receive","recieve","receeve","resieve"],"*i before e except after c*: after *c* it is *ei*."],
+["*run* + *ing* =",["running","runing","runnning","runeing"]]
+],
+sort:{h:"Which word fills the gap?",c:["there","their","they're"],items:[
+["Put it over ___.",0],["___ is a fox in the garden.",0],["Is ___ any milk left?",0],
+["___ dog is called Bran.",1],["They lost ___ tickets.",1],["___ house is on the corner.",1],
+["___ coming at six.",2],["I think ___ lost.",2],["___ the best team in the league.",2]]},
+spot:[{h:"Tap the seven spelling mistakes.",p:"[Their] was a huge storm last [wensday.] Trees fell across the road and the power was off for [too] days. We [where] stuck at home, so we played cards by candlelight. It was [definately] the best night of the [hole] week. I [beleive] storms can be fun, as long as nobody gets hurt.",why:"There (a place), Wednesday (silent d), two (the number), were (past of are), definitely, whole (complete) and believe (i before e)."}]
+});
+T.push({
+id:"tense-agreement",s:4,lo:["W10","W12","R11"],short:"Tense and agreement",
+t:"Verb tenses and agreement",
+sum:[
+"A verb's *tense* shows *when* something happens: *past* (I walked), *present* (I walk / I am walking) or *future* (I will walk).",
+"Stories are usually written in the *past tense*. Writing about a text is usually in the *present tense*. The big rule: *stay consistent*. Do not drift between tenses by accident.",
+"Many common verbs are *irregular* in the past: *go → went, see → saw, swim → swam, bring → brought, catch → caught, write → wrote*.",
+"*Subject-verb agreement*: a singular subject takes a singular verb, a plural subject takes a plural verb. *The dog barks. The dogs bark.*",
+"Watch out for long subjects: *The box of chocolates* is on the table (the subject is *box*, not *chocolates*).",
+"*Active voice*: the subject does the action (*Sinéad scored the goal*). *Passive voice*: the action is done to the subject (*The goal was scored by Sinéad*). Active is usually clearer and livelier."
+],
+tip:"Common slips: *I seen it* → *I saw it* (or *I have seen it*); *we was* → *we were*; *I should of* → *I should have*.",
+terms:[
+["tense","The form of a verb that shows time: past, present or future.","*walked, walk, will walk*"],
+["past tense","Shows something already happened.","*We won the match.*"],
+["present tense","Shows something happening now or regularly.","*She trains every Tuesday.*"],
+["future tense","Shows something that will happen.","*They will arrive tomorrow.*"],
+["irregular verb","A verb that does not form the past tense with *-ed*.","*catch → caught, think → thought*"],
+["subject-verb agreement","Matching a singular subject with a singular verb, plural with plural.","*The team is ready. The players are ready.*"],
+["active voice","The subject does the action.","*The dog chased the cat.*"],
+["passive voice","The subject receives the action.","*The cat was chased by the dog.*"],
+["should have","The correct form, often wrongly written as *should of*.","*I should have studied.*"]
+],
+quiz:[
+["Which is correct?",["We were late.","We was late.","We weres late.","We be late."]],
+["Which is correct?",["I saw the film last night.","I seen the film last night.","I seed the film last night.","I sawed the film last night."]],
+["Which is correct?",["I should have known.","I should of known.","I should off known.","I shoulda known."]],
+["*The box of biscuits ___ on the shelf.*",["is","are","were","be"],"The subject is *box* (singular), so use *is*."],
+["Which sentence keeps a consistent tense?",["She opened the door and saw a fox.","She opened the door and sees a fox.","She opens the door and saw a fox.","She will open the door and saw a fox."]],
+["*The window was broken by the ball.* This is…",["passive voice","active voice","future tense","a fragment"]],
+["Past tense of *bring*:",["brought","bringed","brang","brung"]],
+["*Each of the students ___ a locker.*",["has","have","are having","were"],"*Each* is singular, so it takes *has*."]
+],
+sort:{h:"Past, present or future?",c:["Past","Present","Future"],items:[
+["I swam in the lake.",0],["They caught the last bus.",0],["We had a picnic.",0],
+["She is reading.",1],["The kettle boils.",1],["I play the tin whistle.",1],
+["We will leave at noon.",2],["They are going to win.",2],["I shall return.",2]]},
+spot:[{h:"This story slips from past to present tense. Tap the five verbs in the wrong tense.",p:"Last Saturday we went to the beach. The sun was shining and the sea looked calm. My brother [runs] straight into the water and [shouts] that it was freezing. I laughed and followed him. Then a huge wave [knocks] us both over. We [stagger] out, soaking and spluttering, and Mam [hands] us a towel each.",why:"The story is in the past tense, so the verbs should be ran, shouted, knocked, staggered and handed."}]
+});
+
+// Core: text, helpers, storage, header, home (bookshelf), topic page, learn tab, glossary, course guide
+const U={brand:"JC English",title:"Junior Cycle English",
+intro:"Every part of the course in one place: literary terms, grammar and punctuation, writing skills, and short passages to read closely. Each book on the shelf is a topic. Pick one to start, and watch its spine fill up as you learn.",
+strands:["Oral language","Reading","Writing","Language toolkit"],
+leads:["Listening, speaking, discussion and presentations, including your Oral Communication CBA.","Fiction, poetry, drama, film and media: the words you need to talk and write about them.","Planning and drafting, and the main kinds of writing: descriptive, story, persuasive, informative and personal.","Grammar, sentences, punctuation and spelling. These skills run through all three strands."],
+tabs:{learn:"Learn",cards:"Flashcards",quiz:"Quiz",match:"Match",order:"Order",sort:"Sort",spot:"Spot it",read:"Close reading"},
+sumH:"Key points",termsH:"Key terms",lo:"Learning outcomes",back:"Back to the shelf",topics:"topics",done:"done",avg:"average quiz score",tools:"Tools",
+gloss:["Glossary","Every key term, with a meaning and an example"],mixed:["Mixed quiz","10 questions from across the course"],course:["How JC English works","Strands, CBAs, the exam, and tips"],
+search:"Search for a term…",all:"All strands",flip:"Tap the card to flip it",prev:"Back",next:"Next",shuffle:"Shuffle",front:"Front",next2:"Next question",score:"Your score",again:"Try again",right:"Correct!",wrong:"Not quite. The right answer:",
+matchD:"Drag each term to its meaning (or tap one, then the other).",matchE:"Drag each term to the example that shows it (or tap one, then the other).",modeD:"Term ↔ Meaning",modeE:"Term ↔ Example",
+orderI:"Drag a card onto another card to move it (or tap one, then its new place). Press Check when you are ready.",check:"Check",sortI:"Drag each card into the right box (or tap the card, then the box).",well:"Well done!",
+spotI:"Tap the words to pick them. Tap again to unpick. Press Check when you are ready.",found:"Found",missed:"missed",extra:"not right",show:"Show a sample answer",think:"Think and write",
+readI:"Read the passage slowly, twice. Then answer the questions underneath.",
+foot:"Based on the Junior Cycle English specification (NCCA, 2015, with small changes in 2018), which is the one in use for students starting first year in 2026. The notes are short summaries in plain words, not the text of the specification. Every passage and example here was written for this site. Your teacher will tell you which novels, plays, poems and films your class is studying.",prog:"Your progress is saved on this device only."};
+let P={};try{P=JSON.parse(localStorage.getItem("jce-prog")||"{}")||{}}catch(e){P={}}
+const save=()=>{try{localStorage.setItem("jce-prog",JSON.stringify(P))}catch(e){}};
+const mark=(id,k,v)=>{P[id]=P[id]||{};P[id][k]=Math.max(P[id][k]||0,v);save()};
+const st={tab:"learn"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// *word* in data becomes italics (used for titles and example words)
+const fmt=s=>esc(s).replace(/\*([^*]+)\*/g,"<em>$1</em>");
+const plain=s=>String(s).replace(/\*/g,"");
+T.forEach((t,n)=>{t.n=n+1});
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const keysOf=t=>["q","c","m"].concat(t.steps?["o"]:[],t.sort?["s"]:[],t.spot?["sp"]:[],t.read?["rd"]:[]);
+const pct=t=>{const p=P[t.id]||{};const keys=keysOf(t);let s=0;keys.forEach(k=>s+=Math.min(1,(p[k]||0)/(k==="q"||k==="rd"?100:1)));return Math.round(100*s/keys.length)};
+const app=document.getElementById("app");
+
+function header(){
+  document.getElementById("hdr").innerHTML=`<div class="wrap"><a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 6c4-2 8-2 12 1v19c-4-3-8-3-12-1z" fill="#fff"/><path d="M27 6c-4-2-8-2-12 1v19c4-3 8-3 12-1z" fill="#d9deef"/><path d="M20 4h4v11l-2-2-2 2z" fill="#c2413a"/></svg>${esc(U.brand)}</a>
+  <nav class="hdrlinks" aria-label="Tools"><a href="#glossary">${esc(U.gloss[0])}</a><a href="#mixed">${esc(U.mixed[0])}</a><a href="#course">Course guide</a></nav></div>`;
+}
+
+const spine=t=>{const h=140+((t.n*37)%5)*7;return `<a class="sp s${t.s}" href="#${t.id}" style="height:${h}px" title="${esc(plain(t.t))}"><span class="num">${t.n}</span><span class="nm">${esc(plain(t.short||t.t))}</span><i style="height:${pct(t)}%"></i></a>`};
+function home(){
+  const done=T.filter(t=>pct(t)>=100).length;
+  const qs=T.map(t=>(P[t.id]||{}).q).filter(v=>v);
+  const avg=qs.length?Math.round(qs.reduce((a,b)=>a+b,0)/qs.length):0;
+  let h=`<section class="hero"><div class="wrap"><h1>${esc(U.title)}</h1><p>${esc(U.intro)}</p>
+  <div class="shelf" aria-label="Bookshelf of topics">${[1,2,3,4].map(s=>`<div class="srow"><span class="slab">${esc(U.strands[s-1])}</span>${T.filter(t=>t.s===s).map(spine).join("")}</div>`).join("")}</div>
+  <div class="stats"><div class="stat"><b>${T.length}</b>${esc(U.topics)}</div><div class="stat"><b>${done}</b>${esc(U.done)}</div><div class="stat"><b>${avg}%</b>${esc(U.avg)}</div></div></div></section><main class="wrap">`;
+  [1,2,3,4].forEach(s=>{
+    h+=`<section class="strand"><h2><i style="background:var(--s${s})"></i>${esc(U.strands[s-1])}</h2><p class="lead">${esc(U.leads[s-1])}</p><div class="grid">`+
+    T.filter(t=>t.s===s).map(t=>`<a class="card" href="#${t.id}"><h3>${fmt(t.t)}</h3><span class="lo">${keysOf(t).filter(k=>k==="sp"||k==="rd").map(k=>U.tabs[k==="sp"?"spot":"read"]).join(" · ")||"&nbsp;"}</span><span class="meter" aria-label="${pct(t)}%"><i style="width:${pct(t)}%"></i></span></a>`).join("")+`</div></section>`;
+  });
+  h+=`<section class="strand"><h2>${esc(U.tools)}</h2><div class="tools">${[["glossary",U.gloss],["mixed",U.mixed],["course",U.course]].map(x=>`<a class="tool" href="#${x[0]}"><b>${esc(x[1][0])}</b>${esc(x[1][1])}</a>`).join("")}</div></section></main>`;
+  app.innerHTML=h+foot();
+}
+const foot=()=>`<footer><div class="wrap">${esc(U.foot)} ${esc(U.prog)}</div></footer>`;
+
+function topic(t){
+  const tabs=["learn","cards","quiz","match"].concat(t.steps?["order"]:[],t.sort?["sort"]:[],t.spot?["spot"]:[],t.read?["read"]:[]);
+  if(!tabs.includes(st.tab))st.tab="learn";
+  app.innerHTML=`<main class="wrap"><a class="back" href="#">← ${esc(U.back)}</a>
+  <div class="thead" ><span class="sp s${t.s}" aria-hidden="true"><span class="num">${t.n}</span></span><h1>${fmt(t.t)}</h1><span class="chip" style="border-color:var(--s${t.s})">${esc(U.strands[t.s-1])} · ${esc(U.lo)} ${t.lo.join(", ")}</span></div>
+  <div class="tabs" role="tablist">${tabs.map(k=>`<button role="tab" data-tab="${k}" aria-selected="${st.tab===k}">${esc(U.tabs[k])}</button>`).join("")}</div><div id="pane"></div></main>`+foot();
+  app.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){st.tab=b.dataset.tab;topic(t)}};
+  ({learn,cards,quiz,match,order,sort,spot,read})[st.tab](document.getElementById("pane"),t);
+}
+
+function learn(el,t){
+  el.innerHTML=`<div class="two"><section><h2>${esc(U.sumH)}</h2><ul class="sum">${t.sum.map(s=>`<li>${fmt(s)}</li>`).join("")}</ul>${t.tip?`<div class="tip"><b>Exam and writing tip</b>${fmt(t.tip)}</div>`:""}</section>
+  <section><h2>${esc(U.termsH)}</h2><div class="terms">${t.terms.map(x=>`<div class="term"><b>${esc(x[0])}</b><p>${fmt(x[1])}</p>${x[2]?`<p class="ex">${fmt(x[2])}</p>`:""}</div>`).join("")}</div></section></div>`;
+}
+
+function glossary(){
+  const all=[];T.forEach(t=>t.terms.forEach(x=>all.push({x,t})));
+  all.sort((a,b)=>a.x[0].localeCompare(b.x[0],"en"));
+  app.innerHTML=`<main class="wrap"><a class="back" href="#">← ${esc(U.back)}</a><h1 style="margin-bottom:14px">${esc(U.gloss[0])}</h1>
+  <div class="row"><input type="search" id="gq" placeholder="${esc(U.search)}" aria-label="${esc(U.search)}"><select id="gs" aria-label="${esc(U.all)}"><option value="0">${esc(U.all)}</option>${U.strands.map((s,k)=>`<option value="${k+1}">${esc(s)}</option>`).join("")}</select></div>
+  <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody id="gb"></tbody></table></div></main>`+foot();
+  const draw=()=>{const q=document.getElementById("gq").value.trim().toLowerCase(),s=+document.getElementById("gs").value;
+    document.getElementById("gb").innerHTML=all.filter(o=>(!s||o.t.s===s)&&(!q||plain(o.x.join(" ")).toLowerCase().includes(q))).map(o=>`<tr><td><b>${esc(o.x[0])}</b><br><a class="note" href="#${o.t.id}">${esc(plain(o.t.t))}</a></td><td>${fmt(o.x[1])}</td><td class="ex" style="font-size:15px">${o.x[2]?fmt(o.x[2]):""}</td></tr>`).join("")};
+  document.getElementById("gq").oninput=draw;document.getElementById("gs").onchange=draw;draw();
+}
+
+function course(){
+  app.innerHTML=`<main class="wrap"><a class="back" href="#">← ${esc(U.back)}</a><div class="prose"><h1 style="margin-bottom:14px">${esc(U.course[0])}</h1>
+  ${COURSE.map(c=>`<h2>${esc(c[0])}</h2>${c[1].map(p=>Array.isArray(p)?`<ul>${p.map(li=>`<li>${fmt(li)}</li>`).join("")}</ul>`:`<p>${fmt(p)}</p>`).join("")}`).join("")}
+  <p class="note" style="margin-top:28px">Source: the Junior Cycle English specification and assessment guidelines on curriculumonline.ie. Dates and details can change, so check with your teacher.</p></div></main>`+foot();
+}
+
+// Activities: flashcards, quiz, match, order, sort, spot it, close reading, mixed quiz; drag-and-drop; routing
+// Drag with mouse or finger, or tap a card then tap a target.
+function dnd(root,onDrop){
+  let sel=null,drag=null,sx=0,sy=0,src=null;
+  const clear=()=>{root.querySelectorAll(".dg.sel").forEach(x=>x.classList.remove("sel"));sel=null};
+  root.addEventListener("pointerdown",e=>{const c=e.target.closest(".dg");if(!c||c.classList.contains("done"))return;src=c;sx=e.clientX;sy=e.clientY});
+  root.addEventListener("pointermove",e=>{
+    if(!src)return;
+    if(!drag&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){const r=src.getBoundingClientRect();drag=src.cloneNode(true);drag.classList.add("dragimg");drag.style.width=r.width+"px";drag.dx=sx-r.left;drag.dy=sy-r.top;document.body.appendChild(drag);try{src.setPointerCapture(e.pointerId)}catch(x){}}
+    if(drag){e.preventDefault();drag.style.left=(e.clientX-drag.dx)+"px";drag.style.top=(e.clientY-drag.dy)+"px";root.querySelectorAll(".hot").forEach(x=>x.classList.remove("hot"));const t=hit(e);if(t)t.classList.add("hot")}
+  });
+  const hit=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const t=el&&el.closest(".dz,.dg");return t&&t!==src&&root.contains(t)?t:null};
+  root.addEventListener("pointerup",e=>{
+    if(!src)return;const c=src;src=null;
+    if(drag){drag.remove();drag=null;root.querySelectorAll(".hot").forEach(x=>x.classList.remove("hot"));const t=hit(e);clear();if(t)onDrop(c,t);return}
+    const tg=e.target.closest(".dz,.dg");
+    if(sel&&tg&&tg!==sel&&(tg.classList.contains("dz")||root.dataset.dgdrop)){const s=sel;clear();onDrop(s,tg);return}
+    if(sel===c){clear();return}
+    clear();sel=c;c.classList.add("sel");
+  });
+  root.addEventListener("click",e=>{const z=e.target.closest(".dz");if(z&&sel&&!e.target.closest(".dg")){const s=sel;clear();onDrop(s,z)}});
+  root.addEventListener("click",e=>{if(e.detail!==0)return;const c=e.target.closest(".dg");if(!c||c.classList.contains("done"))return;
+    if(sel&&sel!==c&&root.dataset.dgdrop){const s=sel;clear();onDrop(s,c);return}
+    const was=sel===c;clear();if(!was){sel=c;c.classList.add("sel")}});
+  root.addEventListener("keydown",e=>{const z=e.target.closest(".dz");if(z&&sel&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const s=sel;clear();onDrop(s,z)}});
+  root.addEventListener("pointercancel",()=>{if(drag){drag.remove();drag=null}src=null});
+}
+const nope=el=>{el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")};
+const wellDone=(id,fn)=>{document.getElementById(id).innerHTML=`<p class="big" style="font-size:32px">${esc(U.well)}</p><button class="btn" id="${id}g">${esc(U.again)}</button>`;document.getElementById(id+"g").onclick=fn};
+
+function cards(el,t){
+  let deck=t.terms.slice().concat(globalThis.XKO?XKO(t):[]),k=0,front=0,on=false;
+  const draw=()=>{const x=deck[k];
+    const termSide=`<span class="note" style="color:#c9d0e6">${x.q?"Question":"Term"}</span><b>${esc(x[0])}</b>`;
+    const meanSide=`<b>${fmt(x[1])}</b>${x[2]?`<span>${fmt(x[2])}</span>`:""}`;
+    el.innerHTML=`<div class="flash"><div class="fc${on?" on":""}" id="fc" role="button" tabindex="0" aria-label="${esc(U.flip)}"><div class="f">${front?`<span class="note" style="color:#c9d0e6">Meaning</span><b style="font-size:22px;font-family:Lexend,system-ui,sans-serif;font-weight:600">${fmt(x[1])}</b>`:termSide}</div>
+    <div class="b">${front?`<b style="font-family:Fraunces,Georgia,serif;font-size:32px">${esc(x[0])}</b>${x[2]?`<span>${fmt(x[2])}</span>`:""}`:meanSide}</div></div>
+    <p class="count">${k+1} / ${deck.length} · ${esc(U.flip)}</p><div class="row" style="justify-content:center"><button class="btn ghost" id="pv">← ${esc(U.prev)}</button><button class="btn" id="nx">${esc(U.next)} →</button><button class="btn ghost" id="sh">${esc(U.shuffle)}</button><button class="btn ghost" id="dr">${esc(U.front)}: ${front?"meaning":"term"}</button></div></div>`;
+    const fc=document.getElementById("fc");const flip=()=>{on=!on;fc.classList.toggle("on",on);if(k===deck.length-1&&on)mark(t.id,"c",1)};
+    fc.onclick=flip;fc.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}};
+    document.getElementById("pv").onclick=()=>{k=(k-1+deck.length)%deck.length;on=false;draw()};
+    document.getElementById("nx").onclick=()=>{k=(k+1)%deck.length;on=false;draw()};
+    document.getElementById("sh").onclick=()=>{deck=shuf(deck);k=0;on=false;draw()};
+    document.getElementById("dr").onclick=()=>{front=1-front;on=false;draw()};
+  };draw();
+}
+
+// quiz item: [question, [correct, wrong, wrong, wrong], optional explanation]
+function runQuiz(el,qs,onEnd){
+  let k=0,score=0;
+  const one=()=>{const q=qs[k];const opts=shuf(q[1].map((o,j)=>({o,ok:j===0})));
+    el.innerHTML=`<div class="panel" style="max-width:760px"><div class="bar"><i style="width:${100*k/qs.length}%"></i></div><p class="note">${k+1} / ${qs.length}</p><p class="q">${fmt(q[0])}</p>
+    <div class="opts">${opts.map((x,j)=>`<button class="opt" data-j="${j}">${fmt(x.o)}</button>`).join("")}</div><div id="fb"></div></div>`;
+    el.querySelector(".opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||el.querySelector(".opt[disabled]"))return;
+      const j=+b.dataset.j;el.querySelectorAll(".opt").forEach((x,n)=>{x.disabled=true;if(opts[n].ok)x.classList.add("ok")});
+      const good=opts[j].ok;if(good)score++;else b.classList.add("no");
+      document.getElementById("fb").innerHTML=`<p style="font-weight:600;color:var(--${good?"ok":"bad"});margin-bottom:0">${good?esc(U.right):esc(U.wrong)+" "+fmt(q[1][0])}</p>${q[2]?`<p class="why">${fmt(q[2])}</p>`:""}<button class="btn" id="nq" style="margin-top:10px">${esc(U.next2)} →</button>`;
+      document.getElementById("nq").onclick=()=>{k++;k<qs.length?one():end()};document.getElementById("nq").focus()};
+  };
+  const end=()=>{const p=Math.round(100*score/qs.length);onEnd&&onEnd(p);
+    el.innerHTML=`<div class="panel" style="max-width:760px;text-align:center"><p>${esc(U.score)}</p><p class="big">${score} / ${qs.length}</p><p>${p>=80?esc(U.well):""}</p><button class="btn" id="ag">${esc(U.again)}</button></div>`;
+    document.getElementById("ag").onclick=()=>runQuiz(el,qs.again?qs.again():shuf(qs),onEnd)};
+  one();
+}
+function quiz(el,t){runQuiz(el,globalThis.XQO?XQO(t):shuf(t.quiz),p=>mark(t.id,"q",p))}
+
+function match(el,t,mode){
+  const hasEx=t.terms.filter(x=>x[2]).length>=4;mode=hasEx?(mode||"d"):"d";
+  const set=shuf(t.terms.filter(x=>mode==="d"||x[2])).slice(0,6);
+  const left=shuf(set.map((x,n)=>({n,txt:x[0]}))),right=shuf(set.map((x,n)=>({n,txt:mode==="d"?x[1]:x[2]})));
+  el.innerHTML=`${hasEx?`<div class="row" style="margin:0 0 10px"><button class="btn${mode==="d"?"":" ghost"}" data-m="d">${esc(U.modeD)}</button><button class="btn${mode==="e"?"":" ghost"}" data-m="e">${esc(U.modeE)}</button></div>`:""}
+  <p>${esc(mode==="d"?U.matchD:U.matchE)}</p><div class="match" id="mb"><div>${left.map(x=>`<button class="dg" data-n="${x.n}">${esc(x.txt)}</button>`).join("")}</div>
+  <div>${right.map(x=>`<div class="dz" tabindex="0" data-n="${x.n}">${fmt(x.txt)}</div>`).join("")}</div></div><div id="mr"></div>`;
+  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>match(el,t,b.dataset.m));
+  let left2=set.length;
+  dnd(document.getElementById("mb"),(c,z)=>{if(!z.classList.contains("dz")||z.classList.contains("ok"))return;
+    if(c.dataset.n===z.dataset.n){c.classList.add("done");z.classList.add("ok");z.innerHTML=`<b>${esc(c.textContent)}</b><br>${z.innerHTML}`;left2--;
+      if(!left2){mark(t.id,"m",1);wellDone("mr",()=>match(el,t,mode))}}
+    else{nope(c);nope(z)}});
+}
+
+function order(el,t){
+  const ev=t.steps.x.map((x,n)=>({x,n}));
+  let list=shuf(ev);while(ev.length>1&&list.every((d,n)=>d.n===n))list=shuf(ev);
+  const draw=(checked)=>{
+    el.innerHTML=`<p style="font-weight:600;margin:0 0 4px">${fmt(t.steps.h)}</p><p class="note" style="margin:0 0 12px">${esc(U.orderI)}</p><div class="order" id="ob" data-dgdrop="1" style="max-width:760px">${list.map((d,n)=>`<button class="dg${checked?(d.n===n?" ok":" no"):""}" data-n="${n}"><span>${fmt(d.x)}</span></button>`).join("")}</div>
+    <div class="row"><button class="btn" id="oc">${esc(U.check)}</button><button class="btn ghost" id="oa">${esc(U.again)}</button></div><div id="or"></div>`;
+    if(checked&&list.every((d,n)=>d.n===n)){mark(t.id,"o",1);document.getElementById("or").innerHTML=`<p class="big" style="font-size:32px">${esc(U.well)}</p>`}
+    document.getElementById("oc").onclick=()=>draw(true);
+    document.getElementById("oa").onclick=()=>{list=shuf(ev);draw(false)};
+    dnd(document.getElementById("ob"),(c,z)=>{const a=+c.dataset.n,b=+z.dataset.n;if(isNaN(b))return;const [m]=list.splice(a,1);list.splice(b,0,m);draw(false)});
+  };draw(false);
+}
+
+function sort(el,t){
+  const items=shuf(t.sort.items);let n=items.length;
+  el.innerHTML=`<div id="sw">${t.sort.h?`<p style="font-weight:600;margin:0 0 4px">${fmt(t.sort.h)}</p>`:""}<p class="note">${esc(U.sortI)}</p><div class="buckets" style="margin:0 0 6px">${t.sort.c.map((c,k)=>`<div class="dz bucket" tabindex="0" data-c="${k}"><h3>${fmt(c)}</h3></div>`).join("")}</div>
+  <div class="pool" style="margin-top:14px">${items.map(x=>`<button class="dg" data-c="${x[1]}">${fmt(x[0])}</button>`).join("")}</div><div id="sr"></div></div>`;
+  dnd(document.getElementById("sw"),(c,z)=>{if(!z.classList.contains("bucket"))return;
+    if(c.dataset.c===z.dataset.c){c.classList.add("done");z.appendChild(c);n--;if(!n){mark(t.id,"s",1);wellDone("sr",()=>sort(el,t))}}
+    else{nope(c);nope(z)}});
+}
+
+// spot: [{h: instruction, p: "text with [target words] in square brackets"}]
+function spot(el,t,k){
+  k=k||0;const set=t.spot[k];
+  const parts=set.p.split(/(\[[^\]]+\]|\s+)/).filter(x=>x!=="");
+  let n=0,html="";
+  parts.forEach(x=>{if(/^\s+$/.test(x)){html+=x.includes("\n")?"</p><p>":" ";return}
+    const tg=x[0]==="[";const w=tg?x.slice(1,-1):x;html+=`<span class="wd" role="button" tabindex="0" data-t="${tg?1:0}" data-i="${n++}">${fmt(w)}</span>`});
+  el.innerHTML=`${t.spot.length>1?`<div class="row" style="margin:0 0 12px">${t.spot.map((s,j)=>`<button class="btn${j===k?"":" ghost"}" data-k="${j}">Set ${j+1}</button>`).join("")}</div>`:""}
+  <p style="font-weight:600;margin:0 0 4px">${fmt(set.h)}</p><p class="note" style="margin:0 0 12px">${esc(U.spotI)}</p>
+  <div class="passage" id="spp"><p>${html}</p></div><div class="row"><button class="btn" id="spc">${esc(U.check)}</button><button class="btn ghost" id="spa">${esc(U.again)}</button></div><div id="spr"></div>${set.why?`<details style="margin-top:14px;max-width:760px"><summary>Why?</summary><p>${fmt(set.why)}</p></details>`:""}`;
+  el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>spot(el,t,+b.dataset.k));
+  const box=document.getElementById("spp");let checked=false;
+  box.onclick=e=>{const w=e.target.closest(".wd");if(!w||checked)return;w.classList.toggle("on")};
+  box.onkeydown=e=>{const w=e.target.closest(".wd");if(w&&!checked&&(e.key==="Enter"||e.key===" ")){e.preventDefault();w.classList.toggle("on")}};
+  document.getElementById("spc").onclick=()=>{if(checked)return;checked=true;let f=0,m=0,x=0;
+    box.querySelectorAll(".wd").forEach(w=>{const on=w.classList.contains("on"),tg=w.dataset.t==="1";w.classList.remove("on");
+      if(on&&tg){w.classList.add("ok");f++}else if(on){w.classList.add("no");x++}else if(tg){w.classList.add("miss");m++}});
+    const all=f+m;if(!m&&!x)mark(t.id,"sp",1);
+    document.getElementById("spr").innerHTML=!m&&!x?`<p class="big" style="font-size:32px">${esc(U.well)}</p><p>${esc(U.found)} ${f} / ${all}.</p>`:`<p style="font-weight:600">${esc(U.found)} ${f} / ${all}${m?`, ${m} ${esc(U.missed)} (green outline)`:""}${x?`, ${x} ${esc(U.extra)} (crossed out)`:""}.</p>`};
+  document.getElementById("spa").onclick=()=>spot(el,t,k);
+}
+
+// read: {h, p:[paragraphs], mc:[[q,[correct,...],why]], open:[[q, sample answer]]}; may be an array of these
+function read(el,t,k){
+  const R=Array.isArray(t.read)?t.read:[t.read];k=k||0;const r=R[k];let got=0,ans=0;
+  el.innerHTML=`${R.length>1?`<div class="row" style="margin:0 0 12px">${R.map((x,j)=>`<button class="btn${j===k?"":" ghost"}" data-k="${j}">${esc(x.h)}</button>`).join("")}</div>`:""}
+  <p class="note" style="margin:0 0 10px">${esc(U.readI)}</p><div class="passage"><h3>${fmt(r.h)}</h3>${r.p.map(x=>`<p>${fmt(x)}</p>`).join("")}</div>
+  ${r.mc.map((q,i)=>{const o=shuf(q[1].map((x,j)=>({x,ok:j===0})));return `<div class="srcq" data-q="${i}"><p style="font-weight:600;margin:0 0 8px">${i+1}. ${fmt(q[0])}</p><div class="opts">${o.map(x=>`<button class="opt" data-ok="${x.ok?1:0}">${fmt(x.x)}</button>`).join("")}</div><div class="fbk"></div></div>`}).join("")}
+  ${(r.open||[]).length?`<h3 style="margin-top:18px">${esc(U.think)}</h3>${r.open.map((q,i)=>`<div class="srcq"><p style="font-weight:600;margin:0 0 6px">${fmt(q[0])}</p><details><summary>${esc(U.show)}</summary><div class="ans">${fmt(q[1])}</div></details></div>`).join("")}`:""}<div id="rr"></div>`;
+  el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>read(el,t,+b.dataset.k));
+  el.querySelectorAll(".srcq[data-q]").forEach(box=>box.onclick=e=>{const b=e.target.closest(".opt");if(!b||box.querySelector(".opt[disabled]"))return;
+    const q=r.mc[+box.dataset.q];box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.ok==="1")x.classList.add("ok")});
+    const good=b.dataset.ok==="1";if(good)got++;else b.classList.add("no");ans++;
+    box.querySelector(".fbk").innerHTML=`<p style="font-weight:600;color:var(--${good?"ok":"bad"});margin:8px 0 0">${good?esc(U.right):esc(U.wrong)+" "+fmt(q[1][0])}</p>${q[2]?`<p class="why">${fmt(q[2])}</p>`:""}`;
+    if(ans===r.mc.length){const p=Math.round(100*got/ans);mark(t.id,"rd",p);document.getElementById("rr").innerHTML=`<div class="panel" style="margin-top:16px;text-align:center;max-width:760px"><p>${esc(U.score)}</p><p class="big">${got} / ${ans}</p></div>`}});
+}
+
+function mixed(){
+  const all=[];T.forEach(t=>t.quiz.forEach(q=>all.push(q)));
+  app.innerHTML=`<main class="wrap"><a class="back" href="#">← ${esc(U.back)}</a><h1 style="margin-bottom:18px">${esc(U.mixed[0])}</h1><div id="mq"></div></main>`+foot();
+  runQuiz(document.getElementById("mq"),shuf(all).slice(0,10));
+}
+
+let last="";
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h!==last)st.tab="learn";
+  last=h;header();
+  const t=T.find(x=>x.id===h);
+  if(t)topic(t);else if(h==="glossary")glossary();else if(h==="mixed")mixed();else if(h==="course")course();else home();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+
+}</script><style>#lk{margin-top:36px;padding-top:24px;border-top:3px solid var(--line);scroll-margin-top:80px;max-width:72ch}#lk h3{margin:22px 0 8px}#lk p{margin:0 0 10px}#lk a{display:inline-block;background:#10343d;color:#fff;font-weight:600;border-radius:10px;padding:11px 16px;margin:0 6px 8px 0;text-decoration:none;border:1px solid #ffffff40}#lk small{font-size:15px;color:var(--soft)}</style><script>(()=>{const C={"q":"Junior Cycle English","y":"Junior Cycle","e":"Junior Cycle","s":"English"},a=document.getElementById("app"),L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,Y=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q),f=()=>{const h0=a.querySelector(".thead h1")||a.querySelector(".tabs.tt")&&document.querySelector("#hero h1");if(!h0||document.getElementById("lk"))return;const h=h0.cloneNode(true);h.querySelectorAll(".alt,.hl").forEach(x=>x.remove());const q=C.q+" "+h.textContent.replace(/[:;,()]/g," ").replace(/\s+/g," ").trim(),s=document.createElement("section");s.id="lk";s.innerHTML=`<h2 tabindex="-1">Videos and exam questions</h2><p>Each link opens in a new tab.</p><h3>Videos</h3><p>${L(Y(q),"Videos on this topic")} ${L(Y(q+" exam question"),"Exam questions worked out on video")}</p><small>These open a YouTube search. Pick a video that says ${C.y}, and check that it matches your course.</small>`;(a.querySelector("main")||a).append(s);const t=a.querySelector(".tabs"),b=document.createElement("button");b.type="button";b.textContent="Videos and exam questions";b.onclick=()=>{s.scrollIntoView();s.querySelector("h2").focus({preventScroll:true})};t&&t.append(b)};new MutationObserver(f).observe(a,{childList:true});f()})()</script><script src="pics.js"></script><script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
