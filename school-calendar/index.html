@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Calendar 2026/27</title>
+<meta name="claude:search" content="School year calendar for 2026/2027: month-by-month grid with the standardised Irish post-primary holidays, bank holidays, Leaving Cert orals, practicals, coursework deadlines and the expected June 2027 State exam dates, plus a list of what is coming next. Also called the school year planner or term dates.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#10343d;--card:#fffdf6;--ink:#1b2326;--hol:#2f9e44;--bh:#e8590c;--ex:#c2255c;--or:#7048e8;--cw:#1971c2;--tbc:#868e96}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:#fff;font:17px/1.5 Lexend,system-ui,sans-serif}
+.top{background:#081f26}.top div{max-width:1100px;margin:auto;padding:4px 16px;display:flex;flex-wrap:wrap;gap:4px}
+.top a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}.top a:hover{background:#ffffff14}
+main{max-width:1100px;margin:auto;padding:28px 16px 60px}
+h1{font:600 clamp(32px,5.5vw,52px)/1.1 Fredoka,Lexend,sans-serif;margin:0 0 8px}
+.intro{color:#d5e4e7;margin:0 0 20px;max-width:70ch}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;font-size:15px}
+.key span{display:inline-flex;align-items:center;gap:7px}.key i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.bar button{font:600 15px Lexend,sans-serif;min-height:42px;padding:6px 14px;border-radius:999px;border:2px solid #ffffff59;background:transparent;color:#fff;cursor:pointer}
+.bar button[aria-pressed=true]{background:#ffc83d;border-color:#ffc83d;color:#221a1f}
+.next{background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px;margin:0 0 26px}
+.next h2{font:600 24px Fredoka,Lexend,sans-serif;margin:0 0 10px}
+.next ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.next li{display:flex;gap:12px;align-items:baseline}.next b{min-width:9.5em;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.mo{background:var(--card);color:var(--ink);border-radius:16px;padding:14px}
+.mo h3{margin:0 0 8px;font:600 20px Fredoka,Lexend,sans-serif}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:14px}
+.days .h{font-size:12px;font-weight:700;color:#5c6b70}
+.d{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:7px;position:relative;cursor:default}
+.d.we{color:#9aa5a8}
+.d.hol{background:var(--hol);color:#fff}.d.bh{background:var(--bh);color:#fff}.d.ex{background:var(--ex);color:#fff}.d.or{background:var(--or);color:#fff}
+.d.cw{box-shadow:inset 0 0 0 3px var(--cw);font-weight:700}.d.tbc{background:repeating-linear-gradient(45deg,var(--ex),var(--ex) 4px,#e64980 4px,#e64980 8px);color:#fff}
+.d.today{outline:3px solid #ffc83d;outline-offset:1px;font-weight:700}
+button.d{border:0;font:inherit;background-color:transparent;color:inherit;padding:0}button.d:focus-visible{outline:3px solid #1971c2}
+.mo ul{margin:10px 0 0;padding:0;list-style:none;font-size:14px;display:grid;gap:4px}
+.mo li{display:flex;gap:8px}.mo li i{flex:none;width:10px;height:10px;border-radius:3px;margin-top:6px}
+.tip{min-height:1.5em;margin:8px 0 0;font-size:14px;color:#1b2326}
+.note{margin:28px 0 0;font-size:14px;color:#c4d6da;max-width:80ch}
+.note a{color:#ffe29a}
+@media print{body{background:#fff;color:#000}.top,.bar,.next{display:none}.mo{border:1px solid #ccc;break-inside:avoid}}
+</style></head><body>
+<nav class="top" aria-label="Main pages"><div><a href="https://yerra.ie/" target="_blank" rel="noopener">Home</a><a href="https://yerra.ie/junior-cycle/" target="_blank" rel="noopener">Junior Cycle</a><a href="https://yerra.ie/leaving-cert/" target="_blank" rel="noopener">Leaving Cert</a></div></nav>
+<main>
+<h1>School calendar 2026/27</h1>
+<p class="intro">Holidays, bank holidays and State exam dates for the school year. Tap a coloured day to see what it is. Dates marked "to be confirmed" are expected but not yet official.</p>
+<div class="key" aria-label="Colour key">
+<span><i style="background:var(--hol)"></i>School holiday</span>
+<span><i style="background:var(--bh)"></i>Bank holiday</span>
+<span><i style="background:var(--or)"></i>Orals and practicals</span>
+<span><i style="background:var(--ex)"></i>Written exam</span>
+<span><i style="background:repeating-linear-gradient(45deg,var(--ex),var(--ex) 4px,#e64980 4px,#e64980 8px)"></i>Exams, to be confirmed</span>
+<span><i style="box-shadow:inset 0 0 0 3px var(--cw)"></i>LC coursework deadline</span>
+</div>
+<div class="bar" role="group" aria-label="Show"><button data-f="all" aria-pressed="true">Everything</button><button data-f="hols" aria-pressed="false">Holidays only</button><button data-f="lc" aria-pressed="false">Leaving Cert</button><button data-f="jc" aria-pressed="false">Junior Cycle</button></div>
+<section class="next" aria-labelledby="nx"><h2 id="nx">Coming up</h2><ol id="next"></ol></section>
+<div class="grid" id="grid"></div>
+<p class="note">Holidays are from the Department of Education's standardised school year (Circular 0018/2026). Exam, oral, practical and coursework dates are from the State Examinations Commission's schedule for 2026/27. The June 2027 written exam timetable has not been published yet, so those dates follow the usual pattern (starting the Wednesday after the June bank holiday) and will be updated when the SEC confirms them. Your school's own first and last days, parent-teacher meetings and in-school exams are not shown: check the school calendar for those.</p>
+</main>
+<script>
+{
+// k: hol, bh, or, ex, tbc, cw;  g: who it is for (all, lc, jc)
+const EV=[
+["2026-10-26","2026-10-30","October mid-term break","hol","all"],
+["2026-10-26",,"October bank holiday","bh","all"],
+["2026-11-02",,"LC Home Economics Food Studies coursework due","cw","lc"],
+["2026-11-27",,"LC Latin and Ancient Greek research reports due","cw","lc"],
+["2026-12-11",,"LC Physics in Practice investigation and Economics research study due","cw","lc"],
+["2026-12-18",,"LC Physical Education activity report due","cw","lc"],
+["2026-12-23","2027-01-05","Christmas holidays (last day of term Tue 22 Dec, back Wed 6 Jan)","hol","all"],
+["2026-12-25",,"Christmas Day","bh","all"],["2026-12-26",,"St Stephen's Day","bh","all"],["2027-01-01",,"New Year's Day","bh","all"],
+["2027-01-15",,"LC DCG practical coursework and Classical Studies research report due","cw","lc"],
+["2027-02-01",,"St Brigid's Day bank holiday","bh","all"],
+["2027-02-01",,"CAO normal closing date (5:15pm)","cw","lc"],
+["2027-02-15","2027-02-19","February mid-term break","hol","all"],
+["2027-02-26",,"LC Biology in Practice investigation and LCVP Link Modules portfolio due","cw","lc"],
+["2027-03-05",,"LC Engineering project due","cw","lc"],
+["2027-03-12",,"LC Business Alive and Climate Action project due","cw","lc"],
+["2027-03-17",,"St Patrick's Day","bh","all"],
+["2027-03-19",,"LC Computer Science project, PE performance assessment and Technology practical due","cw","lc"],
+["2027-03-22","2027-04-02","Easter holidays (last day of term Fri 19 Mar, back Mon 5 Apr)","hol","all"],
+["2027-03-20","2027-03-25","LC oral exams: Irish and modern languages","or","lc"],
+["2027-03-29",,"Easter Monday","bh","all"],
+["2027-04-05","2027-04-16","LC Music practical exams","or","lc"],
+["2027-04-09",,"LC Applied Maths modelling project and Agricultural Science investigation due","cw","lc"],
+["2027-04-16",,"LC Geography investigation, Home Ec Textile Studies and Art practical due","cw","lc"],
+["2027-04-20","2027-04-22","LC Art practical exam","or","lc"],
+["2027-04-23",,"LC Chemistry in Practice and Drama, Film and Theatre Studies project due","cw","lc"],
+["2027-04-27","2027-04-29","LC Construction Studies practical exam","or","lc"],
+["2027-04-28",,"LCVP Link Modules written exam, 10:00 to 12:30","ex","lc"],
+["2027-04-30",,"LC History, Politics and Society, RE, Construction Studies project and Music HL composing due","cw","lc"],
+["2027-05-03",,"May bank holiday","bh","all"],
+["2027-05-04","2027-05-06","LC Engineering practical exam","or","lc"],
+["2027-05-19",,"LC Computer Science written exam","ex","lc"],
+["2027-06-07",,"June bank holiday","bh","all"],
+["2027-06-09","2027-06-29","Leaving Cert written exams (expected, to be confirmed)","tbc","lc"],
+["2027-06-09","2027-06-18","Junior Cycle written exams (expected, to be confirmed)","tbc","jc"],
+["2027-08-02",,"August bank holiday","bh","all"]
+];
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmt=d=>d.toLocaleDateString("en-IE",{weekday:"short",day:"numeric",month:"short"});
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RANK={ex:6,tbc:5,or:4,bh:3,hol:2,cw:1};
+let F="all";
+const show=e=>F==="all"||(F==="hols"?(e[3]==="hol"||e[3]==="bh"):(e[4]===F||(e[4]==="all"&&(e[3]==="hol"||e[3]==="bh"))));
+function render(){
+ const on=EV.filter(show),map={};
+ on.forEach(e=>{const s=pd(e[0]),t=pd(e[1]||e[0]);for(let d=new Date(s);d<=t;d.setDate(d.getDate()+1)){const k=key(d);(map[k]=map[k]||[]).push(e)}});
+ const today=key(new Date());let h="";
+ for(let m=0;m<13;m++){
+  const y=2026+Math.floor((m+7)/12),mo=(m+7)%12,first=new Date(y,mo,1),n=new Date(y,mo+1,0).getDate(),off=(first.getDay()+6)%7;
+  let c=["Mo","Tu","We","Th","Fr","Sa","Su"].map(x=>`<div class="h" aria-hidden="true">${x}</div>`).join("")+"<div></div>".repeat(off);
+  const list=[];
+  for(let d=1;d<=n;d++){const dt=new Date(y,mo,d),k=key(dt),ev=map[k]||[],we=dt.getDay()%6===0;
+   const top=ev.filter(e=>e[3]!=="cw").sort((a,b)=>RANK[b[3]]-RANK[a[3]])[0],cw=ev.some(e=>e[3]==="cw");
+   const cls=["d",we&&!top?"we":"",top?top[3]:"",cw?"cw":"",k===today?"today":""].join(" ");
+   const lab=ev.map(e=>e[2]).join("; ");
+   c+=ev.length?`<button class="${cls}" type="button" data-t="${E(fmt(dt)+": "+lab)}" aria-label="${E(fmt(dt)+": "+lab)}">${d}</button>`:`<div class="${cls}"${k===today?' aria-label="Today"':""}>${d}</div>`}
+  on.forEach(e=>{const s=pd(e[0]);if(s.getFullYear()===y&&s.getMonth()===mo)list.push(e)});
+  list.sort((a,b)=>a[0]<b[0]?-1:1);
+  h+=`<section class="mo"><h3>${MONTHS[mo]} ${y}</h3><div class="days">${c}</div><p class="tip" aria-live="polite"></p>${list.length?`<ul>${list.map(e=>`<li><i style="background:var(--${e[3]==="tbc"?"ex":e[3]})"></i><span><b>${fmt(pd(e[0]))}${e[1]?" to "+fmt(pd(e[1])):""}</b>: ${E(e[2])}</span></li>`).join("")}</ul>`:""}</section>`;
+ }
+ document.getElementById("grid").innerHTML=h;
+ document.querySelectorAll("button.d").forEach(b=>b.onclick=()=>{b.closest(".mo").querySelector(".tip").textContent=b.dataset.t});
+ const now=new Date();now.setHours(0,0,0,0);
+ const up=on.filter(e=>pd(e[1]||e[0])>=now).sort((a,b)=>a[0]<b[0]?-1:1).slice(0,6);
+ document.getElementById("next").innerHTML=up.length?up.map(e=>`<li><b>${pd(e[0])<=now?"Now":fmt(pd(e[0]))}</b><span>${E(e[2])}</span></li>`).join(""):"<li>Nothing else this school year.</li>";
+}
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+render();
+}
+</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
