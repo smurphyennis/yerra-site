@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Von Neumann Machine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher at the whiteboard; calm, exact, one thing at a time.
+   IDEA: a textbook block diagram that comes alive, wired like a schematic.
+   PICTURE: the CPU, three buses and memory, with values travelling along the wires.
+   COLOUR+TYPE: stone ground, black ink; blue address bus, brick data bus, gold control bus. Schibsted Grotesk + JetBrains Mono for values.
+   LAYOUT: controls and the plain-English step on top, the machine below, reference notes after. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#23211e);--ink:light-dark(#161513,#eeeae4);--mute:light-dark(#5d5850,#a59f95);--line:light-dark(#c9c4bc,#3d3934);--addr:light-dark(#1f5fa8,#76aef0);--data:light-dark(#c8371e,#f27c63);--ctrl:light-dark(#9a6d00,#e6bb4f);--soft:light-dark(#f4f2ee,#1c1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+button,select,input,textarea{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--addr);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:12px}
+header h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+header p{margin:8px 0 0;color:var(--mute);max-width:68ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--panel);cursor:pointer;font-weight:600}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:0 10px;font-size:16px}
+.speed{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.speed input{width:110px;accent-color:var(--ink)}
+.explain{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.stage{font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--soft);border:1.5px solid var(--line);white-space:nowrap}
+.stage.Fetch{background:var(--addr);color:var(--panel);border-color:var(--addr)}
+.stage.Decode{background:var(--ctrl);color:var(--panel);border-color:var(--ctrl)}
+.stage.Execute{background:var(--data);color:var(--panel);border-color:var(--data)}
+.explain h2{font-size:20px}
+.explain p{margin:4px 0 0;max-width:80ch}
+.track{display:flex;gap:4px;list-style:none;margin:0;padding:0;font-size:13px;color:var(--mute)}
+.track li{padding:4px 10px;border-radius:6px;border:1px solid var(--line)}
+.track li.on{color:var(--ink);font-weight:800;border-color:var(--ink)}
+.count{font-size:13px;color:var(--mute);margin-top:4px}
+@media(max-width:700px){.explain{grid-template-columns:minmax(0,1fr)}.track{order:-1}}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Inside the Von Neumann machine</h1>
+  <p>Instructions and data share one memory. The CPU fetches each instruction across the buses, decodes it, then executes it. Press <b>Step</b> and follow one move at a time.</p>
+  <div class="bar">
+    <select id="ex" aria-label="Example program">
+      <option value="0">Example: add two numbers</option>
+      <option value="1">Example: input and subtract</option>
+      <option value="2">Example: countdown loop</option>
+    </select>
+    <button class="btn main" id="bStep">Step ▸</button>
+    <button class="btn" id="bCycle">Whole cycle ▸▸</button>
+    <button class="btn" id="bRun">Run</button>
+    <label class="speed">Slow<input type="range" id="spd" min="0" max="100" value="45" aria-label="Run speed">Fast</label>
+    <button class="btn" id="bReset">Reset</button>
+  </div>
+  <div class="explain" aria-live="polite">
+    <span class="stage" id="stg">Ready</span>
+    <div><h2 id="ttl">Ready to start</h2><p id="txt">The program is loaded into memory and the Program Counter (PC) is set to 00. Press Step to begin the first fetch.</p><div class="count" id="cnt">Cycle 0</div></div>
+    <ol class="track"><li data-s="Fetch">Fetch</li><li data-s="Decode">Decode</li><li data-s="Execute">Execute</li></ol>
+  </div>
+</div></header>
+
+<style>
+.machine{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.75fr) minmax(0,1.2fr);gap:0;align-items:stretch}
+.box{background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:16px}
+.box>h3{font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.box>h3 small{font-weight:400;color:var(--mute);font-size:13px}
+.unit{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:12px;background:var(--soft);transition:background .3s,border-color .3s}
+.unit .un{font-weight:800;font-size:14px}.unit .ud{font-size:13px;color:var(--mute)}
+.unit .uv{font-size:17px;margin-top:4px;min-height:1.5em}
+.regs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.reg{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel);transition:background .3s,border-color .3s}
+.reg .rn{font-weight:800;font-size:15px}.reg .rd{font-size:13px;color:var(--mute);display:block;line-height:1.3}
+.reg .rv{font-size:24px;font-weight:700;display:block}
+.reg.acc{grid-column:1/-1}
+.src{border-color:var(--ink)!important;border-style:dashed!important}
+.dst{border-color:var(--data)!important;background:color-mix(in srgb,var(--data) 14%,var(--panel))!important;animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.04)}}
+.buses{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:0 6px}
+.lane{position:relative}
+.lane .ln{font-size:13px;font-weight:800;display:flex;justify-content:space-between;gap:6px}
+.lane .ln span{font-weight:400;color:var(--mute)}
+.wire{position:relative;height:30px;margin-top:4px}
+.wire::before{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:var(--c);opacity:.22;transition:opacity .3s}
+.lane.on .wire::before{opacity:1}
+.tok{position:absolute;top:50%;margin-top:-15px;height:30px;padding:0 10px;border-radius:8px;background:var(--c);color:var(--panel);font:700 14px/30px "JetBrains Mono",monospace;white-space:nowrap;opacity:0;left:0}
+.lane.on .tok{opacity:1}
+.a{--c:var(--addr)}.d{--c:var(--data)}.c{--c:var(--ctrl)}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.cell{border:1.5px solid var(--line);border-radius:8px;padding:5px 7px;position:relative;background:var(--panel);transition:background .3s,border-color .3s}
+.cell .ca{font-size:12px;color:var(--mute)}
+.cell .cv{font-size:18px;font-weight:700;display:block;line-height:1.2}
+.cell .ch{font-size:12px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.3em}
+.cell.code{background:var(--soft)}
+.cell.hit{border-color:var(--addr);border-width:2.5px;background:color-mix(in srgb,var(--addr) 14%,var(--panel))}
+.cell.wr{border-color:var(--data);background:color-mix(in srgb,var(--data) 16%,var(--panel));animation:pop .45s}
+.cell .pcm{position:absolute;top:3px;right:5px;font-size:11px;font-weight:800;color:var(--panel);background:var(--addr);border-radius:4px;padding:0 4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);vertical-align:-1px;margin-right:4px}
+.io{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.io .box{border-width:1.5px}
+.io input{width:120px;min-height:44px;font-size:18px;border-radius:8px;border:1.5px solid var(--line);background:var(--soft);padding:0 10px;margin-top:8px}
+.screen{margin-top:8px;min-height:44px;border-radius:8px;background:var(--ink);color:var(--bg);padding:8px 12px;font-size:20px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.screen:empty::before{content:"(nothing yet)";font-size:14px;opacity:.6}
+.dev.dst{border-color:var(--data)!important}
+@media(max-width:860px){.machine{grid-template-columns:minmax(0,1fr)}.buses{padding:16px 10px;gap:14px}.lane .wire{height:30px}}
+@media(max-width:520px){.io{grid-template-columns:minmax(0,1fr)}.reg .rv{font-size:21px}.cell .cv{font-size:16px}}
+</style>
+<main class="band" style="padding-top:8px"><div class="wrap">
+  <div class="machine">
+    <section class="box" aria-label="CPU">
+      <h3>CPU <small>the processor</small></h3>
+      <div class="unit" id="u-cu"><div class="un">Control Unit (CU)</div><div class="ud">Decodes instructions and sends control signals</div><div class="uv mono" id="v-cu">—</div></div>
+      <div class="regs">
+        <div class="reg" id="r-pc"><span class="rn">PC</span><span class="rv mono" id="v-pc">00</span><span class="rd">Program Counter: address of the next instruction</span></div>
+        <div class="reg" id="r-cir"><span class="rn">CIR</span><span class="rv mono" id="v-cir">000</span><span class="rd">Current Instruction Register: the instruction being run</span></div>
+        <div class="reg" id="r-mar"><span class="rn">MAR</span><span class="rv mono" id="v-mar">00</span><span class="rd">Memory Address Register: where to read or write</span></div>
+        <div class="reg" id="r-mdr"><span class="rn">MDR</span><span class="rv mono" id="v-mdr">0</span><span class="rd">Memory Data Register: what was read or will be written</span></div>
+      </div>
+      <div class="unit" id="u-alu"><div class="un">Arithmetic Logic Unit (ALU)</div><div class="ud">Does the sums and comparisons</div><div class="uv mono" id="v-alu">—</div></div>
+      <div class="regs"><div class="reg acc" id="r-acc"><span class="rn">ACC</span><span class="rv mono" id="v-acc">0</span><span class="rd">Accumulator: holds the result of the ALU's work</span></div></div>
+    </section>
+
+    <section class="buses" aria-label="Buses">
+      <div class="lane a" id="l-addr"><div class="ln">Address bus <span>CPU → memory</span></div><div class="wire"><span class="tok"></span></div></div>
+      <div class="lane d" id="l-data"><div class="ln">Data bus <span>both ways</span></div><div class="wire"><span class="tok"></span></div></div>
+      <div class="lane c" id="l-ctrl"><div class="ln">Control bus <span>signals</span></div><div class="wire"><span class="tok"></span></div></div>
+    </section>
+
+    <section class="box" aria-label="Main memory">
+      <h3>Main memory <small>RAM, addresses 00–23</small></h3>
+      <div class="mem" id="mem"></div>
+      <div class="legend"><span><i style="background:var(--soft)"></i>holds an instruction</span><span><i></i>holds data</span><span><i style="background:var(--addr);border-color:var(--addr)"></i>PC points here</span></div>
+    </section>
+  </div>
+
+  <div class="io">
+    <section class="box dev" id="d-in"><h3>Input device <small>keyboard</small></h3><label style="font-size:14px;color:var(--mute);display:block;margin-top:6px">Number the INPUT instruction will read
+      <br><input type="number" id="inp" value="12" min="-999" max="999"></label></section>
+    <section class="box dev" id="d-out"><h3>Output device <small>screen</small></h3><div class="screen mono" id="scr"></div></section>
+  </div>
+</div></main>
+
+<style>
+.notes{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+.notes h2{font-size:26px;margin-bottom:12px}
+.notes h3{font-size:17px;margin:16px 0 4px}
+.notes p{margin:0 0 8px;max-width:68ch}
+textarea{width:100%;min-height:260px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:10px 12px;font:15px/1.5 "JetBrains Mono",monospace;resize:vertical}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px;background:var(--panel)}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-family:"JetBrains Mono",monospace;font-weight:700;white-space:nowrap}
+.err{color:var(--data);font-weight:600;min-height:1.5em;margin-top:6px}
+.try li{margin-bottom:6px}
+@media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-family:"Schibsted Grotesk",sans-serif;font-weight:400;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="band" style="border-top:1.5px solid var(--line)"><div class="wrap notes">
+  <div>
+    <h2>Write your own program</h2>
+    <p>One instruction per line, starting at address 00. Use <span class="mono">DAT</span> to put a number in memory. Text after <span class="mono">//</span> is a comment.</p>
+    <textarea id="src" spellcheck="false" aria-label="Program"></textarea>
+    <div class="bar" style="margin-top:10px"><button class="btn main" id="bLoad">Load into memory</button></div>
+    <div class="err" id="err" role="status"></div>
+    <table class="stack">
+      <thead><tr><th>Instruction</th><th>Code</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>LOAD a</td><td>1aa</td><td>Copy the value at address a into ACC</td></tr>
+        <tr><td>ADD a</td><td>2aa</td><td>ACC = ACC + value at address a</td></tr>
+        <tr><td>SUB a</td><td>3aa</td><td>ACC = ACC − value at address a</td></tr>
+        <tr><td>STORE a</td><td>4aa</td><td>Copy ACC into address a</td></tr>
+        <tr><td>INPUT</td><td>500</td><td>Read a number from the keyboard into ACC</td></tr>
+        <tr><td>OUTPUT</td><td>600</td><td>Show ACC on the screen</td></tr>
+        <tr><td>JUMP a</td><td>7aa</td><td>Set PC to a (always)</td></tr>
+        <tr><td>JUMPZ a</td><td>8aa</td><td>Set PC to a if ACC is 0</td></tr>
+        <tr><td>HALT</td><td>000</td><td>Stop</td></tr>
+        <tr><td>DAT n</td><td>n</td><td>Not an instruction: stores the number n</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h2>Key ideas</h2>
+    <h3>The stored-program concept</h3>
+    <p>Von Neumann's design keeps instructions and data in the same memory, as numbers. The cell holding <span class="mono">206</span> could be the instruction ADD 06 or just the number 206; only the PC decides which cells get run as instructions.</p>
+    <h3>The fetch–decode–execute cycle</h3>
+    <p><b>Fetch:</b> PC → MAR, memory → MDR → CIR, then PC goes up by one. <b>Decode:</b> the control unit splits the instruction into an opcode (what to do) and an operand (which address). <b>Execute:</b> the CPU carries it out, perhaps using the ALU or memory again.</p>
+    <h3>Three buses</h3>
+    <p>The <b style="color:var(--addr)">address bus</b> carries addresses one way, from CPU to memory. The <b style="color:var(--data)">data bus</b> carries values both ways. The <b style="color:var(--ctrl)">control bus</b> carries signals such as READ and WRITE.</p>
+    <h3>The Von Neumann bottleneck</h3>
+    <p>Instructions and data travel on the same buses, one at a time, so the CPU often waits for memory. Caches, wider buses and pipelining all exist to ease this wait.</p>
+    <h3>Try this</h3>
+    <ol class="try">
+      <li>In “add two numbers”, how many times is memory read in total? Count them as you step.</li>
+      <li>Why does the PC go up <i>before</i> the instruction is executed?</li>
+      <li>In the countdown, change the <span class="mono">DAT 1</span> on line 10 to <span class="mono">DAT 2</span>. What happens, and why?</li>
+      <li>Write a program that inputs a number and outputs double it.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const N=24;
+const EX=[
+`LOAD 6     // 00: ACC = first number
+ADD 7      // 01: add second number
+STORE 8    // 02: save the answer
+OUTPUT     // 03: show it
+HALT       // 04
+DAT 0      // 05: (unused)
+DAT 25     // 06: first number
+DAT 17     // 07: second number
+DAT 0      // 08: answer goes here`,
+`INPUT      // 00: read first number
+STORE 9    // 01
+INPUT      // 02: read second number
+STORE 10   // 03
+LOAD 9     // 04
+SUB 10     // 05: first - second
+OUTPUT     // 06
+HALT       // 07
+DAT 0      // 08: (unused)
+DAT 0      // 09: first number
+DAT 0      // 10: second number`,
+`LOAD 9     // 00: ACC = counter
+OUTPUT     // 01: show it
+JUMPZ 7    // 02: if 0, finish
+SUB 10     // 03: take away 1
+STORE 9    // 04: save counter
+JUMP 0     // 05: go round again
+DAT 0      // 06: (unused)
+HALT       // 07
+DAT 0      // 08: (unused)
+DAT 3      // 09: counter
+DAT 1      // 10: the number 1`];
+const OPS={0:['HALT','Stop the program.'],1:['LOAD','Copy the value at address {a} into the accumulator.'],2:['ADD','Add the value at address {a} to the accumulator.'],3:['SUB','Subtract the value at address {a} from the accumulator.'],4:['STORE','Copy the accumulator into memory address {a}.'],5:['INPUT','Read a number from the input device into the accumulator.'],6:['OUTPUT','Send the accumulator to the output device.'],7:['JUMP','Change the PC to {a}, so the next instruction comes from there.'],8:['JUMPZ','If the accumulator is 0, change the PC to {a}.']};
+const NOARG={0:1,5:1,6:1};
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const p3=n=>n>=0?String(n).padStart(3,'0'):String(n);
+const dis=v=>{if(v<0||v>899)return'';const o=Math.floor(v/100),a=v%100;if(!OPS[o])return'';if(NOARG[o])return a?'':OPS[o][0];return OPS[o][0]+' '+pad(a)};
+let S,plan=[],fx={},timer=null,curStage='',stepNo=0;
+
+function assemble(txt){
+  const mem=Array(N).fill(0),code=Array(N).fill(false);let i=0;
+  const lines=txt.split('\n');
+  for(let k=0;k<lines.length;k++){
+    const l=lines[k].split('//')[0].split(';')[0].trim();if(!l)continue;
+    if(i>=N)return{e:'Too many lines: memory only has '+N+' addresses.'};
+    const t=l.toUpperCase().split(/\s+/);let v;
+    if(t[0]==='DAT'){v=t.length>1?Number(t[1]):0;if(!Number.isInteger(v)||v<-999||v>999)return{e:'Line '+(k+1)+': DAT needs a whole number from -999 to 999.'}}
+    else if(/^-?\d+$/.test(t[0])){v=Number(t[0]);if(v<-999||v>999)return{e:'Line '+(k+1)+': number out of range.'}}
+    else{const o=Object.keys(OPS).find(c=>OPS[c][0]===t[0]);if(o===undefined)return{e:'Line '+(k+1)+': "'+t[0]+'" is not an instruction I know.'};
+      const op=+o;let a=0;if(!NOARG[op]){if(t.length<2||!/^\d+$/.test(t[1]))return{e:'Line '+(k+1)+': '+t[0]+' needs an address, like '+t[0]+' 6.'};a=+t[1];if(a>=N)return{e:'Line '+(k+1)+': address '+a+' does not exist (00–'+(N-1)+').'}}
+      v=op*100+a;code[i]=true}
+    mem[i++]=v;
+  }
+  return{mem,code};
+}
+function reset(){
+  stop();const r=assemble($('src').value);
+  if(r.e){$('err').textContent=r.e;return false}
+  $('err').textContent='';
+  S={mem:r.mem,code:r.code,pc:0,mar:0,mdr:0,cir:0,acc:0,out:[],halted:false,cycle:0,cu:'—',alu:'—'};
+  plan=[];fx={};curStage='';stepNo=0;
+  show('Ready','Ready to start','The program is loaded into memory and the Program Counter (PC) is set to 00. Press Step to begin the first fetch.');
+  render();return true;
+}
+const readSteps=a=>[
+ {g:'Execute',r(){S.mar=a;fx.src=['cir'];fx.dst=['mar'];return['Operand into MAR','The address part of the instruction ('+pad(a)+') is copied into the MAR, because we need to read memory again.']}},
+ {g:'Execute',r(){fx.bus=[['addr',pad(S.mar),1],['ctrl','READ',1]];fx.cell=S.mar;fx.src=['mar'];S.cu='signal: READ';return['Request the data','Address '+pad(S.mar)+' goes out on the address bus and the control unit sends READ on the control bus.']}},
+ {g:'Execute',r(){S.mdr=S.mem[S.mar];fx.bus=[['data',S.mdr,0]];fx.cell=S.mar;fx.dst=['mdr'];return['Data arrives in MDR','Memory sends the value at address '+pad(S.mar)+' ('+S.mdr+') back along the data bus into the MDR.']}}];
+function exec(op,a){
+  const fin=s=>{s.end=1;return s};
+  switch(op){
+  case 1:return[...readSteps(a),fin({g:'Execute',r(){S.acc=S.mdr;fx.src=['mdr'];fx.dst=['acc'];return['Copy into the accumulator','The value '+S.mdr+' is copied from the MDR into the accumulator. LOAD is finished.']}})];
+  case 2:case 3:return[...readSteps(a),fin({g:'Execute',r(){const o=S.acc;S.acc=op===2?o+S.mdr:o-S.mdr;S.alu=o+(op===2?' + ':' − ')+S.mdr+' = '+S.acc;fx.alu=1;fx.src=['mdr'];fx.dst=['acc'];return['The ALU calculates','The ALU works out '+S.alu+' and the answer goes into the accumulator.']}})];
+  case 4:return[{g:'Execute',r(){S.mar=a;fx.src=['cir'];fx.dst=['mar'];return['Operand into MAR','The address to write to ('+pad(a)+') is copied into the MAR.']}},
+    {g:'Execute',r(){S.mdr=S.acc;fx.src=['acc'];fx.dst=['mdr'];return['Accumulator into MDR','The value to save ('+S.acc+') is copied from the accumulator into the MDR.']}},
+    fin({g:'Execute',r(){S.mem[S.mar]=S.mdr;S.code[S.mar]=false;S.cu='signal: WRITE';fx.bus=[['addr',pad(S.mar),1],['data',S.mdr,1],['ctrl','WRITE',1]];fx.wr=S.mar;fx.src=['mar','mdr'];return['Write to memory','Address '+pad(S.mar)+' goes on the address bus, '+S.mdr+' goes on the data bus, and WRITE goes on the control bus. Memory overwrites whatever was there.']}})];
+  case 5:return[fin({g:'Execute',r(){let v=Math.round(Number($('inp').value));if(!Number.isFinite(v))v=0;v=Math.max(-999,Math.min(999,v));S.acc=v;fx.dev='d-in';fx.bus=[['data',v,0]];fx.dst=['acc'];return['Read from the keyboard','The number typed into the input device ('+v+') travels to the CPU and is placed in the accumulator.']}})];
+  case 6:return[fin({g:'Execute',r(){S.out.push(S.acc);fx.dev='d-out';fx.bus=[['data',S.acc,1]];fx.src=['acc'];return['Send to the screen','The value in the accumulator ('+S.acc+') is sent to the output device.']}})];
+  case 7:return[fin({g:'Execute',r(){S.pc=a;fx.src=['cir'];fx.dst=['pc'];return['Change the PC','The PC is set to '+pad(a)+'. The next fetch will come from there, not from the next address in order. This is how loops work.']}})];
+  case 8:return[fin({g:'Execute',r(){fx.src=['acc'];if(S.acc===0){S.pc=a;fx.dst=['pc'];return['Accumulator is 0: jump','The accumulator holds 0, so the PC is set to '+pad(a)+'.']}return['Accumulator is not 0: no jump','The accumulator holds '+S.acc+', not 0, so the PC is left alone at '+pad(S.pc)+'.']}})];
+  case 0:return[fin({g:'Execute',r(){S.halted=true;S.cu='HALT';return['Stop','HALT tells the control unit to stop fetching instructions. The program has finished. Press Reset to run it again.']}})];
+  default:return[fin({g:'Execute',r(){S.halted=true;return['Not a valid instruction',S.cir+' is not an instruction this machine understands, so it stops. Did the PC run into some data?']}})];
+  }
+}
+const fetchSteps=()=>[
+ {g:'Fetch',r(){S.cycle++;S.alu='—';S.cu='—';S.mar=S.pc;fx.src=['pc'];fx.dst=['mar'];return['Copy PC into MAR','The Program Counter says the next instruction is at address '+pad(S.pc)+'. That address is copied into the Memory Address Register (MAR).']}},
+ {g:'Fetch',r(){S.cu='signal: READ';fx.bus=[['addr',pad(S.mar),1],['ctrl','READ',1]];fx.cell=S.mar;fx.src=['mar'];return['Send the address to memory','The MAR puts '+pad(S.mar)+' on the address bus, and the control unit sends a READ signal on the control bus.']}},
+ {g:'Fetch',r(){S.mdr=S.mem[S.mar];fx.bus=[['data',p3(S.mdr),0]];fx.cell=S.mar;fx.dst=['mdr'];return['Memory sends back the contents','Memory finds address '+pad(S.mar)+' and sends what is stored there ('+p3(S.mdr)+') along the data bus into the Memory Data Register (MDR).']}},
+ {g:'Fetch',r(){S.cir=S.mdr;fx.src=['mdr'];fx.dst=['cir'];return['Copy MDR into CIR','This value is an instruction, so it is copied into the Current Instruction Register (CIR) where the control unit can read it.']}},
+ {g:'Fetch',r(){S.pc++;fx.dst=['pc'];return['Add 1 to the PC','The PC goes up to '+pad(S.pc)+', ready for the next cycle. The fetch is complete.']}},
+ {g:'Decode',r(){const op=Math.floor(S.cir/100),a=S.cir%100,k=OPS[op];plan.push(...exec(op,a));fx.src=['cir'];fx.cu=1;
+   if(!k||S.cir<0){S.cu='?';return['Decode the instruction','The control unit cannot make sense of '+S.cir+'.']}
+   S.cu=k[0]+(NOARG[op]?'':' '+pad(a));
+   return['Decode the instruction','The control unit splits '+p3(S.cir)+' into the opcode '+op+' ('+k[0]+')'+(NOARG[op]?'':' and the operand '+pad(a))+'. Meaning: '+k[1].replace('{a}',pad(a))]}}];
+
+function step(){
+  if(!S||S.halted)return false;
+  if(!plan.length)plan=fetchSteps();
+  const s=plan.shift();fx={};
+  if(s.g!==curStage){curStage=s.g;stepNo=0}stepNo++;
+  const [t,x]=s.r();
+  show(s.g,t,x+(s.end&&!S.halted?' End of cycle '+S.cycle+'.':''));
+  render();
+  if(S.halted)stop();
+  return !S.halted;
+}
+function show(g,t,x){
+  $('stg').textContent=g==='Ready'?'Ready':g+(stepNo?' · '+stepNo:'');$('stg').className='stage '+g;
+  $('ttl').textContent=t;$('txt').textContent=x;
+  $('cnt').textContent='Cycle '+(S?S.cycle:0)+(S&&S.halted?' · halted':'');
+  document.querySelectorAll('.track li').forEach(li=>li.classList.toggle('on',li.dataset.s===g));
+}
+function fire(id,val,out){
+  const ln=$(id),t=ln.querySelector('.tok');ln.classList.add('on');t.textContent=val;
+  t.style.transition='none';t.style.left=out?'0%':'100%';t.style.transform=out?'translateX(0)':'translateX(-100%)';void t.offsetWidth;
+  t.style.transition='left .75s ease,transform .75s ease';t.style.left=out?'100%':'0%';t.style.transform=out?'translateX(-100%)':'translateX(0)';
+}
+function render(){
+  $('v-pc').textContent=pad(S.pc);$('v-mar').textContent=pad(S.mar);$('v-mdr').textContent=p3(S.mdr);$('v-cir').textContent=p3(S.cir);$('v-acc').textContent=S.acc;
+  $('v-cu').textContent=S.cu;$('v-alu').textContent=S.alu;
+  document.querySelectorAll('.src,.dst').forEach(e=>e.classList.remove('src','dst'));
+  (fx.src||[]).forEach(r=>$('r-'+r).classList.add('src'));
+  (fx.dst||[]).forEach(r=>{const e=$('r-'+r);void e.offsetWidth;e.classList.add('dst')});
+  if(fx.alu)$('u-alu').classList.add('dst');if(fx.cu)$('u-cu').classList.add('dst');
+  if(fx.dev)$(fx.dev).classList.add('dst');
+  ['l-addr','l-data','l-ctrl'].forEach(i=>$(i).classList.remove('on'));
+  (fx.bus||[]).forEach(([b,v,o])=>fire('l-'+b,v,o));
+  $('mem').innerHTML=S.mem.map((v,i)=>'<div class="cell'+(S.code[i]?' code':'')+(fx.cell===i?' hit':'')+(fx.wr===i?' wr':'')+'"><span class="ca mono">'+pad(i)+'</span>'+(i===S.pc&&!S.halted?'<span class="pcm">PC</span>':'')+'<span class="cv mono">'+(S.code[i]?p3(v):v)+'</span><span class="ch">'+(S.code[i]?dis(v):'')+'</span></div>').join('');
+  $('scr').innerHTML=S.out.map(v=>'<span>'+Number(v)+'</span>').join('');
+  $('bStep').disabled=$('bCycle').disabled=S.halted;$('bRun').disabled=S.halted;
+}
+const delay=()=>2600-Number($('spd').value)*23;
+function tick(){if(step())timer=setTimeout(tick,delay());else stop()}
+function stop(){clearTimeout(timer);timer=null;$('bRun').textContent='Run'}
+$('bStep').onclick=()=>{stop();step()};
+$('bCycle').onclick=()=>{stop();if(!S||S.halted)return;do{step()}while(plan.length&&!S.halted)};
+$('bRun').onclick=()=>{if(timer){stop();return}$('bRun').textContent='Pause';tick()};
+$('bReset').onclick=reset;
+$('ex').onchange=()=>{$('src').value=EX[$('ex').value];reset()};
+$('bLoad').onclick=()=>{if(reset())window.scrollTo({top:0,behavior:'smooth'})};
+$('src').value=EX[0];reset();
+}
+</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>

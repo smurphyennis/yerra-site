@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCP/IP Step by Step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher; one move at a time. Third in the series with the Von Neumann and OS simulators.
+   IDEA: the textbook layer diagram (two hosts, two routers) with a parcel travelling through it, wrapped and unwrapped.
+   PICTURE: four stacks joined by a cable, a token moving down, across and up; below it the parcel opened, headers nested.
+   COLOUR+TYPE: stone ground, black ink; one colour per layer: application gold, transport blue, internet brick, link teal.
+   LAYOUT: controls + narration, the network, the opened parcel with sockets beside it, then reference notes. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#23211e);--ink:light-dark(#161513,#eeeae4);--mute:light-dark(#5d5850,#a59f95);--line:light-dark(#c9c4bc,#3d3934);--soft:light-dark(#f4f2ee,#1c1a18);
+--la:light-dark(#9a6d00,#e6bb4f);--lt:light-dark(#1f5fa8,#76aef0);--li:light-dark(#c8371e,#f27c63);--ll:light-dark(#0f7d74,#4fc7b9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lt);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:10px}
+header h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+header p{margin:8px 0 0;color:var(--mute);max-width:74ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--panel);cursor:pointer;font-weight:600}
+.btn.main{background:var(--ink);color:var(--bg)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--li)}
+.phases{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ph{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:14px;color:var(--mute)}
+.ph.on{border-color:var(--ink);color:var(--ink);font-weight:800}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.narr{margin-top:12px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.pill{font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;color:var(--panel);background:var(--ink);white-space:nowrap}
+.narr h2{font-size:20px}.narr p{margin:4px 0 0;max-width:84ch}
+@media(max-width:600px){.narr{grid-template-columns:minmax(0,1fr)}.pill{justify-self:start}}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Follow a web request through TCP/IP</h1>
+  <p>A laptop asks a web server for a page. Watch the message get wrapped in headers on the way down the layers, passed router to router, and unwrapped on the way up.</p>
+  <div class="bar">
+    <button class="btn" id="bBack" aria-label="Previous step">◂ Back</button>
+    <button class="btn main" id="bNext">Next step ▸</button>
+    <button class="btn" id="bPlay">Play</button>
+    <label class="chk"><input type="checkbox" id="lose">Lose a packet on the way</label>
+    <button class="btn" id="bReset">Start again</button>
+  </div>
+  <div class="phases" id="phases"></div>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="narr" aria-live="polite"><span class="pill" id="pill">Ready</span><div><h2 id="ttl"></h2><p id="txt"></p></div></div>
+</div></header>
+
+<style>
+.netp{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px 16px 20px}
+.net{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(4,64px);column-gap:clamp(14px,3.5vw,48px);row-gap:8px}
+.dev{text-align:center;font-weight:800;font-size:15px;line-height:1.2;padding-bottom:4px;align-self:end}
+.dev small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.cable{grid-column:1/-1;grid-row:5;align-self:center;height:6px;border-radius:3px;background:var(--line);margin:0 6%}
+.lay{position:relative;z-index:1;border:2px solid var(--c);border-radius:10px;background:color-mix(in srgb,var(--c) 10%,var(--panel));display:flex;flex-direction:column;justify-content:center;padding:4px 10px;transition:box-shadow .3s}
+.lay b{font-size:14px;line-height:1.15}.lay span{font-size:12.5px;color:var(--mute);line-height:1.2}
+.lay.on{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent)}
+.L0{--c:var(--la)}.L1{--c:var(--lt)}.L2{--c:var(--li)}.L3{--c:var(--ll)}
+.tok{position:absolute;z-index:3;left:0;top:0;transform:translate(-50%,-50%);background:var(--c);color:var(--panel);border-radius:9px;padding:4px 10px;font:700 13px/1.2 "JetBrains Mono",monospace;text-align:center;white-space:nowrap;box-shadow:0 4px 12px rgb(0 0 0/.25);transition:left .34s ease,top .34s ease,opacity .3s;opacity:0;pointer-events:none}
+.tok small{display:block;font-weight:500;font-size:11.5px;opacity:.95}
+.tok.lost{background:var(--ink)!important;text-decoration:line-through}
+@media(max-width:640px){.lay span{display:none}.lay{padding:4px 6px}.lay b{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dev{font-size:13px}.dev small{font-size:11.5px}.net{grid-template-rows:auto repeat(4,52px)}}
+</style>
+<main class="band" style="padding-top:4px"><div class="wrap">
+  <section class="netp" aria-label="Network diagram">
+    <div class="net" id="net">
+      <div class="dev" style="grid-column:1">Laptop<small class="mono">203.0.113.23</small></div>
+      <div class="dev" style="grid-column:2;grid-row:3">Router A<small>home</small></div>
+      <div class="dev" style="grid-column:3;grid-row:3">Router B<small>ISP</small></div>
+      <div class="dev" style="grid-column:4">Web server<small class="mono">198.51.100.20</small></div>
+      <div class="cable"></div>
+    </div>
+  </section>
+</div></main>
+
+<style>
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.panel>h2{font-size:18px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.panel>h2 small{font-weight:400;color:var(--mute);font-size:13px}
+.box{border:2px solid var(--c);border-radius:10px;padding:22px 8px 8px;position:relative;display:flex;gap:8px;align-items:stretch;background:color-mix(in srgb,var(--c) 7%,var(--panel))}
+.box>.tag{position:absolute;top:3px;left:9px;font-size:12.5px;font-weight:800;color:var(--c)}
+.hdr{border-radius:8px;background:var(--panel);border:1.5px solid var(--c);padding:6px 9px;font-size:13px;flex:0 0 auto}
+.hdr h4{margin:0 0 3px;font-size:12.5px;color:var(--c)}
+.hdr div{display:flex;justify-content:space-between;gap:10px;line-height:1.5}
+.hdr div span{color:var(--mute)}.hdr div b{font:700 12.5px "JetBrains Mono",monospace;white-space:nowrap}
+.hdr div.hl b{background:color-mix(in srgb,var(--c) 28%,transparent);border-radius:4px;padding:0 3px}
+.payload{flex:1 1 auto;border-radius:8px;border:1.5px dashed var(--la);background:var(--panel);padding:6px 9px;font:500 13px/1.45 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-width:120px}
+.payload h4{margin:0 0 3px;font:800 12.5px "Schibsted Grotesk",sans-serif;color:var(--la)}
+.inspect{margin-top:12px}
+.empty{color:var(--mute);margin-top:10px}
+@media(max-width:1000px){.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.box{flex-direction:column}.hdr{flex:auto}}
+.sk{margin-top:10px;display:grid;gap:8px}
+.sock{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.sock .w{font-weight:800}.sock .a{font:700 13.5px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.st{display:inline-block;font:700 12px "JetBrains Mono",monospace;padding:1px 7px;border-radius:5px;border:1.5px solid var(--line);margin-top:4px}
+.st.ESTABLISHED{border-color:var(--ll);color:var(--ll)}.st.LISTEN{border-color:var(--lt);color:var(--lt)}
+.segs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.sg{border:1.5px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12.5px}
+.sg b{display:block;font:700 13px "JetBrains Mono",monospace}
+.sg.arr{border-color:var(--ll);background:color-mix(in srgb,var(--ll) 12%,var(--panel))}
+.sg.lost{border-color:var(--li);background:color-mix(in srgb,var(--li) 12%,var(--panel))}
+.sg.fly{border-color:var(--lt);border-style:dashed}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap row">
+  <section class="panel"><h2>Open the parcel <small id="lvl">what is travelling right now</small></h2><div class="inspect" id="insp"></div></section>
+  <section class="panel"><h2>Sockets <small>IP address + port = one end of a connection</small></h2>
+    <div class="sk" id="socks"></div>
+    <div id="segW"><h2 style="font-size:16px;margin-top:16px">TCP segments of the page</h2><div class="segs" id="segs"></div></div>
+  </section>
+</div></section>
+
+<style>
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.notes h2{font-size:26px;margin-bottom:12px}.notes h3{font-size:17px;margin:16px 0 4px}
+.notes p{margin:0 0 8px;max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right;font-family:"JetBrains Mono",monospace;font-weight:700;white-space:nowrap}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.try li{margin-bottom:6px}
+@media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400;font-family:"Schibsted Grotesk",sans-serif}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="band" style="border-top:1.5px solid var(--line)"><div class="wrap">
+  <h2 style="font-size:26px;margin-bottom:12px">The four layers</h2>
+  <table class="stack">
+    <thead><tr><th>Layer</th><th>Its job</th><th>Unit of data</th><th>Address it uses</th><th>Example protocols</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw L0"></span><b>Application</b></td><td>What the program wants to say</td><td>Data (message)</td><td>Domain name, URL</td><td>HTTP, HTTPS, DNS, SMTP, FTP</td></tr>
+      <tr><td><span class="sw L1"></span><b>Transport</b></td><td>Splits data up, numbers it, gets it to the right program, end to end</td><td>Segment</td><td>Port number</td><td>TCP, UDP</td></tr>
+      <tr><td><span class="sw L2"></span><b>Internet</b></td><td>Routes each packet across networks to the right computer</td><td>Packet</td><td>IP address</td><td>IP (IPv4, IPv6), ICMP</td></tr>
+      <tr><td><span class="sw L3"></span><b>Link</b> (network access)</td><td>Moves bits to the next device on the same local network</td><td>Frame</td><td>MAC address</td><td>Ethernet, Wi‑Fi</td></tr>
+    </tbody>
+  </table>
+  <div class="notes" style="margin-top:28px">
+    <div>
+      <h3>Encapsulation</h3>
+      <p>On the way down, each layer adds its own header to whatever the layer above handed it: data becomes a segment, the segment goes inside a packet, and the packet goes inside a frame. On the way up, each layer removes its header and passes the rest up. Each layer only reads its own header.</p>
+      <h3>Which addresses change on the way?</h3>
+      <p>The IP addresses and ports stay the same from end to end. The MAC addresses change at every hop, because a frame only travels one link. Each router also lowers the TTL (time to live) by one, so a lost packet can't circle forever.</p>
+      <h3>Sockets</h3>
+      <p>A socket is one end of a connection: an IP address plus a port, such as <span class="mono">203.0.113.23:51432</span>. A TCP connection is identified by its pair of sockets. That's how a server on port 80 can talk to thousands of browsers at once without mixing them up.</p>
+      <h3>TCP or UDP?</h3>
+      <p><b>TCP</b> sets up a connection with a three-way handshake, numbers every byte, re-orders segments, acknowledges them, and re-sends anything lost. It's reliable but slower: web pages, email, file transfer. <b>UDP</b> just sends datagrams with no handshake, no acknowledgements and no re-sending. It's fast but unreliable: live video calls, online games, DNS lookups.</p>
+    </div>
+    <div>
+      <h3>Common port numbers</h3>
+      <table>
+        <thead><tr><th>Port</th><th>Protocol</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td class="n">20, 21</td><td>FTP</td><td>File transfer</td></tr>
+          <tr><td class="n">22</td><td>SSH</td><td>Secure remote login</td></tr>
+          <tr><td class="n">25</td><td>SMTP</td><td>Sending email</td></tr>
+          <tr><td class="n">53</td><td>DNS</td><td>Turning names into IP addresses</td></tr>
+          <tr><td class="n">80</td><td>HTTP</td><td>Web pages</td></tr>
+          <tr><td class="n">143</td><td>IMAP</td><td>Reading email</td></tr>
+          <tr><td class="n">443</td><td>HTTPS</td><td>Encrypted web pages</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:10px;font-size:15px;color:var(--mute)">Ports 0–1023 are well-known ports for servers. Ports 49152–65535 are ephemeral ports: the client's OS picks one at random for each new connection, like 51432 here.</p>
+      <h3>Try this</h3>
+      <ol class="try">
+        <li>List every place where the TTL changes. Why does the server see 62, not 64?</li>
+        <li>Router A never reads the port numbers. Why doesn't it need to?</li>
+        <li>Tick “Lose a packet”. How does the laptop's TCP know segment 2 is missing, and who re-sends it?</li>
+        <li>A second tab opens the same site. What would its socket look like?</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const CIP='203.0.113.23',SIP='198.51.100.20',CP=51432;
+const M={L:'3C:22:FB:1A:07:5E',A1:'00:1F:A3:44:10:01',A2:'00:1F:A3:44:10:02',B1:'58:8D:09:C2:33:01',B2:'58:8D:09:C2:33:02',S:'00:50:56:9E:2B:11'};
+const LN=['Application','Transport','Internet','Link'];
+const PDU=['Data','Segment','Packet','Frame'];
+const SUB=['HTTP','TCP · ports','IP · addresses','Ethernet · MAC'];
+const $=id=>document.getElementById(id);
+const net=$('net');
+// build layer cells
+let h='';
+for(let c=0;c<4;c++)for(let l=0;l<4;l++){if((c===1||c===2)&&l<2)continue;h+='<div class="lay L'+l+'" id="p'+c+'-'+l+'" style="grid-column:'+(c+1)+';grid-row:'+(l+2)+'"><b>'+LN[l]+'</b><span>'+SUB[l]+'</span></div>'}
+net.insertAdjacentHTML('beforeend',h+'<div class="tok" id="tok"></div>');
+const UP=['3-1','3-2','3-3','2-3','2-2','2-3','1-3','1-2','1-3','0-3','0-2','0-1'];
+const DOWN=['0-1','0-2','0-3','1-3','1-2','1-3','2-3','2-2','2-3','3-3','3-2','3-1'];
+
+function build(lose){
+  const S=[];let cur={u:{},sock:{c:'—',s:'—'},segs:null};
+  const add=o=>{const u={...cur.u,...(o.u||{})};const st={hl:[],path:null,flag:'',...cur,...o,u};cur={u,sock:st.sock,segs:st.segs};S.push(st)};
+  const C='Connect',R='Request',P='Response',X='Close';
+  add({g:'Ready',at:null,t:'Ready to send',x:'Press Next step. The laptop is going to open http://www.example.com/notes. DNS (an application-layer protocol) has already turned the name into the server\'s IP address, 198.51.100.20.'});
+  add({g:C,at:'0-0',t:'The browser wants a connection',x:'Before any web page can be sent, TCP needs a connection between the browser and the web server. The browser asks the operating system to connect to 198.51.100.20 on port 80, the well-known port for HTTP.',u:{d:'(no data yet: just asking to connect)'}});
+  add({g:C,at:'0-1',flag:'SYN',t:'Transport layer: a socket and a SYN segment',x:'The OS creates a socket for this connection and picks a random ephemeral port, 51432. TCP builds a SYN segment ("let\'s synchronise") with a starting sequence number. The data is wrapped in a TCP header, and together they make a segment.',u:{sp:CP,dp:80,seq:1000,ack:'—',fl:'SYN',d:'(empty)'},hl:['sp','dp','seq','fl'],sock:{c:'SYN-SENT',s:'—'}});
+  add({g:C,at:'0-2',flag:'SYN',t:'Internet layer: wrap it in a packet',x:'IP adds a header with the source and destination IP addresses and a TTL (time to live) of 64. The segment is now inside a packet. The server is not on the laptop\'s local network, so the packet must go to the default gateway: Router A.',u:{sip:CIP,dip:SIP,ttl:64,pr:'TCP'},hl:['sip','dip','ttl']});
+  add({g:C,at:'0-3',flag:'SYN',t:'Link layer: wrap it in a frame',x:'Ethernet or Wi‑Fi puts the packet inside a frame. The destination MAC address is Router A\'s (found using ARP), not the server\'s: a frame only travels one link. A checksum (FCS) at the end lets the receiver spot damage. The frame is sent as bits.',u:{smac:M.L,dmac:M.A1},hl:['smac','dmac']});
+  add({g:C,at:'1-3',path:['0-3','1-3'],flag:'SYN',t:'Router A receives the frame',x:'Router A\'s link layer checks the FCS, sees the frame is addressed to its MAC, and removes the frame header. Only the packet goes up a layer.'});
+  add({g:C,at:'1-2',flag:'SYN',t:'Router A reads the IP header',x:'Router A looks up 198.51.100.20 in its routing table and finds the next hop is Router B. It lowers the TTL from 64 to 63. Routers work at the internet layer, so it never looks at ports or data.',u:{ttl:63},hl:['ttl']});
+  add({g:C,at:'1-3',flag:'SYN',t:'Router A builds a new frame',x:'The packet is put in a brand new frame for the next link: source MAC is Router A\'s other interface, destination MAC is Router B. The MAC addresses have changed; the IP addresses have not.',u:{smac:M.A2,dmac:M.B1},hl:['smac','dmac']});
+  add({g:C,at:'2-2',path:['1-3','2-3','2-2'],flag:'SYN',t:'Router B does the same',x:'Router B removes the frame, reads the destination IP, sees the server is on a network it\'s directly connected to, and lowers the TTL to 62.',u:{ttl:62},hl:['ttl']});
+  add({g:C,at:'3-3',path:['2-2','2-3','3-3'],flag:'SYN',t:'The last hop to the server',x:'Router B sends a new frame straight to the server\'s MAC address. The server\'s link layer checks it and removes the frame header.',u:{smac:M.B2,dmac:M.S},hl:['smac','dmac']});
+  add({g:C,at:'3-2',flag:'SYN',t:'Server internet layer',x:'The destination IP, 198.51.100.20, is the server\'s own address, so this packet is for it. IP removes its header. The protocol field says TCP, so the segment is passed up to TCP.'});
+  add({g:C,at:'3-1',flag:'SYN',t:'Server transport layer: port 80',x:'The destination port is 80. The web server program has a socket listening on port 80, so TCP knows this connection request is for it. It records the client\'s socket, 203.0.113.23:51432.',sock:{c:'SYN-SENT',s:'SYN-RECEIVED'}});
+  add({g:C,at:'0-1',path:UP,flag:'SYN-ACK',t:'Handshake 2: SYN-ACK comes back',x:'The server replies with a SYN-ACK: its own starting sequence number (5000) and acknowledgement 1001, meaning "I got your 1000, send 1001 next". It goes through exactly the same wrapping, routing and unwrapping, in reverse. Notice the ports are swapped.',u:{sp:80,dp:CP,seq:5000,ack:1001,fl:'SYN, ACK',sip:SIP,dip:CIP,ttl:62,smac:M.A1,dmac:M.L},hl:['sp','dp','seq','ack','fl']});
+  add({g:C,at:'3-1',path:DOWN,flag:'ACK',t:'Handshake 3: ACK, connection open',x:'The laptop sends an ACK (acknowledgement 5001). That completes the three-way handshake: SYN, SYN-ACK, ACK. Both ends now agree on sequence numbers and the connection is ESTABLISHED.',u:{sp:CP,dp:80,seq:1001,ack:5001,fl:'ACK',sip:CIP,dip:SIP,smac:M.B2,dmac:M.S},hl:['seq','ack','fl'],sock:{c:'ESTABLISHED',s:'ESTABLISHED'}});
+  add({g:R,at:'0-0',t:'The HTTP request',x:'Now the browser can send its real message, an HTTP GET request. This is application-layer data: plain text that only the web server program needs to understand.',u:{d:'GET /notes HTTP/1.1\nHost: www.example.com'},hl:['d']});
+  add({g:R,at:'0-3',path:['0-0','0-1','0-2','0-3'],flag:'PSH, ACK',t:'Wrapped up: segment, packet, frame',x:'The request goes down through the same layers. TCP adds ports and sequence number 1001, IP adds the addresses and TTL, and the link layer adds MAC addresses and the FCS. Open the parcel below to see all four layers nested inside each other.',u:{fl:'PSH, ACK',ttl:64,smac:M.L,dmac:M.A1},hl:['fl','ttl','smac','dmac']});
+  add({g:R,at:'3-0',path:['0-3','1-3','1-2','1-3','2-3','2-2','2-3','3-3','3-2','3-1','3-0'],t:'Delivered to the web server program',x:'The request crosses both routers and is unwrapped at the server. TCP sees destination port 80 and hands the data to the web server program through its socket. TCP also acknowledges the bytes it received.',u:{ttl:62}});
+  add({g:P,at:'3-0',t:'The server builds its response',x:'The web server finds the page and builds an HTTP response: a status line (200 OK) and 3000 bytes of HTML. That\'s too big for one segment.',u:{d:'HTTP/1.1 200 OK\nContent-Type: text/html\n\n<html> … 3000 bytes … </html>'},hl:['d']});
+  const segs=(a,b,c)=>[a,b,c];
+  add({g:P,at:'3-1',flag:'seg 1/3',t:'TCP splits the data into segments',x:'TCP cuts the 3000 bytes into three 1000-byte segments. Each gets its own TCP header with the same ports but a different sequence number (5001, 6001, 7001), so the receiver can put them back in order.',u:{sp:80,dp:CP,seq:5001,ack:1043,fl:'ACK',d:'bytes 1–1000 of the page'},hl:['seq'],segs:segs('fly','wait','wait')});
+  add({g:P,at:'0-1',path:UP,flag:'seg 1/3',t:'Segment 1 arrives',x:'Segment 1 travels as its own packet and arrives safely. Each packet is routed independently, so the three of them don\'t have to take the same path or arrive in order.',u:{sip:SIP,dip:CIP,ttl:62,smac:M.A1,dmac:M.L},segs:segs('arr','fly','fly')});
+  if(lose){
+    add({g:P,at:'2-3',path:UP.slice(0,4),flag:'seg 2/3',lost:1,t:'Segment 2 is lost',x:'Router B\'s queue is full, so it drops the packet carrying segment 2. IP doesn\'t notice or care: it makes no promise of delivery. Only TCP can fix this.',u:{seq:6001,d:'bytes 1001–2000 of the page'},hl:['seq'],segs:segs('arr','lost','fly')});
+  }else{
+    add({g:P,at:'2-3',path:UP.slice(0,4),flag:'seg 2/3',t:'Segment 2 is delayed',x:'The packet carrying segment 2 gets held up in a busy queue at Router B. Meanwhile segment 3 overtakes it.',u:{seq:6001,d:'bytes 1001–2000 of the page'},hl:['seq'],segs:segs('arr','fly','fly')});
+  }
+  add({g:P,at:'0-1',path:UP,flag:'seg 3/3',t:'Segment 3 arrives first',x:'Segment 3 (sequence 7001) arrives, but the laptop\'s TCP has a gap: it has bytes 1–1000 and 2001–3000, but not 1001–2000. It keeps segment 3 in a buffer and replies with ACK 6001, which means "I\'m still waiting for 6001". The browser gets nothing yet.',u:{seq:7001,d:'bytes 2001–3000 of the page'},hl:['seq'],segs:segs('arr',lose?'lost':'fly','arr')});
+  if(lose){
+    add({g:P,at:'3-1',path:DOWN,flag:'ACK 6001',t:'The server notices',x:'The server keeps getting ACK 6001 and its timer for segment 2 runs out with no acknowledgement. So TCP knows segment 2 was lost.',u:{sp:CP,dp:80,seq:1043,ack:6001,fl:'ACK',sip:CIP,dip:SIP,ttl:62,smac:M.B2,dmac:M.S,d:'(empty)'},hl:['ack']});
+    add({g:P,at:'0-1',path:UP,flag:'seg 2 again',t:'Segment 2 is sent again',x:'The server\'s TCP re-sends segment 2 (sequence 6001). This time it gets through. Re-sending lost data is what makes TCP reliable.',u:{sp:80,dp:CP,seq:6001,ack:1043,fl:'ACK',sip:SIP,dip:CIP,smac:M.A1,dmac:M.L,d:'bytes 1001–2000 of the page'},hl:['seq'],segs:segs('arr','arr','arr')});
+  }else{
+    add({g:P,at:'0-1',path:UP.slice(3),flag:'seg 2/3',t:'Segment 2 arrives late',x:'Segment 2 finally arrives. TCP uses the sequence numbers to put the three segments back into the right order.',u:{seq:6001,d:'bytes 1001–2000 of the page'},hl:['seq'],segs:segs('arr','arr','arr')});
+  }
+  add({g:P,at:'0-0',flag:'',t:'Reassembled and delivered',x:'All 3000 bytes are now in order, so TCP sends ACK 8001 ("got everything up to 8000") and hands the complete response up through port 51432 to the browser, which draws the page. The browser never saw the missing or out-of-order segments.',u:{d:'HTTP/1.1 200 OK\nContent-Type: text/html\n\n<html> … 3000 bytes … </html>'},hl:['d']});
+  add({g:X,at:'3-1',path:DOWN,flag:'FIN',t:'Closing the connection',x:'When they\'re finished, each side sends a FIN segment and the other acknowledges it. The sockets close and the OS frees port 51432 to use again. The web server keeps listening on port 80 for the next visitor.',u:{sp:CP,dp:80,seq:1043,ack:8001,fl:'FIN, ACK',sip:CIP,dip:SIP,ttl:62,smac:M.B2,dmac:M.S,d:'(empty)'},hl:['fl'],sock:{c:'CLOSED',s:'CLOSED'}});
+  return S;
+}
+
+let ST=build(false),i=0,timer=null,anim=[];
+const center=pos=>{const e=$('p'+pos),o=net.getBoundingClientRect(),r=e.getBoundingClientRect();return[r.left-o.left+r.width/2,r.top-o.top+r.height/2]};
+function setTok(pos,flag,lost){
+  const t=$('tok'),l=+pos.split('-')[1];t.className='tok L'+l+(lost?' lost':'');t.style.opacity=1;
+  const [x,y]=center(pos);t.style.left=x+'px';t.style.top=y+'px';
+  t.innerHTML=PDU[l]+(flag?'<small>'+flag+'</small>':'');
+  document.querySelectorAll('.lay.on').forEach(e=>e.classList.remove('on'));$('p'+pos).classList.add('on');
+}
+function show(k,animate){
+  anim.forEach(clearTimeout);anim=[];
+  i=Math.max(0,Math.min(ST.length-1,k));const s=ST[i];
+  $('pill').textContent=s.g;$('pill').style.background=s.at?'var(--'+['la','lt','li','ll'][+s.at.split('-')[1]]+')':'var(--ink)';
+  $('ttl').textContent=s.t;$('txt').textContent=s.x;
+  $('prog').style.width=(i/(ST.length-1)*100)+'%';
+  document.querySelectorAll('.ph').forEach(b=>b.classList.toggle('on',b.dataset.g===s.g));
+  $('bBack').disabled=i===0;$('bNext').disabled=i===ST.length-1;
+  if(!s.at){$('tok').style.opacity=0;document.querySelectorAll('.lay.on').forEach(e=>e.classList.remove('on'))}
+  else if(animate&&s.path){const t=$('tok');s.path.forEach((p,j)=>anim.push(setTimeout(()=>setTok(p,s.flag,s.lost&&j===s.path.length-1),j*360)))}
+  else setTok(s.at,s.flag,s.lost);
+  inspect(s);socks(s);
+}
+const F=(k,label,v,hl)=>'<div class="'+(hl.includes(k)?'hl':'')+'"><span>'+label+'</span><b>'+v+'</b></div>';
+function inspect(s){
+  if(!s.at){$('insp').innerHTML='<p class="empty">Nothing is travelling yet.</p>';$('lvl').textContent='what is travelling right now';return}
+  const l=+s.at.split('-')[1],u=s.u,hl=s.hl;
+  $('lvl').textContent=s.lost?'this packet never arrives':'a '+PDU[l].toLowerCase()+' at the '+LN[l].toLowerCase()+' layer';
+  const data='<div class="payload"><h4>Data (HTTP)</h4>'+(u.d||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';
+  let x=data;
+  if(l<=1)x='<div class="box L1"><span class="tag">Segment</span><div class="hdr"><h4>TCP header</h4>'+F('sp','Source port',u.sp,hl)+F('dp','Dest. port',u.dp,hl)+F('seq','Sequence no.',u.seq,hl)+F('ack','Ack no.',u.ack,hl)+F('fl','Flags',u.fl,hl)+'</div>'+data+'</div>';
+  if(l===0)x='<div class="box L0"><span class="tag">Data only: no headers at this layer</span>'+data+'</div>';
+  if(l>=2){const seg='<div class="box L1"><span class="tag">Segment</span><div class="hdr"><h4>TCP header</h4>'+F('sp','Source port',u.sp,hl)+F('dp','Dest. port',u.dp,hl)+F('seq','Sequence no.',u.seq,hl)+F('ack','Ack no.',u.ack,hl)+F('fl','Flags',u.fl,hl)+'</div>'+data+'</div>';
+    const pkt='<div class="box L2"><span class="tag">Packet</span><div class="hdr"><h4>IP header</h4>'+F('sip','Source IP',u.sip,hl)+F('dip','Dest. IP',u.dip,hl)+F('ttl','TTL',u.ttl,hl)+F('pr','Protocol',u.pr||'TCP',hl)+'</div>'+seg+'</div>';
+    x=l===2?pkt:'<div class="box L3"><span class="tag">Frame</span><div class="hdr"><h4>Ethernet header</h4>'+F('dmac','Dest. MAC',u.dmac,hl)+F('smac','Source MAC',u.smac,hl)+F('ty','Type','IPv4',hl)+'</div>'+pkt+'<div class="hdr"><h4>Trailer</h4>'+F('fcs','FCS','checksum',hl)+'</div></div>';
+  }
+  $('insp').innerHTML=x;
+}
+function socks(s){
+  const c=s.sock.c,v=s.sock.s;
+  $('socks').innerHTML=
+   '<div class="sock"><div class="w">Laptop (browser)</div>'+(c==='—'?'<div style="color:var(--mute)">No socket yet</div>':'<div class="a">'+CIP+':'+CP+' ↔ '+SIP+':80</div><span class="st '+c+'">'+c+'</span>')+'</div>'+
+   '<div class="sock"><div class="w">Web server: listening</div><div class="a">'+SIP+':80</div><span class="st LISTEN">LISTEN</span></div>'+
+   '<div class="sock"><div class="w">Web server: this connection</div>'+(v==='—'?'<div style="color:var(--mute)">Not yet</div>':'<div class="a">'+SIP+':80 ↔ '+CIP+':'+CP+'</div><span class="st '+v+'">'+v+'</span>')+'</div>';
+  $('segW').style.display=s.segs?'':'none';
+  if(s.segs){const lab={wait:'not sent',fly:'on its way',arr:'arrived',lost:'lost'};
+    $('segs').innerHTML=s.segs.map((x,k)=>'<div class="sg '+x+'"><b>seq '+(5001+k*1000)+'</b>'+lab[x]+'</div>').join('')}
+}
+// phases
+const G=['Connect','Request','Response','Close'];
+$('phases').innerHTML=G.map(g=>'<button class="ph" data-g="'+g+'">'+{Connect:'1 · Handshake',Request:'2 · Request',Response:'3 · Response',Close:'4 · Close'}[g]+'</button>').join('');
+$('phases').onclick=e=>{const b=e.target.closest('.ph');if(!b)return;stop();show(ST.findIndex(s=>s.g===b.dataset.g),true)};
+function stop(){clearTimeout(timer);timer=null;$('bPlay').textContent='Play'}
+$('bNext').onclick=()=>{stop();show(i+1,true)};
+$('bBack').onclick=()=>{stop();show(i-1,false)};
+$('bPlay').onclick=()=>{if(timer){stop();return}$('bPlay').textContent='Pause';const go=()=>{if(i>=ST.length-1){stop();return}show(i+1,true);const s=ST[i];timer=setTimeout(go,Math.max(3200,(s.path?s.path.length*360:0)+2600))};go()};
+$('bReset').onclick=()=>{stop();show(0,false)};
+$('lose').onchange=()=>{stop();const g=ST[i].g;ST=build($('lose').checked);show(Math.min(i,ST.length-1),false)};
+const ro=new ResizeObserver(()=>{const s=ST[i];if(s.at)setTok(s.at,s.flag,s.lost)});ro.observe(net);
+show(0,false);
+}
+</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>

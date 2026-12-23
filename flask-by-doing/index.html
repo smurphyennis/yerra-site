@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flask, by doing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient workshop tutor; short sentences, then you try it in Thonny.
+   IDEA: a workbench; the lesson sheet on the left, the files to copy clamped on the right.
+   PICTURE: a cobalt hero with a drawn lab flask, and the night-blue file panel with coloured code.
+   COLOUR and TYPE: night blue, cobalt, coral accent on a cool white; Space Grotesk 700, Inter, JetBrains Mono.
+   LAYOUT: lesson strip on top, sheet and files side by side over 1000px, stacked below. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f6fb,#0f1120);--card:light-dark(#fff,#171a2e);--ink:light-dark(#161a33,#eef0fa);--mute:light-dark(#5a607c,#a3a8c3);--line:light-dark(#dfe2ee,#2a2f4d);--brand:light-dark(#3b4ef5,#6f7dff);--hero:light-dark(#3b4ef5,#26308f);--soft:light-dark(#eceffd,#1d2140);--chip:light-dark(#e4e8fd,#252a50);--chipink:light-dark(#2b3cc4,#c9cfff);--coral:#ff6f4f;--night:#12152b;--good:light-dark(#d6f5e3,#173d2b);--goodink:light-dark(#0f5132,#a6f0c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.k{color:#ff9d7e}.s{color:#ffd57a}.c{color:#7f89b8;font-style:italic}.d{color:#7cc8ff}.n{color:#c7a8ff}.f{color:#7cc8ff}.tg{color:#7cc8ff}.at{color:#ffb38a}.j{color:#ff8a6b;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--night);color:#eef0fa;padding:18px max(3vw,16px) 0}
+.top .row{display:flex;flex-wrap:wrap;align-items:end;gap:10px 28px;justify-content:space-between}
+.top h1{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+.top h1 span{color:var(--coral)}
+.top p{margin:4px 0 0;color:#b9bdd6;font-size:15px;max-width:58ch}
+.prog{min-width:220px;flex:0 1 300px;font-size:14px;color:#c9cce0}
+.bar{height:8px;background:#272c4d;border-radius:4px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);width:0;transition:width .4s}
+.strip{display:flex;gap:6px;margin-top:16px;padding-bottom:12px;scroll-snap-type:x proximity}
+.strip a{flex:none;scroll-snap-align:start;display:flex;gap:8px;align-items:center;color:#dfe2f3;text-decoration:none;font-size:14px;padding:8px 12px;min-height:40px;border-radius:8px;background:#1c2042;white-space:nowrap}
+.strip a:hover{background:#262b57}
+.strip a b{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;color:#8b91c2}
+.strip a.on{background:var(--coral);color:#1a0d08}.strip a.on b{color:#1a0d08}
+.strip a.done::after{content:"✓";font-size:13px;color:#8ff0b8}
+.strip a.on.done::after{color:#1a0d08}
+@media(min-width:1000px){.top{position:sticky;top:0;z-index:5}}
+</style>
+<header class="top">
+  <div class="row">
+    <div><h1>Flask<span>,</span> by doing</h1>
+    <p>You know Python and you know HTML. Short lessons on joining them with Flask, with complete code at every stage to copy into Thonny and run.</p></div>
+    <div class="prog" aria-live="polite"><span id="progtxt">0 lessons complete</span><div class="bar"><i id="progbar"></i></div></div>
+  </div>
+  <nav class="strip scroll" id="strip" aria-label="Lessons"></nav>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:1600px;margin:0 auto}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.wrap.solo{grid-template-columns:minmax(0,1fr)}.files{position:sticky;top:var(--toph,150px);height:calc(100vh - var(--toph,150px));overflow:auto}}
+.wrap.solo .files{display:none}
+.sheet{padding:0 0 48px}
+.hero{background:var(--hero);color:#fff;padding:26px max(3vw,16px) 24px;display:flex;align-items:center;gap:20px;position:relative;overflow:hidden}
+.hero>div{flex:1}
+.hero small{font-size:14px;color:#dfe3ff}
+.hero h2{font-size:clamp(30px,3.2vw,44px);font-weight:700;margin-top:4px}
+.hero svg{flex:none;width:104px;height:120px}
+@media(max-width:600px){.hero svg{display:none}}
+.txt{padding:8px max(3vw,16px) 0;max-width:46rem}
+.wrap.solo .txt{max-width:50rem}
+.txt p,.txt li{max-width:68ch}
+.txt h3{font-size:21px;margin:28px 0 6px}
+.txt code{background:var(--chip);color:var(--chipink);padding:1px 6px;border-radius:4px;font-size:.88em}
+.txt pre{position:relative;background:var(--night);color:#e9ebf8;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.55;margin:16px 0}
+.txt pre code{background:none;color:inherit;padding:0;font-size:inherit;overflow-wrap:normal}
+.txt pre.tree{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.cp{position:absolute;top:8px;right:8px;font-size:12px;padding:4px 10px;min-height:30px;border-radius:6px;background:#262b57;color:#eef0fa;border:0}
+.cp:hover,.fbar button:hover{background:var(--coral);color:#1a0d08}
+.note{background:var(--soft);border-radius:10px;padding:12px 16px;margin:18px 0;font-size:15px}
+.t{border-collapse:collapse;font-size:14px;margin:14px 0;width:100%;background:var(--card)}.t th,.t td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.t th{background:var(--soft)}
+.fig{margin:18px 0 6px;background:var(--card);border-radius:12px;padding:10px}.fig svg{width:100%;height:auto;display:block}
+.task{margin:28px max(3vw,16px) 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;max-width:46rem;box-shadow:0 6px 24px -14px rgba(30,40,120,.35)}
+.task h3{font-size:22px;margin:0 0 6px}
+.task h4{font:600 16px Inter,system-ui,sans-serif;margin:16px 0 4px;color:var(--brand)}
+.task ol{margin:6px 0;padding-left:22px}
+.task a{color:var(--brand)}
+.task code{background:var(--chip);color:var(--chipink);padding:1px 6px;border-radius:4px;font-size:.88em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:44px;padding:9px 18px;border-radius:10px;border:2px solid var(--brand);background:var(--brand);color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.got{background:var(--good);border-color:var(--good);color:var(--goodink)}
+.see{background:var(--soft);border-radius:8px;padding:10px 14px;margin-top:6px}
+.jump{display:inline-block;margin-top:12px;color:var(--brand);font-weight:600}
+@media(min-width:1000px){.jump{display:none}}
+.quiz{margin:30px max(3vw,16px) 0;max-width:46rem}
+.quiz h3{font-size:22px;margin-bottom:8px}
+.q{margin:16px 0 22px}.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;min-height:44px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.q button:hover{border-color:var(--brand)}
+.q button.right{background:var(--good);color:var(--goodink);border-color:var(--good)}.q button.wrong{border-color:var(--coral);color:var(--coral)}
+.q .why{font-size:15px;color:var(--mute);margin-top:6px}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:36px max(3vw,16px) 0;max-width:46rem}
+</style>
+<style>
+.files{background:var(--night);color:#e9ebf8;padding:0 0 32px}
+.fhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #262b4f;position:sticky;top:0;background:var(--night);z-index:1}
+.fhead h3{font-size:19px;color:#fff;margin-right:auto}
+.seg{display:flex;background:#1c2042;border-radius:10px;padding:3px}.seg button{background:transparent;color:#b9bdd6;border:0;border-radius:8px;padding:7px 14px;min-height:38px;font-size:14px}
+.seg button.on{background:var(--coral);color:#1a0d08;font-weight:600}
+.fnote{padding:12px 16px 0;font-size:14px;color:#b9bdd6}
+.fnote code{color:#fff}
+.file{margin:14px 16px 0;border-radius:12px;overflow:hidden;border:1px solid #262b4f}
+.fbar{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;background:#1c2042}
+.fbar .path{font:600 13px "JetBrains Mono",ui-monospace,monospace;color:#c9cfff;margin-right:auto;overflow-wrap:anywhere}
+.fbar .tag{font-size:12px;color:#1a0d08;background:#ffd57a;border-radius:4px;padding:2px 7px}
+.fbar button{background:#2c3266;color:#eef0fa;border:0;border-radius:6px;padding:6px 12px;min-height:36px;font-size:13px}
+.file pre{margin:0;padding:14px 16px;background:#0c0f22;color:#e9ebf8;font-size:13.5px;line-height:1.6;tab-size:4}
+</style>
+<div class="wrap" id="wrap">
+<main class="sheet" id="sheet">
+  <div class="hero"><div><small>Loading lessons</small><h2>Flask, by doing</h2></div></div>
+</main>
+<aside class="files" id="files" aria-label="Files for this lesson"></aside>
+</div>
+
+<script>
+/* Flask, by doing: lesson data. Text uses ~~~ fences for code blocks (escaped on render). */
+(function () {
+const R = String.raw;
+
+const BASIC_HEAD = R`<style>body{font-family:system-ui,sans-serif;margin:2rem;line-height:1.5}</style>`;
+
+const L = [];
+
+/* ---------- 0 ---------- */
+L.push({
+  id: "how-it-fits", see: "Your heading in large bold text with the paragraph under it. In Thonny's Shell, a line ending <code>\"GET / HTTP/1.1\" 200 -</code> for each visit.", title: "How Flask joins Python and HTML", mins: 8, start: "/",
+  diagram: true,
+  body: R`
+<p>You already know how to write Python and how to write HTML. Flask is the small piece of glue in between: it lets a browser ask your Python code for a page, and sends back whatever HTML your code produces.</p>
+<p>Every visit to a Flask site follows the same loop:</p>
+<ol>
+<li>The browser asks for a URL, such as <code>/</code> or <code>/about</code>. That request is the only thing your code receives.</li>
+<li>Flask looks up which of your functions is registered for that URL. That registration is called a <b>route</b>.</li>
+<li>Flask calls the function. Whatever it <code>return</code>s (a string of HTML, usually) becomes the <b>response</b>.</li>
+<li>The browser displays the response. Click a link and the loop starts again.</li>
+</ol>
+<p>Here is a complete Flask app. It's the starter code for this lesson.</p>
+~~~
+from flask import Flask
+
+app = Flask(__name__)        # create the web application
+
+@app.route("/")              # when someone asks for "/" ...
+def home():                  # ... run this function ...
+    return "Hello, world!"   # ... and send this back
+~~~
+<p><code>@app.route("/")</code> is a <b>decorator</b>: it attaches the function below it to the URL <code>/</code>. The function's name doesn't matter to the browser. Only the route does.</p>
+<p>Notice the function returns a plain Python string. Flask doesn't care what's in that string, so you can return HTML tags directly. That's the simplest possible way to join Python and HTML.</p>
+<div class="note"><b>Running it.</b> Copy the starter code below into Thonny, save it as <code>app.py</code> and press <b>Run</b>. Thonny's Shell will say the app is running on <code>http://127.0.0.1:5000</code>: open that address in your web browser. The two lines at the bottom of every <code>app.py</code> are what start the server when you press Run.</div>
+`,
+  task: R`Change <code>home()</code> so it returns some real HTML: an <code>&lt;h1&gt;</code> heading and a <code>&lt;p&gt;</code> paragraph. Save, press Run in Thonny again, and refresh your browser to see your tags rendered.`,
+  files: {
+"app.py": R`from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Hello, world!"
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`},
+  solution: {
+"app.py": R`from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "<h1>Hello from Clare!</h1><p>This page was made by a Python function.</p>"
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`},
+  quiz: [
+    { q: "What does the line @app.route(\"/about\") do?", opts: ["Creates a file called about.html", "Tells Flask to run the function below it when the browser asks for /about", "Redirects the browser to /about", "Imports the about page from another module"], a: 1, why: "A route connects a URL to a Python function. Flask calls that function whenever a request for the URL arrives." },
+    { q: "Your view function returns the string \"<b>Hi</b>\". What does the browser show?", opts: ["The text <b>Hi</b> including the tags", "Hi, in bold", "An error, because functions must return a template", "Nothing until you call print()"], a: 1, why: "The returned string becomes the response body, and the browser treats it as HTML. print() only writes to the server's console, never to the page." }
+  ]
+});
+
+/* ---------- 1 ---------- */
+L.push({
+  id: "routes", see: "The about page loads, and its link takes you back home. The Shell shows <code>200</code> for both pages, not <code>404</code>.", title: "Several pages and links between them", mins: 8, start: "/",
+  body: R`
+<p>A website is just several routes in the same app. Add another function with another <code>@app.route</code>, and you have another page.</p>
+~~~
+@app.route("/")
+def home():
+    return '<h1>Home</h1><a href="/contact">Contact us</a>'
+
+@app.route("/contact")
+def contact():
+    return "<h1>Contact</h1><p>Phone the office.</p>"
+~~~
+<p>Links are ordinary HTML <code>&lt;a href="..."&gt;</code> tags. When you click one, the browser sends a new request for that URL, and Flask runs the matching function. There is no special Flask syntax for links (though lesson 8 shows a better way to write them).</p>
+<p><b>What happens when no route matches?</b> Flask automatically replies with <b>404 Not Found</b>. Try it now: the starter app links to <code>/about</code>, but nobody has written that route yet. Click the link in your browser and you'll get Flask's Not Found page. Thonny's Shell also logs every request with its status code, so you'll see a <code>404</code> there.</p>
+<div class="note"><b>Status codes</b> are the number a server sends back with every response. You'll meet these most often: <b>200</b> OK, <b>302</b> redirect, <b>404</b> no such page, <b>405</b> wrong method, <b>500</b> your Python code crashed.</div>
+<p>Two rules about routes: each function needs a <b>different name</b> (Flask uses the name internally), and each URL should only appear in <b>one</b> route.</p>
+`,
+  task: R`Add an <code>/about</code> route. Its page should say something about you and include a link back to the home page (<code>href="/"</code>). Then click between the two pages in your browser.`,
+  files: {
+"app.py": R`from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return """
+    <h1>Ennistymon Coding Club</h1>
+    <p>We meet every Thursday in the computer room.</p>
+    <a href="/about">About the club</a>
+    """
+
+# Add your /about route below
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`},
+  solution: {
+"app.py": R`from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return """
+    <h1>Ennistymon Coding Club</h1>
+    <p>We meet every Thursday in the computer room.</p>
+    <a href="/about">About the club</a>
+    """
+
+@app.route("/about")
+def about():
+    return """
+    <h1>About</h1>
+    <p>Started in 2024 by students who wanted to build websites.</p>
+    <a href="/">Back home</a>
+    """
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`},
+  quiz: [
+    { q: "You click a link to /results but there's no @app.route(\"/results\"). What does Flask send?", opts: ["200 OK with a blank page", "404 Not Found", "500 Internal Server Error", "It redirects to /"], a: 1, why: "No matching route means Flask has nothing to run, so it answers 404 Not Found. A 500 means a route was found but its Python code crashed." }
+  ]
+});
+
+/* ---------- 2 ---------- */
+L.push({
+  id: "dynamic-urls", see: "<code>/square/7</code> says 7 squared is 49 and <code>/square/12</code> gives 144. <code>/square/abc</code> shows Flask's Not Found page.", title: "Variables in the URL", mins: 10, start: "/",
+  body: R`
+<p>Often one function should handle a whole family of URLs: <code>/student/1</code>, <code>/student/2</code>, <code>/student/3</code>... You don't write a route for each. Put a <b>variable part</b> in angle brackets and Flask passes it to your function as an argument.</p>
+~~~
+@app.route("/hello/<name>")
+def hello(name):
+    return f"<h1>Hello, {name}!</h1>"
+~~~
+<p>Visiting <code>/hello/Cian</code> calls <code>hello(name="Cian")</code>. The argument name must match the name in the brackets.</p>
+<p>By default the value arrives as a <b>string</b>. Add a <b>converter</b> to get another type, and to reject URLs that don't fit:</p>
+<table class="t"><tr><th>Rule</th><th>Matches</th><th>Your function receives</th></tr>
+<tr><td><code>&lt;name&gt;</code></td><td>any text without a /</td><td><code>str</code></td></tr>
+<tr><td><code>&lt;int:n&gt;</code></td><td>whole numbers only</td><td><code>int</code></td></tr>
+<tr><td><code>&lt;float:x&gt;</code></td><td>numbers with a decimal point</td><td><code>float</code></td></tr>
+<tr><td><code>&lt;path:p&gt;</code></td><td>text that may include /</td><td><code>str</code></td></tr></table>
+<p>With <code>&lt;int:n&gt;</code>, a URL like <code>/square/abc</code> doesn't match the route at all, so Flask answers 404 before your code ever runs. No <code>int()</code> conversion or error handling needed.</p>
+~~~
+@app.route("/times/<int:a>/<int:b>")
+def times(a, b):
+    return f"{a} × {b} = {a * b}"
+~~~
+<div class="note"><b>A safety habit.</b> Putting URL text straight into HTML with an f-string is fine for learning, but a visitor could type HTML into the URL and it would be added to your page. Templates (next lesson) escape it automatically.</div>
+`,
+  task: R`Add a route <code>/square/&lt;int:n&gt;</code> that returns a sentence such as <code>7 squared is 49</code>. Test it with a few numbers in the address bar, then try <code>/square/abc</code>.`,
+  files: {
+"app.py": R`from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return """
+    <h1>Variables in the URL</h1>
+    <p>Click a link, then try typing your own values into the address bar:</p>
+    <ul>
+      <li><a href="/hello/Aoife">/hello/Aoife</a></li>
+      <li><a href="/hello/Cian">/hello/Cian</a></li>
+      <li><a href="/square/7">/square/7</a> (works once you've done the task)</li>
+    </ul>
+    """
+
+@app.route("/hello/<name>")
+def hello(name):
+    return f"<h1>Hello, {name}!</h1><p>Try changing the name in the address bar.</p>"
+
+# Add /square/<int:n> below
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`},
+  solution: {
+"app.py": R`from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return """
+    <h1>Variables in the URL</h1>
+    <p>Click a link, then try typing your own values into the address bar:</p>
+    <ul>
+      <li><a href="/hello/Aoife">/hello/Aoife</a></li>
+      <li><a href="/hello/Cian">/hello/Cian</a></li>
+      <li><a href="/square/7">/square/7</a> (works once you've done the task)</li>
+    </ul>
+    """
+
+@app.route("/hello/<name>")
+def hello(name):
+    return f"<h1>Hello, {name}!</h1><p>Try changing the name in the address bar.</p>"
+
+@app.route("/square/<int:n>")
+def square(n):
+    return f"<p>{n} squared is {n * n}</p>"
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`},
+  quiz: [
+    { q: "Which route makes /score/57 call your function with score as the integer 57?", opts: ["@app.route(\"/score/score\")", "@app.route(\"/score/<int:score>\")", "@app.route(\"/score/{score}\")", "@app.route(\"/score\", int=score)"], a: 1, why: "Angle brackets mark the variable part; the int: converter turns it into an int and makes non-numbers 404." }
+  ]
+});
+
+/* ---------- 3 ---------- */
+L.push({
+  id: "templates", see: "Aoife as the heading, then Favourite subject: Physics and Room: B12.", title: "Templates: HTML in its own file", mins: 12, start: "/",
+  body: R`
+<p>Building pages from Python strings gets messy fast. The usual way is to keep each page as a normal <code>.html</code> file in a folder called <code>templates</code>, and let Flask fill in the gaps. This is where Python and HTML really connect.</p>
+<pre class="tree">your-project/
+├── app.py
+└── templates/
+    └── profile.html</pre>
+<p>In the route, call <code>render_template</code> with the file name and any values you want the page to use:</p>
+~~~
+from flask import Flask, render_template
+
+@app.route("/")
+def profile():
+    return render_template("profile.html", name="Aoife", subject="Physics")
+~~~
+<p>In the HTML file, double curly brackets print a value. This templating language is called <b>Jinja</b>; it ships with Flask.</p>
+~~~
+<h1>{{ name }}</h1>
+<p>Favourite subject: {{ subject }}</p>
+~~~
+<p>Each keyword argument (<code>name=</code>, <code>subject=</code>) becomes a variable in the template. You can pass numbers, lists and dictionaries too, and use dots inside the brackets: <code>{{ student.name }}</code>, <code>{{ marks[0] }}</code>, <code>{{ subject.upper() }}</code>.</p>
+<p><b>Automatic escaping.</b> If a value contains <code>&lt;</code> or <code>&gt;</code>, Jinja converts them to safe text, so user input can't inject HTML into your page. That's one big reason to prefer templates over f-strings.</p>
+<p>This lesson has two files. In Thonny, save <code>app.py</code> as before, then make a new file, and in the Save dialog create a folder called <code>templates</code> beside <code>app.py</code> and save <code>profile.html</code> inside it.</p>
+`,
+  task: R`Pass a third value, <code>room="B12"</code>, from <code>profile()</code> and show it in the template with <code>{{ room }}</code>, for example <code>&lt;p&gt;Room: {{ room }}&lt;/p&gt;</code>.`,
+  files: {
+"app.py": R`from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route("/")
+def profile():
+    return render_template("profile.html", name="Aoife", subject="Physics")
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`,
+"templates/profile.html": R`<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+  ${BASIC_HEAD}
+</head>
+<body>
+  <h1>{{ name }}</h1>
+  <p>Favourite subject: {{ subject }}</p>
+</body>
+</html>
+`},
+  solution: {
+"app.py": R`from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route("/")
+def profile():
+    return render_template("profile.html", name="Aoife", subject="Physics", room="B12")
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`,
+"templates/profile.html": R`<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+  ${BASIC_HEAD}
+</head>
+<body>
+  <h1>{{ name }}</h1>
+  <p>Favourite subject: {{ subject }}</p>
+  <p>Room: {{ room }}</p>
+</body>
+</html>
+`},
+  quiz: [
+    { q: "Where does render_template(\"home.html\") look for home.html?", opts: ["In the same folder as app.py", "In a folder called templates next to app.py", "In a folder called static", "Anywhere on the computer"], a: 1, why: "Flask looks in the templates folder beside your app by default. Images, CSS and JavaScript go in a folder called static instead." },
+    { q: "A visitor's name is \x3cscript>alert(1)\x3c/script> and you show it with {{ name }}. What happens?", opts: ["The script runs", "Jinja escapes it, so it shows as harmless text", "Flask raises an error", "The value is left out of the page"], a: 1, why: "Jinja's autoescaping turns < and > into &lt; and &gt;, so the browser shows the text instead of running it." }
+  ]
+});
+
+/* ---------- 4 ---------- */
+L.push({
+  id: "jinja-logic", see: "Cian (35) and Darragh (28) marked Fail; Aoife, Niamh and Saoirse marked Pass.", title: "Loops and decisions in templates", mins: 12, start: "/",
+  body: R`
+<p>Jinja has two kinds of brackets. <code>{{ ... }}</code> prints a value. <code>{% ... %}</code> runs a statement, like a loop or an if. Every statement block needs an end tag.</p>
+~~~
+<ul>
+{% for s in students %}
+  <li>{{ s.name }}: {{ s.mark }}%</li>
+{% endfor %}
+</ul>
+
+{% if students|length == 0 %}
+  <p>No students yet.</p>
+{% else %}
+  <p>{{ students|length }} students</p>
+{% endif %}
+~~~
+<p>The syntax is close to Python, with three differences to remember:</p>
+<ul>
+<li>Blocks close with <code>{% endfor %}</code> and <code>{% endif %}</code> instead of relying on indentation.</li>
+<li>Dictionary keys can be read with a dot: <code>s.name</code> works the same as <code>s["name"]</code>.</li>
+<li><b>Filters</b> use a pipe: <code>{{ name|upper }}</code>, <code>{{ items|length }}</code>, <code>{{ price|round(2) }}</code>, <code>{{ text|default("none") }}</code>.</li>
+</ul>
+<p>Inside a for loop you also get a helper called <code>loop</code>: <code>loop.index</code> counts from 1, and <code>loop.first</code>/<code>loop.last</code> are True on the first and last pass.</p>
+<p><b>Rule of thumb:</b> do the calculating in Python and the displaying in the template. Sorting, averages and database queries belong in the route; the template should just loop and print.</p>
+`,
+  task: R`The table has a <b>Result</b> column with nothing in it. Use <code>{% if %}</code> to show <b>Pass</b> when the mark is 40 or more and <b>Fail</b> otherwise.`,
+  files: {
+"app.py": R`from flask import Flask, render_template
+
+app = Flask(__name__)
+
+STUDENTS = [
+    {"name": "Aoife", "mark": 82},
+    {"name": "Cian", "mark": 35},
+    {"name": "Niamh", "mark": 67},
+    {"name": "Darragh", "mark": 28},
+    {"name": "Saoirse", "mark": 91},
+]
+
+@app.route("/")
+def results():
+    average = sum(s["mark"] for s in STUDENTS) / len(STUDENTS)
+    return render_template("results.html", students=STUDENTS, average=average)
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`,
+"templates/results.html": R`<!DOCTYPE html>
+<html>
+<head>
+  <title>Results</title>
+  <style>body{font-family:system-ui,sans-serif;margin:2rem}td,th{padding:6px 14px;text-align:left;border-bottom:1px solid #ddd}</style>
+</head>
+<body>
+  <h1>Christmas test results</h1>
+  <table>
+    <tr><th>#</th><th>Name</th><th>Mark</th><th>Result</th></tr>
+    {% for s in students %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.mark }}</td>
+      <td>${"<"}!-- your if/else goes here --></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p>{{ students|length }} students, average {{ average|round(1) }}%</p>
+</body>
+</html>
+`},
+  solution: {
+"templates/results.html": R`<!DOCTYPE html>
+<html>
+<head>
+  <title>Results</title>
+  <style>body{font-family:system-ui,sans-serif;margin:2rem}td,th{padding:6px 14px;text-align:left;border-bottom:1px solid #ddd}</style>
+</head>
+<body>
+  <h1>Christmas test results</h1>
+  <table>
+    <tr><th>#</th><th>Name</th><th>Mark</th><th>Result</th></tr>
+    {% for s in students %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.mark }}</td>
+      <td>{% if s.mark >= 40 %}Pass{% else %}<b style="color:#c00">Fail</b>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p>{{ students|length }} students, average {{ average|round(1) }}%</p>
+</body>
+</html>
+`},
+  quiz: [
+    { q: "Which line correctly ends a Jinja loop?", opts: ["{{ endfor }}", "{% endfor %}", "{% end %}", "</for>"], a: 1, why: "Statements use {% %} and each block is closed with its own end tag: endfor, endif, endblock." }
+  ]
+});
+
+/* ---------- 5 ---------- */
+L.push({
+  id: "inheritance", see: "The About link opens your page with the same black nav bar as the home page.", title: "One layout for every page", mins: 10, start: "/",
+  body: R`
+<p>Real sites repeat the same header, navigation and styles on every page. Copying them into every template means fixing every file when something changes. Jinja's <b>template inheritance</b> solves this: write the shared layout once, and let each page fill in only the part that's different.</p>
+<p><b>base.html</b> is the layout. Each <code>{% block %}</code> is a gap that child pages can fill:</p>
+~~~
+<html>
+<head><title>{% block title %}My site{% endblock %}</title></head>
+<body>
+  <nav><a href="/">Home</a> <a href="/about">About</a></nav>
+  {% block content %}{% endblock %}
+</body>
+</html>
+~~~
+<p><b>A child page</b> starts with <code>extends</code> and then supplies its blocks. Anything outside a block is ignored.</p>
+~~~
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <h1>Welcome</h1>
+{% endblock %}
+~~~
+<p>The route still renders the child page (<code>render_template("index.html")</code>), and Jinja assembles it into the layout. Change the nav in <code>base.html</code> and every page updates.</p>
+<p>A related tool is <code>{% include "footer.html" %}</code>, which pastes in a small reusable snippet.</p>
+`,
+  task: R`Fill in <code>templates/about.html</code> so it extends <code>base.html</code> and puts a heading and a paragraph in the <code>content</code> block. Then add an <code>/about</code> route in <code>app.py</code> that renders it. The nav link should work.`,
+  files: {
+"app.py": R`from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+# Add an /about route here
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`,
+"templates/base.html": R`<!DOCTYPE html>
+<html>
+<head>
+  <title>{% block title %}Coding Club{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; }
+    nav { background: #111; padding: 12px 24px; }
+    nav a { color: #b8f5d0; margin-right: 18px; text-decoration: none; }
+    main { padding: 8px 24px; }
+  </style>
+</head>
+<body>
+  <nav><a href="/">Home</a><a href="/about">About</a></nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
+`,
+"templates/index.html": R`{% extends "base.html" %}
+
+{% block title %}Home | Coding Club{% endblock %}
+
+{% block content %}
+  <h1>Welcome to Coding Club</h1>
+  <p>This page only contains what's different. The nav comes from base.html.</p>
+{% endblock %}
+`,
+"templates/about.html": R`${"<"}!-- Make this page extend base.html, like index.html does -->
+`},
+  solution: {
+"app.py": R`from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`,
+"templates/about.html": R`{% extends "base.html" %}
+
+{% block title %}About | Coding Club{% endblock %}
+
+{% block content %}
+  <h1>About us</h1>
+  <p>We build websites with Python and Flask every Thursday.</p>
+{% endblock %}
+`},
+  quiz: [
+    { q: "In a child template, where must your page's HTML go?", opts: ["Anywhere in the file", "Inside a {% block %} that the base template defines", "Before the extends line", "Inside {{ }}"], a: 1, why: "A child template only contributes blocks. Text outside any block is dropped when the page is assembled." }
+  ]
+});
+
+/* ---------- 6 ---------- */
+L.push({
+  id: "forms", see: "85 gives H2, 45 gives H6, 12 gives H8. Typing abc shows your message instead of an error page.", title: "Forms: getting data from the user", mins: 15, start: "/",
+  body: R`
+<p>Forms are how HTML sends data <i>to</i> Python. An HTML form sends its fields to the URL in its <code>action</code>, using the <code>method</code> you choose. Flask hands them to you in the <code>request</code> object.</p>
+<p><b>Step 1: the form</b> (in a template). Each input's <code>name</code> becomes a key in Python:</p>
+~~~
+<form method="post" action="/grade">
+  <input name="mark">
+  <button>Get grade</button>
+</form>
+~~~
+<p><b>Step 2: the route.</b> Routes only accept GET by default, so list POST in <code>methods</code>. Without it, submitting gives <b>405 Method Not Allowed</b>.</p>
+~~~
+from flask import request
+
+@app.route("/grade", methods=["POST"])
+def grade():
+    mark = request.form["mark"]      # always a string
+    ...
+~~~
+<table class="t"><tr><th></th><th>GET form</th><th>POST form</th></tr>
+<tr><td>Data travels in</td><td>the URL: <code>/search?q=flask</code></td><td>the request body (hidden)</td></tr>
+<tr><td>Read it with</td><td><code>request.args.get("q")</code></td><td><code>request.form.get("mark")</code></td></tr>
+<tr><td>Use it for</td><td>searching, filtering, anything you'd bookmark</td><td>anything that changes data, logins, passwords</td></tr></table>
+<p><code>request.form["mark"]</code> raises an error if the field is missing; <code>request.form.get("mark", "")</code> returns a default instead. Values always arrive as <b>strings</b>, so convert and <b>validate</b> them yourself. Never trust that a user typed a number.</p>
+<p>One route can also handle both methods: <code>methods=["GET", "POST"]</code>, then check <code>if request.method == "POST":</code> inside.</p>
+`,
+  task: R`This Leaving Cert grade calculator only knows H1. Finish <code>to_grade</code> for every Higher Level band (H1 90+, H2 80+, H3 70+, H4 60+, H5 50+, H6 40+, H7 30+, H8 below 30). Then make the form cope with input like <code>abc</code>: show a friendly message instead of crashing with a 500. Pass an <code>error</code> value to the template; it already knows how to display one.`,
+  files: {
+"app.py": R`from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+def to_grade(mark):
+    # TODO: handle every Higher Level band, H1 to H8
+    if mark >= 90:
+        return "H1"
+    return "?"
+
+@app.route("/")
+def index():
+    return render_template("grade.html")
+
+@app.route("/grade", methods=["POST"])
+def grade():
+    raw = request.form.get("mark", "")
+    mark = int(raw)          # what if someone types "abc"?
+    return render_template("grade.html", mark=mark, grade=to_grade(mark))
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`,
+"templates/grade.html": R`<!DOCTYPE html>
+<html>
+<head>
+  <title>LC grade calculator</title>
+  <style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:30rem}
+  input,button{font:inherit;padding:8px}.err{color:#b00}.big{font-size:3rem;margin:.5rem 0}</style>
+</head>
+<body>
+  <h1>Leaving Cert grade</h1>
+  <form method="post" action="/grade">
+    <label>Percentage <input name="mark" autofocus></label>
+    <button>Get grade</button>
+  </form>
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  {% if grade %}
+    <p class="big">{{ grade }}</p>
+    <p>for a mark of {{ mark }}%</p>
+  {% endif %}
+</body>
+</html>
+`},
+  solution: {
+"app.py": R`from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+BANDS = [(90, "H1"), (80, "H2"), (70, "H3"), (60, "H4"),
+         (50, "H5"), (40, "H6"), (30, "H7")]
+
+def to_grade(mark):
+    for lowest, grade in BANDS:
+        if mark >= lowest:
+            return grade
+    return "H8"
+
+@app.route("/")
+def index():
+    return render_template("grade.html")
+
+@app.route("/grade", methods=["POST"])
+def grade():
+    raw = request.form.get("mark", "").strip()
+    if not raw.isdigit() or int(raw) > 100:
+        return render_template("grade.html", error="Please enter a whole number from 0 to 100.")
+    mark = int(raw)
+    return render_template("grade.html", mark=mark, grade=to_grade(mark))
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`},
+  quiz: [
+    { q: "A form has method=\"post\" but the route is @app.route(\"/save\") with no methods argument. What happens on submit?", opts: ["It works normally", "405 Method Not Allowed", "404 Not Found", "The data arrives in request.args instead"], a: 1, why: "Routes accept only GET unless you list other methods, so Flask rejects the POST with 405." },
+    { q: "Where do you read ?q=flask from the URL /search?q=flask?", opts: ["request.form[\"q\"]", "request.args.get(\"q\")", "A function argument called q", "session[\"q\"]"], a: 1, why: "Query-string values (from GET forms or typed URLs) live in request.args. POSTed form fields live in request.form." }
+  ]
+});
+
+/* ---------- 7 ---------- */
+L.push({
+  id: "redirects", see: "After signing, the address bar is back at <code>http://127.0.0.1:5000/</code>, your entry is on the list and the green thank-you message shows once. Refreshing doesn't add a duplicate.", title: "Redirects, url_for and flash messages", mins: 12, start: "/",
+  body: R`
+<p>Sign this guestbook, then <b>refresh</b> the page in a normal browser and you'd get a warning: the browser would POST the form again and add a duplicate entry. The standard fix is a pattern called <b>Post/Redirect/Get</b>: after handling a POST, don't render a page; send the browser a <b>redirect</b> to a normal GET page instead.</p>
+~~~
+from flask import redirect, url_for, flash
+
+@app.route("/sign", methods=["POST"])
+def sign():
+    ENTRIES.append(...)
+    flash("Thanks for signing!")
+    return redirect(url_for("index"))
+~~~
+<p><code>redirect(...)</code> returns a <b>302</b> response that tells the browser "go and GET this URL instead". When you submit the form, watch Thonny's Shell: you'll see a <code>POST /sign</code> answered with <code>302</code>, followed straight away by a <code>GET /</code>.</p>
+<p><b><code>url_for("index")</code></b> builds a URL from a <i>function name</i> rather than typing the path. If you later change <code>@app.route("/")</code> to <code>@app.route("/home")</code>, every <code>url_for("index")</code> still works. It also fills in variables: <code>url_for("student", sid=3)</code> gives <code>/student/3</code>. Use it in templates too: <code>&lt;a href="{{ url_for('about') }}"&gt;</code>.</p>
+<p><b><code>flash()</code></b> stores a one-time message to show on the <i>next</i> page, which is exactly what you need after a redirect. The template displays them with <code>get_flashed_messages()</code>. Flash messages are kept in the session, so the app needs a <code>secret_key</code> (more on that in lesson 10).</p>
+`,
+  task: R`In <code>sign()</code>, replace the <code>render_template</code> line: flash a message containing the word <b>Thank</b>, then <code>return redirect(url_for("index"))</code>. Sign the book, then check Thonny's Shell for the 302.`,
+  files: {
+"app.py": R`from flask import Flask, render_template, request, redirect, url_for, flash
+
+app = Flask(__name__)
+app.secret_key = "dev-only-change-me"   # flash() needs this
+
+ENTRIES = [{"name": "Ms Byrne", "msg": "Welcome to the class guestbook!"}]
+
+@app.route("/")
+def index():
+    return render_template("book.html", entries=ENTRIES)
+
+@app.route("/sign", methods=["POST"])
+def sign():
+    ENTRIES.append({"name": request.form["name"], "msg": request.form["msg"]})
+    # TODO: flash a thank-you message and redirect to the index page
+    return render_template("book.html", entries=ENTRIES)
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`,
+"templates/book.html": R`<!DOCTYPE html>
+<html>
+<head>
+  <title>Guestbook</title>
+  <style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:34rem}
+  .flash{background:#b8f5d0;padding:10px 14px}input,button{font:inherit;padding:6px}
+  li{margin:.4rem 0}</style>
+</head>
+<body>
+  <h1>Class guestbook</h1>
+  {% for message in get_flashed_messages() %}
+    <p class="flash">{{ message }}</p>
+  {% endfor %}
+  <ul>
+    {% for e in entries %}
+      <li><b>{{ e.name }}</b>: {{ e.msg }}</li>
+    {% endfor %}
+  </ul>
+  <form method="post" action="{{ url_for('sign') }}">
+    <p><input name="name" placeholder="Your name" required></p>
+    <p><input name="msg" placeholder="Message" required></p>
+    <button>Sign</button>
+  </form>
+</body>
+</html>
+`},
+  solution: {
+"app.py": R`from flask import Flask, render_template, request, redirect, url_for, flash
+
+app = Flask(__name__)
+app.secret_key = "dev-only-change-me"   # flash() needs this
+
+ENTRIES = [{"name": "Ms Byrne", "msg": "Welcome to the class guestbook!"}]
+
+@app.route("/")
+def index():
+    return render_template("book.html", entries=ENTRIES)
+
+@app.route("/sign", methods=["POST"])
+def sign():
+    ENTRIES.append({"name": request.form["name"], "msg": request.form["msg"]})
+    flash("Thanks for signing!")
+    return redirect(url_for("index"))
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`},
+  quiz: [
+    { q: "Why use url_for(\"index\") instead of writing \"/\"?", opts: ["It's faster", "It builds the URL from the function name, so links survive if the route's path changes", "It's required for GET requests", "It adds the secret key to the URL"], a: 1, why: "url_for looks up the route by function name, so you can rename paths without hunting for every link." }
+  ]
+});
+
+/* ---------- 8 ---------- */
+L.push({
+  id: "json-api", see: "<code>/api/students/2</code> shows Cian's record as JSON. <code>/api/students/99</code> shows Not Found.", title: "JSON APIs and JavaScript", mins: 12, start: "/",
+  body: R`
+<p>So far Flask has sent whole HTML pages. It can also send <b>data</b>, as JSON, for JavaScript in the page to fetch and display without reloading. This is how most modern sites join Python to the front end.</p>
+<p><b>Python side.</b> Return a dictionary and Flask converts it to JSON automatically. For a list, wrap it with <code>jsonify</code>:</p>
+~~~
+from flask import jsonify, abort
+
+@app.route("/api/students")
+def all_students():
+    return jsonify(STUDENTS)
+
+@app.route("/api/stats")
+def stats():
+    return {"count": len(STUDENTS), "top": 91}
+~~~
+<p>To say "that doesn't exist", call <code>abort(404)</code>, or return a tuple with a status code: <code>return {"error": "not found"}, 404</code>.</p>
+<p><b>Browser side.</b> JavaScript's <code>fetch()</code> requests the URL and reads the JSON:</p>
+~~~
+const res = await fetch("/api/students");
+const students = await res.json();   // now a normal JS array
+~~~
+<p>Press <b>Load students</b> on the page: its JavaScript calls your Flask route and builds the list, and Thonny's Shell shows the <code>GET /api/students</code> request. Visit <code>http://127.0.0.1:5000/api/students</code> directly to see the raw JSON.</p>
+<div class="note">Use an HTML page when a person reads the result; use a JSON route when code reads it. One app can do both, often under an <code>/api/</code> prefix.</div>
+`,
+  task: R`Add <code>/api/students/&lt;int:sid&gt;</code> that returns the single student with that <code>id</code> as JSON, or a <b>404</b> if there isn't one. Test <code>/api/students/2</code> and <code>/api/students/99</code>.`,
+  files: {
+"app.py": R`from flask import Flask, render_template, jsonify, abort
+
+app = Flask(__name__)
+
+STUDENTS = [
+    {"id": 1, "name": "Aoife", "mark": 82},
+    {"id": 2, "name": "Cian", "mark": 35},
+    {"id": 3, "name": "Niamh", "mark": 67},
+]
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+@app.route("/api/students")
+def all_students():
+    return jsonify(STUDENTS)
+
+# Add /api/students/<int:sid> below
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`,
+"templates/index.html": R`<!DOCTYPE html>
+<html>
+<head>
+  <title>Students</title>
+  <style>body{font-family:system-ui,sans-serif;margin:2rem}button{font:inherit;padding:8px 14px}</style>
+</head>
+<body>
+  <h1>Class list</h1>
+  <button id="load">Load students</button>
+  <ul id="list"></ul>
+  ${"<"}script>
+    document.getElementById("load").onclick = async () => {
+      const res = await fetch("/api/students");
+      const students = await res.json();
+      const ul = document.getElementById("list");
+      ul.innerHTML = "";
+      for (const s of students) {
+        const li = document.createElement("li");
+        li.textContent = s.name + ": " + s.mark + "%";
+        ul.appendChild(li);
+      }
+    };
+  ${"<"}/script>
+</body>
+</html>
+`},
+  solution: {
+"app.py": R`from flask import Flask, render_template, jsonify, abort
+
+app = Flask(__name__)
+
+STUDENTS = [
+    {"id": 1, "name": "Aoife", "mark": 82},
+    {"id": 2, "name": "Cian", "mark": 35},
+    {"id": 3, "name": "Niamh", "mark": 67},
+]
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+@app.route("/api/students")
+def all_students():
+    return jsonify(STUDENTS)
+
+@app.route("/api/students/<int:sid>")
+def one_student(sid):
+    for s in STUDENTS:
+        if s["id"] == sid:
+            return s
+    abort(404)
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`},
+  quiz: [
+    { q: "What does a Flask route send if it returns {\"ok\": True}?", opts: ["An HTML page saying ok", "A JSON response: {\"ok\": true}", "An error, because routes must return strings", "A redirect"], a: 1, why: "Flask turns a returned dict into a JSON response with the right Content-Type header." }
+  ]
+});
+
+/* ---------- 9 ---------- */
+L.push({
+  id: "sessions", see: "The visit count goes up by one each time you refresh. In a private window it starts again at 1.", title: "Sessions: remembering each visitor", mins: 12, start: "/",
+  body: R`
+<p>Every request arrives on its own; the server doesn't automatically know that two requests came from the same person. Flask's <b><code>session</code></b> fixes that. It behaves like a dictionary that belongs to one visitor and survives from one request to the next.</p>
+~~~
+from flask import session
+
+app.secret_key = "something long and random"
+
+@app.route("/login", methods=["POST"])
+def login():
+    session["name"] = request.form["name"]
+    return redirect(url_for("index"))
+
+@app.route("/")
+def index():
+    name = session.get("name")      # None if not logged in
+    ...
+~~~
+<p><b>How it works:</b> Flask stores the session in a <b>cookie</b> in the visitor's browser and signs it with your <code>secret_key</code>. Visitors can read what's in it, but they can't change it without the signature breaking. So:</p>
+<ul>
+<li>Never put passwords or secrets in the session. Store an id or a name, not the password.</li>
+<li>Keep the real <code>secret_key</code> out of your code on a live site; read it from an environment variable.</li>
+<li><code>session.pop("name", None)</code> removes one key; <code>session.clear()</code> logs someone out completely.</li>
+</ul>
+<p>Your browser keeps the session cookie even when you restart the app, as long as the <code>secret_key</code> stays the same. To be a brand-new visitor, open the site in a private or incognito window, or press Log out.</p>
+`,
+  task: R`Make the home page count visits. In <code>index()</code>, add 1 to <code>session["visits"]</code> each time (start from 0 with <code>session.get("visits", 0)</code>) and pass the total to the template. Refresh the page in your browser a few times.`,
+  files: {
+"app.py": R`from flask import Flask, render_template, request, redirect, url_for, session
+
+app = Flask(__name__)
+app.secret_key = "dev-only-change-me"
+
+@app.route("/")
+def index():
+    visits = 1   # TODO: keep a running count in the session
+    return render_template("index.html", visits=visits, name=session.get("name"))
+
+@app.route("/login", methods=["POST"])
+def login():
+    session["name"] = request.form["name"]
+    return redirect(url_for("index"))
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("index"))
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`,
+"templates/index.html": R`<!DOCTYPE html>
+<html>
+<head>
+  <title>Sessions</title>
+  <style>body{font-family:system-ui,sans-serif;margin:2rem}input,button{font:inherit;padding:6px}</style>
+</head>
+<body>
+  {% if name %}
+    <h1>Welcome back, {{ name }}</h1>
+    <p><a href="{{ url_for('logout') }}">Log out</a></p>
+  {% else %}
+    <h1>Hello, stranger</h1>
+    <form method="post" action="{{ url_for('login') }}">
+      <input name="name" placeholder="Your name" required> <button>Log in</button>
+    </form>
+  {% endif %}
+  <p>You have visited this page {{ visits }} time(s).</p>
+  <p><a href="/">Reload</a></p>
+</body>
+</html>
+`},
+  solution: {
+"app.py": R`from flask import Flask, render_template, request, redirect, url_for, session
+
+app = Flask(__name__)
+app.secret_key = "dev-only-change-me"
+
+@app.route("/")
+def index():
+    session["visits"] = session.get("visits", 0) + 1
+    return render_template("index.html", visits=session["visits"], name=session.get("name"))
+
+@app.route("/login", methods=["POST"])
+def login():
+    session["name"] = request.form["name"]
+    return redirect(url_for("index"))
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("index"))
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`},
+  quiz: [
+    { q: "Where is a Flask session stored by default?", opts: ["In a database on the server", "In a signed cookie in the visitor's browser", "In a global Python variable", "In the URL"], a: 1, why: "The default session is a cookie signed with secret_key: readable by the visitor but tamper-proof." }
+  ]
+});
+
+/* ---------- 10 ---------- */
+const TRACK_BASE = R`<!DOCTYPE html>
+<html>
+<head>
+  <title>{% block title %}Homework{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f6; }
+    header { background: #111; color: #fff; padding: 14px 24px; }
+    main { max-width: 34rem; margin: 24px auto; background: #fff; padding: 20px 24px; }
+    li { display: flex; gap: 8px; align-items: center; padding: 6px 0; }
+    li span { flex: 1; }
+    .done span { text-decoration: line-through; color: #888; }
+    form.inline { display: inline; }
+    input, button { font: inherit; padding: 6px 10px; }
+    .flash { background: #b8f5d0; padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <header><b>Homework tracker</b></header>
+  <main>
+    {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
+`;
+const TRACK_INDEX = R`{% extends "base.html" %}
+
+{% block content %}
+  <form method="post" action="{{ url_for('add') }}">
+    <input name="title" placeholder="New task" required>
+    <button>Add</button>
+  </form>
+  <p>{{ tasks|selectattr("done")|list|length }} of {{ tasks|length }} done</p>
+  <ul style="padding:0">
+    {% for t in tasks %}
+    <li class="{{ 'done' if t.done }}">
+      <span>{{ t.title }}</span>
+      <form class="inline" method="post" action="{{ url_for('done', task_id=t.id) }}">
+        <button>{{ 'Undo' if t.done else 'Done' }}</button>
+      </form>
+      <form class="inline" method="post" action="{{ url_for('delete', task_id=t.id) }}">
+        <button>Delete</button>
+      </form>
+    </li>
+    {% else %}
+    <li>Nothing to do!</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
+`;
+const TRACK_APP = (doneBody) => R`from flask import Flask, render_template, request, redirect, url_for, flash
+
+app = Flask(__name__)
+app.secret_key = "dev-only-change-me"
+
+TASKS = [
+    {"id": 1, "title": "Maths: exercise 4B", "done": False},
+    {"id": 2, "title": "Physics: lab report", "done": True},
+    {"id": 3, "title": "Irish: learn the poem", "done": False},
+]
+next_id = 4
+
+def find_task(task_id):
+    for t in TASKS:
+        if t["id"] == task_id:
+            return t
+    return None
+
+@app.route("/")
+def index():
+    return render_template("index.html", tasks=TASKS)
+
+@app.route("/add", methods=["POST"])
+def add():
+    global next_id
+    title = request.form.get("title", "").strip()
+    if title:
+        TASKS.append({"id": next_id, "title": title, "done": False})
+        next_id += 1
+        flash(f"Added {title}")
+    return redirect(url_for("index"))
+
+@app.route("/done/<int:task_id>", methods=["POST"])
+def done(task_id):
+` + doneBody + R`
+@app.route("/delete/<int:task_id>", methods=["POST"])
+def delete(task_id):
+    task = find_task(task_id)
+    if task is None:
+        return "No such task", 404
+    TASKS.remove(task)
+    flash("Deleted")
+    return redirect(url_for("index"))
+
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+`;
+L.push({
+  id: "project", see: "Done crosses a task out and changes the button to Undo; Undo brings it back. The \"of 3 done\" count updates each time.", title: "Project: a homework tracker", mins: 20, start: "/",
+  body: R`
+<p>Time to put everything together. This small app uses every idea from the course:</p>
+<ul>
+<li><b>Routes with variables:</b> <code>/done/&lt;int:task_id&gt;</code> and <code>/delete/&lt;int:task_id&gt;</code></li>
+<li><b>Templates with inheritance:</b> <code>index.html</code> extends <code>base.html</code></li>
+<li><b>Loops and ifs:</b> the task list, the "done" styling, the <code>{% else %}</code> branch of a for loop that shows when the list is empty</li>
+<li><b>Forms and POST:</b> adding, completing and deleting all change data, so they're POST forms</li>
+<li><b>Post/Redirect/Get, <code>url_for</code> and <code>flash</code>:</b> every POST ends in a redirect</li>
+</ul>
+<p>Read through <code>app.py</code> and <code>index.html</code> before you start. Notice how the template builds each button's URL with <code>url_for('done', task_id=t.id)</code>.</p>
+<p>The <b>Done</b> buttons don't work yet. The <code>done()</code> function only contains <code>pass</code>, so it returns <code>None</code>. Press one and you'll see the error Flask gives when a view returns nothing: in debug mode the browser shows a traceback page, and the same traceback appears in Thonny's Shell. Learning to read that traceback is part of the job.</p>
+<div class="note"><b>Data that disappears.</b> <code>TASKS</code> is an ordinary Python list, so it's lost whenever the app restarts. A real app stores it in a database; SQLite is built into Python and is the usual next step. See the last lesson.</div>
+`,
+  task: R`Write <code>done(task_id)</code>: find the task with <code>find_task</code>, flip its <code>"done"</code> value (True becomes False and back), then redirect to the index page. Bonus: if the task doesn't exist, return a 404.`,
+  files: {
+"app.py": TRACK_APP(R`    # TODO: find the task, flip its "done" value, then redirect to the list
+    pass
+`),
+"templates/base.html": TRACK_BASE,
+"templates/index.html": TRACK_INDEX },
+  solution: {
+"app.py": TRACK_APP(R`    task = find_task(task_id)
+    if task is None:
+        return "No such task", 404
+    task["done"] = not task["done"]
+    return redirect(url_for("index"))
+`)},
+  quiz: [
+    { q: "Why are Done and Delete POST forms rather than simple links?", opts: ["Links can't contain numbers", "Actions that change data should use POST, so they can't be triggered just by visiting or prefetching a URL", "Flask can't redirect after a GET", "POST is faster"], a: 1, why: "GET requests should be safe to repeat. Browsers, search engines and link previews may visit GET URLs on their own; you don't want that deleting homework." }
+  ]
+});
+
+/* ---------- 11 ---------- */
+L.push({
+  id: "next-steps", title: "Where to go from here", mins: 8, start: "/", noTask: true,
+  body: R`
+<p>You've now used every part of Flask that most small sites need. These are the usual next steps, roughly in the order you'll want them.</p>
+<h3>Add a stylesheet and images</h3>
+<p>So far the CSS has lived inside each template. Real projects put CSS, images and JavaScript files in a folder called <code>static</code>, next to <code>templates</code>:</p>
+<pre class="tree">homework-tracker/
+├── app.py
+├── templates/
+│   ├── base.html
+│   └── index.html
+└── static/
+    └── style.css</pre>
+<p>Flask serves that folder automatically. Link to its files with <code>url_for</code> in <code>base.html</code>:</p>
+~~~
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<img src="{{ url_for('static', filename='logo.png') }}" alt="School logo">
+~~~
+<p>If a style change doesn't show up, your browser is probably using a saved copy: press Ctrl + F5 (Cmd + Shift + R on a Mac) to reload it fully.</p>
+<h3>Keep data when the app stops</h3>
+<p>The homework list lives in a Python list, so it's empty again every time you press Run. Python's built-in <code>sqlite3</code> module saves data to a single file with no extra installing. Flask's official tutorial (search "Flask tutorial Flaskr") builds a blog this way. Flask-SQLAlchemy, installed through Thonny's package manager, is the popular next step up.</p>
+<h3>Bigger apps and safer forms</h3>
+<ul>
+<li><b>Blueprints</b> split routes across several files once <code>app.py</code> gets long.</li>
+<li><b>Flask-WTF</b> handles form validation and protects forms against cross-site request forgery.</li>
+<li><b>Passwords:</b> never store them as plain text. <code>werkzeug.security</code>, installed with Flask, has <code>generate_password_hash</code> and <code>check_password_hash</code>.</li>
+</ul>
+<h3>Running Flask outside Thonny</h3>
+<p>Thonny is fine for everything in this course. In VS Code or a terminal, people usually make a virtual environment, <code>pip install flask</code>, and start the app with:</p>
+~~~
+flask --app app run --debug
+~~~
+<p>That command finds <code>app.py</code> by itself, so the <code>if __name__ == "__main__":</code> lines aren't needed there, though they do no harm.</p>
+<h3>Put it online</h3>
+<p>PythonAnywhere has a free tier designed for Flask apps, and you upload the same folder you've been working in. Turn debug mode off on any public site: its error page lets visitors run Python code on your server.</p>
+`,
+  files: null
+});
+
+/* ---------- setup (shown first) ---------- */
+L.unshift({
+  id: "setup", title: "Set up Thonny for Flask", mins: 10, start: "/", noTask: true,
+  body: R`
+<p>Every lesson gives you complete files to copy into Thonny, run, and then change. This lesson gets Thonny ready. You only do it once.</p>
+<h3>1. Install Flask into Thonny</h3>
+<ol>
+<li>In Thonny, open <b>Tools → Manage packages…</b></li>
+<li>Type <code>flask</code> in the search box and press <b>Search on PyPI</b>.</li>
+<li>Click <b>flask</b> in the results, then <b>Install</b>. Its helper packages (Jinja2, Werkzeug and others) install along with it.</li>
+</ol>
+<p>To check it worked, type this into Thonny's Shell and press Enter. If no error appears, you're ready.</p>
+~~~
+import flask
+~~~
+<h3>2. One folder per lesson</h3>
+<p>Give each lesson its own folder, for example <code>Documents/flask-course/lesson-05</code>. Flask looks for templates in a folder called <code>templates</code> beside <code>app.py</code>, so a lesson with templates looks like this:</p>
+<pre class="tree">lesson-05/
+├── app.py
+└── templates/
+    └── profile.html</pre>
+<p>To save an HTML file there: <b>File → New</b>, paste the code, <b>File → Save as</b>, make a new folder called <code>templates</code> inside the lesson folder, and save the file in it with the name shown above the code (for example <code>profile.html</code>).</p>
+<h3>3. Run the app and open it in your browser</h3>
+<p>Open <code>app.py</code> in Thonny and press <b>Run</b> (F5). The Shell will show something like:</p>
+~~~
+ * Serving Flask app 'app'
+ * Debug mode: on
+ * Running on http://127.0.0.1:5000
+~~~
+<p>There's also a red warning that this is a development server. That's expected: it means "don't use this to host a real public website", and you can ignore it while learning.</p>
+<p>Thonny doesn't display web pages, so open <b>http://127.0.0.1:5000</b> in Chrome, Edge, Firefox or Safari. The Shell then logs every request your browser makes, with its status code.</p>
+<h3>4. Make changes</h3>
+<ul>
+<li><b>Changed <code>app.py</code>?</b> Save it and press Run again. Thonny stops the old copy of the app and starts the new one. Then refresh your browser.</li>
+<li><b>Changed a template?</b> Just save it and refresh the browser. In debug mode Flask re-reads templates each time.</li>
+<li><b>Moving to another lesson?</b> Press the red <b>Stop</b> button first. If you ever see <code>Address already in use</code>, an older copy of an app is still running: press Stop (or close any other Thonny window) and run again.</li>
+</ul>
+<h3>5. The two lines at the bottom of every app.py</h3>
+~~~
+if __name__ == "__main__":
+    app.run(debug=True, use_reloader=False)
+~~~
+<p><code>app.run</code> starts Flask's built-in development server when you press Run. <code>debug=True</code> shows a detailed error page in the browser when your code crashes (the same traceback appears in Thonny's Shell). <code>use_reloader=False</code> switches off Flask's own automatic restarting: Thonny already restarts the app when you press Run, and Flask's restarter starts a second background copy that Thonny can't stop.</p>
+<div class="note">Each lesson below has a <b>Starter code</b> section with every file you need, the path to save it at, and a Copy button. Your turn tells you what to change, <b>What you should see</b> tells you how to know it worked, and the solution is there if you get stuck.</div>
+`,
+  files: null
+});
+
+window.LESSONS = L;
+})();
+
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS = { get(k, d) { try { const v = localStorage.getItem("fbd-" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+             set(k, v) { try { localStorage.setItem("fbd-" + k, JSON.stringify(v)); } catch (e) {} } };
+const LESSONS = window.LESSONS || [];
+let done = new Set(LS.get("done", []));
+let cur = 0, mode = "starter";
+
+/* ---------- a small syntax highlighter for Python and HTML/Jinja ---------- */
+const RULES = {
+  py: [["c", /#[^\n]*/y], ["s", /[rfbRFB]{0,2}("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/y],
+       ["d", /@[\w.]+/y], ["k", /\b(?:from|import|def|return|if|elif|else|for|in|while|not|and|or|is|None|True|False|global|try|except|raise|with|as|pass|class|lambda)\b/y],
+       ["n", /\b\d+(?:\.\d+)?\b/y], ["f", /\b\w+(?=\()/y]],
+  html: [["c", /<!--[\s\S]*?-->/y], ["j", /\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}/y], ["tg", /<\/?[A-Za-z][\w-]*|\/?>/y],
+         ["at", /\b[\w-]+(?==)/y], ["s", /"[^"\n]*"/y]],
+  sh: [["c", /#[^\n]*/y]]
+};
+function hl(code, lang) {
+  const rules = RULES[lang]; if (!rules) return esc(code);
+  let out = "", i = 0, plain = "";
+  while (i < code.length) {
+    let hit = null;
+    for (const [cls, re] of rules) { re.lastIndex = i; const m = re.exec(code); if (m && m[0].length) { hit = [cls, m[0]]; break; } }
+    if (hit) { out += esc(plain) + `<span class="${hit[0]}">${esc(hit[1])}</span>`; plain = ""; i += hit[1].length; }
+    else { const w = /\w+|./sy; w.lastIndex = i; const m = w.exec(code); plain += m[0]; i += m[0].length; }
+  }
+  return out + esc(plain);
+}
+function guess(code) {
+  if (/^\s*(flask |pip |mkdir|cd |\* )/.test(code) || /^ \* /m.test(code)) return "sh";
+  if (/^\s*[<{]/.test(code)) return "html";
+  return "py";
+}
+
+function strip() {
+  $("#strip").innerHTML = LESSONS.map((l, i) => `<a href="#${l.id}" class="${i === cur ? "on" : ""} ${done.has(l.id) ? "done" : ""}"><b>${i + 1}</b>${esc(l.title)}</a>`).join("");
+  const n = LESSONS.filter(l => done.has(l.id)).length;
+  $("#progtxt").textContent = `${n} of ${LESSONS.length} lessons complete`;
+  $("#progbar").style.width = (100 * n / LESSONS.length) + "%";
+  const on = $("#strip a.on"); if (on) on.scrollIntoView({block: "nearest", inline: "nearest"});
+}
+
+const FLASK = `<svg viewBox="0 0 104 120" aria-hidden="true">
+<ellipse cx="52" cy="112" rx="40" ry="6" fill="rgba(0,0,0,.18)"/>
+<path d="M40 8h24v30l30 58a10 10 0 0 1-9 14H19a10 10 0 0 1-9-14l30-58z" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M24 70h56l11 24a7 7 0 0 1-6 10H19a7 7 0 0 1-6-10z" fill="#ff6f4f"/>
+<path d="M24 70h56l3 6H21z" fill="#ffb19c"/>
+<circle cx="44" cy="88" r="4" fill="#ffd57a"/><circle cx="60" cy="82" r="3" fill="#fff" opacity=".7"/><circle cx="54" cy="58" r="2.5" fill="#fff" opacity=".6"/><circle cx="48" cy="46" r="2" fill="#fff" opacity=".5"/>
+<rect x="36" y="4" width="32" height="7" rx="3" fill="#fff"/>
+<path d="M45 16v20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>`;
+
+const DIAGRAM = `<div class="fig" aria-label="Diagram of the request and response loop"><svg viewBox="0 0 640 250" role="img">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6f4f"/></marker></defs>
+<g font-family="Inter,sans-serif" font-size="14" fill="currentColor">
+<rect x="10" y="70" width="150" height="110" rx="10" fill="#3b4ef5"/><rect x="10" y="70" width="150" height="22" rx="10" fill="#12152b"/><rect x="10" y="80" width="150" height="12" fill="#12152b"/>
+<circle cx="24" cy="81" r="4" fill="#ff6f4f"/><circle cx="37" cy="81" r="4" fill="#ffd57a"/>
+<text x="85" y="132" text-anchor="middle" fill="#fff" font-weight="600" font-size="16">Browser</text><text x="85" y="154" text-anchor="middle" fill="#dfe3ff" font-size="13">shows the HTML</text>
+<rect x="245" y="70" width="150" height="110" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="320" y="110" text-anchor="middle" font-weight="600" font-size="16">Flask</text>
+<text x="320" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12">"/" → home()</text>
+<text x="320" y="156" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12">"/about" → about()</text>
+<rect x="480" y="70" width="150" height="110" rx="10" fill="#12152b"/>
+<text x="555" y="118" text-anchor="middle" fill="#ff9d7e" font-family="JetBrains Mono,monospace" font-size="13">def home():</text>
+<text x="555" y="140" text-anchor="middle" fill="#ffd57a" font-family="JetBrains Mono,monospace" font-size="13">  return "…"</text>
+<path d="M85 62 C85 20 320 20 320 62" fill="none" stroke="#ff6f4f" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="202" y="24" text-anchor="middle">1  request: GET /</text>
+<path d="M398 100 L476 100" stroke="#ff6f4f" stroke-width="2.5" marker-end="url(#ah)"/><text x="437" y="88" text-anchor="middle" font-size="13">2  calls</text>
+<path d="M476 150 L398 150" stroke="#ff6f4f" stroke-width="2.5" marker-end="url(#ah)"/><text x="437" y="172" text-anchor="middle" font-size="13">3  returns</text>
+<path d="M320 188 C320 238 85 238 85 188" fill="none" stroke="#ff6f4f" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="202" y="246" text-anchor="middle">4  response: 200 OK + HTML</text></g></svg></div>`;
+
+function richText(src) {
+  return src.split("~~~").map((part, i) => {
+    if (i % 2 === 0) return part;
+    const code = part.replace(/^\n/, "").replace(/\s+$/, "");
+    return `<pre><button class="cp" type="button">Copy</button><code data-raw="${esc(code)}">${hl(code, guess(code))}</code></pre>`;
+  }).join("");
+}
+
+function folderName(i) { return "lesson-" + String(i).padStart(2, "0"); }
+
+function renderLesson() {
+  const l = LESSONS[cur], has = !!l.files, url = "http://127.0.0.1:5000" + (l.start || "/");
+  const tpl = has && Object.keys(l.files).some(f => f.includes("/"));
+  const quiz = (l.quiz || []).map((q, qi) => `<div class="q" data-q="${qi}"><p>${esc(q.q)}</p>${q.opts.map((o, oi) => `<button type="button" data-o="${oi}">${esc(o)}</button>`).join("")}<div class="why" hidden></div></div>`).join("");
+  const prev = cur > 0 ? `<a class="btn ghost" href="#${LESSONS[cur - 1].id}">← ${esc(LESSONS[cur - 1].title)}</a>` : "<span></span>";
+  const next = cur < LESSONS.length - 1 ? `<a class="btn" href="#${LESSONS[cur + 1].id}">Next: ${esc(LESSONS[cur + 1].title)} →</a>` : "";
+  const isDone = done.has(l.id);
+  $("#wrap").classList.toggle("solo", !has);
+  $("#sheet").innerHTML = `
+    <div class="hero"><div><small>Lesson ${cur + 1} of ${LESSONS.length} · about ${l.mins} minutes</small><h2>${esc(l.title)}</h2></div>${FLASK}</div>
+    <div class="txt">${l.diagram ? DIAGRAM : ""}${richText(l.body)}</div>
+    ${has ? `<section class="task"><h3>Your turn</h3>
+      <h4>1. Get the starter code running</h4>
+      <ol><li>Make a folder called <code>${folderName(cur + 1)}</code>.</li>
+      <li>Copy ${tpl ? "each file in <b>Starter code</b> into Thonny and save it at the path shown (templates go in a <code>templates</code> folder)" : "<code>app.py</code> from <b>Starter code</b> into Thonny and save it in that folder"}.</li>
+      <li>Open <code>app.py</code>, press <b>Run</b>, and visit <a href="${esc(url)}">${esc(url)}</a> in your browser.</li></ol>
+      <h4>2. Change it</h4><div>${l.task}</div>
+      <h4>What you should see</h4><div class="see">${l.see || ""}</div>
+      <div class="acts"><button class="btn ${isDone ? "got" : ""}" id="mark" type="button">${isDone ? "Done ✓" : "Mark lesson done"}</button>
+      <button class="btn ghost" id="sol" type="button">Show the solution</button></div>
+      <a class="jump" href="#files" data-jump>Go to the files ↓</a></section>` :
+      `<section class="task"><h3>${cur === 0 ? "Ready?" : "That's the course"}</h3><div>${cur === 0 ? "Once <code>import flask</code> works in Thonny's Shell, mark this done and start lesson 2." : "Mark it done to finish the course."}</div>
+      <div class="acts"><button class="btn ${isDone ? "got" : ""}" id="mark" type="button">${isDone ? "Done ✓" : "Mark lesson done"}</button></div></section>`}
+    ${quiz ? `<section class="quiz"><h3>Quick check</h3>${quiz}</section>` : ""}
+    <nav class="pn">${prev}${next}</nav>`;
+  bindLesson();
+  renderFiles();
+}
+
+function renderFiles() {
+  const l = LESSONS[cur];
+  if (!l.files) { $("#files").innerHTML = ""; return; }
+  const show = mode === "solution" ? l.solution : l.files;
+  const changed = mode === "solution" ? Object.keys(l.solution) : [];
+  const same = Object.keys(l.files).filter(f => !(f in l.solution));
+  const folder = folderName(cur + 1);
+  $("#files").innerHTML = `
+    <div class="fhead"><h3>${mode === "solution" ? "Solution" : "Starter code"}</h3>
+      <div class="seg" role="tablist"><button type="button" data-m="starter" class="${mode === "starter" ? "on" : ""}">Starter</button><button type="button" data-m="solution" class="${mode === "solution" ? "on" : ""}">Solution</button></div></div>
+    <p class="fnote">${mode === "solution"
+      ? `Try it yourself first. ${same.length ? `Only the file${changed.length > 1 ? "s" : ""} below change${changed.length > 1 ? "" : "s"}; ${same.map(f => `<code>${esc(f)}</code>`).join(", ")} stay${same.length > 1 ? "" : "s"} as in the starter.` : changed.length > 1 ? "Replace the starter files with these." : "Replace the starter file with this one."}`
+      : `Save each file inside your <code>${folder}</code> folder, at the path shown.`}</p>
+    ${Object.entries(show).map(([name, code]) => {
+      const raw = code.replace(/\s+$/, "");
+      return `<div class="file"><div class="fbar"><span class="path">${folder}/${esc(name)}</span>${changed.includes(name) ? '<span class="tag">changed</span>' : ""}<button type="button" class="fc">Copy</button></div><pre><code data-raw="${esc(raw)}">${hl(raw, name.endsWith(".py") ? "py" : "html")}</code></pre></div>`;
+    }).join("")}`;
+  for (const b of $("#files").querySelectorAll(".fc")) b.onclick = () => copy(b.closest(".file").querySelector("code").dataset.raw + "\n", b);
+  for (const b of $("#files").querySelectorAll("[data-m]")) b.onclick = () => { mode = b.dataset.m; renderFiles(); };
+}
+
+function bindLesson() {
+  const l = LESSONS[cur];
+  for (const b of document.querySelectorAll(".txt .cp")) b.onclick = () => copy(b.nextElementSibling.dataset.raw, b);
+  for (const q of document.querySelectorAll(".q")) q.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const data = l.quiz[+q.dataset.q], pick = +b.dataset.o;
+    q.querySelectorAll("button").forEach((x, i) => { x.classList.toggle("right", i === data.a && pick === data.a); x.classList.toggle("wrong", i === pick && pick !== data.a); });
+    const w = q.querySelector(".why"); w.hidden = false;
+    w.textContent = (pick === data.a ? "Right. " : "Not quite. ") + data.why;
+  };
+  $("#mark").onclick = () => {
+    if (done.has(l.id)) done.delete(l.id); else done.add(l.id);
+    LS.set("done", [...done]); strip();
+    const m = $("#mark"), d = done.has(l.id); m.textContent = d ? "Done ✓" : "Mark lesson done"; m.classList.toggle("got", d);
+  };
+  const sol = $("#sol"); if (sol) sol.onclick = () => { mode = "solution"; renderFiles(); $("#files").scrollIntoView({behavior: "smooth", block: "start"}); };
+  const j = document.querySelector("[data-jump]"); if (j) j.onclick = e => { e.preventDefault(); $("#files").scrollIntoView({behavior: "smooth"}); };
+}
+
+function copy(text, btn) {
+  const old = btn.textContent;
+  const fin = ok => { btn.textContent = ok ? "Copied" : "Select and copy by hand"; setTimeout(() => btn.textContent = old, 1600); };
+  try { navigator.clipboard.writeText(text).then(() => fin(true), () => fin(false)); } catch (e) { fin(false); }
+}
+
+function openLesson() {
+  const id = location.hash.slice(1), i = LESSONS.findIndex(l => l.id === id);
+  if (id === "files") return;
+  cur = i >= 0 ? i : LS.get("last", 0);
+  if (cur >= LESSONS.length) cur = 0;
+  LS.set("last", cur);
+  mode = "starter";
+  strip(); renderLesson();
+  window.scrollTo(0, 0); $("#files").scrollTop = 0;
+}
+window.addEventListener("hashchange", openLesson);
+const topH = () => document.documentElement.style.setProperty("--toph", $(".top").offsetHeight + "px");
+new ResizeObserver(topH).observe($(".top"));
+openLesson();
+}
+</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>

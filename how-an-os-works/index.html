@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an OS Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher; calm, exact, one event at a time. Companion to the Von Neumann machine.
+   IDEA: a computer's "task manager" opened up, with the OS narrating its own decisions.
+   PICTURE: the process state diagram, with live programs moving between New, Ready, Running, Blocked and Terminated.
+   COLOUR+TYPE: stone ground, black ink, one colour per program; Schibsted Grotesk + JetBrains Mono for numbers.
+   LAYOUT: launch bar and narration on top, state diagram + CPU, then timeline, memory, devices; notes after. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#23211e);--ink:light-dark(#161513,#eeeae4);--mute:light-dark(#5d5850,#a59f95);--line:light-dark(#c9c4bc,#3d3934);--soft:light-dark(#f4f2ee,#1c1a18);--accent:light-dark(#c8371e,#f27c63);
+--p0:light-dark(#1f5fa8,#76aef0);--p1:light-dark(#c8371e,#f27c63);--p2:light-dark(#0f7d74,#4fc7b9);--p3:light-dark(#9a6d00,#e6bb4f);--p4:light-dark(#6b4aa8,#b49af0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+button,select,input{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--p0);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:10px}
+header h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+header p{margin:8px 0 0;color:var(--mute);max-width:72ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--panel);cursor:pointer;font-weight:600}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.app{border-color:var(--c);color:var(--c);border-width:2px}
+.app b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.lbl{font-size:14px;color:var(--mute);font-weight:600}
+select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:0 10px;font-size:16px}
+.speed{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}.speed input{width:100px;accent-color:var(--ink)}
+.q{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.q input{width:64px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:0 8px;font-size:16px}
+.narr{margin-top:14px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.tick{font:700 15px "JetBrains Mono",monospace;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.narr ul{margin:0;padding-left:18px}.narr li{margin:2px 0;max-width:90ch}
+@media(max-width:600px){.narr{grid-template-columns:minmax(0,1fr)}.tick{justify-self:start}}
+</style>
+<header class="band"><div class="wrap">
+  <h1>What the operating system is doing</h1>
+  <p>Launch some programs, then press <b>Tick</b>. The OS decides who gets the processor, who waits for a device, and what lives in RAM.</p>
+  <p style="margin-top:6px"><b style="color:var(--ink)">Tick:</b> one beat of the OS's timer. Here, each tick gives the running program one unit of work, then the OS checks what has changed. In a real computer a hardware timer interrupts the CPU hundreds of times a second, and millions of clock cycles fit between two ticks.</p>
+  <div class="bar" id="apps"><span class="lbl">Launch:</span></div>
+  <div class="bar">
+    <button class="btn main" id="bTick">Tick ▸</button>
+    <button class="btn" id="bRun">Run</button>
+    <label class="speed">Slow<input type="range" id="spd" min="0" max="100" value="45" aria-label="Run speed">Fast</label>
+    <select id="alg" aria-label="Scheduling algorithm">
+      <option value="rr">Round robin</option>
+      <option value="fcfs">First come, first served</option>
+      <option value="sjf">Shortest job first</option>
+    </select>
+    <label class="q" id="qWrap">Time slice<input type="number" id="qnt" min="1" max="6" value="2"></label>
+    <button class="btn" id="bReset">Reset</button>
+  </div>
+  <div class="narr" aria-live="polite"><span class="tick" id="tk">Tick 0</span><ul id="ev"><li>Three programs have just been launched. Press Tick to let the OS start work.</li></ul></div>
+</div></header>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.panel>h2{font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.panel>h2 small{font-weight:400;color:var(--mute);font-size:13px}
+.sd{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"new ready run term" ". blk blk .";column-gap:68px;row-gap:64px;margin-top:14px;padding:4px}
+.sd>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.st{position:relative;z-index:1;border:2px solid var(--ink);border-radius:12px;background:var(--soft);padding:8px 10px 10px;min-height:112px}
+.st h3{font-size:15px}.st p{margin:0 0 6px;font-size:12.5px;color:var(--mute);line-height:1.3}
+.st.run{border-width:3px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:0;border-radius:7px;background:var(--c);color:var(--panel);font-size:13px;font-weight:700;padding:3px 8px;cursor:pointer;min-height:28px;line-height:1.2;text-align:left;animation:pop .4s}
+.chip small{font-weight:400;opacity:.9;display:block;font-size:11.5px}
+@keyframes pop{0%{transform:scale(.7);opacity:.3}}
+.sd text{font:600 12px "Schibsted Grotesk",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.sd line{stroke:var(--mute);stroke-width:1.6}
+@media(max-width:760px){.sd{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"new term" "ready run" "blk blk";column-gap:72px;row-gap:56px}}
+.cpu{text-align:center}
+.die{margin:12px auto 0;width:170px;aspect-ratio:1;border-radius:14px;border:3px solid var(--ink);display:grid;place-items:center;position:relative;background:var(--soft)}
+.die::before{content:"";position:absolute;inset:-12px;border:2px dashed var(--line);border-radius:20px}
+.die .who{font-weight:800;font-size:20px;line-height:1.15;padding:6px}
+.die .who small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.slice{display:flex;gap:4px;justify-content:center;margin-top:18px}.slice i{width:22px;height:10px;border-radius:3px;background:var(--line)}.slice i.u{background:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px;text-align:left}
+.stats div{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--mute)}
+.stats b{display:block;font:700 20px "JetBrains Mono",monospace;color:var(--ink)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band" style="padding-top:6px"><div class="wrap">
+  <div class="top">
+    <section class="panel">
+      <h2>Process states <small>tap a program to end it, like Task Manager</small></h2>
+      <div class="sd" id="sd">
+        <svg id="arrows" aria-hidden="true"></svg>
+        <div class="st" id="s-new" style="grid-area:new"><h3>New</h3><p>Just launched, waiting for memory</p><div class="chips"></div></div>
+        <div class="st" id="s-ready" style="grid-area:ready"><h3>Ready</h3><p>Queue: could run, waiting for the CPU</p><div class="chips"></div></div>
+        <div class="st run" id="s-run" style="grid-area:run"><h3>Running</h3><p>Using the CPU now (only one)</p><div class="chips"></div></div>
+        <div class="st" id="s-term" style="grid-area:term"><h3>Terminated</h3><p>Finished; memory given back</p><div class="chips"></div></div>
+        <div class="st" id="s-blk" style="grid-area:blk"><h3>Blocked (waiting)</h3><p>Waiting for a device: can't use the CPU even if it's free</p><div class="chips"></div></div>
+      </div>
+    </section>
+    <section class="panel cpu">
+      <h2>CPU <small>one core</small></h2>
+      <div class="die"><div class="who" id="cpuWho">Idle</div></div>
+      <div class="slice" id="slice"></div>
+      <div class="stats">
+        <div><b id="stU">0%</b>CPU busy</div>
+        <div><b id="stC">0</b>Context switches</div>
+        <div><b id="stI">0</b>Interrupts</div>
+        <div><b id="stP">0</b>Page faults</div>
+      </div>
+    </section>
+  </div>
+</div></main>
+
+<style>
+.row2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.tl{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:2px;margin-top:12px}
+.tl i{height:30px;border-radius:3px;background:var(--soft);border:1px solid var(--line)}
+.tl i.os{background:repeating-linear-gradient(45deg,var(--ink) 0 3px,var(--panel) 3px 6px);border-color:var(--ink)}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+.memw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+.memw h3{font-size:14px;margin-bottom:6px}.memw h3 small{font-weight:400;color:var(--mute)}
+.fr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.fr i{font:700 12px/34px "JetBrains Mono",monospace;text-align:center;height:34px;border-radius:5px;background:var(--soft);border:1px dashed var(--line);color:var(--panel);font-style:normal;white-space:nowrap;overflow:hidden}
+.fr i.k{background:var(--ink);border:0}
+.fr i.u{background:var(--c);border:0}
+.fr i.fresh{animation:pop .4s}
+.devs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.dev{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .3s}
+.dev.busy{border-color:var(--ink);border-width:2px}
+.dev h3{font-size:15px}.dev p{margin:4px 0 0;font-size:13.5px;color:var(--mute);min-height:2.6em}
+.dev .btn{margin-top:8px;width:100%}
+.log{margin-top:16px}.log ol{list-style:none;margin:10px 0 0;padding:0;max-height:240px;overflow:auto;font-size:14px}
+.log li{padding:5px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px}
+.log li span{font-family:"JetBrains Mono",monospace;color:var(--mute);font-size:13px}
+@media(max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}.devs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tl{grid-template-columns:repeat(20,minmax(0,1fr))}.tl i:nth-child(-n+20){display:none}.memw{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="row2">
+    <section class="panel">
+      <h2>CPU timeline <small>who had the processor at each tick</small></h2>
+      <div class="tl" id="tl"></div>
+      <div class="axis"><span id="ax0">earlier</span><span id="ax1">now</span></div>
+      <div class="key" id="key"></div>
+    </section>
+    <section class="panel">
+      <h2>Memory manager <small>pages of 1 unit each</small></h2>
+      <div class="memw">
+        <div><h3>RAM <small>fast, 16 frames</small></h3><div class="fr" id="ram"></div></div>
+        <div><h3>Virtual memory <small>on disk, slow</small></h3><div class="fr" id="vm"></div></div>
+      </div>
+      <div class="key"><span><i style="background:var(--ink)"></i>OS kernel</span><span><i style="border-style:dashed"></i>free</span></div>
+    </section>
+  </div>
+  <div class="devs" id="devs"></div>
+  <section class="panel log"><h2>OS log <small>newest first</small></h2><ol id="log"></ol></section>
+</div></section>
+
+<style>
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px}
+.notes h2{font-size:26px;margin-bottom:12px}.notes h3{font-size:17px;margin:16px 0 4px}
+.notes p{margin:0 0 8px;max-width:68ch}
+.layers{display:grid;gap:6px}
+.layer{border-radius:10px;padding:12px 16px;border:1.5px solid var(--ink)}
+.layer b{display:block;font-size:16px}.layer span{font-size:14px;color:var(--mute)}
+.layer.os{background:var(--ink);color:var(--bg)}.layer.os span{color:var(--bg);opacity:.8}
+.mgrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.mgrs div{border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:6px;padding:4px 8px;font-size:13.5px}
+.layer.hw{background:var(--soft)}
+.try li{margin-bottom:6px}
+@media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="border-top:1.5px solid var(--line)"><div class="wrap notes">
+  <div>
+    <h2>Where the OS sits</h2>
+    <div class="layers">
+      <div class="layer"><b>User</b><span>Clicks, types, launches programs</span></div>
+      <div class="layer"><b>Applications</b><span>Browser, game, word processor… They ask the OS for help with system calls.</span></div>
+      <div class="layer os"><b>Operating system (kernel)</b><span>Shares out the hardware safely and fairly</span>
+        <div class="mgrs"><div>Process manager</div><div>Memory manager</div><div>Device (I/O) manager</div><div>File manager</div><div>Security & users</div><div>User interface</div></div></div>
+      <div class="layer hw"><b>Hardware</b><span>CPU, RAM, disk, keyboard, network card, printer</span></div>
+    </div>
+  </div>
+  <div>
+    <h2>Key ideas</h2>
+    <h3>Multitasking is an illusion</h3>
+    <p>One core runs one process at a time. The scheduler switches between them so quickly that they all seem to run at once. Each switch is a <b>context switch</b>: the OS saves one process's registers and loads another's.</p>
+    <h3>Ticks and the timer</h3>
+    <p>A <b>tick</b> is one interrupt from the system timer, typically 100 to 1000 times a second. Each one hands control back to the OS for a moment, so it can keep time and stop any program hogging the CPU. Time slices are measured in ticks. A tick is not a clock cycle: a 3 GHz CPU runs millions of cycles between ticks.</p>
+    <h3>Scheduling</h3>
+    <p><b>Round robin</b> gives each process a fixed time slice; a timer interrupt ends it. <b>First come, first served</b> runs each job to the end or until it waits, so one long job holds everyone up. <b>Shortest job first</b> picks the job with the least work left, which keeps the average wait low but can starve long jobs.</p>
+    <h3>Interrupts and blocking</h3>
+    <p>Devices are far slower than the CPU. A process that asks for the disk or the keyboard is moved to Blocked so the CPU can do other work. When the device is done it sends an <b>interrupt</b>, and the OS moves the process back to Ready.</p>
+    <h3>Virtual memory</h3>
+    <p>When RAM is full, the OS moves pages that aren't being used to disk. If a process needs a page that is on disk, that's a <b>page fault</b> and it must be loaded back, which is slow. Too much of this is called <b>thrashing</b>.</p>
+    <h3>Try this</h3>
+    <ol class="try">
+      <li>Launch the Game twice and the Browser twice. What happens to RAM, and to the page fault count?</li>
+      <li>Run the same programs with round robin, then with first come, first served. Which one lets the Music player respond sooner?</li>
+      <li>Launch the Word processor. Why does it sit in Blocked, and what gets it out?</li>
+      <li>Set the time slice to 1, then 6. What happens to the number of context switches, and why does that matter?</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const APPS=[
+ {name:'Browser',c:'--p0',work:9,pages:4,io:[{at:3,dev:'net',t:3}]},
+ {name:'Music',c:'--p2',work:8,pages:2,io:[{at:2,dev:'disk',t:2},{at:5,dev:'disk',t:2}]},
+ {name:'Game',c:'--p1',work:12,pages:5,io:[]},
+ {name:'Word',c:'--p4',work:6,pages:3,io:[{at:2,dev:'kbd',t:0}]},
+ {name:'Print job',c:'--p3',work:4,pages:1,io:[{at:1,dev:'prn',t:4}]}];
+const DEV={disk:'Disk',net:'Network',kbd:'Keyboard',prn:'Printer'};
+const DEVTXT={disk:'reads a file from disk',net:'downloads a web page over the network',kbd:'waits for the user to type',prn:'sends a page to the printer'};
+const RAMN=16,KERN=2,VMN=16;
+const $=id=>document.getElementById(id);
+let S,timer=null;
+function init(){
+  S={t:0,pid:1,procs:[],ready:[],run:null,ram:Array(RAMN).fill(null),vm:Array(VMN).fill(null),tl:[],cs:0,ints:0,pf:0,busy:0,log:[],fresh:new Set()};
+  for(let i=0;i<KERN;i++)S.ram[i]='K';
+}
+const P=pid=>S.procs.find(p=>p.pid===pid);
+const nm=p=>'P'+p.pid+' '+p.name;
+function launch(i,quiet){
+  const a=APPS[i];
+  const used=S.procs.filter(p=>p.state!=='term').reduce((s,p)=>s+p.pages,0);
+  if(used+a.pages>(RAMN-KERN)+VMN){say(['Not enough memory, even using virtual memory. The OS refuses to start '+a.name+'. End a program first.']);render();return}
+  const p={pid:S.pid++,name:a.name,c:a.c,work:a.work,left:a.work,pages:a.pages,io:a.io.map(x=>({...x})),state:'new',last:-1,dev:null,wait:0,used:0,fault:false};
+  S.procs.push(p);
+  if(!quiet){say([nm(p)+' launched. It starts in New while the OS finds it memory.']);render()}
+}
+function where(p){let r=0,v=0;S.ram.forEach(x=>{if(x&&x.pid===p.pid)r++});S.vm.forEach(x=>{if(x&&x.pid===p.pid)v++});return{r,v}}
+function freeRam(){return S.ram.filter(x=>x===null).length}
+function evict(keep,ev){
+  // move one page of the least-recently-run process (not keep, not running) to virtual memory
+  const cands=S.procs.filter(q=>q!==keep&&q!==S.run&&q.state!=='term'&&where(q).r>0);
+  if(!cands.length)return false;
+  cands.sort((a,b)=>(a.state==='blk'?-1:0)-(b.state==='blk'?-1:0)||a.last-b.last);
+  const v=cands[0],fi=S.ram.findIndex(x=>x&&x.pid===v.pid),vi=S.vm.indexOf(null);
+  if(fi<0||vi<0)return false;
+  S.vm[vi]=S.ram[fi];S.ram[fi]=null;ev.sw[v.pid]=(ev.sw[v.pid]||0)+1;return true;
+}
+function place(p,n,ev){ // put n pages of p into RAM
+  for(let k=0;k<n;k++){
+    if(!freeRam()&&!evict(p,ev))return false;
+    const fi=S.ram.indexOf(null);
+    const vi=S.vm.findIndex(x=>x&&x.pid===p.pid);
+    if(vi>=0){S.ram[fi]=S.vm[vi];S.vm[vi]=null}
+    else{const pg=where(p).r+where(p).v;S.ram[fi]={pid:p.pid,pg}}
+    S.fresh.add(fi);
+  }
+  return true;
+}
+function swapNote(ev,lines){for(const id in ev.sw){const q=P(+id);lines.push('RAM was full, so the OS moved '+ev.sw[id]+' page'+(ev.sw[id]>1?'s':'')+' of '+nm(q)+' out to virtual memory on the disk.')}ev.sw={}}
+function release(p){S.ram=S.ram.map(x=>x&&x!=='K'&&x.pid===p.pid?null:x);S.vm=S.vm.map(x=>x&&x.pid===p.pid?null:x)}
+function finish(p,lines,why){
+  p.state='term';release(p);S.ready=S.ready.filter(q=>q!==p);if(S.run===p)S.run=null;lines.push(why);
+}
+function pick(){
+  const alg=$('alg').value;if(!S.ready.length)return null;
+  let i=0;if(alg==='sjf'){S.ready.forEach((q,k)=>{if(q.left<S.ready[i].left)i=k})}
+  return S.ready.splice(i,1)[0];
+}
+function tick(){
+  const L=[],ev={sw:{}};S.t++;S.fresh=new Set();
+  // 1. devices finish → interrupt
+  S.procs.filter(p=>p.state==='blk'&&p.dev!=='kbd').forEach(p=>{if(--p.wait<=0){S.ints++;L.push(DEV[p.dev]+' finished for '+nm(p)+'. It sends an interrupt, and the OS moves '+nm(p)+' back to Ready.');p.state='ready';p.dev=null;S.ready.push(p)}});
+  // 2. admit one new process
+  const n=S.procs.find(p=>p.state==='new');
+  if(n){place(n,n.pages,ev);swapNote(ev,L);n.state='ready';S.ready.push(n);L.push('The memory manager gives '+nm(n)+' '+n.pages+' page'+(n.pages>1?'s':'')+' of RAM and admits it to the Ready queue.')}
+  // 3. dispatch if CPU free
+  if(!S.run&&S.ready.length){
+    const p=pick();S.run=p;p.state='run';p.used=0;S.cs++;
+    const why={rr:'it is at the front of the queue',fcfs:'it arrived first',sjf:'it has the least work left ('+p.left+')'}[$('alg').value];
+    L.push('The scheduler picks '+nm(p)+' because '+why+'. Context switch: its saved registers are loaded into the CPU.');
+    const w=where(p);if(w.r<p.pages){p.fault=true}
+  }
+  // 4. run one tick
+  const p=S.run;
+  if(!p){S.tl.push(null);if(!L.length)L.push('Nothing is ready, so the CPU sits idle.');else L.push('No process is ready, so the CPU is idle this tick.')}
+  else if(p.fault){
+    S.pf++;place(p,p.pages-where(p).r,ev);swapNote(ev,L);p.fault=false;S.tl.push('os');
+    L.push('Page fault: some of '+nm(p)+"'s pages were on disk. The OS spends this tick loading them back into RAM.");
+  }else{
+    p.left--;p.used++;p.last=S.t;S.busy++;S.tl.push(p.pid);
+    const done=p.work-p.left,io=p.io.find(x=>x.at===done);
+    if(p.left<=0){finish(p,L,nm(p)+' runs and finishes its work. It is Terminated and the OS frees its memory.')}
+    else if(io){p.io=p.io.filter(x=>x!==io);p.state='blk';p.dev=io.dev;p.wait=io.t;S.run=null;
+      L.push(nm(p)+' runs, then '+DEVTXT[io.dev]+'. It makes a system call and goes to Blocked, so the CPU is free for someone else.'+(io.dev==='kbd'?' Press a key on the keyboard below to wake it.':''))}
+    else if($('alg').value==='rr'&&p.used>=quantum()&&S.ready.length){S.ints++;p.state='ready';S.ready.push(p);S.run=null;
+      L.push(nm(p)+' runs, and its time slice is used up. A timer interrupt fires and it goes to the back of the Ready queue.')}
+    else L.push(nm(p)+' runs on the CPU ('+p.left+' unit'+(p.left===1?'':'s')+' of work left).');
+  }
+  say(L);render();
+  return S.procs.some(q=>q.state!=='term');
+}
+function key(){
+  const p=S.procs.find(q=>q.state==='blk'&&q.dev==='kbd');S.ints++;
+  if(p){p.state='ready';p.dev=null;S.ready.push(p);say(['A key is pressed. The keyboard sends an interrupt; the OS sees '+nm(p)+' was waiting for it and moves it to Ready.'])}
+  else say(['A key is pressed. The keyboard sends an interrupt, but no process is waiting, so the OS just stores the key in a buffer.']);
+  render();
+}
+function kill(pid){const p=P(pid);if(!p||p.state==='term')return;const L=[];finish(p,L,'The user ends '+nm(p)+'. The OS stops it and takes back all its memory.');say(L);render()}
+const quantum=()=>Math.max(1,Math.min(6,Math.round(+$('qnt').value)||2));
+function say(L){
+  $('tk').textContent='Tick '+S.t;$('ev').innerHTML=L.map(x=>'<li>'+x+'</li>').join('');
+  L.forEach(x=>S.log.unshift([S.t,x]));S.log.length=Math.min(S.log.length,80);
+}
+const chip=p=>'<button class="chip" style="--c:var('+p.c+')" data-pid="'+p.pid+'" title="End '+nm(p)+'">'+nm(p)+'<small>'+(p.state==='term'?'done':p.state==='blk'?'waiting: '+DEV[p.dev]+(p.dev!=='kbd'?' ('+p.wait+')':''):p.left+' work left')+'</small></button>';
+function render(){
+  const by=s=>S.procs.filter(p=>p.state===s);
+  $('s-new').querySelector('.chips').innerHTML=by('new').map(chip).join('');
+  $('s-ready').querySelector('.chips').innerHTML=S.ready.map(chip).join('');
+  $('s-run').querySelector('.chips').innerHTML=by('run').map(chip).join('');
+  $('s-blk').querySelector('.chips').innerHTML=by('blk').map(chip).join('');
+  $('s-term').querySelector('.chips').innerHTML=by('term').slice(-6).map(chip).join('');
+  const r=S.run;
+  $('cpuWho').innerHTML=r?'<span style="color:var('+r.c+')">'+nm(r)+'</span><small>'+(r.fault?'loading pages…':'running')+'</small>':'Idle<small>nothing to run</small>';
+  const q=quantum(),rr=$('alg').value==='rr';
+  $('slice').innerHTML=rr?Array.from({length:q},(_,i)=>'<i class="'+(r&&i<r.used?'u':'')+'"></i>').join(''):'';
+  $('qWrap').style.display=rr?'':'none';
+  $('stU').textContent=S.t?Math.round(S.busy/S.t*100)+'%':'0%';$('stC').textContent=S.cs;$('stI').textContent=S.ints;$('stP').textContent=S.pf;
+  const last=S.tl.slice(-40),pad=Array(40-last.length).fill(undefined).concat(last);
+  $('tl').innerHTML=pad.map(x=>x===undefined?'<i style="opacity:.35"></i>':x===null?'<i title="idle"></i>':x==='os'?'<i class="os" title="OS loading pages"></i>':'<i style="background:var('+(P(x)?P(x).c:'--line')+');border-color:transparent" title="'+(P(x)?nm(P(x)):'')+'"></i>').join('');
+  $('ax0').textContent=S.t>40?'tick '+(S.t-39):'tick 1';$('ax1').textContent='tick '+Math.max(S.t,1);
+  const seen=[...new Set(S.tl.filter(x=>typeof x==='number'))].map(P);
+  $('key').innerHTML=seen.map(p=>'<span><i style="background:var('+p.c+')"></i>'+nm(p)+'</span>').join('')+'<span><i style="background:repeating-linear-gradient(45deg,var(--ink) 0 3px,var(--panel) 3px 6px)"></i>OS work (page fault)</span><span><i></i>idle</span>';
+  const fr=(x,i,vm)=>x==='K'?'<i class="k">OS</i>':x?'<i class="u'+(!vm&&S.fresh.has(i)?' fresh':'')+'" style="--c:var('+P(x.pid).c+')">P'+x.pid+'·'+x.pg+'</i>':'<i></i>';
+  $('ram').innerHTML=S.ram.map((x,i)=>fr(x,i,0)).join('');$('vm').innerHTML=S.vm.map((x,i)=>fr(x,i,1)).join('');
+  $('devs').innerHTML=Object.keys(DEV).map(d=>{const w=S.procs.filter(p=>p.state==='blk'&&p.dev===d);
+    return '<div class="dev'+(w.length?' busy':'')+'"><h3>'+DEV[d]+'</h3><p>'+(w.length?w.map(p=>nm(p)+(d==='kbd'?' is waiting for a key':' is waiting, '+p.wait+' tick'+(p.wait===1?'':'s')+' left')).join('; '):'Not in use')+'</p>'+(d==='kbd'?'<button class="btn" id="bKey">Press a key</button>':'')+'</div>'}).join('');
+  $('bKey').onclick=key;
+  $('log').innerHTML=S.log.map(([t,x])=>'<li><span>t'+t+'</span>'+x+'</li>').join('');
+  drawArrows();
+}
+// state-diagram arrows
+const sd=$('sd'),svg=$('arrows');
+function edge(a,b,label,off,side){
+  const o=sd.getBoundingClientRect(),A=$(a).getBoundingClientRect(),B=$(b).getBoundingClientRect();
+  const R=x=>({l:x.left-o.left,r:x.right-o.left,t:x.top-o.top,b:x.bottom-o.top});const p=R(A),q=R(B);
+  const ox0=Math.max(p.l,q.l),ox1=Math.min(p.r,q.r),oy0=Math.max(p.t,q.t),oy1=Math.min(p.b,q.b);
+  let x1,y1,x2,y2;
+  if(oy1-oy0>20){const y=(oy0+oy1)/2+off;y1=y2=y;if(p.r<=q.l){x1=p.r;x2=q.l}else{x1=p.l;x2=q.r}}
+  else if(ox1-ox0>20){const x=(ox0+ox1)/2+off;x1=x2=x;if(p.b<=q.t){y1=p.b;y2=q.t}else{y1=p.t;y2=q.b}}
+  else return'';
+  const mx=(x1+x2)/2,my=(y1+y2)/2;
+  const tx=side==='r'?mx+8:side==='l'?mx-8:mx,ty=side==='a'?my-7:side==='b'?my+16:my+4,anc=side==='r'?'start':side==='l'?'end':'middle';
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" marker-end="url(#ah)"/><text x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'">'+label+'</text>';
+}
+function drawArrows(){
+  const nar=innerWidth<=760;
+  svg.innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" style="color:var(--mute)"/></marker></defs>'
+   +edge('s-new','s-ready','admitted',0,nar?'r':'a')
+   +edge('s-ready','s-run','dispatch',-12,'a')
+   +edge('s-run','s-ready','time up',12,'b')
+   +edge('s-run','s-term','exit',0,nar?'r':'a')
+   +edge('s-run','s-blk','I/O request',0,'r')
+   +edge('s-blk','s-ready','I/O done',0,'r');
+}
+const ro=new ResizeObserver(drawArrows);ro.observe(sd);
+// controls
+$('apps').insertAdjacentHTML('beforeend',APPS.map((a,i)=>'<button class="btn app" data-i="'+i+'" style="--c:var('+a.c+')"><b></b>'+a.name+'</button>').join(''));
+$('apps').onclick=e=>{const b=e.target.closest('[data-i]');if(b)launch(+b.dataset.i)};
+sd.onclick=e=>{const c=e.target.closest('.chip');if(c)kill(+c.dataset.pid)};
+const delay=()=>2400-Number($('spd').value)*21;
+function loop(){if(tick())timer=setTimeout(loop,delay());else{stop();say(['Every program has finished. Launch another to keep going.']);render()}}
+function stop(){clearTimeout(timer);timer=null;$('bRun').textContent='Run'}
+$('bTick').onclick=()=>{stop();tick()};
+$('bRun').onclick=()=>{if(timer){stop();return}$('bRun').textContent='Pause';loop()};
+$('bReset').onclick=()=>{stop();start()};
+$('alg').onchange=$('qnt').onchange=render;
+function start(){init();launch(0,1);launch(1,1);launch(2,1);S.log=[];say(['Three programs have just been launched. Press Tick to let the OS start work.']);S.log=[];render()}
+start();
+}
+</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>

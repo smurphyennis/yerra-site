@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCP/IP Layers Walkthrough</title>
+<meta name="claude:search" content="An interactive classroom walkthrough of the four-layer TCP/IP model. Step a sample message (a web request, an email or a DNS lookup) down the sender's stack, through two routers and up the receiver's stack, watching each layer add or remove its header and trailer. A metro-style route map and a colour-coded packet bar show the message growing and shrinking, with every header field and example value explained. Also called encapsulation and decapsulation, or the network protocol stack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, clear enough to project to a class
+   IDEA a metro line map: the message is a train calling at each layer's station
+   PICTURE route map of laptop stack, two routers, server stack, with a token travelling; the packet drawn as coloured carriages below
+   COLOUR white or night ground; amber application, blue transport, green internet, red link
+   TYPE Figtree 800 for titles, Figtree for text
+   LAYOUT title and preset row, full-width map, packet bar and controls, then step text beside field table; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--soft:light-dark(#5b6370,#a3acb9);--line:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f5f6f8,#161b22);--app:#ffb400;--tr:#0a5cff;--ip:#00874c;--ln:#e6261f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:4px 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 8px}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;padding-bottom:6px}
+.top p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:16px;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+button:focus-visible{outline:3px solid var(--tr);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fig{position:relative;height:340px;margin-top:4px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Figtree,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.pk{margin-top:10px}
+.pkhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;margin-bottom:8px}
+.pdu{font-weight:800;font-size:clamp(20px,2.2vw,26px)}
+.size{color:var(--soft);white-space:nowrap}
+.strip{display:flex;gap:4px;min-height:78px}
+.seg{border-radius:10px;padding:10px 12px;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;border:3px solid transparent;transition:flex-grow .5s,opacity .5s;overflow:hidden;text-align:left;font-size:16px;min-height:78px}
+.seg b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg small{font-size:14px;opacity:.9;white-space:nowrap}
+.seg.eth,.seg.fcs{background:var(--ln)}
+.seg.eth{min-width:150px}
+.seg.ip{min-width:112px}
+.seg.l4{min-width:126px}
+.seg.fcs{min-width:72px}
+.seg.data{min-width:110px}
+.seg.ip{background:var(--ip)}
+.seg.l4{background:var(--tr)}
+.seg.data{background:var(--app);color:#1d1500}
+.seg.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.seg.gone{background:transparent;color:var(--soft);border:3px dashed var(--soft);text-decoration:line-through}
+.seg.new{animation:pop .6s ease-out}
+.seg.chg{animation:flash 1.2s ease-out}
+@keyframes pop{from{transform:scaleY(.2);opacity:0}to{transform:none;opacity:1}}
+@keyframes flash{0%,40%{outline:4px solid var(--ink);outline-offset:2px}100%{outline:4px solid transparent}}
+.short{display:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.ctrl .big{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;padding-inline:26px}
+.ctrl .big:disabled{opacity:.35;cursor:default}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;flex:1 1 360px}
+.steps button{flex:none;padding:6px 12px;font-size:15px;display:flex;gap:6px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.side{display:flex;gap:8px;align-items:center;color:var(--soft);font-weight:600}
+.detail p{margin:0 0 12px;max-width:66ch}
+.detail ul{margin:0 0 16px;padding-left:22px}
+.detail li{margin:4px 0}
+.q{background:var(--panel);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.q p{margin:0 0 10px;font-weight:600}
+.q .ans{font-weight:400;margin:10px 0 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;font-size:14px;color:var(--soft);font-weight:600;border-bottom:2px solid var(--line);padding:6px 10px 6px 0}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+td.v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chgtag{display:inline-block;font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 6px;margin-left:6px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font-size:16px;margin:0 0 10px}
+.hint{color:var(--soft);font-size:15px;margin-top:8px}
+.ref{border-top:1px solid var(--line)}
+.ref td:first-child{font-weight:800;white-space:nowrap}
+@media(max-width:700px){.detail{grid-template-columns:minmax(0,1fr)}.fig{height:330px}}
+@media(max-width:600px){.long{display:none}.short{display:inline}.seg{padding:8px 6px;font-size:15px;min-width:46px!important}.seg small{font-size:13px}table{font-size:14px}td.v{white-space:normal;overflow-wrap:anywhere}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:600}}
+@media(prefers-reduced-motion:reduce){.seg{transition:none;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+<div class="wrap top">
+<div>
+<h1>Follow a message through the TCP/IP model</h1>
+<p>Each layer adds its own header on the way down and the matching layer removes it on the way up. Step through one message from start to finish.</p>
+</div>
+<div class="presets" role="group" aria-label="Sample message" id="presets"></div>
+</div>
+</header>
+<main>
+<section class="band" style="padding-top:8px;padding-bottom:12px">
+<div class="wrap">
+<div class="fig" id="fig"><svg id="map" role="img" aria-label="Route map: laptop layers, two routers, server layers"></svg></div>
+<div class="pk">
+<div class="pkhead"><span class="pdu" id="pdu"></span><span class="size" id="size"></span></div>
+<div class="strip" id="strip"></div>
+<div class="hint">Click any part of the packet to see its fields. Use the arrow keys or the buttons to move.</div>
+</div>
+<div class="ctrl">
+<button id="prev" class="big">Back</button>
+<button id="next" class="big">Next step</button>
+<button id="play" aria-pressed="false">Play</button>
+<button id="full">Full screen</button>
+<div class="steps" id="steps"></div>
+</div>
+</div>
+</section>
+<section class="band" style="padding-top:12px">
+<div class="wrap detail">
+<div id="text"></div>
+<div id="fields"></div>
+</div>
+</section>
+<section class="band ref">
+<div class="wrap">
+<h2>The four layers at a glance</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Layer</th><th>Unit of data</th><th>Sending: adds</th><th>Receiving: checks and removes</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td data-l="Layer"><span class="dot" style="display:inline-block;background:var(--app)"></span> Application</td><td data-l="Unit of data">Data (message)</td><td data-l="Sending: adds">The message itself, with the application's own headers (for example HTTP request lines)</td><td data-l="Receiving: checks and removes">Reads and acts on the message</td><td data-l="Examples">HTTP, HTTPS, SMTP, DNS, FTP</td></tr>
+<tr><td data-l="Layer"><span class="dot" style="display:inline-block;background:var(--tr)"></span> Transport</td><td data-l="Unit of data">Segment (TCP) or datagram (UDP)</td><td data-l="Sending: adds">Header with source and destination ports; TCP also adds sequence and acknowledgement numbers</td><td data-l="Receiving: checks and removes">Uses the port to pick the program; TCP reorders data and sends ACKs</td><td data-l="Examples">TCP, UDP</td></tr>
+<tr><td data-l="Layer"><span class="dot" style="display:inline-block;background:var(--ip)"></span> Internet</td><td data-l="Unit of data">Packet</td><td data-l="Sending: adds">Header with source and destination IP addresses, TTL and protocol number</td><td data-l="Receiving: checks and removes">Checks the IP address is its own; protocol number says TCP or UDP</td><td data-l="Examples">IPv4, IPv6, ICMP</td></tr>
+<tr><td data-l="Layer"><span class="dot" style="display:inline-block;background:var(--ln)"></span> Network access</td><td data-l="Unit of data">Frame, then bits</td><td data-l="Sending: adds">Header with MAC addresses and type, plus an FCS trailer for error checking</td><td data-l="Receiving: checks and removes">Checks the MAC address and the FCS; type says IPv4</td><td data-l="Examples">Ethernet, Wi-Fi</td></tr>
+</tbody></table></div>
+<p class="hint">Addresses use the documentation ranges reserved for examples; checksums and FCS values are sample numbers. A real home router would also translate a private address with NAT, which is left out here.</p>
+</div>
+</section>
+</main>
+<script>
+{
+const LY=[{n:'Application',s:'App',c:'var(--app)'},{n:'Transport',s:'Transport',c:'var(--tr)'},{n:'Internet',s:'Internet',c:'var(--ip)'},{n:'Network access',s:'Link',c:'var(--ln)'}];
+const PRESETS=[
+ {id:'web',label:'Web page',proto:'HTTP',l4:'TCP',sp:49152,dp:80,svc:'HTTP',app:'web browser',srv:'web server',srvName:'Web server',dst:'203.0.113.80',
+  msg:['GET /index.html HTTP/1.1','Host: www.example.com',''],what:'GET /index.html'},
+ {id:'mail',label:'Email',proto:'SMTP',l4:'TCP',sp:49733,dp:25,svc:'SMTP (email)',app:'email program',srv:'mail server',srvName:'Mail server',dst:'203.0.113.25',
+  msg:['MAIL FROM:<ana@example.org>'],what:'MAIL FROM'},
+ {id:'dns',label:'DNS lookup',proto:'DNS',l4:'UDP',sp:53000,dp:53,svc:'DNS',app:'laptop’s DNS resolver',srv:'DNS server',srvName:'DNS server',dst:'203.0.113.53',
+  msg:['Query: A record for www.example.com?'],bytes:33,what:'a question asking for the IP address of www.example.com'}
+];
+const SRC='198.51.100.23';
+const MAC={pc:'3c:22:fb:1a:07:9e',r1a:'00:1a:2b:3c:4d:01',r1b:'00:1a:2b:3c:4d:02',r2a:'5c:5e:ab:10:20:31',r2b:'5c:5e:ab:10:20:32',sv:'00:50:56:a1:b2:c3'};
+const HOPS=[{src:MAC.pc,sn:'laptop',dst:MAC.r1a,dn:'Router 1',fcs:'0x8f3a21c4'},{src:MAC.r1b,sn:'Router 1',dst:MAC.r2a,dn:'Router 2',fcs:'0x1c77e05b'},{src:MAC.r2b,sn:'Router 2',dst:MAC.sv,dn:'server',fcs:'0xa409d3e2'}];
+const TTL=[64,63,62],CHK=['0xb1e6','0xb2e6','0xb3e6'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let P=PRESETS[0],step=0,sel=null,prevStep=-1,timer=null;
+try{const s=JSON.parse(localStorage.getItem('tcpip-walk')||'{}');P=PRESETS.find(p=>p.id===s.p)||P;step=Math.min(9,Math.max(0,s.s|0))}catch(e){}
+const dataBytes=()=>P.bytes||P.msg.map(l=>l.length+2).reduce((a,b)=>a+b,0);
+const l4Bytes=()=>P.l4==='TCP'?20:8;
+const BYTES={eth:()=>14,ip:()=>20,l4:l4Bytes,data:dataBytes,fcs:()=>4};
+const ORDER=['eth','ip','l4','data','fcs'];
+function steps(){
+ const tcp=P.l4==='TCP',L=dataBytes(),h=l4Bytes(),pn=P.l4+(tcp?' segment':' datagram');
+ return [
+ {st:0,side:'Sending',ly:0,segs:['data'],add:['data'],focus:'data',pdu:'Data (the message)',hop:0,
+  t:`The application creates the message`,
+  p:`The ${P.app} writes a ${P.proto} message: ${P.what}. This is the data the user cares about. The application knows nothing about cables, Wi-Fi or routes. It hands the message down to the Transport layer along with where it should go.`,
+  c:[`Creates ${L} bytes of ${P.proto} data`,`Destination: ${P.dst}, port ${P.dp} (${P.svc})`,P.id==='dns'?'The DNS server’s address is already set on the laptop':'DNS has already turned www.example.com into '+P.dst],
+  q:'Why doesn’t the application need to know whether the laptop uses Wi-Fi or a cable?',a:'Each layer only talks to the layers directly above and below it. Delivery over the physical network is the job of the lower layers, so the application can stay the same whatever network is used.'},
+ {st:1,side:'Sending',ly:1,segs:['l4','data'],add:['l4'],focus:'l4',pdu:pn,hop:0,
+  t:`Transport adds a ${P.l4} header`,
+  p:tcp?`TCP puts a ${h}-byte header in front of the data. The two port numbers say which program sent it and which program should receive it. The sequence number lets the receiver put segments back in order and notice any that go missing; acknowledgements and the checksum make delivery reliable.`
+   :`UDP puts a small ${h}-byte header in front of the data: just ports, length and a checksum. There are no sequence numbers and no acknowledgements, so it is quicker but does not promise delivery. That suits a short DNS question which can simply be asked again.`,
+  c:[`Adds a ${P.l4} header (${h} bytes)`,`Source port ${P.sp} → destination port ${P.dp}`,tcp?'Sequence number 1001 so the data can be ordered and acknowledged':'No connection set-up and no ordering: send and forget'],
+  q:'Why are two port numbers needed, not just one?',a:`The destination port (${P.dp}) picks the ${P.srv} program on the receiver. The source port (${P.sp}) is how the reply finds its way back to the right program, or even the right browser tab, on the laptop.`},
+ {st:2,side:'Sending',ly:2,segs:['ip','l4','data'],add:['ip'],focus:'ip',pdu:'IP packet',hop:0,
+  t:'Internet adds an IP header',
+  p:`The Internet layer wraps the ${tcp?'segment':'datagram'} in an IP packet. The IP addresses name the two end devices and stay the same for the whole journey. TTL (time to live) starts at 64 and every router lowers it by one, so a lost packet cannot loop forever. The protocol number (${tcp?'6 = TCP':'17 = UDP'}) tells the receiver who gets the contents.`,
+  c:['Adds an IP header (20 bytes)',`Source ${SRC} → destination ${P.dst}`,`TTL 64, protocol ${tcp?'6 (TCP)':'17 (UDP)'}`],
+  q:'Which addresses will stay the same all the way to the server?',a:'The IP addresses. They identify the two ends of the conversation. The MAC addresses in the next step change at every hop.'},
+ {st:3,side:'Sending',ly:3,segs:['eth','ip','l4','data','fcs'],add:['eth','fcs'],focus:'eth',pdu:'Ethernet frame',hop:0,
+  t:'Network access adds a frame header and trailer',
+  p:'The Network access layer builds an Ethernet frame for the first hop only. The server is on a different network, so the destination MAC address is Router 1 (the default gateway), not the server. A 4-byte FCS trailer, a CRC error check, goes on the end. The frame then leaves as bits: electrical signals, light or radio waves.',
+  c:['Adds an Ethernet header (14 bytes) and FCS trailer (4 bytes)',`Destination MAC ${MAC.r1a} = Router 1`,'EtherType 0x0800 says “IPv4 packet inside”'],
+  q:'Why is the destination MAC address Router 1’s and not the server’s?',a:'A frame only travels across one local link. The laptop checks the destination IP, sees it is not on its own network and sends the frame to its default gateway. Each router then builds a new frame for the next link.'},
+ {st:4,side:'Router 1',ly:2,segs:['eth','ip','l4','data','fcs'],chg:['eth','ip','fcs'],focus:'ip',pdu:'Ethernet frame, rebuilt',hop:1,
+  t:'Router 1 forwards: new frame, TTL 64 → 63',
+  p:`Router 1 checks the FCS, removes the old frame and reads the destination IP address. Its routing table says the next stop is Router 2. It lowers TTL from 64 to 63, recalculates the IP header checksum, then builds a brand new frame with new MAC addresses and a new FCS. Routers work up to the Internet layer and do not read the ${P.l4} header or the data.`,
+  c:['Old frame removed, new frame added',`MAC: ${MAC.r1b} → ${MAC.r2a}`,'TTL 64 → 63, header checksum updated','IP addresses, ports and data are unchanged'],
+  q:'What would happen if TTL reached 0?',a:'The router throws the packet away and sends an ICMP “time exceeded” message back to the sender. This stops packets caught in a routing loop from circling forever. The traceroute tool uses this on purpose.'},
+ {st:5,side:'Router 2',ly:2,segs:['eth','ip','l4','data','fcs'],chg:['eth','ip','fcs'],focus:'eth',pdu:'Ethernet frame, rebuilt',hop:2,
+  t:'Router 2 forwards: new frame, TTL 63 → 62',
+  p:`Router 2 does exactly the same job. The server is on a network connected directly to Router 2, so this time the destination MAC is the server’s own. Across the real Internet a packet often passes 10 to 20 routers, and each one repeats this process.`,
+  c:['Old frame removed, new frame added',`MAC: ${MAC.r2b} → ${MAC.sv} (server)`,'TTL 63 → 62, header checksum updated','IP addresses, ports and data still unchanged'],
+  q:'Compare this frame with the one the laptop sent. What changed and what did not?',a:`Changed: both MAC addresses, TTL, the IP header checksum and the FCS. Unchanged: the IP addresses, the ${P.l4} header with its ports, and the ${P.proto} data.`},
+ {st:6,side:'Receiving',ly:3,segs:['ip','l4','data'],gone:['eth','fcs'],focus:'eth',pdu:'IP packet',hop:2,
+  t:'Network access checks and removes the frame',
+  p:`The server’s network card sees its own MAC address as the destination, so it accepts the frame. It works out the CRC again and compares it with the FCS; if they differ the frame is damaged and dropped. EtherType 0x0800 says the contents are IPv4, so it removes the header and trailer and passes the packet up.`,
+  c:[`Destination MAC ${MAC.sv} matches this server`,'FCS check passes','Removes Ethernet header and FCS (18 bytes)'],
+  q:'How does the receiver know to pass the contents to IP and not some other protocol?',a:'The EtherType field. 0x0800 means IPv4; 0x86DD would mean IPv6 and 0x0806 would mean ARP.'},
+ {st:7,side:'Receiving',ly:2,segs:['l4','data'],gone:['ip'],focus:'ip',pdu:pn,hop:2,
+  t:'Internet checks and removes the IP header',
+  p:`IP checks that the destination address ${P.dst} belongs to this server and that the header checksum is correct. TTL arrived as 62, which shows two routers handled it. The protocol number ${tcp?'6 means TCP':'17 means UDP'}, so it removes the IP header and hands the rest up.`,
+  c:[`Destination IP ${P.dst} is this server`,`Protocol ${tcp?'6 → pass to TCP':'17 → pass to UDP'}`,'Removes IP header (20 bytes)'],
+  q:`How does IP know to hand the contents to ${P.l4}?`,a:`The protocol field in the IP header: ${tcp?'6':'17'} means ${P.l4}. (6 = TCP, 17 = UDP, 1 = ICMP.)`},
+ {st:8,side:'Receiving',ly:1,segs:['data'],gone:['l4'],focus:'l4',pdu:'Data (the message)',hop:2,
+  t:`Transport checks and removes the ${P.l4} header`,
+  p:tcp?`TCP reads destination port ${P.dp} and passes the data to the ${P.srv} program listening there. It uses the sequence number to check nothing is missing or out of order, then sends back an acknowledgement (ACK). The TCP header is removed.`
+   :`UDP reads destination port ${P.dp} and passes the data to the ${P.srv} program. It checks the checksum but sends no acknowledgement. The UDP header is removed.`,
+  c:[`Port ${P.dp} → the ${P.srv} program`,tcp?'Sequence number checked; ACK sent back':'Checksum checked; no ACK',`Removes ${P.l4} header (${h} bytes)`],
+  q:'This server also runs other services. How does the Transport layer pick the right program?',a:`By the destination port number. Port ${P.dp} is ${P.svc}; for example 443 is HTTPS, 25 is SMTP and 53 is DNS.`},
+ {st:9,side:'Receiving',ly:0,segs:['data'],focus:'data',pdu:'Data (the message)',hop:2,
+  t:'The application reads the message',
+  p:`The ${P.srv} receives exactly the ${L} bytes the ${P.app} sent, with every header gone. It reads ${P.what} and prepares a reply. The reply makes the same journey in the other direction, with the source and destination addresses and ports swapped.`,
+  c:[`${L} bytes arrive unchanged`,'Every header and trailer has been removed','The reply goes back down this stack'],
+  q:'In the reply, what will the source and destination ports be?',a:`Source port ${P.dp} and destination port ${P.sp}: swapped, so the reply reaches the ${P.app} that asked.`}
+ ];
+}
+let S=steps();
+const fig=document.getElementById('fig'),map=document.getElementById('map');
+let geo=null,tPos=step,anim=null;
+function draw(){
+ const W=fig.clientWidth,H=fig.clientHeight,nar=W<600,m=4,top=nar?44:52,wire=H-14;
+ const band=(wire-24-top)/4,ry=i=>top+(i+.5)*band,bh=Math.min(54,band-10);
+ const bw=nar?Math.max(84,W*.22):Math.min(210,W*.17);
+ const sL=m+bw+16,dL=W-m-bw-16,gap=(dL-sL)/3;
+ const rc=[sL+gap,sL+2*gap],rbw=Math.max(18,Math.min(bw*.75,gap-46)),topU=ry(2)-bh/2-12;
+ const pts=[],st=[];
+ const add=(x,y,s)=>{pts.push({x,y});if(s!=null)st[s]=pts.length-1};
+ for(let i=0;i<4;i++)add(sL,ry(i),i);
+ add(sL,wire);
+ rc.forEach((c,k)=>{const l=c-rbw/2-14,r=c+rbw/2+14;add(l,wire);add(l,topU);add(c,topU,4+k);add(r,topU);add(r,wire)});
+ add(dL,wire);
+ for(let i=3;i>=0;i--)add(dL,ry(i),9-i);
+ const cum=[0];for(let i=1;i<pts.length;i++)cum[i]=cum[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+ geo={pts,cum,sd:st.map(i=>cum[i]),total:cum[cum.length-1],st};
+ const d='M'+pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join('L');
+ const fs=nar?13:16;
+ let g='';
+ const box=(x,y,w,i,lab)=>`<rect x="${x}" y="${y-bh/2}" width="${w}" height="${bh}" rx="10" fill="color-mix(in srgb,${LY[i].c} 16%,var(--bg))" stroke="${LY[i].c}" stroke-width="2.5"/>`+(lab?`<text x="${x+w/2}" y="${y+fs*.35}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="var(--ink)" style="stroke:none">${lab}</text>`:'');
+ for(let i=0;i<4;i++){const lab=nar||bw<150?LY[i].s:LY[i].n;g+=box(m,ry(i),bw,i,lab)+box(W-m-bw,ry(i),bw,i,lab)}
+ rc.forEach((c,k)=>{[2,3].forEach(i=>g+=box(c-rbw/2,ry(i),rbw,i,rbw>=80?LY[i].s:''))});
+ const head=(x,t)=>`<text x="${x}" y="${nar?18:22}" text-anchor="middle" font-size="${nar?14:18}" font-weight="800" fill="var(--ink)">${t}</text>`;
+ const sub=(x,t)=>nar?'':`<text x="${x}" y="42" text-anchor="middle" font-size="14" fill="var(--soft)">${t}</text>`;
+ g+=head(m+bw/2,'Laptop')+sub(m+bw/2,SRC)+head(W-m-bw/2,nar?'Server':P.srvName)+sub(W-m-bw/2,P.dst);
+ rc.forEach((c,k)=>g+=head(c,nar?'R'+(k+1):'Router '+(k+1)));
+ if(!nar)g+=`<text x="${(sL+dL)/2}" y="${wire-8}" text-anchor="middle" font-size="14" fill="var(--soft)">network links (cable, fibre, Wi-Fi)</text>`;
+ map.innerHTML=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`+
+  `<path id="done" d="${d}" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`+g+
+  geo.st.map((pi,s)=>`<circle class="stn" data-s="${s}" cx="${pts[pi].x}" cy="${pts[pi].y}" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" style="cursor:pointer"/>`).join('')+
+  `<g id="tok"><circle r="17" fill="var(--ink)" opacity=".18"/><circle id="tokc" r="12" stroke="var(--bg)" stroke-width="3"/></g>`;
+ place(tPos);
+}
+function place(t){
+ if(!geo)return;
+ const i=Math.min(8,Math.floor(t)),f=t-i,d=geo.sd[i]+(geo.sd[i+1]-geo.sd[i])*f;
+ let k=1;while(k<geo.cum.length-1&&geo.cum[k]<d)k++;
+ const a=geo.pts[k-1],b=geo.pts[k],seg=geo.cum[k]-geo.cum[k-1]||1,u=(d-geo.cum[k-1])/seg;
+ const x=a.x+(b.x-a.x)*u,y=a.y+(b.y-a.y)*u;
+ map.querySelector('#done').setAttribute('stroke-dasharray',d.toFixed(1)+' '+geo.total);
+ map.querySelector('#tok').setAttribute('transform',`translate(${x},${y})`);
+ const ly=S[step].ly;map.querySelector('#tokc').setAttribute('fill',LY[ly].c);
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function travel(to){
+ cancelAnimationFrame(anim);
+ if(reduce){tPos=to;place(tPos);return}
+ const from=tPos,t0=performance.now(),dur=Math.min(1400,500+Math.abs(to-from)*250);
+ const tick=n=>{const u=Math.min(1,(n-t0)/dur),e=u<.5?2*u*u:1-((-2*u+2)**2)/2;tPos=from+(to-from)*e;place(tPos);if(u<1)anim=requestAnimationFrame(tick)};
+ anim=requestAnimationFrame(tick);
+}
+const NAMES={eth:['Ethernet header','Eth'],ip:['IP header','IP'],l4:[()=>P.l4+' header',()=>P.l4],data:[()=>P.proto+' data',()=>P.proto],fcs:['FCS','FCS']};
+const nm=(k,i)=>{const v=NAMES[k][i];return typeof v==='function'?v():v};
+function fieldRows(k,s){
+ const hop=HOPS[s.hop],tcp=P.l4==='TCP',c=s.chg&&s.chg.includes(k);
+ if(k==='eth')return[['Destination MAC',hop.dst,`Next device on this link: ${hop.dn}`,c],['Source MAC',hop.src,`Device sending on this link: ${hop.sn}`,c],['EtherType','0x0800','What is inside: 0x0800 = IPv4']];
+ if(k==='fcs')return[['FCS (CRC-32)',hop.fcs,'Error check worked out over the whole frame. Rebuilt at every hop',c]];
+ if(k==='ip')return[['Version','4','IPv4'],['Header length','20 bytes','Size of this header'],['Total length',(20+l4Bytes()+dataBytes())+' bytes','IP header plus everything inside it'],['TTL',TTL[s.hop],'Lowered by 1 at every router; dropped at 0',c],['Protocol',tcp?'6 (TCP)':'17 (UDP)','Which Transport protocol is inside'],['Header checksum',CHK[s.hop],'Error check on this header; redone when TTL changes',c],['Source IP',SRC,'The laptop'],['Destination IP',P.dst,'The '+P.srv]];
+ if(k==='l4'&&tcp)return[['Source port',P.sp,'Temporary port the laptop picked for this conversation'],['Destination port',P.dp,`The service wanted: ${P.dp} = ${P.svc}`],['Sequence number','1001','Position of this data in the stream of bytes'],['Acknowledgement number','5001','Next byte expected from the other side'],['Header length','20 bytes','Size of this header'],['Flags','PSH, ACK','Control bits such as SYN, ACK and FIN'],['Window size','64240','How much data the sender can take before an ACK'],['Checksum','0x1f4c','Error check on header and data']];
+ if(k==='l4')return[['Source port',P.sp,'Where the answer should come back to'],['Destination port',P.dp,`The service wanted: ${P.dp} = ${P.svc}`],['Length',(8+dataBytes())+' bytes','UDP header plus data'],['Checksum','0x6a21','Error check on header and data']];
+ return[];
+}
+function render(){
+ const s=S[step],k=sel||s.focus;
+ document.getElementById('presets').innerHTML=PRESETS.map(p=>`<button data-p="${p.id}" aria-pressed="${p===P}">${p.label}</button>`).join('');
+ const shown=ORDER.filter(x=>s.segs.includes(x)||(s.gone||[]).includes(x));
+ const fresh=prevStep!==step;
+ document.getElementById('strip').innerHTML=shown.map(x=>{
+  const gone=(s.gone||[]).includes(x),cls=['seg',x,gone?'gone':'',x===k?'sel':'',fresh&&(s.add||[]).includes(x)?'new':'',fresh&&(s.chg||[]).includes(x)?'chg':''].join(' ');
+  const by=BYTES[x]();
+  return `<button class="${cls}" data-k="${x}" style="flex:${by} 1 0;" aria-label="${nm(x,0)}, ${by} bytes${gone?', removed':''}"><b><span class="long">${nm(x,0)}</span><span class="short">${nm(x,1)}</span></b><small>${gone?'removed':by+' bytes'}</small></button>`}).join('');
+ const total=s.segs.reduce((a,x)=>a+BYTES[x](),0),removed=(s.gone||[]).reduce((a,x)=>a+BYTES[x](),0);
+ document.getElementById('pdu').textContent=s.pdu;
+ document.getElementById('size').textContent=total+' bytes'+(removed?` (${removed} removed)`:'');
+ document.getElementById('steps').innerHTML=S.map((x,i)=>`<button data-s="${i}" aria-pressed="${i===step}" title="${esc(x.t)}"><span class="dot" style="background:${LY[x.ly].c}"></span>${i+1}<span class="long">&nbsp;${x.st===4?'Router 1':x.st===5?'Router 2':LY[x.ly].s}</span></button>`).join('');
+ document.getElementById('prev').disabled=step===0;
+ document.getElementById('next').textContent=step===9?'Start again':'Next step';
+ const verb=s.add?'adds':s.gone?'removes':s.chg?'rewrites':'reads';
+ document.getElementById('text').innerHTML=`<div class="side"><span class="dot" style="background:${LY[s.ly].c}"></span>Step ${step+1} of 10 · ${esc(s.side)} · ${LY[s.ly].n} layer ${verb}</div><h2>${esc(s.t)}</h2><p>${esc(s.p)}</p><ul>${s.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="q"><p>Question for the class: ${esc(s.q)}</p><button id="rev" aria-expanded="false">Show answer</button><p class="ans" id="ans" hidden>${esc(s.a)}</p></div>`;
+ const gone=(s.gone||[]).includes(k);
+ let f=`<h3>${esc(nm(k,0))}${gone?' (just removed)':''}, ${BYTES[k]()} bytes</h3>`;
+ if(k==='data')f+=`<pre>${P.msg.map(l=>esc(l)+(P.bytes?'':'<span style="opacity:.5">↵</span>')).join('\n')}</pre><p class="hint">${P.bytes?'Shown in words; sent as a compact binary DNS message.':'↵ marks the carriage return and line feed (2 bytes) that end each line.'} No layer below changes a single byte of this data.</p>`;
+ else f+=`<div class="tbl"><table class="stack"><thead><tr><th>Field</th><th>Example value</th><th>What it is for</th></tr></thead><tbody>${fieldRows(k,s).map(r=>`<tr><td data-l="Field">${esc(r[0])}</td><td class="v" data-l="Example value">${esc(r[1])}${r[3]?'<span class="chgtag">changed</span>':''}</td><td data-l="What it is for">${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
+ document.getElementById('fields').innerHTML=f;
+ if(fresh)travel(step);else place(tPos);
+ prevStep=step;
+ try{localStorage.setItem('tcpip-walk',JSON.stringify({p:P.id,s:step}))}catch(e){}
+}
+function go(n){step=(n+10)%10;sel=null;render()}
+function stop(){clearInterval(timer);timer=null;const b=document.getElementById('play');b.textContent='Play';b.setAttribute('aria-pressed','false')}
+document.getElementById('prev').onclick=()=>{stop();if(step>0)go(step-1)};
+document.getElementById('next').onclick=()=>{stop();go(step+1)};
+document.getElementById('play').onclick=e=>{if(timer){stop();return}e.currentTarget.textContent='Pause';e.currentTarget.setAttribute('aria-pressed','true');if(step===9)go(0);timer=setInterval(()=>{if(step===9)stop();else go(step+1)},6000)};
+document.getElementById('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-p]');if(p){P=PRESETS.find(x=>x.id===p.dataset.p);S=steps();sel=null;prevStep=-1;draw();render();return}
+ const st=e.target.closest('[data-s]');if(st){stop();go(+st.dataset.s);return}
+ const sg=e.target.closest('.seg');if(sg){sel=sg.dataset.k;render();return}
+ if(e.target.id==='rev'){const a=document.getElementById('ans'),open=a.hidden;a.hidden=!open;e.target.textContent=open?'Hide answer':'Show answer';e.target.setAttribute('aria-expanded',open)}
+});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight'){stop();go(step+1)}else if(e.key==='ArrowLeft'&&step>0){stop();go(step-1)}});
+render();
+}
+</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>
