@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classroom QR posters - Yerra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#10343d;color:#fff;font:17px/1.55 Lexend,system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:24px 20px 56px}
+h1,h2{font-family:Fredoka,Lexend,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,58px);margin-bottom:12px}h2{font-size:24px}
+:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+.menu{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.menu a{color:inherit;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid #ffffff4d;min-height:44px;display:inline-flex;align-items:center}
+.menu a:hover{background:#ffffff1a}
+.top p{margin:0 0 18px;color:#d5e4e7;max-width:62ch}
+.btn{font:700 16px Lexend,system-ui,sans-serif;min-height:46px;padding:8px 18px;border-radius:12px;border:0;background:#ffc83d;color:#221a1f;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:36px 28px;margin-top:36px}
+.p{display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:auto}
+.sheet{container-type:inline-size;aspect-ratio:794/1123;overflow:hidden;border-radius:6px;background:#fff}
+.a4{width:794px;height:1123px;transform-origin:0 0;transform:scale(var(--z,.45));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:0}
+@media print{
+body{background:#fff}main{max-width:none;padding:0}.menu,.top,.bar,.one .p:not(.pick){display:none}
+.grid,.p{display:block;margin:0}
+.p{break-after:page}.p:last-child,.one .p{break-after:auto}
+.sheet{container-type:normal;width:210mm;height:296.8mm;aspect-ratio:auto;border-radius:0}
+.a4{transform:none}
+}
+</style></head><body><main>
+<nav class="menu" aria-label="Back to the main pages"><a href="../">← Yerra</a><a href="../for-teachers/">For teachers</a></nav>
+<header class="top"><h1>Classroom QR posters</h1>
+<p>One A4 poster for each year group and programme. Students scan the code with a phone or tablet to go straight to their subjects. In the print window, turn on background graphics if the coloured band is missing.</p>
+<button type="button" class="btn" id="all-btn">Print all 7 posters</button></header>
+<div class="grid">
+<article class="p" id="all">
+<div class="bar"><h2>Subject Resources</h2><button type="button" class="btn">Print this poster</button></div>
+<div class="sheet"><div class="a4"><div style="width: 794px; height: 1123px; box-sizing: border-box; background: #ffffff; color: #1b2326; font-family: Lexend, system-ui, sans-serif; display: flex; flex-direction: column">
+<div style="background: #10343d; color: #ffffff; padding: 56px 56px 48px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 20px; font-weight: 700; letter-spacing: 0.02em; opacity: 0.9">Study sites</div>
+<h3 style="margin: 0; font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 76px; line-height: 1.02; text-wrap: balance">Subject Resources</h3>
+<div style="font-size: 26px; font-weight: 600">Every year, every subject</div>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 16px 56px">
+<div style="font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 54px; line-height: 1.05; text-align: center">Scan me</div>
+<div style="width: 410px; height: 410px; padding: 18px; border: 6px solid #10343d; border-radius: 28px; box-sizing: border-box; background: #ffffff"><svg style="width:100%;height:100%;display:block" role="img" aria-label="QR code for the Subject Resources page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#10343d" d="M2 2.5h7m1 0h1m1 0h1m3 0h1m1 0h1m1 0h7m-25 1h1m5 0h1m2 0h4m2 0h1m2 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h4m3 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m4 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h3m1 0h1m2 0h2m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h1m2 0h1m1 0h1m-15 1h1m1 0h1m1 0h6m1 0h1m1 0h1m1 0h4m1 0h2m1 0h1m-25 1h1m1 0h2m3 0h1m3 0h1m1 0h1m2 0h3m5 0h1m-24 1h2m1 0h3m2 0h6m1 0h3m1 0h1m2 0h2m-25 1h1m2 0h1m4 0h2m1 0h3m1 0h1m1 0h1m1 0h1m-20 1h2m4 0h1m1 0h2m1 0h2m1 0h6m1 0h1m1 0h2m-24 1h5m5 0h4m3 0h2m1 0h2m1 0h1m-25 1h1m2 0h2m1 0h2m1 0h2m2 0h2m1 0h5m1 0h1m1 0h1m-24 1h2m1 0h1m2 0h4m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m-24 1h5m1 0h1m1 0h5m1 0h9m-15 1h2m5 0h2m3 0h2m2 0h1m-25 1h7m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m-25 1h1m5 0h1m1 0h9m3 0h3m-23 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h6m1 0h2m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h1m6 0h4m-23 1h1m1 0h3m1 0h1m3 0h2m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m-25 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m4 0h1m-22 1h7m3 0h4m1 0h2m2 0h1m3 0h2"/></svg></div>
+<p style="margin: 0; max-width: 560px; text-align: center; font-size: 22px; line-height: 1.45">Junior Cycle, Leaving Cert, LCA, TY, AEN and JCSP, with a search box for any topic.</p>
+</div>
+<div style="border-top: 2px solid #d8e2e4; padding: 22px 56px 40px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 700">No phone? Type this link:</div>
+<div style="font-size: 34px; color: #10343d; font-weight: 700; overflow-wrap: anywhere">yerra.ie</div>
+</div>
+</div></div></div>
+</article>
+<article class="p" id="junior-cycle">
+<div class="bar"><h2>Junior Cycle</h2><button type="button" class="btn">Print this poster</button></div>
+<div class="sheet"><div class="a4"><div style="width: 794px; height: 1123px; box-sizing: border-box; background: #ffffff; color: #1b2326; font-family: Lexend, system-ui, sans-serif; display: flex; flex-direction: column">
+<div style="background: #0e6a78; color: #ffffff; padding: 56px 56px 48px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 20px; font-weight: 700; letter-spacing: 0.02em; opacity: 0.9">Study sites</div>
+<h3 style="margin: 0; font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 76px; line-height: 1.02; text-wrap: balance">Junior Cycle</h3>
+<div style="font-size: 26px; font-weight: 600">1st, 2nd and 3rd Year</div>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 16px 56px">
+<div style="font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 54px; line-height: 1.05; text-align: center">Scan me</div>
+<div style="width: 410px; height: 410px; padding: 18px; border: 6px solid #0e6a78; border-radius: 28px; box-sizing: border-box; background: #ffffff"><svg style="width:100%;height:100%;display:block" role="img" aria-label="QR code for the Junior Cycle page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#10343d" d="M2 2.5h7m3 0h1m2 0h4m1 0h1m3 0h7m-29 1h1m5 0h1m2 0h1m7 0h3m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h3m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h6m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h3m2 0h2m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h3m4 0h2m2 0h1m-20 1h1m2 0h1m1 0h1m1 0h3m2 0h3m1 0h1m1 0h3m1 0h2m1 0h1m-22 1h1m1 0h2m4 0h1m1 0h2m1 0h1m2 0h5m1 0h2m-29 1h2m1 0h1m1 0h7m1 0h2m5 0h2m2 0h1m1 0h1m1 0h1m-29 1h2m7 0h2m2 0h1m1 0h3m3 0h1m2 0h2m1 0h2m-29 1h3m3 0h3m1 0h1m1 0h1m4 0h1m2 0h1m2 0h1m4 0h1m-29 1h1m1 0h1m1 0h1m3 0h2m2 0h5m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-27 1h1m1 0h1m1 0h1m1 0h2m3 0h1m2 0h3m1 0h3m1 0h1m3 0h1m-29 1h1m1 0h2m1 0h1m2 0h3m3 0h5m2 0h1m1 0h1m1 0h1m-26 1h1m1 0h2m1 0h2m1 0h1m2 0h3m3 0h2m8 0h2m-29 1h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h3m1 0h1m1 0h1m-27 1h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h1m4 0h1m2 0h1m-24 1h1m2 0h2m1 0h1m1 0h2m2 0h3m3 0h3m1 0h1m-28 1h2m1 0h1m2 0h1m2 0h1m2 0h4m1 0h9m1 0h2m-21 1h2m3 0h6m1 0h1m3 0h1m1 0h1m1 0h1m-29 1h7m3 0h4m1 0h1m2 0h3m1 0h1m1 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m3 0h1m1 0h6m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m2 0h7m2 0h1m-28 1h1m1 0h3m1 0h1m3 0h1m1 0h1m4 0h2m4 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m4 0h2m2 0h2m1 0h4m4 0h3m-29 1h1m5 0h1m1 0h2m1 0h2m1 0h4m2 0h1m2 0h1m1 0h1m1 0h2m-29 1h7m2 0h1m2 0h2m3 0h1m2 0h2m2 0h2m1 0h1"/></svg></div>
+<p style="margin: 0; max-width: 560px; text-align: center; font-size: 22px; line-height: 1.45">Notes, worked examples, flashcards and quizzes for every Junior Cycle subject.</p>
+</div>
+<div style="border-top: 2px solid #d8e2e4; padding: 22px 56px 40px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 700">No phone? Type this link:</div>
+<div style="font-size: 34px; color: #0e6a78; font-weight: 700; overflow-wrap: anywhere">yerra.ie/junior-cycle</div>
+</div>
+</div></div></div>
+</article>
+<article class="p" id="leaving-cert">
+<div class="bar"><h2>Leaving Cert</h2><button type="button" class="btn">Print this poster</button></div>
+<div class="sheet"><div class="a4"><div style="width: 794px; height: 1123px; box-sizing: border-box; background: #ffffff; color: #1b2326; font-family: Lexend, system-ui, sans-serif; display: flex; flex-direction: column">
+<div style="background: #7a3b1d; color: #ffffff; padding: 56px 56px 48px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 20px; font-weight: 700; letter-spacing: 0.02em; opacity: 0.9">Study sites</div>
+<h3 style="margin: 0; font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 76px; line-height: 1.02; text-wrap: balance">Leaving Cert</h3>
+<div style="font-size: 26px; font-weight: 600">5th and 6th Year</div>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 16px 56px">
+<div style="font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 54px; line-height: 1.05; text-align: center">Scan me</div>
+<div style="width: 410px; height: 410px; padding: 18px; border: 6px solid #7a3b1d; border-radius: 28px; box-sizing: border-box; background: #ffffff"><svg style="width:100%;height:100%;display:block" role="img" aria-label="QR code for the Leaving Cert page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#10343d" d="M2 2.5h7m1 0h2m2 0h1m3 0h1m2 0h2m1 0h7m-29 1h1m5 0h1m6 0h2m2 0h2m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h1m3 0h1m1 0h1m-20 1h7m2 0h1m1 0h1m3 0h2m5 0h2m3 0h1m-27 1h1m4 0h3m9 0h8m1 0h1m-28 1h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h3m1 0h5m-24 1h2m1 0h2m1 0h3m3 0h1m1 0h2m1 0h2m1 0h2m2 0h1m1 0h1m-28 1h1m2 0h1m2 0h1m2 0h2m1 0h4m1 0h1m3 0h1m1 0h1m2 0h3m-28 1h1m1 0h1m3 0h1m1 0h1m2 0h2m2 0h1m1 0h5m1 0h2m1 0h2m-27 1h1m2 0h2m1 0h1m1 0h3m7 0h1m1 0h2m-24 1h1m1 0h3m3 0h5m2 0h1m2 0h1m2 0h2m1 0h2m2 0h1m-29 1h1m3 0h1m1 0h4m1 0h1m2 0h2m1 0h3m5 0h2m1 0h1m-29 1h1m1 0h3m2 0h1m1 0h1m1 0h2m2 0h2m1 0h8m1 0h2m-29 1h1m1 0h1m2 0h2m2 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m-26 1h1m3 0h1m3 0h3m1 0h3m1 0h1m3 0h1m1 0h4m1 0h2m-29 1h1m5 0h3m3 0h1m4 0h8m1 0h1m1 0h1m-21 1h1m4 0h1m2 0h5m3 0h2m1 0h2m-29 1h7m1 0h3m4 0h3m1 0h2m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m2 0h2m1 0h2m3 0h2m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m3 0h1m1 0h7m-27 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m1 0h5m1 0h1m-24 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h7m1 0h1m-28 1h1m5 0h1m1 0h5m1 0h2m2 0h1m1 0h1m3 0h2m1 0h1m-28 1h7m5 0h1m1 0h2m1 0h1m4 0h1m1 0h3"/></svg></div>
+<p style="margin: 0; max-width: 560px; text-align: center; font-size: 22px; line-height: 1.45">Higher and Ordinary Level together, with exam technique and past-paper topics.</p>
+</div>
+<div style="border-top: 2px solid #d8e2e4; padding: 22px 56px 40px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 700">No phone? Type this link:</div>
+<div style="font-size: 34px; color: #7a3b1d; font-weight: 700; overflow-wrap: anywhere">yerra.ie/leaving-cert</div>
+</div>
+</div></div></div>
+</article>
+<article class="p" id="lca">
+<div class="bar"><h2>Leaving Cert Applied</h2><button type="button" class="btn">Print this poster</button></div>
+<div class="sheet"><div class="a4"><div style="width: 794px; height: 1123px; box-sizing: border-box; background: #ffffff; color: #1b2326; font-family: Lexend, system-ui, sans-serif; display: flex; flex-direction: column">
+<div style="background: #2f6b3a; color: #ffffff; padding: 56px 56px 48px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 20px; font-weight: 700; letter-spacing: 0.02em; opacity: 0.9">Study sites</div>
+<h3 style="margin: 0; font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 76px; line-height: 1.02; text-wrap: balance">Leaving Cert Applied</h3>
+<div style="font-size: 26px; font-weight: 600">LCA, 5th and 6th Year</div>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 16px 56px">
+<div style="font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 54px; line-height: 1.05; text-align: center">Scan me</div>
+<div style="width: 410px; height: 410px; padding: 18px; border: 6px solid #2f6b3a; border-radius: 28px; box-sizing: border-box; background: #ffffff"><svg style="width:100%;height:100%;display:block" role="img" aria-label="QR code for the Leaving Cert Applied page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#10343d" d="M2 2.5h7m1 0h2m1 0h1m2 0h1m3 0h7m-25 1h1m5 0h1m1 0h2m1 0h3m2 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m2 0h1m4 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m6 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h1m1 0h1m1 0h1m4 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-15 1h1m1 0h2m2 0h1m-17 1h1m2 0h7m1 0h1m2 0h4m2 0h1m1 0h3m-24 1h2m2 0h1m3 0h1m1 0h1m2 0h2m3 0h5m-24 1h1m2 0h2m1 0h3m2 0h2m1 0h3m1 0h4m2 0h1m-24 1h1m2 0h1m4 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h5m-24 1h4m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m6 0h1m4 0h1m1 0h4m2 0h1m2 0h1m-24 1h2m2 0h4m1 0h2m3 0h3m1 0h1m1 0h5m-25 1h1m2 0h3m4 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m-25 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h5m1 0h2m-16 1h4m4 0h1m3 0h1m1 0h2m-24 1h7m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m2 0h2m-25 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h6m2 0h2m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h7m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m4 0h5m-25 1h1m5 0h1m2 0h5m3 0h4m1 0h3m-25 1h7m1 0h1m1 0h4m2 0h2m3 0h1m2 0h1"/></svg></div>
+<p style="margin: 0; max-width: 560px; text-align: center; font-size: 22px; line-height: 1.45">The LCA courses, with step-by-step notes and practice.</p>
+</div>
+<div style="border-top: 2px solid #d8e2e4; padding: 22px 56px 40px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 700">No phone? Type this link:</div>
+<div style="font-size: 34px; color: #2f6b3a; font-weight: 700; overflow-wrap: anywhere">yerra.ie/lca</div>
+</div>
+</div></div></div>
+</article>
+<article class="p" id="transition-year">
+<div class="bar"><h2>Transition Year</h2><button type="button" class="btn">Print this poster</button></div>
+<div class="sheet"><div class="a4"><div style="width: 794px; height: 1123px; box-sizing: border-box; background: #ffffff; color: #1b2326; font-family: Lexend, system-ui, sans-serif; display: flex; flex-direction: column">
+<div style="background: #b5532a; color: #ffffff; padding: 56px 56px 48px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 20px; font-weight: 700; letter-spacing: 0.02em; opacity: 0.9">Study sites</div>
+<h3 style="margin: 0; font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 76px; line-height: 1.02; text-wrap: balance">Transition Year</h3>
+<div style="font-size: 26px; font-weight: 600">TY</div>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 16px 56px">
+<div style="font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 54px; line-height: 1.05; text-align: center">Scan me</div>
+<div style="width: 410px; height: 410px; padding: 18px; border: 6px solid #b5532a; border-radius: 28px; box-sizing: border-box; background: #ffffff"><svg style="width:100%;height:100%;display:block" role="img" aria-label="QR code for the Transition Year page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#10343d" d="M2 2.5h7m3 0h1m1 0h2m2 0h4m2 0h7m-29 1h1m5 0h1m1 0h2m4 0h4m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m5 0h3m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h3m2 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m4 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h5m3 0h3m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m3 0h2m1 0h2m2 0h1m-21 1h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h4m1 0h2m3 0h1m2 0h1m-23 1h1m8 0h2m4 0h3m2 0h1m2 0h1m-29 1h2m1 0h1m2 0h2m1 0h2m1 0h2m2 0h1m1 0h1m3 0h1m3 0h3m-28 1h1m3 0h1m1 0h1m1 0h4m2 0h1m1 0h3m3 0h1m3 0h1m-26 1h3m1 0h5m5 0h2m2 0h1m1 0h2m1 0h1m1 0h2m-28 1h4m5 0h2m1 0h1m1 0h1m4 0h3m2 0h1m2 0h1m-27 1h2m2 0h3m2 0h1m2 0h1m2 0h1m2 0h2m3 0h1m1 0h2m-29 1h1m3 0h2m3 0h6m1 0h3m2 0h3m1 0h1m1 0h1m-28 1h3m2 0h3m1 0h3m2 0h4m3 0h3m1 0h1m1 0h2m-28 1h1m1 0h1m1 0h1m3 0h3m2 0h1m5 0h3m2 0h2m1 0h1m-29 1h1m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m2 0h2m2 0h2m-28 1h1m2 0h2m3 0h1m2 0h1m4 0h1m1 0h2m4 0h1m1 0h1m-28 1h1m2 0h2m1 0h2m1 0h1m1 0h2m4 0h2m1 0h5m-17 1h1m1 0h1m2 0h1m2 0h1m3 0h1m3 0h1m1 0h3m-29 1h7m2 0h2m1 0h1m1 0h1m4 0h2m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m6 0h3m1 0h2m1 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m2 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m6 0h2m3 0h3m2 0h1m-29 1h1m5 0h1m3 0h2m1 0h1m1 0h6m6 0h1m-28 1h7m1 0h3m1 0h3m1 0h2m2 0h3m2 0h1m1 0h2"/></svg></div>
+<p style="margin: 0; max-width: 560px; text-align: center; font-size: 22px; line-height: 1.45">Projects, modules and things to try in Transition Year.</p>
+</div>
+<div style="border-top: 2px solid #d8e2e4; padding: 22px 56px 40px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 700">No phone? Type this link:</div>
+<div style="font-size: 34px; color: #b5532a; font-weight: 700; overflow-wrap: anywhere">yerra.ie/transition-year</div>
+</div>
+</div></div></div>
+</article>
+<article class="p" id="aen">
+<div class="bar"><h2>Additional Educational Needs</h2><button type="button" class="btn">Print this poster</button></div>
+<div class="sheet"><div class="a4"><div style="width: 794px; height: 1123px; box-sizing: border-box; background: #ffffff; color: #1b2326; font-family: Lexend, system-ui, sans-serif; display: flex; flex-direction: column">
+<div style="background: #6a4fb3; color: #ffffff; padding: 56px 56px 48px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 20px; font-weight: 700; letter-spacing: 0.02em; opacity: 0.9">Study sites</div>
+<h3 style="margin: 0; font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 76px; line-height: 1.02; text-wrap: balance">Additional Educational Needs</h3>
+<div style="font-size: 26px; font-weight: 600">Learning support for everyone</div>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 16px 56px">
+<div style="font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 54px; line-height: 1.05; text-align: center">Scan me</div>
+<div style="width: 410px; height: 410px; padding: 18px; border: 6px solid #6a4fb3; border-radius: 28px; box-sizing: border-box; background: #ffffff"><svg style="width:100%;height:100%;display:block" role="img" aria-label="QR code for the Additional Educational Needs page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#10343d" d="M2 2.5h7m2 0h1m2 0h3m3 0h7m-25 1h1m5 0h1m1 0h1m2 0h1m4 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h1m4 0h1m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h5m1 0h1m1 0h1m-17 1h1m5 0h1m1 0h3m2 0h3m1 0h2m2 0h3m-24 1h1m1 0h4m4 0h1m2 0h3m3 0h5m-23 1h2m1 0h4m1 0h1m1 0h9m1 0h1m1 0h2m-24 1h2m1 0h2m2 0h1m1 0h1m6 0h2m1 0h2m2 0h1m-24 1h1m1 0h4m2 0h1m4 0h1m1 0h1m1 0h1m5 0h1m-25 1h5m5 0h1m1 0h2m1 0h3m1 0h1m3 0h1m-24 1h1m1 0h1m3 0h1m1 0h1m4 0h3m2 0h4m1 0h2m-25 1h1m1 0h2m3 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m-25 1h1m1 0h1m3 0h2m4 0h1m3 0h5m1 0h1m-15 1h1m1 0h1m5 0h1m3 0h1m-21 1h7m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m1 0h1m4 0h1m3 0h1m2 0h2m-25 1h1m1 0h3m1 0h1m2 0h3m3 0h6m1 0h3m-25 1h1m1 0h3m1 0h1m5 0h7m4 0h2m-25 1h1m1 0h3m1 0h1m3 0h1m2 0h3m1 0h1m3 0h2m1 0h1m-25 1h1m5 0h1m5 0h2m2 0h1m1 0h3m3 0h1m-25 1h7m1 0h2m1 0h3m2 0h2m3 0h1m2 0h1"/></svg></div>
+<p style="margin: 0; max-width: 560px; text-align: center; font-size: 22px; line-height: 1.45">Study skills, reading and maths support, and ways to revise that stick.</p>
+</div>
+<div style="border-top: 2px solid #d8e2e4; padding: 22px 56px 40px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 700">No phone? Type this link:</div>
+<div style="font-size: 34px; color: #6a4fb3; font-weight: 700; overflow-wrap: anywhere">yerra.ie/aen</div>
+</div>
+</div></div></div>
+</article>
+<article class="p" id="jcsp">
+<div class="bar"><h2>JCSP</h2><button type="button" class="btn">Print this poster</button></div>
+<div class="sheet"><div class="a4"><div style="width: 794px; height: 1123px; box-sizing: border-box; background: #ffffff; color: #1b2326; font-family: Lexend, system-ui, sans-serif; display: flex; flex-direction: column">
+<div style="background: #8f3f97; color: #ffffff; padding: 56px 56px 48px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 20px; font-weight: 700; letter-spacing: 0.02em; opacity: 0.9">Study sites</div>
+<h3 style="margin: 0; font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 76px; line-height: 1.02; text-wrap: balance">JCSP</h3>
+<div style="font-size: 26px; font-weight: 600">Junior Certificate School Programme</div>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 16px 56px">
+<div style="font-family: Fredoka, Lexend, sans-serif; font-weight: 600; font-size: 54px; line-height: 1.05; text-align: center">Scan me</div>
+<div style="width: 410px; height: 410px; padding: 18px; border: 6px solid #8f3f97; border-radius: 28px; box-sizing: border-box; background: #ffffff"><svg style="width:100%;height:100%;display:block" role="img" aria-label="QR code for the JCSP page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#10343d" d="M2 2.5h7m1 0h2m4 0h1m3 0h7m-25 1h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h2m4 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m3 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m4 0h3m4 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h2m2 0h1m2 0h1m-17 1h1m2 0h6m2 0h1m2 0h4m2 0h1m1 0h3m-25 1h1m3 0h1m2 0h3m1 0h2m2 0h1m3 0h5m-24 1h2m2 0h1m1 0h1m1 0h3m1 0h5m1 0h4m2 0h1m-21 1h2m4 0h2m2 0h1m1 0h1m1 0h1m1 0h5m-25 1h1m1 0h1m2 0h3m1 0h1m1 0h2m3 0h1m1 0h1m5 0h1m-25 1h4m3 0h2m4 0h1m1 0h3m2 0h1m2 0h1m-24 1h2m2 0h1m1 0h1m3 0h4m1 0h2m1 0h1m1 0h5m-25 1h1m2 0h1m1 0h1m4 0h2m2 0h2m3 0h1m1 0h2m1 0h1m-25 1h1m2 0h4m3 0h1m2 0h2m1 0h5m1 0h2m-16 1h1m1 0h4m2 0h1m3 0h1m1 0h2m-24 1h7m1 0h1m1 0h2m4 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h1m3 0h2m2 0h1m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h6m2 0h2m-25 1h1m1 0h3m1 0h1m1 0h2m4 0h5m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m4 0h5m-25 1h1m5 0h1m3 0h1m6 0h4m1 0h3m-25 1h7m1 0h2m2 0h3m1 0h2m3 0h1m2 0h1"/></svg></div>
+<p style="margin: 0; max-width: 560px; text-align: center; font-size: 22px; line-height: 1.45">JCSP resources, activities and statements to work on.</p>
+</div>
+<div style="border-top: 2px solid #d8e2e4; padding: 22px 56px 40px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 700">No phone? Type this link:</div>
+<div style="font-size: 34px; color: #8f3f97; font-weight: 700; overflow-wrap: anywhere">yerra.ie/jcsp</div>
+</div>
+</div></div></div>
+</article>
+</div>
+</main>
+<script>
+{const ps=[...document.querySelectorAll(".p")];
+const fit=()=>ps.forEach(p=>{const s=p.querySelector(".sheet");s.style.setProperty("--z",s.clientWidth/794)});
+fit();new ResizeObserver(fit).observe(document.querySelector(".grid"));
+const go=p=>{document.body.classList.toggle("one",!!p);ps.forEach(x=>x.classList.toggle("pick",x===p));print()};
+ps.forEach(p=>p.querySelector(".btn").addEventListener("click",()=>go(p)));
+document.getElementById("all-btn").addEventListener("click",()=>go());
+addEventListener("afterprint",()=>document.body.classList.remove("one"))}
+</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

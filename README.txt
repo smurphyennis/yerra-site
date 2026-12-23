@@ -24,8 +24,8 @@ What is here
 
 Links
   Links between the front page, the hubs and the subject pages stay on yerra.ie
-  and open in the same tab. The private teacher pages (literacy plan, numeracy
-  plan, classroom QR posters) are not copied and still open on claude.ai.
+  and open in the same tab. No page links to claude.ai.
+  classroom-posters/ is made by build/posters.py in the project files.
 
   yerra-links.js holds the list of pages that have moved to yerra.ie. Any
   claude.ai link to a page on that list, including links that the search box
