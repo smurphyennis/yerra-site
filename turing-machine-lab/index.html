@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turing Machine Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly lab bench for 16–18 year olds; clear, exact, playful only in the machine itself
+   IDEA: the page is a working tape machine: a strip of paper tape running under a brass-yellow read/write head
+   PICTURE: the live tape and head, big, in a cobalt band at the top; everything below feeds or reads it
+   COLOUR and TYPE: cobalt field, white tape, sun-yellow head as the one accent; Sora titles, Inter text, JetBrains Mono for symbols
+   LAYOUT: machine first, then trace + anatomy, build-your-own challenges, quiz, exam corner; stacks to one column under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1122);--ink:light-dark(#141a2e,#e8ebf7);--mute:light-dark(#5a6180,#a3a9c6);--line:light-dark(#dfe3ef,#2a3050);--panel:light-dark(#f5f7fc,#161a30);--cob:light-dark(#2846c8,#1c2f8c);--cob2:light-dark(#1d36a6,#142266);--sun:#ffd23f;--ok:light-dark(#12805c,#4fd39d);--bad:light-dark(#c2342b,#ff7b70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--cob);color:#fff}
+.top p.lede{max-width:62ch;margin:0 0 22px;color:#dfe5ff}
+.top h1{font-size:clamp(34px,5vw,52px);color:#fff}
+.machine{background:var(--cob2);border-radius:20px;padding:22px clamp(12px,2.5vw,28px) 18px;box-shadow:0 18px 40px rgba(0,0,20,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.tapewin{position:relative;overflow:hidden;padding:34px 0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tape{display:flex;justify-content:center;gap:4px;transition:transform .28s ease}
+.cell{flex:none;width:52px;height:62px;background:#fff;color:#141a2e;border-radius:8px;display:grid;place-items:center;font:700 26px "JetBrains Mono",monospace;position:relative;box-shadow:0 3px 0 #c9d1ee}
+.cell.b{color:#c3c8dc;font-weight:500;font-size:18px}
+.cell small{position:absolute;bottom:-22px;font:500 11px Inter;color:#aebbf5}
+.cell.on{background:var(--sun);box-shadow:0 3px 0 #c79c00}
+.head{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:20px solid var(--sun);filter:drop-shadow(0 2px 0 #c79c00)}
+.dash{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:28px}
+.stat{display:flex;flex-direction:column}.stat span{font-size:13px;color:#b9c4f7}.stat b{font:700 22px Sora}
+#state{background:var(--sun);color:#141a2e;border-radius:8px;padding:0 10px}
+#msg{flex:1 1 260px;font-size:15px;color:#fff;background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;min-height:44px;display:flex;align-items:center}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.ctl button{background:#fff;color:#1d36a6;border:0}
+.ctl button.go{background:var(--sun);color:#141a2e}
+.ctl label{font-size:14px;color:#dfe5ff;display:flex;align-items:center;gap:8px}
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;margin-top:22px}
+.card{background:rgba(255,255,255,.07);border-radius:14px;padding:16px}
+.card h3{color:#fff;font-size:17px}
+.card select,.card input{width:100%;min-height:44px;border-radius:10px;border:0;padding:0 12px;background:#fff;color:#141a2e;margin-bottom:10px}
+#desc{font-size:15px;color:#dfe5ff;margin:4px 0 0}
+table.rules{width:100%;border-collapse:collapse;font:500 15px "JetBrains Mono",monospace;color:#fff}
+.rules th{font:600 12px Inter;color:#b9c4f7;text-align:left;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.2)}
+.rules td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
+.rules tr.hot td{background:var(--sun);color:#141a2e}
+@media(max-width:760px){.setup{grid-template-columns:1fr}.cell{width:44px;height:54px;font-size:22px}}
+.diag{margin-top:22px}
+.dhead{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+.dkey{font-size:13px;color:#b9c4f7}
+svg.sd{display:block;max-width:none;font-family:"JetBrains Mono",monospace}
+.sd .nd{fill:#fff;stroke:#c9d1ee;stroke-width:2}
+.sd .nd.now{fill:var(--sun);stroke:#c79c00}
+.sd .nt{font:700 13px Inter;fill:#141a2e;text-anchor:middle;dominant-baseline:central}
+.sd .ed{fill:none;stroke:#aebbf5;stroke-width:2}
+.sd .ed.now{stroke:var(--sun);stroke-width:3.5}
+.sd .lb{font-size:12.5px;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:var(--cob2);stroke-width:5px;stroke-linejoin:round}
+.sd .lb.now{fill:var(--sun);font-weight:700}
+.sd .start{font:600 11px Inter;fill:#b9c4f7}
+/* light-ground version used in the builder */
+.sd.light .nd{stroke:var(--cob)}
+.sd.light .nt{fill:#141a2e}
+.sd.light .ed{stroke:var(--mute)}
+.sd.light .lb{fill:var(--ink);stroke:var(--bg)}
+.sd.light .start{fill:var(--mute)}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <h1>Turing Machine Lab</h1>
+  <p class="lede">A tape, a read/write head and a table of rules: that is all a computer needs. Load a machine, press <b>Step</b> and watch it work, one rule at a time. Built for Leaving Certificate Computer Science.</p>
+  <div class="machine" aria-label="Turing machine simulator">
+   <div class="tapewin"><div class="head" aria-hidden="true"></div><div class="tape" id="tape"></div></div>
+   <div class="dash">
+    <div class="stat"><span>State</span><b id="state" class="mono">S1</b></div>
+    <div class="stat"><span>Steps</span><b id="steps">0</b></div>
+    <div class="stat"><span>Head at cell</span><b id="pos">0</b></div>
+    <div id="msg" role="status" aria-live="polite">Ready.</div>
+   </div>
+   <div class="ctl">
+    <button id="back" title="Undo one step">◀ Back</button>
+    <button id="step" class="go">Step ▶</button>
+    <button id="run">Run</button>
+    <button id="reset">Reset</button>
+    <label>Speed <input id="speed" type="range" min="1" max="10" value="4" style="width:120px"></label>
+   </div>
+   <div class="setup">
+    <div class="card">
+     <h3>1 · Choose a machine</h3>
+     <select id="preset" aria-label="Preset machine"></select>
+     <label for="input" style="font-size:14px;color:#dfe5ff">Input on the tape (use 0, 1, + … leave empty for a blank tape)</label>
+     <input id="input" class="mono" autocomplete="off" spellcheck="false">
+     <button id="load" style="background:var(--sun);border:0;color:#141a2e">Load input</button>
+     <p id="desc"></p>
+    </div>
+    <div class="card">
+     <h3>2 · Its rules (the controller)</h3>
+     <div class="scroll"><table class="rules"><thead><tr><th>State</th><th>Read</th><th>Write</th><th>Move</th><th>Next state</th></tr></thead><tbody id="rulebody"></tbody></table></div>
+     <p style="font-size:13px;color:#b9c4f7;margin:8px 0 0">The highlighted row is the rule that fires next. <b>B</b> = blank cell. Move: L, R or N (stay).</p>
+    </div>
+   </div>
+   <div class="card diag">
+    <div class="dhead"><h3>3 · State diagram</h3><span class="dkey">Circle = state · arrow label <b class="mono">read/write, move</b> · yellow = current state and the arrow just followed · double circle = halt</span></div>
+    <div class="scroll"><svg class="sd" id="sd" role="img" aria-label="State diagram of the current machine"></svg></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.trace{max-height:340px;overflow:auto;border:1.5px solid var(--line);border-radius:14px}
+.trace table{width:100%;border-collapse:collapse;font-size:15px}
+.trace th{position:sticky;top:0;background:var(--panel);text-align:left;font-size:13px;color:var(--mute);padding:8px 10px;font-weight:600}
+.trace td{padding:6px 10px;border-top:1px solid var(--line);font-family:"JetBrains Mono",monospace}
+.trace td:first-child{color:var(--mute)}
+.trace tr:last-child td{background:light-dark(#fff6d1,#3a3210)}
+.parts{display:grid;gap:12px;margin-top:6px}
+.part{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;background:var(--panel);border-radius:14px}
+.part i{width:44px;height:44px;border-radius:10px;background:var(--cob);color:#fff;display:grid;place-items:center;font:700 18px Sora;font-style:normal}
+.part p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>The trace table</h2>
+  <p style="color:var(--mute);margin-top:0">Exam questions ask you to <b>trace</b> a machine: record every step in order. This table fills in as the machine runs. Try predicting each row before you press Step.</p>
+  <div class="trace"><table><thead><tr><th>Step</th><th>State</th><th>Cell</th><th>Read</th><th>Write</th><th>Move</th><th>Next state</th></tr></thead><tbody id="tracebody"></tbody></table></div>
+  <p id="tapeout" class="mono" style="margin-top:12px;font-size:15px"></p>
+ </div>
+ <div>
+  <h2>Anatomy of a Turing machine</h2>
+  <div class="parts">
+   <div class="part"><i>1</i><div><b>Tape</b><p>An infinitely long strip of cells. Each holds one symbol (0, 1, B for blank, …). It is both the input and the memory.</p></div></div>
+   <div class="part"><i>2</i><div><b>Read/write head</b><p>Looks at one cell at a time. It can read the symbol, write a new one, and move one cell left or right.</p></div></div>
+   <div class="part"><i>3</i><div><b>State register</b><p>Remembers which state the machine is in (S1, carry, HALT…). Like a CPU remembering where it is up to.</p></div></div>
+   <div class="part"><i>4</i><div><b>Controller (transition table)</b><p>A finite list of rules: <span class="mono">(state, symbol read) → (write, move, next state)</span>. This is the program.</p></div></div>
+   <div class="part"><i>5</i><div><b>Halt state</b><p>When the machine reaches HALT (or has no rule to follow) it stops. What is left on the tape is the output.</p></div></div>
+   <div class="part"><i>6</i><div><b>State diagram</b><p>The same rules drawn as a picture. Each <b>circle</b> is a state and each <b>arrow</b> is a rule. The label <span class="mono">1/0, L</span> means "if you read 1, write 0 and move left", then follow the arrow to the next state. An arrow that loops back to its own circle keeps the machine in the same state. Every row of the table is exactly one arrow (or one label on a shared arrow).</p></div></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.lab{background:var(--panel)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button{border-radius:999px}
+.chips button.on{background:var(--cob);color:#fff;border-color:var(--cob)}
+.brief{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.ed{width:100%;min-width:500px;border-collapse:collapse}
+.ed td:nth-child(4){width:78px}
+.ed th{text-align:left;font-size:13px;color:var(--mute);padding:4px;font-weight:600}
+.ed td{padding:4px}
+.ed input,.ed select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;background:var(--bg);font-family:"JetBrains Mono",monospace}
+.ed input.empty{border-color:var(--sun);background:light-dark(#fffbe8,#2c2610)}
+.ed .x{min-height:44px;padding:0 12px;color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.row .main{background:var(--cob);color:#fff;border-color:var(--cob)}
+.results{margin-top:14px;display:grid;gap:6px}
+.res{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 14px;border-radius:10px;background:var(--bg);border-left:5px solid var(--line);font-size:15px}
+.res.pass{border-color:var(--ok)}.res.fail{border-color:var(--bad)}
+.res b.p{color:var(--ok)}.res b.f{color:var(--bad)}
+</style>
+<section class="band lab"><div class="wrap">
+ <h2>Build your own machine</h2>
+ <p style="color:var(--mute);max-width:70ch;margin:0">Pick a challenge, complete the rule table (yellow boxes need filling), then press <b>Check</b>. Your machine is run on several test tapes. <b>Watch it run</b> sends it up to the simulator so you can step through it.</p>
+ <div class="chips" id="chips"></div>
+ <div class="brief" id="brief"></div>
+ <div class="two" style="align-items:start">
+ <div class="scroll"><table class="ed"><thead><tr><th>State</th><th>Read</th><th>Write</th><th>Move</th><th>Next state</th><th></th></tr></thead><tbody id="edbody"></tbody></table></div>
+ <div class="brief" style="margin:0">
+  <div class="dhead"><b>Your machine as a state diagram</b><button id="hideD" style="min-height:36px;font-size:14px">Hide (sketch it first)</button></div>
+  <p id="dnote" style="font-size:14px;color:var(--mute);margin:4px 0 6px">Updates as you edit the table. Try sketching it on paper before you look.</p>
+  <div class="scroll"><svg class="sd light" id="sd2" role="img" aria-label="State diagram of your machine"></svg></div>
+ </div>
+ </div>
+ <div class="row">
+  <button id="add">+ Add rule</button>
+  <button id="check" class="main">Check</button>
+  <button id="watch">Watch it run ↑</button>
+  <button id="hint">Show a hint</button>
+  <button id="restart">Start again</button>
+ </div>
+ <div class="results" id="results"></div>
+</div></section>
+
+<style>
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.q{border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.q p{margin:0 0 10px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin-bottom:8px;font-weight:500}
+.q button.right{background:light-dark(#e3f6ee,#123327);border-color:var(--ok)}
+.q button.wrong{background:light-dark(#fde8e6,#3a1714);border-color:var(--bad)}
+.q .fb{font-size:15px;color:var(--mute);margin:4px 0 0}
+#score{font:700 20px Sora}
+</style>
+<section class="band"><div class="wrap">
+ <h2>Test yourself</h2>
+ <p style="margin:0;color:var(--mute)">Seven questions in the style of Leaving Cert Section A. Score: <span id="score">0 / 7</span></p>
+ <div class="qgrid" id="quiz"></div>
+</div></section>
+
+<style>
+.exam{background:var(--cob);color:#fff}
+.exam h2{color:#fff}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:14px}
+.ex div{background:rgba(255,255,255,.09);border-radius:16px;padding:16px 18px}
+.ex h3{color:var(--sun)}
+.ex p,.ex li{color:#e6eaff;font-size:15.5px}
+.ex ul{padding-left:18px;margin:0}
+.links a{color:var(--sun);font-weight:600}
+</style>
+<section class="band exam"><div class="wrap">
+ <h2>Exam corner</h2>
+ <div class="ex">
+  <div><h3>Why Turing machines matter</h3><p>Alan Turing described this abstract machine in 1936. Anything that can be computed by an algorithm can be computed by a Turing machine, so it defines <b>what is computable</b>. Every modern computer is, in principle, equivalent to one. It came before any electronic computer was built.</p></div>
+  <div><h3>How the marks go</h3><ul><li>Name the parts: tape, head, state register, controller/transition table.</li><li>Tracing: show the state, the symbol read, what is written and the move, for <b>every</b> step.</li><li>State the final tape and say what the machine does (e.g. "it doubles a binary number").</li><li>Halt state = the computation has finished.</li></ul></div>
+  <div><h3>Where it shows up</h3><p>Past papers: 2020 (tracing a machine and explaining its purpose), 2022 and 2026. It links to the history of computing (LO 1.13) and to algorithms. Turing also proposed the Turing test for AI (1950).</p>
+   <p class="links">Explore more: <a href="https://morphett.info/turing/">Morphett simulator</a> · <a href="https://plato.stanford.edu/entries/turing-machine/">Stanford Encyclopedia</a> · <a href="https://www.examinations.ie/exammaterialarchive/">SEC past papers</a></p></div>
+ </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(s,r,w,m,n)=>({s,r,w,m,n});
+
+const PRESETS=[
+ {name:'Append a 0 (doubles a binary number)',input:'10110',desc:'From the 2020 paper. Moves right over the 1s and 0s, then writes 0 on the first blank. In binary, adding a 0 on the end doubles the number: 10110 (22) becomes 101100 (44).',rules:[R('S1','0','0','R','S1'),R('S1','1','1','R','S1'),R('S1','B','0','R','HALT')]},
+ {name:'Binary increment (add 1)',input:'1011',desc:'Runs right to the end, then moves left adding 1 with a carry, just like column addition. 1011 (11) becomes 1100 (12). Try 111.',rules:[R('right','0','0','R','right'),R('right','1','1','R','right'),R('right','B','B','L','carry'),R('carry','1','0','L','carry'),R('carry','0','1','N','HALT'),R('carry','B','1','N','HALT')]},
+ {name:'Parity checker (even or odd 1s?)',input:'1101',desc:'Two states remember whether it has seen an even or odd number of 1s so far. At the end it writes E or O. States act as the machine\'s only memory.',rules:[R('EVEN','0','0','R','EVEN'),R('EVEN','1','1','R','ODD'),R('ODD','0','0','R','ODD'),R('ODD','1','1','R','EVEN'),R('EVEN','B','E','N','HALT'),R('ODD','B','O','N','HALT')]},
+ {name:'Unary addition (3 + 2)',input:'111+11',desc:'In unary, 3 is written 111. Replace the + with a 1, then erase the last 1: 111+11 becomes 11111 (5).',rules:[R('S','1','1','R','S'),R('S','+','1','R','S'),R('S','B','B','L','E'),R('E','1','B','N','HALT')]},
+ {name:'Busy beaver (2 states)',input:'',desc:'Starts on a blank tape. The champion 2-state machine writes as many 1s as possible before halting: four 1s in six steps. Busy beavers show how quickly behaviour gets complicated.',rules:[R('P','B','1','R','Q'),R('P','1','1','L','Q'),R('Q','B','1','L','P'),R('Q','1','1','R','HALT')]}
+];
+
+let rules=[],start='S1',tape,head,state,steps,halted,trace,hist,timer=null,lastDir=0,lastRule=-1;
+
+function load(rs,input){
+ rules=rs.map(r=>({...r}));start=rules[0]?rules[0].s:'S1';
+ tape=new Map();[...input].forEach((c,i)=>{if(c!=='B'&&c!==' ')tape.set(i,c)});
+ head=0;state=start;steps=0;halted=false;trace=[];hist=[];lastRule=-1;stop();
+ $('msg').textContent='Ready. Press Step to fire the first rule.';draw();
+}
+function find(){const sym=tape.get(head)||'B';return rules.findIndex(r=>r.s===state&&r.r===sym)}
+function step(){
+ if(halted)return false;
+ if(state==='HALT'){halted=true;return false}
+ const sym=tape.get(head)||'B',i=find();
+ if(i<0){halted=true;$('msg').textContent=`No rule for (${state}, ${sym}), so the machine halts.`;draw();return false}
+ hist.push({tape:new Map(tape),head,state,steps,halted,lastRule});lastRule=i;
+ const r=rules[i];
+ if(r.w==='B')tape.delete(head);else tape.set(head,r.w);
+ trace.push([steps+1,state,head,sym,r.w,r.m,r.n]);
+ lastDir=r.m==='L'?-1:r.m==='R'?1:0;
+ head+=lastDir;state=r.n;steps++;
+ if(state==='HALT'){halted=true;$('msg').textContent=`HALT after ${steps} step${steps>1?'s':''}. Output: ${out(tape)||'(blank tape)'}`}
+ else $('msg').textContent=`Read ${sym}, wrote ${r.w}, moved ${({L:'left',R:'right',N:'nowhere'})[r.m]}, now in state ${r.n}.`;
+ if(steps>=1000){halted=true;$('msg').textContent='Stopped after 1000 steps. Is there an infinite loop?'}
+ draw(true);return !halted;
+}
+function back(){if(!hist.length)return;stop();const h=hist.pop();tape=h.tape;head=h.head;state=h.state;steps=h.steps;halted=h.halted;lastRule=h.lastRule;trace.pop();lastDir=0;$('msg').textContent='Stepped back.';draw()}
+function out(t){const k=[...t.keys()];if(!k.length)return'';const a=Math.min(...k),b=Math.max(...k);let s='';for(let i=a;i<=b;i++)s+=t.get(i)||'B';return s}
+function run(){if(timer){stop();return}if(halted)return;$('run').textContent='Pause';const tick=()=>{if(!step()){stop();return}timer=setTimeout(tick,1100-$('speed').value*100)};tick()}
+function stop(){clearTimeout(timer);timer=null;$('run').textContent='Run'}
+
+function draw(anim){
+ const win=$('tape'),n=Math.max(7,Math.floor(win.parentElement.clientWidth/56))|1,k=n>>1;
+ let h='';for(let i=head-k;i<=head+k;i++){const v=tape.get(i);h+=`<div class="cell${v?'':' b'}${i===head?' on':''}">${v?esc(v):'B'}<small>${i}</small></div>`}
+ win.innerHTML=h;
+ if(anim&&lastDir){win.style.transition='none';win.style.transform=`translateX(${lastDir*56}px)`;void win.offsetWidth;win.style.transition='';win.style.transform='translateX(0)'}
+ $('state').textContent=state;$('steps').textContent=steps;$('pos').textContent=head;
+ const hot=halted?-1:find();
+ $('rulebody').innerHTML=rules.map((r,i)=>`<tr class="${i===hot?'hot':''}"><td>${esc(r.s)}</td><td>${esc(r.r)}</td><td>${esc(r.w)}</td><td>${esc(r.m)}</td><td>${esc(r.n)}</td></tr>`).join('');
+ const tb=$('tracebody');
+ tb.innerHTML=trace.length?trace.map(t=>`<tr>${t.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="7" style="font-family:Inter;color:var(--mute)">No steps yet.</td></tr>`;
+ tb.parentElement.parentElement.scrollTop=1e6;
+ $('tapeout').textContent='Tape now: '+(out(tape)||'(blank)');
+ diagram($('sd'),rules,state,lastRule);
+}
+
+/* ---------- state diagram, drawn from the rule table ---------- */
+function diagram(svg,rs,cur,used){
+ rs=rs.filter(r=>r.s);
+ const R=28;
+ const names=[];const add=n=>{if(n&&n!=='HALT'&&!names.includes(n))names.push(n)};
+ rs.forEach(r=>{add(r.s);add(r.n)});
+ if(rs.some(r=>r.n==='HALT')||cur==='HALT')names.push('HALT');
+ if(!names.length){svg.style.width='100%';svg.setAttribute('viewBox','0 0 300 60');svg.style.height='60px';svg.innerHTML=`<text x="150" y="34" class="start" text-anchor="middle">Add some rules to see the diagram.</text>`;return}
+ const n=names.length,avail=Math.max(280,svg.parentElement.clientWidth||600),W=Math.max(avail,(n-1)*150+110),m=Math.min(80,W/(n*2)+24),gap=n>1?(W-2*m)/(n-1):0;
+ svg.style.width=W+'px';
+ const ix=name=>names.indexOf(name);
+ const lab=r=>`${r.r||'?'}/${r.w||'?'}, ${r.m||'?'}`;
+ const edges=new Map();
+ rs.forEach((r,k)=>{if(!r.n)return;const key=r.s+'\u0000'+r.n;if(!edges.has(key))edges.set(key,{a:r.s,b:r.n,labs:[],hot:false});const e=edges.get(key);e.labs.push({t:lab(r),hot:k===used});if(k===used)e.hot=true});
+ let loopLines=0,down=0;
+ for(const e of edges.values()){
+  const i=ix(e.a),j=ix(e.b);
+  if(i===j){loopLines=Math.max(loopLines,e.labs.length);continue}
+  const rev=[...edges.values()].some(f=>f.a===e.b&&f.b===e.a);
+  const d=Math.abs(j-i);
+  e.bend=i<j?(d===1?(rev?-28:0):45*d+30):(d===1?30:45*d+50);
+  down=Math.max(down,e.bend+e.labs.length*15);
+ }
+ const y=Math.max(70,40+loopLines*15+62),H=Math.round(y+R+Math.max(30,down*0.55+26));
+ const X=k=>n>1?m+k*gap:W/2;
+ let g=`<defs><marker id="${svg.id}h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd23f"/></marker><marker id="${svg.id}n" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8f9bc9"/></marker></defs>`;
+ const mk=h=>`marker-end="url(#${svg.id}${h?'h':'n'})"`;
+ let labels='';
+ const lines=(e,x,y0,dir)=>e.labs.map((l,k)=>`<text class="lb${l.hot?' now':''}" x="${x}" y="${y0+dir*k*15}">${esc(l.t)}</text>`).join('');
+ for(const e of edges.values()){
+  const i=ix(e.a),j=ix(e.b),x1=X(i),x2=X(j);
+  if(i===j){
+   g+=`<path class="ed${e.hot?' now':''}" d="M${x1-13} ${y-R+4} C${x1-46} ${y-R-62} ${x1+46} ${y-R-62} ${x1+13} ${y-R+4}" ${mk(e.hot)}/>`;
+   labels+=lines(e,x1,y-R-56,-1);continue;
+  }
+  const cx=(x1+x2)/2,cy=y+e.bend;
+  const u=(ax,ay,bx,by)=>{const L=Math.hypot(bx-ax,by-ay)||1;return[(bx-ax)/L,(by-ay)/L]};
+  const [ux,uy]=u(x1,y,cx,cy),[vx,vy]=u(cx,cy,x2,y);
+  const sx=x1+ux*R,sy=y+uy*R,ex=x2-vx*(R+2),ey=y-vy*(R+2);
+  g+=`<path class="ed${e.hot?' now':''}" d="M${sx} ${sy} Q${cx} ${cy} ${ex} ${ey}" ${mk(e.hot)}/>`;
+  const my=0.5*y+0.5*cy;
+  if(e.bend<0)labels+=lines(e,cx,my-7,-1);
+  else if(e.bend===0)labels+=lines(e,cx,y-8-(e.labs.length-1)*15,1);
+  else labels+=lines(e,cx,my+16,1);
+ }
+ const s0=rs[0]?rs[0].s:'';
+ names.forEach((nm,k)=>{const x=X(k),now=nm===cur;
+  if(nm===s0)g+=`<text class="start" x="${x}" y="${y+R+16}" text-anchor="middle">start</text>`;
+  g+=`<circle class="nd${now?' now':''}" cx="${x}" cy="${y}" r="${R}"/>`;
+  if(nm==='HALT')g+=`<circle class="nd${now?' now':''}" cx="${x}" cy="${y}" r="${R-5}" style="fill:none"/>`;
+  g+=`<text class="nt" x="${x}" y="${y}" style="font-size:${nm.length>5?10.5:13}px">${esc(nm)}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+ svg.innerHTML=g+labels;
+}
+
+$('preset').innerHTML=PRESETS.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+function pick(i){const p=PRESETS[i];$('input').value=p.input;$('desc').textContent=p.desc;load(p.rules,p.input)}
+$('preset').onchange=e=>pick(+e.target.value);
+$('load').onclick=()=>load(rules,$('input').value.trim());
+$('input').onkeydown=e=>{if(e.key==='Enter')load(rules,$('input').value.trim())};
+$('step').onclick=()=>{stop();step()};$('run').onclick=run;$('back').onclick=back;
+$('reset').onclick=()=>load(rules,$('input').value.trim());
+const ro=new ResizeObserver(()=>draw());ro.observe($('tape').parentElement);ro.observe($('sd').parentElement);
+pick(0);
+
+/* ---------- challenges ---------- */
+const CH=[
+ {name:'Invert the bits',brief:'Turn every 0 into a 1 and every 1 into a 0, then halt at the first blank. 1011 → 0100.',tests:[['1011','0100'],['0','1'],['111000','000111']],
+  starter:[R('S1','0','','R','S1'),R('S1','1','','R','S1'),R('S1','B','B','N','')],hint:'In state S1: reading 0, write 1. Reading 1, write 0. Both keep moving R and stay in S1. On B, go to HALT.'},
+ {name:'Erase the tape',brief:'Wipe out every symbol, leaving a completely blank tape. 1101 → (blank).',tests:[['1101',''],['1',''],['10001','']],
+  starter:[R('S1','0','','R','S1'),R('S1','1','','R','S1')],hint:'Write B over 0 and over 1, moving right. Add a third rule: (S1, B) → B, N, HALT.'},
+ {name:'Unary add one',brief:'A unary number is a row of 1s. Add one more 1 on the end. 111 → 1111. An empty tape (zero) becomes 1.',tests:[['111','1111'],['1','11'],['','1']],
+  starter:[R('S1','1','1','R','S1'),R('S1','B','','','')],hint:'Skip over the 1s. On the first blank write 1, then HALT (move N).'},
+ {name:'Parity bit',brief:'Add a parity bit: write 0 at the end if the number of 1s is even, 1 if it is odd. 1101 → 11011. Parity bits detect errors in transmitted data.',tests:[['1101','11011'],['1001','10010'],['','0'],['1','11']],
+  starter:[R('EVEN','0','0','R','EVEN'),R('EVEN','1','1','R',''),R('ODD','0','0','R',''),R('ODD','1','1','R',''),R('EVEN','B','','N','HALT'),R('ODD','B','','N','HALT')],hint:'A 1 switches between EVEN and ODD; a 0 keeps the same state. At the blank, EVEN writes 0 and ODD writes 1.'},
+ {name:'Binary add one (hard)',brief:'Add 1 to a binary number. 1011 → 1100, 111 → 1000. You need a carry. Head starts on the leftmost digit.',tests:[['1011','1100'],['111','1000'],['0','1'],['10','11']],
+  starter:[R('S1','0','0','R','S1'),R('S1','1','1','R','S1'),R('S1','B','B','L','C')],hint:'State C (carry) moves left. Reading 1: write 0 and keep carrying left. Reading 0 or B: write 1 and HALT.'}
+];
+let cur=0,ed=[];
+const SYMS=['0','1','B','+','E','O'];
+function chips(){$('chips').innerHTML=CH.map((c,i)=>`<button class="${i===cur?'on':''}" data-i="${i}">${i+1}. ${esc(c.name)}</button>`).join('')}
+function setCh(i){cur=i;ed=CH[i].starter.map(r=>({...r}));chips();$('brief').innerHTML=`<b>Challenge ${i+1}:</b> ${esc(CH[i].brief)}<br><span style="color:var(--mute);font-size:15px">Start state: the first row's state. Use HALT as the final state.</span>`;$('results').innerHTML='';drawEd();d2()}
+function drawEd(){
+ const f=(i,k,v)=>`<input data-i="${i}" data-k="${k}" value="${esc(v)}" class="${v===''?'empty':''}" aria-label="${k}" maxlength="10">`;
+ $('edbody').innerHTML=ed.map((r,i)=>`<tr><td>${f(i,'s',r.s)}</td><td>${f(i,'r',r.r)}</td><td>${f(i,'w',r.w)}</td><td><select data-i="${i}" data-k="m" aria-label="move">${['','L','R','N'].map(m=>`<option${m===r.m?' selected':''}>${m}</option>`).join('')}</select></td><td>${f(i,'n',r.n)}</td><td><button class="x" data-del="${i}" aria-label="Delete rule">✕</button></td></tr>`).join('');
+}
+$('edbody').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){ed[+t.dataset.i][t.dataset.k]=t.value.trim().replace(/^b$/,'B');t.classList.toggle('empty',t.value.trim()==='');d2()}});
+$('edbody').addEventListener('change',e=>{const t=e.target;if(t.dataset.k){ed[+t.dataset.i][t.dataset.k]=t.value;d2()}});
+let hidden=false;
+function d2(){if(!hidden)diagram($('sd2'),ed,'',-1)}
+$('hideD').onclick=()=>{hidden=!hidden;$('hideD').textContent=hidden?'Show diagram':'Hide (sketch it first)';$('sd2').style.display=hidden?'none':'';$('dnote').textContent=hidden?'Diagram hidden. Sketch your state diagram on paper, then press Show to compare.':'Updates as you edit the table. Try sketching it on paper before you look.';d2()};
+const ro2=new ResizeObserver(()=>d2());ro2.observe($('sd2').parentElement);
+$('edbody').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){ed.splice(+d,1);drawEd();d2()}});
+$('chips').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined)setCh(+i)};
+$('add').onclick=()=>{ed.push(R('','','','R',''));drawEd();d2()};
+$('restart').onclick=()=>setCh(cur);
+$('hint').onclick=()=>{$('results').innerHTML=`<div class="res">💡 ${esc(CH[cur].hint)}</div>`};
+function sim(rs,input){
+ const t=new Map();[...input].forEach((c,i)=>t.set(i,c));let h=0,s=rs[0]?rs[0].s:'',n=0;
+ while(s!=='HALT'&&n<500){const sym=t.get(h)||'B',r=rs.find(x=>x.s===s&&x.r===sym);if(!r)return{out:out(t),why:`stopped: no rule for (${s}, ${sym})`};if(r.w==='B')t.delete(h);else t.set(h,r.w);h+=r.m==='L'?-1:r.m==='R'?1:0;s=r.n;n++}
+ return n>=500?{out:out(t),why:'did not halt within 500 steps'}:{out:out(t),why:`halted after ${n} steps`};
+}
+$('check').onclick=()=>{
+ const missing=ed.some(r=>!r.s||!r.r||!r.w||!r.m||!r.n);
+ if(missing){$('results').innerHTML='<div class="res fail">Some boxes are still empty. Fill every State, Read, Write, Move and Next state.</div>';return}
+ let pass=0;
+ const rows=CH[cur].tests.map(([i,o])=>{const r=sim(ed,i),ok=r.out===o&&r.why.startsWith('halted');if(ok)pass++;return`<div class="res ${ok?'pass':'fail'}"><b class="${ok?'p':'f'}">${ok?'✓ Pass':'✗ Not yet'}</b><span class="mono">in: ${esc(i||'(blank)')}</span><span class="mono">expected: ${esc(o||'(blank)')}</span><span class="mono">got: ${esc(r.out||'(blank)')}</span><span style="color:var(--mute)">${esc(r.why)}</span></div>`});
+ $('results').innerHTML=`<div class="res ${pass===rows.length?'pass':''}"><b>${pass} of ${rows.length} tests passed${pass===rows.length?'. Brilliant, challenge complete!':'.'}</b></div>`+rows.join('');
+};
+$('watch').onclick=()=>{const inp=CH[cur].tests[0][0];$('input').value=inp;$('desc').textContent='Your machine from Challenge '+(cur+1)+'.';load(ed.filter(r=>r.s&&r.r),inp);window.scrollTo({top:0,behavior:'smooth'})};
+chips();setCh(0);
+
+/* ---------- quiz ---------- */
+const Q=[
+ ['The "append a 0" machine (S1: copy 0s and 1s moving right; on B write 0 and halt) is run on 101. What is left on the tape?',['101','1010','0101','1011'],1,'It copies 101 and writes 0 on the first blank: 1010. In binary that doubles 5 to 10.'],
+ ['Which part of a Turing machine holds the program?',['The tape','The read/write head','The controller (transition table)','The halt state'],2,'The controller is the finite set of rules (state, symbol) → (write, move, next state).'],
+ ['What does reaching the halt state mean?',['The tape has run out','The computation has finished and the tape holds the output','An error has occurred','The head returns to cell 0'],1,'Halting means the machine has finished; the output is whatever is on the tape.'],
+ ['An "invert" machine flips each bit. What is the output for 1100?',['1100','0011','0000','1111'],1,'Every 1 becomes 0 and every 0 becomes 1: 0011.'],
+ ['The binary increment machine is run on 0111. What is the output?',['0110','1000','1111','10000'],1,'0111 is 7; adding 1 gives 8 = 1000. The carry ripples left through the three 1s.'],
+ ['In a state diagram, an arrow from state A back to state A is labelled 1/0, R. What does it mean?',['Read 0, write 1, move right, go to a new state','Read 1, write 0, move right, stay in state A','Move right once and halt','Read 1, write 1, move left'],1,'Labels are read/write, move. A loop back to the same circle means the state does not change.'],
+ ['Why are Turing machines important in computer science?',['They were the first electronic computers','They are faster than modern CPUs','Anything computable by an algorithm can be computed by one, so they define what is computable','They were used to break the Enigma code'],2,'They are a theoretical model, not a physical machine. They define the limits of computation. (Enigma was broken with the Bombe, a different machine.)']
+];
+let score=0;
+$('quiz').innerHTML=Q.map((q,i)=>`<div class="q" data-q="${i}"><p>${i+1}. ${esc(q[0])}</p>${q[1].map((a,j)=>`<button data-a="${j}">${esc(a)}</button>`).join('')}<p class="fb" hidden></p></div>`).join('');
+$('quiz').addEventListener('click',e=>{
+ const b=e.target.closest('button'),box=e.target.closest('.q');if(!b||!box||box.dataset.done)return;
+ const q=Q[+box.dataset.q],a=+b.dataset.a;box.dataset.done=1;
+ box.querySelectorAll('button')[q[2]].classList.add('right');
+ if(a===q[2])score++;else b.classList.add('wrong');
+ const fb=box.querySelector('.fb');fb.hidden=false;fb.textContent=(a===q[2]?'Correct. ':'Not quite. ')+q[3];
+ $('score').textContent=`${score} / ${Q.length}`;
+});
+}
+</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>

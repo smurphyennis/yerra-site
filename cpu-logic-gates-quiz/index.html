@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU & Logic Gates Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: clear, encouraging classroom worksheet for Leaving Cert Computer Science; exam-style wording.
+IDEA: an engineer's schematic sheet: components drawn in ink on paper, signals glow copper when high.
+PICTURE: a live logic-gate bench at the top (toggle A and B, all five gates light up) beside a Von Neumann block diagram to label.
+COLOUR and TYPE: white paper, ink #14202b, copper #c4622d for HIGH/accent, teal #0f6e78 for correct, claret for wrong; IBM Plex Sans + Plex Mono for registers and bits.
+LAYOUT: title, gate bench, then numbered sections in one 900px column with a sticky score bar.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12181e);--paper:light-dark(#f4f6f7,#1a232b);--ink:light-dark(#14202b,#e8edf1);--mute:light-dark(#5a6772,#9aa7b2);--line:light-dark(#d5dce1,#2c3843);--cu:light-dark(#c4622d,#f08a4b);--ok:light-dark(#0f6e78,#4cc3cf);--bad:light-dark(#a3123a,#ff6b8a);--okbg:light-dark(#e3f3f4,#11343a);--badbg:light-dark(#fbe6ec,#3e1622)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:940px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:36px 0 8px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 4px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.bench{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin:22px 0 10px}
+.bench h2{margin:0 0 4px;font-size:20px}
+.sw{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 14px}
+.tog{font:600 17px "IBM Plex Mono",monospace;min-height:44px;min-width:110px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tog[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#fff}
+.gates{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.g{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.g svg{width:100%;max-width:150px;height:70px;display:block;margin:0 auto}
+.g b{display:block;font-size:15px}
+.wire{stroke:var(--ink);stroke-width:2.5;fill:none}
+.body{stroke:var(--ink);stroke-width:2.5;fill:var(--bg)}
+.hi{stroke:var(--cu)}
+.out{font:600 15px "IBM Plex Mono",monospace}
+.out.on{color:var(--cu)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.meter{flex:1 1 200px;height:10px;background:var(--paper);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:6px 0 0;flex:1 1 100%}
+.nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:20px}
+section{padding:30px 0 10px;border-bottom:1px solid var(--line)}
+section h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+.hint{color:var(--mute);margin:0 0 16px;font-size:15px}
+.q{margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:44px}
+.opts input{margin-top:4px;accent-color:var(--cu)}
+.right{background:var(--okbg)!important;border-color:var(--ok)!important}
+.wrong{background:var(--badbg)!important;border-color:var(--bad)!important}
+.fb{display:none;margin-top:10px;font-size:15px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--paper)}
+.fb.show{display:block}
+.fb.no{border-color:var(--bad)}
+select,input[type=text]{font:16px "IBM Plex Sans",sans-serif;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+select:focus,input:focus,button:focus-visible,.cell:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 20px}
+.btn{font:600 16px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.score{font-weight:600;align-self:center}
+.vn{display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;align-items:stretch}
+.blk{border:2.5px solid var(--ink);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;justify-content:center;background:var(--bg)}
+.cpu{border-color:var(--cu);background:var(--paper)}
+.cpu .in{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bus{grid-column:1/-1;border:2.5px dashed var(--ink);border-radius:10px;padding:10px;text-align:center}
+.tag{font-size:13px;color:var(--mute)}
+.reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.reg b{font-family:"IBM Plex Mono",monospace}
+.order{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.order li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.order li span{flex:1}
+.order .n{flex:none;font:600 15px "IBM Plex Mono",monospace;color:var(--cu);width:1.6em}
+.mv{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px;cursor:pointer}
+.tt{border-collapse:collapse;margin:8px 0;font-family:"IBM Plex Mono",monospace}
+.tt th,.tt td{border:1px solid var(--line);padding:0;text-align:center;min-width:52px;height:44px}
+.tt th{background:var(--paper);padding:0 8px}
+.cell{width:100%;height:44px;border:0;background:transparent;color:var(--ink);font:600 17px "IBM Plex Mono",monospace;cursor:pointer}
+.cell.blank{color:var(--mute)}
+.ttg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ttg .q svg{width:130px;height:60px;display:block}
+.idg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.idg .q{text-align:center}
+.idg svg{width:140px;height:64px}
+.model{display:none;margin-top:10px;padding:10px 12px;background:var(--paper);border-left:3px solid var(--cu);font-size:15px}
+.model.show{display:block}
+.scroll{overflow-x:auto}
+textarea{width:100%;min-height:90px;font:16px "IBM Plex Sans",sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:600px){.vn{grid-template-columns:1fr}.cpu .in{grid-template-columns:1fr}.reg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>The CPU, the fetch–execute cycle and logic gates</h1>
+<p class="sub">Leaving Certificate Computer Science · Interactive worksheet · Strand 2: Core concepts (computer systems)</p>
+<p class="sub">Work through each section, press <b>Check</b> to mark it and read the feedback. Your total builds up in the bar below.</p>
+<div class="bench" aria-label="Logic gate simulator">
+<h2>Gate bench: try it first</h2>
+<p class="hint" style="margin:0">Switch the inputs on and off. A copper wire is carrying a 1 (HIGH); a dark wire is a 0 (LOW).</p>
+<div class="sw"><button class="tog" id="tA" aria-pressed="false">A = 0</button><button class="tog" id="tB" aria-pressed="false">B = 0</button></div>
+<div class="gates" id="bench"></div>
+</div>
+</header>
+
+<div class="bar"><div class="wrap">
+<span class="score" id="total">Score: 0 / 0</span><div class="meter"><i id="meter"></i></div>
+<button class="btn ghost" id="resetAll" style="min-height:40px;padding:4px 14px">Reset all</button>
+<nav class="nav"><a href="#s1">1 Von Neumann</a><a href="#s2">2 CPU parts</a><a href="#s3">3 Registers</a><a href="#s4">4 Fetch–decode–execute</a><a href="#s5">5 Name the gate</a><a href="#s6">6 Truth tables</a><a href="#s7">7 Combined circuits</a><a href="#s8">8 Written answers</a></nav>
+</div></div>
+
+<main class="wrap">
+<section id="s1"><h2>1. Label the Von Neumann architecture</h2>
+<p class="hint">Choose the correct name for each part of the diagram.</p>
+<div class="vn">
+<div class="blk"><span class="tag">Feeds data in / out</span><select data-a="io" aria-label="Left block"></select></div>
+<div class="blk cpu"><span class="tag">Central Processing Unit</span>
+<div class="in"><div class="blk"><span class="tag">Directs and coordinates everything</span><select data-a="cu" aria-label="CPU part 1"></select></div>
+<div class="blk"><span class="tag">Does arithmetic and comparisons</span><select data-a="alu" aria-label="CPU part 2"></select></div></div>
+<div class="blk"><span class="tag">Tiny, very fast stores inside the CPU</span><select data-a="reg" aria-label="CPU part 3"></select></div></div>
+<div class="blk"><span class="tag">Holds both program instructions and data</span><select data-a="mem" aria-label="Right block"></select></div>
+<div class="bus"><span class="tag">Carries addresses, data and control signals between parts</span><br><select data-a="bus" aria-label="Bus"></select></div>
+</div>
+<div class="btns"><button class="btn" data-check="s1">Check</button><button class="btn ghost" data-reset="s1">Reset</button><span class="score" id="sc-s1"></span></div>
+<div class="fb" id="fb-s1">Key idea: in a Von Neumann machine, <b>instructions and data share the same memory</b> and travel along the same buses. This causes the <b>Von Neumann bottleneck</b>: the CPU can only fetch one thing at a time, so it often waits on memory.</div>
+</section>
+
+<section id="s2"><h2>2. Inside the CPU</h2><p class="hint">Multiple choice. Pick one answer for each.</p><div id="mcq"></div>
+<div class="btns"><button class="btn" data-check="s2">Check</button><button class="btn ghost" data-reset="s2">Reset</button><span class="score" id="sc-s2"></span></div></section>
+
+<section id="s3"><h2>3. Match the register to its job</h2><p class="hint">Each job is used once.</p><div id="regs"></div>
+<div class="btns"><button class="btn" data-check="s3">Check</button><button class="btn ghost" data-reset="s3">Reset</button><span class="score" id="sc-s3"></span></div></section>
+
+<section id="s4"><h2>4. Put the fetch–decode–execute cycle in order</h2><p class="hint">Use the arrows to move each step. The cycle starts with the Program Counter.</p>
+<ol class="order" id="fde"></ol>
+<div class="btns" style="margin-top:14px"><button class="btn" data-check="s4">Check</button><button class="btn ghost" data-reset="s4">Shuffle again</button><span class="score" id="sc-s4"></span></div>
+<div class="fb" id="fb-s4">Remember the data path: <b class="mono">PC → MAR → (memory, via address bus) → MDR → CIR</b>. The PC is incremented during the fetch stage so it already points at the next instruction. The CU decodes what is in the CIR, then the instruction is executed (often by the ALU, with the result in the accumulator).</div>
+</section>
+
+<section id="s5"><h2>5. Name the gate</h2><p class="hint">Identify each logic gate from its circuit symbol.</p><div class="idg" id="ids"></div>
+<div class="btns"><button class="btn" data-check="s5">Check</button><button class="btn ghost" data-reset="s5">Reset</button><span class="score" id="sc-s5"></span></div></section>
+
+<section id="s6"><h2>6. Complete the truth tables</h2><p class="hint">Tap each output cell to cycle through ? → 0 → 1.</p><div class="ttg" id="tts"></div>
+<div class="btns"><button class="btn" data-check="s6">Check</button><button class="btn ghost" data-reset="s6">Reset</button><span class="score" id="sc-s6"></span></div></section>
+
+<section id="s7"><h2>7. Combined circuits</h2><p class="hint">Work out the intermediate column first, then the final output Q.</p><div id="combo"></div>
+<div class="btns"><button class="btn" data-check="s7">Check</button><button class="btn ghost" data-reset="s7">Reset</button><span class="score" id="sc-s7"></span></div></section>
+
+<section id="s8"><h2>8. Written answers (exam style)</h2><p class="hint">Write your answer, then reveal the marking points and mark yourself honestly. These do not count towards the score above.</p><div id="written"></div></section>
+</main>
+<footer class="wrap">Leaving Certificate Computer Science · CPU architecture and digital logic practice. Answers are checked in your browser; nothing is sent anywhere.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* gate drawing */
+const AND='M32 10 H60 A20 20 0 0 1 60 50 H32 Z',OR='M28 10 Q46 30 28 50 Q70 50 88 30 Q70 10 28 10 Z';
+const gate=(t,a=0,b=0,q=0)=>{
+  const c=v=>'wire'+(v?' hi':'');let s='';
+  if(t==='NOT'){s+=`<path class="${c(a)}" d="M4 30 H36"/><path class="body" d="M36 12 L36 48 L74 30 Z"/><circle class="body" cx="79" cy="30" r="5"/><path class="${c(q)}" d="M84 30 H116"/>`}
+  else{const or=t==='OR'||t==='NOR',x=or?34:32;
+    s+=`<path class="${c(a)}" d="M4 20 H${x}"/><path class="${c(b)}" d="M4 40 H${x}"/><path class="body" d="${or?OR:AND}"/>`;
+    const e=or?88:80,bub=t==='NAND'||t==='NOR';
+    if(bub)s+=`<circle class="body" cx="${e+5}" cy="30" r="5"/>`;
+    s+=`<path class="${c(q)}" d="M${bub?e+10:e} 30 H116"/>`}
+  return `<svg viewBox="0 0 120 60" role="img" aria-label="${t} gate symbol">${s}</svg>`};
+const F={AND:(a,b)=>a&b,OR:(a,b)=>a|b,NOT:a=>1-a,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b)};
+const G=['AND','OR','NOT','NAND','NOR'];
+
+/* bench */
+let A=0,B=0;
+const bench=()=>{$('#bench').innerHTML=G.map(t=>{const q=t==='NOT'?F.NOT(A):F[t](A,B);
+  return `<div class="g"><b>${t}</b>${gate(t,A,B,q)}<span class="out ${q?'on':''}">${t==='NOT'?'NOT A':'A '+t+' B'} = ${q}</span></div>`}).join('');
+  $('#tA').textContent='A = '+A;$('#tA').setAttribute('aria-pressed',!!A);$('#tB').textContent='B = '+B;$('#tB').setAttribute('aria-pressed',!!B)};
+$('#tA').onclick=()=>{A=1-A;bench()};$('#tB').onclick=()=>{B=1-B;bench()};bench();
+
+/* scores */
+const S={};
+const total=()=>{let g=0,t=0;for(const k in S){g+=S[k][0];t+=S[k][1]}$('#total').textContent=`Score: ${g} / ${t}`;$('#meter').style.width=t?(g/t*100)+'%':'0'};
+const setScore=(id,g,t)=>{S[id]=[g,t];$('#sc-'+id).textContent=`${g} / ${t}`;total()};
+const clearScore=id=>{delete S[id];$('#sc-'+id).textContent='';total()};
+
+/* s1 */
+const VN={io:'Input / Output devices',cu:'Control Unit (CU)',alu:'Arithmetic Logic Unit (ALU)',reg:'Registers',mem:'Main memory (RAM)',bus:'System bus'};
+const vnOpts='<option value="">Choose…</option>'+shuffle(Object.keys(VN)).map(k=>`<option value="${k}">${VN[k]}</option>`).join('');
+$$('#s1 select').forEach(s=>s.innerHTML=vnOpts);
+
+/* s2 mcq */
+const MC=[
+['In the Von Neumann architecture, program instructions are stored…',['in the same memory as data','in a separate ROM chip that cannot hold data','inside the ALU','only on the hard disk'],0,'Stored-program concept: instructions and data share one memory, so they can be treated alike.'],
+['What is the “Von Neumann bottleneck”?',['The CPU overheating at high clock speeds','The shared bus limiting how fast instructions and data move between CPU and memory','Running out of RAM','The ALU only handling integers'],1,'Instructions and data compete for the same bus, so the CPU often waits for memory.'],
+['Which component sends control signals to coordinate the other parts of the computer?',['ALU','Main memory','Control Unit','Accumulator'],2,'The CU decodes instructions and sends signals over the control bus to direct memory, ALU and I/O.'],
+['Which operation is carried out by the ALU?',['Fetching the next instruction from memory','Comparing two numbers to see if one is greater','Storing the address of the next instruction','Sending data to the printer'],1,'The ALU performs arithmetic (add, subtract) and logic (AND, OR, NOT, comparisons).'],
+['Where is the result of an ALU calculation usually stored straight away?',['Program Counter','Accumulator (ACC)','Memory Address Register','Hard drive'],1,'The accumulator holds intermediate results of ALU operations.'],
+['Why are registers much faster to access than RAM?',['They are larger','They are located inside the CPU itself','They are non-volatile','They use the address bus'],1,'Registers are built into the CPU, so no trip across the system bus is needed.'],
+['Which bus is one-directional (CPU → memory only)?',['Data bus','Control bus','Address bus','All three'],2,'The CPU puts addresses on the address bus; memory never sends addresses back. The data bus is two-way.'],
+['The clock speed of a CPU is 3.2 GHz. This means…',['it can store 3.2 billion bytes','it carries out about 3.2 billion cycles per second','it has 3.2 cores','its cache is 3.2 GB'],1,'1 GHz = 1 billion cycles per second. More cycles per second means more instructions processed.'],
+['Which change would NOT normally improve CPU performance?',['More cores','Larger cache','Higher clock speed','A larger hard drive'],3,'Storage capacity does not change how quickly the CPU processes instructions.'],
+['During the decode stage, the instruction is split into…',['an opcode and an operand','a byte and a bit','the address bus and data bus','input and output'],0,'Opcode = what to do (e.g. ADD); operand = what to do it to (a value or an address).']];
+const mcq=()=>{$('#mcq').innerHTML=MC.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<label><input type="radio" name="m${i}" value="${j}"><span>${o}</span></label>`).join('')}</div><div class="fb"></div></div>`).join('')};mcq();
+
+/* s3 */
+const RG=[['PC','Program Counter','Holds the address of the next instruction to be fetched'],['MAR','Memory Address Register','Holds the address of the memory location about to be read or written'],['MDR','Memory Data Register','Temporarily holds data or an instruction just read from, or about to be written to, memory'],['CIR','Current Instruction Register','Holds the instruction currently being decoded and executed'],['ACC','Accumulator','Stores the results of calculations done by the ALU']];
+const regs=()=>{const o='<option value="">Choose its job…</option>'+shuffle(RG).map(r=>`<option value="${r[0]}">${r[2]}</option>`).join('');
+  $('#regs').innerHTML=RG.map(r=>`<div class="reg"><div><b>${r[0]}</b> <span class="tag">${r[1]}</span></div><select data-a="${r[0]}" aria-label="${r[1]} job">${o}</select></div>`).join('')};regs();
+
+/* s4 */
+const FDE=['The address in the Program Counter (PC) is copied to the MAR','The address is sent along the address bus to main memory','The instruction at that address is sent along the data bus to the MDR','The PC is incremented to point to the next instruction','The instruction is copied from the MDR to the CIR','The Control Unit decodes the instruction (opcode and operand)','The instruction is executed, e.g. the ALU does a calculation and the result goes to the accumulator'];
+let ord=[];
+const drawF=(mark)=>{$('#fde').innerHTML=ord.map((k,i)=>`<li class="${mark?(k===i?'right':'wrong'):''}"><span class="n">${i+1}</span><span>${FDE[k]}</span><button class="mv" data-u="${i}" aria-label="Move up">↑</button><button class="mv" data-d="${i}" aria-label="Move down">↓</button></li>`).join('')};
+const newF=()=>{do{ord=shuffle([...FDE.keys()])}while(ord.every((k,i)=>k===i));drawF()};newF();
+$('#fde').addEventListener('click',e=>{const u=e.target.dataset.u,d=e.target.dataset.d;let i,j;
+  if(u!==undefined){i=+u;j=i-1}else if(d!==undefined){i=+d;j=i+1}else return;
+  if(j<0||j>=ord.length)return;[ord[i],ord[j]]=[ord[j],ord[i]];drawF();$('#fb-s4').classList.remove('show')});
+
+/* s5 */
+const IDS=shuffle(['NAND','OR','NOT','AND','NOR','OR','AND','NAND']);
+const ids=()=>{const o='<option value="">Which gate?</option>'+G.map(g=>`<option>${g}</option>`).join('');
+  $('#ids').innerHTML=IDS.map((g,i)=>`<div class="q">${gate(g)}<select data-a="${g}" aria-label="Gate ${i+1}">${o}</select></div>`).join('')};ids();
+
+/* truth-table builder */
+const ROWS2=[[0,0],[0,1],[1,0],[1,1]];
+const cell=(ans)=>`<td><button class="cell blank" data-v="" data-a="${ans}" aria-label="Output cell">?</button></td>`;
+const tts=()=>{$('#tts').innerHTML=G.map(g=>{const one=g==='NOT';const rows=one?[[0],[1]]:ROWS2;
+  return `<div class="q"><p>${g} gate</p>${gate(g)}<table class="tt"><tr><th>A</th>${one?'':'<th>B</th>'}<th>Q</th></tr>${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}${cell(one?F.NOT(r[0]):F[g](r[0],r[1]))}</tr>`).join('')}</table></div>`}).join('')};tts();
+
+/* s7 */
+const CB=[
+['Q = (A AND B) OR C','A AND B',(a,b,c)=>a&b,(a,b,c,x)=>x|c,3],
+['Q = NOT (A OR B)  — then compare with A NOR B','A OR B',(a,b)=>a|b,(a,b,c,x)=>1-x,2],
+['Q = (NOT A) AND B','NOT A',a=>1-a,(a,b,c,x)=>x&b,2],
+['Q = (A NAND B) AND C','A NAND B',(a,b)=>1-(a&b),(a,b,c,x)=>x&c,3]];
+const combo=()=>{$('#combo').innerHTML=CB.map((c,i)=>{const n=c[4],rows=n===3?[0,1,2,3,4,5,6,7].map(k=>[k>>2&1,k>>1&1,k&1]):ROWS2;
+  return `<div class="q"><p>${i+1}. <span class="mono">${c[0]}</span></p><div class="scroll"><table class="tt"><tr><th>A</th><th>B</th>${n===3?'<th>C</th>':''}<th>${c[1]}</th><th>Q</th></tr>${rows.map(r=>{const x=c[2](...r);return `<tr>${r.map(v=>`<td>${v}</td>`).join('')}${cell(x)}${cell(c[3](r[0],r[1],r[2]||0,x))}</tr>`}).join('')}</table></div>${i===1?'<div class="fb">NOT (A OR B) gives exactly the same outputs as a NOR gate: NOR is just OR followed by NOT. Likewise NAND is AND followed by NOT.</div>':''}</div>`}).join('')};combo();
+document.addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;const v=b.dataset.v===''?'0':b.dataset.v==='0'?'1':'';
+  b.dataset.v=v;b.textContent=v===''?'?':v;b.classList.toggle('blank',v==='');b.parentElement.classList.remove('right','wrong')});
+
+/* s8 */
+const WR=[
+['Describe the role of the Control Unit in the CPU. (6 marks)',['Fetches instructions from memory (via PC/MAR/MDR)','Decodes each instruction to work out what must be done','Sends control signals along the control bus','Coordinates/synchronises the ALU, memory and I/O','Uses the clock to time each step','Manages the flow of data between registers']],
+['Explain the Von Neumann bottleneck and suggest one way modern CPUs reduce its effect. (6 marks)',['Instructions and data share one memory and one bus','Only one can be transferred at a time, so the CPU waits','The CPU is much faster than memory access','Cache memory stores frequently used data/instructions close to the CPU','Or: pipelining, separate instruction/data caches (modified Harvard), wider buses']],
+['A NAND gate is called a “universal gate”. Show how a NOT gate can be made using only a NAND gate. (4 marks)',['Connect the same input A to both inputs of the NAND gate','Output = NOT (A AND A)','A AND A = A, so output = NOT A','Truth table: A=0 → Q=1, A=1 → Q=0']],
+['Explain the difference between the data bus and the address bus. (4 marks)',['Address bus carries memory addresses / locations','Address bus is one-directional (CPU to memory)','Data bus carries the actual data and instructions','Data bus is bi-directional']]];
+$('#written').innerHTML=WR.map((w,i)=>`<div class="q"><p>${i+1}. ${w[0]}</p><textarea aria-label="Answer ${i+1}" placeholder="Type your answer here…"></textarea><div class="btns" style="margin:10px 0 0"><button class="btn ghost" data-show="${i}">Show marking points</button></div><div class="model" id="m${i}"><b>Award marks for:</b><ul>${w[1].map(p=>`<li>${p}</li>`).join('')}</ul></div></div>`).join('');
+$('#written').addEventListener('click',e=>{const i=e.target.dataset.show;if(i!==undefined){$('#m'+i).classList.toggle('show');e.target.textContent=$('#m'+i).classList.contains('show')?'Hide marking points':'Show marking points'}});
+
+/* checking */
+const markSel=sel=>{let g=0;sel.forEach(s=>{const ok=s.value===s.dataset.a;g+=ok;s.classList.toggle('right',ok);s.classList.toggle('wrong',!ok)});return g};
+const markCells=root=>{const cs=root.querySelectorAll('.cell');let g=0;cs.forEach(c=>{const ok=c.dataset.v===c.dataset.a;g+=ok;c.parentElement.classList.toggle('right',ok);c.parentElement.classList.toggle('wrong',!ok)});return[g,cs.length]};
+const check={
+s1(){const s=$$('#s1 select');setScore('s1',markSel(s),s.length);$('#fb-s1').classList.add('show')},
+s2(){let g=0;$$('#mcq .q').forEach(q=>{const i=+q.dataset.i,m=MC[i],pick=q.querySelector('input:checked'),fb=q.querySelector('.fb');
+  q.querySelectorAll('label').forEach((l,j)=>{l.classList.remove('right','wrong');if(j===m[2])l.classList.add('right')});
+  const ok=pick&&+pick.value===m[2];g+=ok;if(pick&&!ok)pick.parentElement.classList.add('wrong');
+  fb.innerHTML=(ok?'<b>Correct.</b> ':pick?'<b>Not quite.</b> ':'<b>No answer chosen.</b> ')+m[3];fb.classList.add('show');fb.classList.toggle('no',!ok)});setScore('s2',g,MC.length)},
+s3(){const s=$$('#regs select');setScore('s3',markSel(s),s.length)},
+s4(){drawF(true);setScore('s4',ord.filter((k,i)=>k===i).length,FDE.length);$('#fb-s4').classList.add('show')},
+s5(){const s=$$('#ids select');setScore('s5',markSel(s),s.length)},
+s6(){const[g,t]=markCells($('#tts'));setScore('s6',g,t)},
+s7(){const[g,t]=markCells($('#combo'));setScore('s7',g,t);$$('#combo .fb').forEach(f=>f.classList.add('show'))}};
+const reset={
+s1(){$$('#s1 select').forEach(s=>{s.value='';s.classList.remove('right','wrong')});$('#fb-s1').classList.remove('show')},
+s2:mcq,s3:regs,s4(){newF();$('#fb-s4').classList.remove('show')},s5:ids,s6:tts,s7:combo};
+document.addEventListener('click',e=>{const c=e.target.dataset.check,r=e.target.dataset.reset;
+  if(c)check[c]();if(r){reset[r]();clearScore(r)}});
+$('#resetAll').onclick=()=>{for(const k in reset){reset[k]();clearScore(k)}$$('#written textarea').forEach(t=>t.value='');$$('.model').forEach(m=>m.classList.remove('show'));window.scrollTo(0,0)};
+}
+</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>

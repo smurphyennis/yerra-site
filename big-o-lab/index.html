@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big O Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a lab bench. One wide working panel per section, controls on top, readouts beside the stage. */
+:root {
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --ink: #131a26;
+  --ink-2: #485468;
+  --ink-3: #6f7b8f;
+  --line: #dce1ea;
+  --accent: #1f5fbf;
+  --accent-soft: #e4edfb;
+  --bar: #b7c1d2;
+  --cmp: #2a78d6;
+  --swap: #eb6834;
+  --pivot: #6250d6;
+  --ok: #1baf7a;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f131a; --surface: #171c26; --ink: #e9edf3; --ink-2: #b4bdcc; --ink-3: #8792a5;
+    --line: #2a3242; --accent: #77adf6; --accent-soft: #1b2a44; --bar: #475267;
+    --cmp: #3987e5; --swap: #d95926; --pivot: #9085e9; --ok: #199e70;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f131a; --surface: #171c26; --ink: #e9edf3; --ink-2: #b4bdcc; --ink-3: #8792a5;
+  --line: #2a3242; --accent: #77adf6; --accent-soft: #1b2a44; --bar: #475267;
+  --cmp: #3987e5; --swap: #d95926; --pivot: #9085e9; --ok: #199e70;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+}
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+.lede { max-width: 62ch; color: var(--ink-2); font-size: 1.08rem; margin-top: 12px; }
+.sec-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.sec-head p { color: var(--ink-2); max-width: 68ch; }
+code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+.num { font-variant-numeric: tabular-nums; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+
+/* controls */
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.tab {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+  padding: 7px 14px; cursor: pointer; font-weight: 500; color: var(--ink-2);
+}
+.tab:hover { border-color: var(--ink-3); color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--ink-2); }
+.field > span b { color: var(--ink); font-weight: 600; }
+select {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 150px;
+}
+input[type="range"] { accent-color: var(--accent); width: 150px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 14px;
+  cursor: pointer; font-weight: 500;
+}
+.btn:hover { border-color: var(--ink-3); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); min-width: 84px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 7px 13px; cursor: pointer; color: var(--ink-2); font-weight: 500; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
+
+/* stage */
+.lab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; margin-top: 18px; }
+@media (max-width: 820px) { .lab { grid-template-columns: minmax(0, 1fr); } }
+.stage-wrap { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.target-line { font-size: 0.95rem; color: var(--ink-2); min-height: 1.5em; }
+.target-line b { color: var(--ink); font-family: var(--font-mono); }
+.stage { display: flex; align-items: stretch; gap: 2px; height: 270px; border-bottom: 1px solid var(--line); }
+.col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.bar {
+  background: var(--bar); border-radius: 4px 4px 0 0; min-height: 4px;
+  display: flex; justify-content: center; align-items: flex-start;
+  font-family: var(--font-mono); font-size: 10px; line-height: 1; padding-top: 4px; color: var(--ink);
+  transition: height 120ms ease, background-color 120ms ease, opacity 120ms ease;
+}
+.col.cmp .bar { background: var(--cmp); color: #fff; }
+.col.swap .bar { background: var(--swap); color: #fff; }
+.col.pivot .bar { background: var(--pivot); color: #fff; }
+.col.sorted .bar, .col.found .bar { background: var(--ok); color: #fff; }
+.col.dim .bar { opacity: 0.28; }
+.ptrs { display: flex; gap: 2px; height: 20px; }
+.ptr {
+  flex: 1 1 0; min-width: 0; text-align: center; font-family: var(--font-mono); font-size: 11px;
+  color: var(--ink-2); white-space: nowrap; line-height: 20px;
+}
+.msg { min-height: 3.1em; font-size: 0.97rem; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.82rem; color: var(--ink-2); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.counter { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.counter .lab-t { font-size: 0.78rem; color: var(--ink-3); }
+.counter .val { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.meter-t { font-size: 0.85rem; color: var(--ink-2); }
+.meter { height: 8px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; margin-top: 6px; }
+.meter i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width 120ms ease; }
+.code { margin: 0; padding: 10px 0; list-style: none; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.6; }
+.code li { white-space: pre; padding: 0 12px; border-left: 3px solid transparent; }
+.code li.on { background: var(--accent-soft); border-left-color: var(--accent); }
+.notes { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.notes p { color: var(--ink-2); max-width: 75ch; }
+.cases { display: flex; flex-wrap: wrap; gap: 8px; }
+.case { border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 0.86rem; color: var(--ink-2); }
+.case b { font-family: var(--font-mono); font-weight: 500; color: var(--ink); margin-left: 4px; }
+
+/* chart */
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface);
+  border-radius: 999px; padding: 5px 12px 5px 9px; cursor: pointer; font-size: 0.88rem;
+}
+.chip i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+.chip .o { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-3); }
+.chip[aria-pressed="false"] { opacity: 0.45; }
+.chip[aria-pressed="false"] i { background: var(--ink-3) !important; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 340px; touch-action: pan-y; }
+.chart text { font-family: var(--font-body); font-size: 12px; fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+.grid { stroke: var(--line); stroke-width: 1; }
+.tip {
+  position: absolute; top: 8px; pointer-events: none; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: none; min-width: 190px;
+}
+.tip .h { font-weight: 600; margin-bottom: 4px; }
+.tip .r { display: flex; align-items: center; gap: 8px; }
+.tip .r i { width: 10px; height: 4px; border-radius: 2px; flex: none; }
+.tip .r span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+.caption { font-size: 0.85rem; color: var(--ink-3); margin-top: 8px; max-width: 80ch; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.78rem; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+td .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; }
+.pill { display: inline-block; font-family: var(--font-mono); font-size: 0.82rem; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.pill.q { background: var(--accent-soft); border-color: transparent; }
+.growth { font-family: var(--font-mono); font-weight: 500; }
+.double-head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; margin: 26px 0 10px; }
+.double-head p { color: var(--ink-2); max-width: 60ch; font-size: 0.95rem; }
+
+/* quiz */
+.quiz { display: flex; flex-direction: column; gap: 22px; }
+.q p.qt { font-weight: 500; max-width: 70ch; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.opt { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 12px; cursor: pointer; text-align: left; }
+.opt:hover { border-color: var(--ink-3); }
+.opt.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.opt.wrong { border-color: var(--swap); box-shadow: inset 0 0 0 1px var(--swap); }
+.fb { margin-top: 8px; font-size: 0.93rem; color: var(--ink-2); max-width: 72ch; min-height: 1.5em; }
+.score { font-size: 0.95rem; color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) { .bar, .meter i { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Big O Lab</h1>
+  <p class="lede">Big O describes how the amount of work an algorithm does grows as the input gets bigger. Run six classic algorithms, count every comparison they make, then see how those counts climb as <code>n</code> increases.</p>
+</header>
+
+<section aria-labelledby="h-run">
+  <div class="sec-head">
+    <h2 id="h-run">1. Watch one algorithm work</h2>
+    <p>Pick an algorithm, choose the input, and step through it. The counter shows how many comparisons it has made so far against the most it could ever need for a list this size.</p>
+  </div>
+  <div class="panel">
+    <div class="tabs" role="tablist" aria-label="Algorithm" id="tabs"></div>
+    <div class="controls">
+      <label class="field" for="size"><span>List size: <b class="num" id="sizeOut">16</b> items</span>
+        <input type="range" id="size" min="6" max="48" value="16"></label>
+      <label class="field" for="order" id="orderField"><span>Starting order</span>
+        <select id="order">
+          <option value="random">Random</option>
+          <option value="sorted">Already sorted</option>
+          <option value="reversed">Reversed</option>
+          <option value="nearly">Nearly sorted</option>
+        </select></label>
+      <label class="field" for="target" id="targetField"><span>Search for</span>
+        <select id="target">
+          <option value="random">A random item</option>
+          <option value="best">The best-case item</option>
+          <option value="worst">An item that is not there</option>
+        </select></label>
+      <label class="field" for="speed"><span>Speed</span>
+        <input type="range" id="speed" min="1" max="5" value="3"></label>
+      <div class="btns">
+        <button class="btn primary" id="play" type="button">Play</button>
+        <button class="btn" id="step" type="button">Step</button>
+        <button class="btn" id="restart" type="button">Restart</button>
+        <button class="btn" id="fresh" type="button">New list</button>
+      </div>
+    </div>
+
+    <div class="lab">
+      <div class="stage-wrap">
+        <div class="target-line" id="targetLine"></div>
+        <div>
+          <div class="stage" id="stage" aria-hidden="true"></div>
+          <div class="ptrs" id="ptrs" aria-hidden="true"></div>
+        </div>
+        <p class="msg" id="msg" aria-live="polite"></p>
+        <div class="key" id="key"></div>
+      </div>
+      <div class="side">
+        <div class="counters">
+          <div class="counter"><div class="lab-t">Comparisons</div><div class="val" id="cComps">0</div></div>
+          <div class="counter"><div class="lab-t" id="movesLabel">Swaps</div><div class="val" id="cMoves">0</div></div>
+          <div class="counter"><div class="lab-t">n</div><div class="val" id="cN">16</div></div>
+        </div>
+        <div>
+          <div class="meter-t" id="meterT"></div>
+          <div class="meter"><i id="meterBar"></i></div>
+        </div>
+        <ol class="code" id="code" aria-label="Python code"></ol>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="cases" id="cases"></div>
+      <p id="note"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-grow">
+  <div class="sec-head">
+    <h2 id="h-grow">2. See how the work grows</h2>
+    <p>Each line is the number of comparisons the algorithm makes for a list of <code>n</code> items. The shape of the line is its Big O. Switch lines off to compare the ones that are left.</p>
+  </div>
+  <div class="panel">
+    <div class="controls">
+      <div class="field"><span>Case</span>
+        <div class="seg" id="caseSeg">
+          <button type="button" data-v="best">Best</button>
+          <button type="button" data-v="avg">Average</button>
+          <button type="button" data-v="worst">Worst</button>
+        </div></div>
+      <div class="field"><span>Largest n</span>
+        <div class="seg" id="maxSeg">
+          <button type="button" data-v="50">50</button>
+          <button type="button" data-v="200">200</button>
+          <button type="button" data-v="1000">1,000</button>
+        </div></div>
+      <div class="field"><span>Vertical scale</span>
+        <div class="seg" id="scaleSeg">
+          <button type="button" data-v="linear">Linear</button>
+          <button type="button" data-v="log">Logarithmic</button>
+        </div></div>
+    </div>
+    <div class="legend" id="legend" aria-label="Show or hide a line"></div>
+    <div class="chart" id="chart">
+      <svg id="svg" role="img" aria-label="Line chart of comparisons against list size for each algorithm. The table below gives the values."></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+    <p class="caption" id="chartCap"></p>
+
+    <div class="double-head">
+      <div>
+        <h3>What happens when n doubles?</h3>
+        <p>This is the quickest way to recognise a complexity class from measurements.</p>
+      </div>
+      <label class="field" for="dn"><span>n = <b class="num" id="dnOut">100</b></span>
+        <input type="range" id="dn" min="10" max="500" step="10" value="100"></label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Algorithm</th><th>Big O in this case</th><th class="r" id="thN">n = 100</th><th class="r" id="th2N">n = 200</th><th class="r">Growth</th></tr></thead>
+        <tbody id="dblBody"></tbody>
+      </table>
+    </div>
+    <p class="caption">Rule of thumb when n doubles: O(log n) adds one more step, O(n) doubles, O(n log n) a little more than doubles, O(n²) quadruples.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-sheet">
+  <div class="sec-head">
+    <h2 id="h-sheet">3. Summary</h2>
+    <p>Big O keeps only the fastest-growing term and drops constants, so <code>n(n − 1)/2</code> comparisons is written O(n²).</p>
+  </div>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>When the best and worst cases happen</th></tr></thead>
+      <tbody id="sheetBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-quiz">
+  <div class="sec-head">
+    <h2 id="h-quiz">4. Check yourself</h2>
+    <p class="score" id="score">0 of 5 answered correctly</p>
+  </div>
+  <div class="panel quiz" id="quiz"></div>
+</section>
+
+</main>
+
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = v => Number.isInteger(v) ? v.toLocaleString('en-IE') : v.toLocaleString('en-IE', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+function swap(a, i, j) { const t = a[i]; a[i] = a[j]; a[j] = t; }
+function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function shuffle(a, r) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); swap(a, i, j); } return a; }
+
+/* ---------- step-by-step generators (drive the animation) ---------- */
+function* gLinear(a, t, st) {
+  const n = a.length;
+  for (let i = 0; i < n; i++) {
+    st.comps++;
+    yield { line: 1, range: [i, n - 1], marks: { [i]: ['cmp', 'i'] }, msg: `Is items[${i}] (${a[i]}) equal to ${t}?` };
+    if (a[i] === t) {
+      yield { line: 2, range: [i, i], marks: { [i]: ['found', 'i'] }, msg: `Found ${t} at index ${i} after ${st.comps} comparison${st.comps === 1 ? '' : 's'}.` };
+      return;
+    }
+  }
+  yield { line: 3, range: [n, n], marks: {}, msg: `Every one of the ${n} items was checked. ${t} is not in the list.` };
+}
+function* gBinary(a, t, st) {
+  let low = 0, high = a.length - 1;
+  while (low <= high) {
+    const mid = (low + high) >> 1;
+    st.comps++;
+    const m = { [mid]: ['cmp', 'mid'] };
+    if (low !== mid) m[low] = [null, 'low'];
+    if (high !== mid) m[high] = [null, 'high'];
+    yield { line: 3, range: [low, high], marks: m, msg: `Middle of what is left is items[${mid}] (${a[mid]}). Compare it with ${t}.` };
+    if (a[mid] === t) {
+      yield { line: 4, range: [mid, mid], marks: { [mid]: ['found', 'mid'] }, msg: `Found ${t} at index ${mid} after ${st.comps} comparison${st.comps === 1 ? '' : 's'}.` };
+      return;
+    }
+    const left = high - low;
+    if (a[mid] < t) { low = mid + 1; yield { line: 6, range: [low, high], marks: {}, msg: `${a[mid]} is too small, so throw away the left half. ${Math.max(0, high - low + 1)} of ${left + 1} items remain.` }; }
+    else { high = mid - 1; yield { line: 8, range: [low, high], marks: {}, msg: `${a[mid]} is too big, so throw away the right half. ${Math.max(0, high - low + 1)} of ${left + 1} items remain.` }; }
+  }
+  yield { line: 9, range: [a.length, a.length], marks: {}, msg: `Nothing left to search. ${t} is not in the list. That took only ${st.comps} comparisons.` };
+}
+function* gBubble(a, t, st) {
+  const n = a.length;
+  for (let end = n - 1; end > 0; end--) {
+    let swapped = false;
+    for (let j = 0; j < end; j++) {
+      st.comps++;
+      yield { line: 3, marks: { [j]: ['cmp', 'j'], [j + 1]: ['cmp', ''] }, msg: `Compare neighbours ${a[j]} and ${a[j + 1]}.` };
+      if (a[j] > a[j + 1]) {
+        swap(a, j, j + 1); st.moves++; swapped = true;
+        yield { line: 4, marks: { [j]: ['swap', 'j'], [j + 1]: ['swap', ''] }, msg: `${a[j + 1]} is bigger, so swap them.` };
+      }
+    }
+    st.sorted.add(end);
+    if (!swapped) {
+      yield { line: 7, marks: {}, msg: `No swaps in that pass, so the list is already in order. Stop early.` };
+      return;
+    }
+    yield { line: 0, marks: {}, msg: `Pass finished. The largest unsorted value has bubbled to index ${end}.` };
+  }
+}
+function* gSelection(a, t, st) {
+  const n = a.length;
+  for (let i = 0; i < n - 1; i++) {
+    let min = i;
+    for (let j = i + 1; j < n; j++) {
+      st.comps++;
+      yield { line: 3, marks: { [min]: ['pivot', 'min'], [j]: ['cmp', 'j'] }, msg: `Is ${a[j]} smaller than the smallest so far (${a[min]})?` };
+      if (a[j] < a[min]) min = j;
+    }
+    if (min !== i) {
+      swap(a, i, min); st.moves++;
+      yield { line: 5, marks: { [i]: ['swap', 'i'], [min]: ['swap', 'min'] }, msg: `Smallest remaining value is ${a[i]}. Swap it into index ${i}.` };
+    } else {
+      yield { line: 5, marks: { [i]: ['pivot', 'i'] }, msg: `${a[i]} is already the smallest remaining value. It stays at index ${i}.` };
+    }
+    st.sorted.add(i);
+  }
+}
+function* gInsertion(a, t, st) {
+  const n = a.length;
+  st.sorted.add(0);
+  for (let i = 1; i < n; i++) {
+    const key = a[i];
+    yield { line: 1, marks: { [i]: ['pivot', 'key'] }, msg: `Take ${key} as the key and slide it left into the sorted part.` };
+    let j = i;
+    while (j > 0) {
+      st.comps++;
+      yield { line: 3, marks: { [j - 1]: ['cmp', ''], [j]: ['pivot', 'key'] }, msg: `Is ${a[j - 1]} bigger than the key ${key}?` };
+      if (a[j - 1] > a[j]) {
+        swap(a, j - 1, j); st.moves++; j--;
+        yield { line: 4, marks: { [j]: ['pivot', 'key'], [j + 1]: ['swap', ''] }, msg: `Yes, so shift ${a[j + 1]} one place to the right.` };
+      } else break;
+    }
+    for (let k = 0; k <= i; k++) st.sorted.add(k);
+    yield { line: 6, marks: { [j]: ['pivot', 'key'] }, msg: `${key} is in place. The first ${i + 1} items are in order.` };
+  }
+}
+function* gQuick(a, t, st) { yield* qs(a, 0, a.length - 1, st); }
+function* qs(a, lo, hi, st) {
+  if (lo > hi) return;
+  if (lo === hi) { st.sorted.add(lo); return; }
+  const p = a[hi]; let i = lo; const range = [lo, hi];
+  yield { line: 2, range, marks: { [hi]: ['pivot', 'pivot'] }, msg: `Partition indexes ${lo} to ${hi}. The pivot is the last item, ${p}.` };
+  for (let j = lo; j < hi; j++) {
+    st.comps++;
+    const m = { [hi]: ['pivot', 'pivot'], [j]: ['cmp', 'j'] };
+    yield { line: 5, range, marks: m, msg: `Is ${a[j]} smaller than the pivot ${p}?` };
+    if (a[j] < p) {
+      if (i !== j) {
+        swap(a, i, j); st.moves++;
+        yield { line: 6, range, marks: { [hi]: ['pivot', 'pivot'], [i]: ['swap', 'i'], [j]: ['swap', 'j'] }, msg: `Yes, so swap ${a[i]} over to the small side.` };
+      }
+      i++;
+    }
+  }
+  if (i !== hi) { swap(a, i, hi); st.moves++; }
+  st.sorted.add(i);
+  yield { line: 8, range, marks: { [i]: ['pivot', 'pivot'] }, msg: `Pivot ${p} drops into its final place at index ${i}: ${i - lo} smaller item${i - lo === 1 ? '' : 's'} on its left, ${hi - i} larger on its right.` };
+  yield* qs(a, lo, i - 1, st);
+  yield* qs(a, i + 1, hi, st);
+}
+
+/* ---------- fast comparison counters (drive the chart) ---------- */
+function cBubble(a) { let c = 0; for (let e = a.length - 1; e > 0; e--) { let s = false; for (let j = 0; j < e; j++) { c++; if (a[j] > a[j + 1]) { swap(a, j, j + 1); s = true; } } if (!s) break; } return c; }
+function cInsertion(a) { let c = 0; for (let i = 1; i < a.length; i++) { let j = i; while (j > 0) { c++; if (a[j - 1] > a[j]) { swap(a, j - 1, j); j--; } else break; } } return c; }
+function cQuick(a) { let c = 0; const stack = [[0, a.length - 1]]; while (stack.length) { const [lo, hi] = stack.pop(); if (lo >= hi) continue; const p = a[hi]; let i = lo; for (let j = lo; j < hi; j++) { c++; if (a[j] < p) { if (i !== j) swap(a, i, j); i++; } } if (i !== hi) swap(a, i, hi); stack.push([lo, i - 1], [i + 1, hi]); } return c; }
+const qbMemo = new Map();
+function cQuickBest(n) { if (n <= 1) return 0; if (qbMemo.has(n)) return qbMemo.get(n); const m = n - 1; const v = m + cQuickBest(Math.floor(m / 2)) + cQuickBest(Math.ceil(m / 2)); qbMemo.set(n, v); return v; }
+function cBinaryAvg(n) { let total = 0; for (let t = 0; t < n; t++) { let lo = 0, hi = n - 1; while (lo <= hi) { const mid = (lo + hi) >> 1; total++; if (mid === t) break; if (mid < t) lo = mid + 1; else hi = mid - 1; } } return total / n; }
+const asc = n => Array.from({ length: n }, (_, i) => i + 1);
+const SHUFFLES = 3;
+function avgOver(n, fn) { let s = 0; for (let k = 0; k < SHUFFLES; k++) s += fn(shuffle(asc(n), rng(n * 31 + k * 977 + 5))); return s / SHUFFLES; }
+const countMemo = new Map();
+function count(id, kase, n) {
+  const key = id + kase + n; if (countMemo.has(key)) return countMemo.get(key);
+  let v;
+  const tri = n * (n - 1) / 2;
+  switch (id) {
+    case 'linear': v = kase === 'best' ? 1 : kase === 'avg' ? (n + 1) / 2 : n; break;
+    case 'binary': v = kase === 'best' ? 1 : kase === 'avg' ? cBinaryAvg(n) : Math.floor(Math.log2(n)) + 1; break;
+    case 'bubble': v = kase === 'best' ? cBubble(asc(n)) : kase === 'avg' ? avgOver(n, cBubble) : cBubble(asc(n).reverse()); break;
+    case 'selection': v = tri; break;
+    case 'insertion': v = kase === 'best' ? cInsertion(asc(n)) : kase === 'avg' ? avgOver(n, cInsertion) : cInsertion(asc(n).reverse()); break;
+    case 'quick': v = kase === 'best' ? cQuickBest(n) : kase === 'avg' ? avgOver(n, cQuick) : cQuick(asc(n)); break;
+  }
+  countMemo.set(key, v); return v;
+}
+
+/* ---------- algorithm catalogue ---------- */
+const TRI = n => n * (n - 1) / 2;
+const ALGS = {
+  linear: { name: 'Linear search', kind: 'search', gen: gLinear, color: '--s1',
+    big: { best: 'O(1)', avg: 'O(n)', worst: 'O(n)' }, worst: n => n, worstF: 'n',
+    code: ['def linear_search(items, target):', '    for i in range(len(items)):', '        if items[i] == target:', '            return i', '    return -1'], lineMap: [1, 2, 3, 4],
+    when: 'Best: the target is the first item. Worst: it is the last item, or not there at all.',
+    note: 'Linear search checks the items one after another. It works on any list, sorted or not, but a list ten times longer can take ten times as many comparisons.' },
+  binary: { name: 'Binary search', kind: 'search', gen: gBinary, color: '--s2',
+    big: { best: 'O(1)', avg: 'O(log n)', worst: 'O(log n)' }, worst: n => Math.floor(Math.log2(n)) + 1, worstF: '⌊log₂ n⌋ + 1',
+    code: ['def binary_search(items, target):', '    low, high = 0, len(items) - 1', '    while low <= high:', '        mid = (low + high) // 2', '        if items[mid] == target:', '            return mid', '        elif items[mid] < target:', '            low = mid + 1', '        else:', '            high = mid - 1', '    return -1'], lineMap: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    when: 'Best: the target is the middle item. Worst: the target is not in the list.',
+    note: 'Binary search only works on a sorted list. Every comparison throws away half of what is left, so doubling the list adds just one more comparison. A list of 1,000,000 items needs at most 20.' },
+  bubble: { name: 'Bubble sort', kind: 'sort', gen: gBubble, color: '--s3',
+    big: { best: 'O(n)', avg: 'O(n²)', worst: 'O(n²)' }, worst: TRI, worstF: 'n(n − 1)/2',
+    code: ['def bubble_sort(items):', '    for end in range(len(items) - 1, 0, -1):', '        swapped = False', '        for j in range(end):', '            if items[j] > items[j + 1]:', '                items[j], items[j + 1] = items[j + 1], items[j]', '                swapped = True', '        if not swapped:', '            break'], lineMap: [1, 2, 3, 4, 5, 6, 7, 8],
+    when: 'Best: already sorted, so one pass with no swaps and it stops. Worst: reversed.',
+    note: 'Bubble sort compares neighbours and swaps them if they are out of order. Each pass through the list is about n comparisons, and it can take about n passes: n × n gives O(n²). The early exit (stop when a pass makes no swaps) is what gives the O(n) best case.' },
+  selection: { name: 'Selection sort', kind: 'sort', gen: gSelection, color: '--s4',
+    big: { best: 'O(n²)', avg: 'O(n²)', worst: 'O(n²)' }, worst: TRI, worstF: 'n(n − 1)/2',
+    code: ['def selection_sort(items):', '    for i in range(len(items) - 1):', '        smallest = i', '        for j in range(i + 1, len(items)):', '            if items[j] < items[smallest]:', '                smallest = j', '        items[i], items[smallest] = items[smallest], items[i]'], lineMap: [1, 2, 3, 4, 5, 6],
+    when: 'Every case is the same. It always scans the whole unsorted part to find the smallest item.',
+    note: 'Selection sort finds the smallest remaining item and swaps it to the front. Try "Already sorted": the comparison count does not change, because it cannot know the list is sorted without looking. It does make very few swaps, at most n − 1.' },
+  insertion: { name: 'Insertion sort', kind: 'sort', gen: gInsertion, color: '--s5',
+    big: { best: 'O(n)', avg: 'O(n²)', worst: 'O(n²)' }, worst: TRI, worstF: 'n(n − 1)/2',
+    code: ['def insertion_sort(items):', '    for i in range(1, len(items)):', '        key = items[i]', '        j = i - 1', '        while j >= 0 and items[j] > key:', '            items[j + 1] = items[j]', '            j -= 1', '        items[j + 1] = key'], lineMap: [1, 2, 3, 4, 5, 6, 7],
+    when: 'Best: already sorted, one comparison per item. Worst: reversed, every item slides all the way left.',
+    note: 'Insertion sort grows a sorted section at the front, sliding each new item left until it fits. Try "Nearly sorted": it does very little work, which is why it is a good choice for small or almost-ordered lists.' },
+  quick: { name: 'Quicksort', kind: 'sort', gen: gQuick, color: '--s6',
+    big: { best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n²)' }, worst: TRI, worstF: 'n(n − 1)/2',
+    code: ['def quicksort(items, low, high):', '    if low < high:', '        pivot = items[high]', '        i = low', '        for j in range(low, high):', '            if items[j] < pivot:', '                items[i], items[j] = items[j], items[i]', '                i += 1', '        items[i], items[high] = items[high], items[i]', '        quicksort(items, low, i - 1)', '        quicksort(items, i + 1, high)'], lineMap: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    when: 'Best: each pivot lands in the middle. Worst (with a last-item pivot): already sorted or reversed, so each pivot splits off only one item.',
+    note: 'Quicksort picks a pivot, moves smaller items to its left and larger to its right, then sorts each side the same way. Good pivots halve the problem, giving about log n levels of n comparisons each: O(n log n). This version uses the last item as the pivot. Try "Already sorted" to see it collapse to O(n²).' }
+};
+const IDS = Object.keys(ALGS);
+/* generator line numbers index straight into code[] (line 0 is the def line) */
+
+/* ---------- section 1: runner ---------- */
+const V = { alg: 'bubble', n: 16, base: null, a: [], t: null, gen: null, st: null, frame: null, done: false, playing: false, timer: null, started: false };
+const DELAYS = [0, 700, 320, 140, 55, 12];
+
+function buildData() {
+  const A = ALGS[V.alg], n = V.n, r = Math.random;
+  if (A.kind === 'sort') {
+    let a = asc(n); const o = $('order').value;
+    if (o === 'random') shuffle(a, r);
+    else if (o === 'reversed') a.reverse();
+    else if (o === 'nearly') { const k = Math.max(1, Math.round(n / 8)); for (let s = 0; s < k; s++) { const i = Math.floor(r() * (n - 1)); swap(a, i, i + 1); } }
+    V.base = a; V.t = null;
+  } else {
+    let v = 0; const a = []; for (let i = 0; i < n; i++) { v += 1 + Math.floor(r() * 3); a.push(v); }
+    const max = v, mode = $('target').value;
+    if (V.alg === 'linear') shuffle(a, r);
+    if (mode === 'worst') V.t = max + 1;
+    else if (mode === 'best') V.t = V.alg === 'linear' ? a[0] : a[(n - 1) >> 1];
+    else V.t = a[Math.floor(r() * n)];
+    V.base = a;
+  }
+}
+function restart() {
+  stop();
+  const A = ALGS[V.alg];
+  V.a = V.base.slice();
+  V.st = { comps: 0, moves: 0, sorted: new Set() };
+  V.gen = A.gen(V.a, V.t, V.st);
+  V.done = false; V.started = false;
+  V.frame = { line: -1, marks: {}, msg: A.kind === 'sort' ? 'Press Play to run it, or Step to go one comparison at a time.' : `Press Play or Step to start looking for ${V.t}.` };
+  buildStage(); render();
+}
+function fresh() { buildData(); restart(); }
+function buildStage() {
+  const stage = $('stage'), ptrs = $('ptrs'); stage.textContent = ''; ptrs.textContent = '';
+  for (let i = 0; i < V.a.length; i++) {
+    const c = document.createElement('div'); c.className = 'col';
+    const b = document.createElement('div'); b.className = 'bar'; c.appendChild(b); stage.appendChild(c);
+    const p = document.createElement('div'); p.className = 'ptr'; ptrs.appendChild(p);
+  }
+}
+function render() {
+  const A = ALGS[V.alg], f = V.frame, a = V.a, n = a.length, st = V.st;
+  const cols = $('stage').children, ptrs = $('ptrs').children;
+  const max = Math.max.apply(null, a);
+  const colW = $('stage').clientWidth / n;
+  const showVal = colW >= 20, showPtr = colW >= 26;
+  for (let i = 0; i < n; i++) {
+    const m = f.marks[i]; let role = m ? m[0] : null; const label = m ? m[1] : '';
+    if (!role && st.sorted.has(i)) role = 'sorted';
+    if (V.done && A.kind === 'sort') role = 'sorted';
+    const dim = f.range && (i < f.range[0] || i > f.range[1]) && role !== 'sorted' && role !== 'found';
+    cols[i].className = 'col' + (role ? ' ' + role : '') + (dim ? ' dim' : '');
+    const bar = cols[i].firstChild;
+    bar.style.height = Math.max(4, a[i] / max * 100) + '%';
+    bar.textContent = showVal ? a[i] : '';
+    ptrs[i].textContent = m ? (showPtr ? (label || '') : (label ? '▲' : '')) : '';
+  }
+  $('msg').textContent = f.msg;
+  $('cComps').textContent = fmt(st.comps);
+  $('cMoves').textContent = A.kind === 'sort' ? fmt(st.moves) : '–';
+  $('cN').textContent = n;
+  const w = A.worst(n);
+  $('meterT').innerHTML = `<b class="num">${fmt(st.comps)}</b> of a worst case of <b class="num">${fmt(w)}</b> comparisons <span class="mono">(${A.worstF})</span>`;
+  $('meterBar').style.width = Math.min(100, st.comps / w * 100) + '%';
+  const lis = $('code').children;
+  for (let i = 0; i < lis.length; i++) lis[i].classList.toggle('on', f.line >= 0 && V.started && i === f.line + (V.alg === 'quick' ? 0 : 1));
+  $('play').textContent = V.playing ? 'Pause' : 'Play';
+  $('play').disabled = V.done; $('step').disabled = V.done;
+}
+function step() {
+  if (V.done) return false;
+  V.started = true;
+  const r = V.gen.next();
+  if (r.done) {
+    V.done = true;
+    const A = ALGS[V.alg];
+    if (A.kind === 'sort') V.frame = { line: -1, marks: {}, msg: `Sorted. ${fmt(V.st.comps)} comparisons and ${fmt(V.st.moves)} ${V.alg === 'insertion' ? 'shifts' : 'swaps'} for n = ${V.a.length}.` };
+    else V.frame = Object.assign({}, V.frame, { line: -1 });
+    stop(); render(); return false;
+  }
+  V.frame = r.value; render(); return true;
+}
+function tick() { if (!V.playing) return; if (step()) V.timer = setTimeout(tick, DELAYS[+$('speed').value]); }
+function play() { if (V.done) return; V.playing = true; render(); tick(); }
+function stop() { V.playing = false; clearTimeout(V.timer); }
+
+function selectAlg(id) {
+  V.alg = id; const A = ALGS[id];
+  document.querySelectorAll('.tab').forEach(t => { const on = t.dataset.id === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  $('orderField').hidden = A.kind !== 'sort'; $('orderField').style.display = A.kind === 'sort' ? '' : 'none';
+  $('targetField').style.display = A.kind === 'search' ? '' : 'none';
+  $('movesLabel').textContent = id === 'insertion' ? 'Shifts' : 'Swaps';
+  const code = $('code'); code.textContent = '';
+  A.code.forEach(l => { const li = document.createElement('li'); li.textContent = l; code.appendChild(li); });
+  $('cases').innerHTML = ['best', 'avg', 'worst'].map(k => `<span class="case">${k === 'avg' ? 'Average' : k[0].toUpperCase() + k.slice(1)}<b>${A.big[k]}</b></span>`).join('');
+  $('note').textContent = A.note;
+  const keyItems = A.kind === 'search'
+    ? [['--cmp', 'Being compared'], ['--ok', 'Found'], ['--bar', 'Still to search'], ['dim', 'Ruled out']]
+    : id === 'quick' ? [['--cmp', 'Being compared'], ['--pivot', 'Pivot'], ['--swap', 'Swapped'], ['--ok', 'In final place'], ['dim', 'Outside this partition']]
+    : id === 'insertion' ? [['--cmp', 'Being compared'], ['--pivot', 'Key'], ['--swap', 'Shifted'], ['--ok', 'Sorted part']]
+    : id === 'selection' ? [['--cmp', 'Being compared'], ['--pivot', 'Smallest so far'], ['--swap', 'Swapped'], ['--ok', 'In final place']]
+    : [['--cmp', 'Being compared'], ['--swap', 'Swapped'], ['--ok', 'In final place']];
+  $('key').innerHTML = keyItems.map(([c, l]) => `<span><i style="background:var(${c === 'dim' ? '--bar' : c});${c === 'dim' ? 'opacity:.28' : ''}"></i>${l}</span>`).join('');
+  fresh();
+  $('targetLine').innerHTML = A.kind === 'search' ? `Looking for <b>${V.t}</b>${id === 'binary' ? ' in a sorted list' : ' in an unsorted list'}` : '';
+}
+function refreshTargetLine() { const A = ALGS[V.alg]; $('targetLine').innerHTML = A.kind === 'search' ? `Looking for <b>${V.t}</b>${V.alg === 'binary' ? ' in a sorted list' : ' in an unsorted list'}` : ''; }
+
+IDS.forEach(id => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab'); b.dataset.id = id; b.textContent = ALGS[id].name;
+  b.addEventListener('click', () => selectAlg(id)); $('tabs').appendChild(b);
+});
+$('tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = (IDS.indexOf(V.alg) + (e.key === 'ArrowRight' ? 1 : IDS.length - 1)) % IDS.length;
+  selectAlg(IDS[i]); document.querySelector(`.tab[data-id="${IDS[i]}"]`).focus();
+});
+$('size').addEventListener('input', e => { V.n = +e.target.value; $('sizeOut').textContent = V.n; fresh(); refreshTargetLine(); });
+$('order').addEventListener('change', () => fresh());
+$('target').addEventListener('change', () => { fresh(); refreshTargetLine(); });
+$('play').addEventListener('click', () => { if (V.playing) { stop(); render(); } else play(); });
+$('step').addEventListener('click', () => { stop(); step(); render(); });
+$('restart').addEventListener('click', restart);
+$('fresh').addEventListener('click', () => { fresh(); refreshTargetLine(); });
+
+/* ---------- section 2: growth chart ---------- */
+const C = { kase: 'avg', max: 200, scale: 'linear', hidden: new Set(), pts: [], hover: -1 };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+let G = null;
+function samples() { const out = []; const K = 25; for (let k = 1; k <= K; k++) { const n = Math.max(2, Math.round(C.max * k / K)); if (!out.length || out[out.length - 1] !== n) out.push(n); } return out; }
+function drawChart() {
+  const svg = $('svg'); svg.textContent = '';
+  const W = $('chart').clientWidth, H = 340, m = { l: 62, r: 16, t: 14, b: 40 };
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const ns = samples(); const vis = IDS.filter(id => !C.hidden.has(id));
+  const data = {}; IDS.forEach(id => data[id] = ns.map(n => count(id, C.kase, n)));
+  let ymax = 1; vis.forEach(id => data[id].forEach(v => { if (v > ymax) ymax = v; }));
+  const x = n => m.l + (n / C.max) * (W - m.l - m.r);
+  let y, ticks = [];
+  if (C.scale === 'log') {
+    const top = Math.pow(10, Math.ceil(Math.log10(Math.max(ymax, 10))));
+    y = v => H - m.b - (Math.log10(Math.max(v, 1)) / Math.log10(top)) * (H - m.t - m.b);
+    for (let t = 1; t <= top; t *= 10) ticks.push(t);
+  } else {
+    const st = niceStep(ymax / 5); const top = Math.ceil(ymax / st) * st;
+    y = v => H - m.b - (v / top) * (H - m.t - m.b);
+    for (let t = 0; t <= top + st / 2; t += st) ticks.push(t);
+  }
+  ticks.forEach(t => {
+    svg.appendChild(el('line', { class: 'grid', x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
+    svg.appendChild(el('text', { x: m.l - 8, y: y(t) + 4, 'text-anchor': 'end' }, t >= 10000 ? (t / 1000).toLocaleString('en-IE') + 'k' : t.toLocaleString('en-IE')));
+  });
+  const xt = W < 520 ? 4 : 5;
+  for (let k = 0; k <= xt; k++) { const n = Math.round(C.max * k / xt); svg.appendChild(el('text', { x: x(n), y: H - m.b + 18, 'text-anchor': k === 0 ? 'start' : k === xt ? 'end' : 'middle' }, n.toLocaleString('en-IE'))); }
+  svg.appendChild(el('text', { x: (m.l + W - m.r) / 2, y: H - 4, 'text-anchor': 'middle' }, 'List size, n'));
+  const yl = el('text', { x: 14, y: (m.t + H - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` }, 'Comparisons'); svg.appendChild(yl);
+  vis.forEach(id => {
+    const d = data[id].map((v, i) => (i ? 'L' : 'M') + x(ns[i]).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+    svg.appendChild(el('path', { d, fill: 'none', stroke: css(ALGS[id].color), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    const last = ns.length - 1;
+    svg.appendChild(el('circle', { cx: x(ns[last]), cy: y(data[id][last]), r: 4, fill: css(ALGS[id].color), stroke: css('--surface'), 'stroke-width': 2 }));
+  });
+  const hov = el('g', { id: 'hov' }); svg.appendChild(hov);
+  G = { W, H, m, ns, vis, data, x, y, hov };
+  const caseTxt = { best: 'Best case: the kindest possible input for each algorithm.', avg: `Average case: sorts are the mean of ${SHUFFLES} random shuffles at each n; searches are the mean over every item in the list.`, worst: 'Worst case: the hardest input for each algorithm. For this quicksort that is an already-sorted list.' }[C.kase];
+  $('chartCap').textContent = caseTxt + ' Counts come from the same code shown in section 1. Lines with identical counts sit on top of each other; hover or tap the chart to read every value.';
+  drawLegend(); drawDouble();
+}
+function drawLegend() {
+  const L = $('legend'); L.textContent = '';
+  IDS.forEach(id => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', !C.hidden.has(id));
+    b.innerHTML = `<i style="background:var(${ALGS[id].color})"></i>${ALGS[id].name} <span class="o">${ALGS[id].big[C.kase]}</span>`;
+    b.addEventListener('click', () => { if (C.hidden.has(id)) C.hidden.delete(id); else if (C.hidden.size < IDS.length - 1) C.hidden.add(id); drawChart(); });
+    L.appendChild(b);
+  });
+}
+function hover(clientX) {
+  if (!G) return; const rect = $('svg').getBoundingClientRect(); const px = clientX - rect.left;
+  let bi = 0, bd = Infinity; G.ns.forEach((n, i) => { const d = Math.abs(G.x(n) - px); if (d < bd) { bd = d; bi = i; } });
+  const n = G.ns[bi], hx = G.x(n); G.hov.textContent = '';
+  G.hov.appendChild(el('line', { x1: hx, x2: hx, y1: G.m.t, y2: G.H - G.m.b, stroke: css('--ink-3'), 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
+  G.vis.forEach(id => G.hov.appendChild(el('circle', { cx: hx, cy: G.y(G.data[id][bi]), r: 4.5, fill: css(ALGS[id].color), stroke: css('--surface'), 'stroke-width': 2 })));
+  const rows = G.vis.slice().sort((p, q) => G.data[q][bi] - G.data[p][bi]).map(id => `<div class="r"><i style="background:var(${ALGS[id].color})"></i><span>${ALGS[id].name}</span><span>${fmt(Math.round(G.data[id][bi] * 10) / 10)}</span></div>`).join('');
+  const tip = $('tip'); tip.innerHTML = `<div class="h">n = ${n.toLocaleString('en-IE')}</div>${rows}`; tip.style.display = 'block';
+  const tw = tip.offsetWidth; tip.style.left = (hx > G.W / 2 ? Math.max(0, hx - tw - 12) : Math.min(G.W - tw, hx + 12)) + 'px';
+}
+function unhover() { if (G) G.hov.textContent = ''; $('tip').style.display = 'none'; }
+$('svg').addEventListener('pointermove', e => hover(e.clientX));
+$('svg').addEventListener('pointerdown', e => hover(e.clientX));
+$('svg').addEventListener('pointerleave', unhover);
+
+function drawDouble() {
+  const n = +$('dn').value; $('dnOut').textContent = n; $('thN').textContent = 'n = ' + n.toLocaleString('en-IE'); $('th2N').textContent = 'n = ' + (2 * n).toLocaleString('en-IE');
+  $('dblBody').innerHTML = IDS.map(id => {
+    const a = count(id, C.kase, n), b = count(id, C.kase, 2 * n); const big = ALGS[id].big[C.kase];
+    const g = (big === 'O(1)') ? 'no change' : (big === 'O(log n)') ? '+' + fmt(Math.round((b - a) * 10) / 10) : '×' + (b / a).toFixed(2);
+    return `<tr><td><span class="sw" style="background:var(${ALGS[id].color})"></span>${ALGS[id].name}</td><td><span class="pill${big === 'O(n²)' ? ' q' : ''}">${big}</span></td><td class="r">${fmt(Math.round(a * 10) / 10)}</td><td class="r">${fmt(Math.round(b * 10) / 10)}</td><td class="r growth">${g}</td></tr>`;
+  }).join('');
+}
+function seg(id, key, cast) {
+  const box = $(id); const sync = () => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(cast(b.dataset.v) === C[key])));
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; C[key] = cast(b.dataset.v); sync(); drawChart(); }); sync();
+}
+seg('caseSeg', 'kase', String); seg('maxSeg', 'max', Number); seg('scaleSeg', 'scale', String);
+$('dn').addEventListener('input', drawDouble);
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawChart(); render(); }, 120); });
+new MutationObserver(drawChart).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+if (window.matchMedia) { const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', drawChart); }
+
+/* ---------- section 3: summary ---------- */
+$('sheetBody').innerHTML = IDS.map(id => { const A = ALGS[id]; const p = b => `<span class="pill${b === 'O(n²)' ? ' q' : ''}">${b}</span>`; return `<tr><td><b>${A.name}</b></td><td>${p(A.big.best)}</td><td>${p(A.big.avg)}</td><td>${p(A.big.worst)}</td><td>${A.when}</td></tr>`; }).join('');
+
+/* ---------- section 4: quiz ---------- */
+const QUIZ = [
+  { q: 'A sorted list holds 1,000 names. What is the most comparisons binary search could need to find one, or to show it is missing?', o: ['10', '100', '500', '1,000'], a: 0, why: 'Each comparison halves the list: 1,000 → 500 → 250 → … → 1. That takes ⌊log₂ 1000⌋ + 1 = 10 comparisons. Linear search could need all 1,000.' },
+  { q: 'Selection sort takes 2 seconds to sort 10,000 records. About how long will it take for 20,000?', o: ['3 seconds', '4 seconds', '8 seconds', '40 seconds'], a: 2, why: 'Selection sort is O(n²). Doubling n multiplies the work by 2² = 4, so about 8 seconds.' },
+  { q: 'Why can binary search not be used on an unsorted list?', o: ['It would be too slow', 'Comparing with the middle item would not tell you which half to discard', 'It only works on numbers'], a: 1, why: 'Binary search relies on everything left of the middle being smaller and everything right being larger. Without that order, discarding a half could discard the target.' },
+  { q: 'The list is already in order. Which of these does the least work?', o: ['Selection sort', 'Insertion sort', 'Quicksort with a last-item pivot'], a: 1, why: 'Insertion sort makes one comparison per item, O(n). Selection sort still makes n(n − 1)/2 comparisons, and this quicksort hits its O(n²) worst case on sorted input.' },
+  { q: 'An algorithm makes 3n² + 5n + 20 comparisons. What is its Big O?', o: ['O(3n² + 5n)', 'O(n²)', 'O(n)', 'O(20)'], a: 1, why: 'Big O keeps the fastest-growing term and drops constants. For large n the n² term dominates, so it is O(n²).' }
+];
+let scoreN = 0;
+QUIZ.forEach((item, qi) => {
+  const d = document.createElement('div'); d.className = 'q';
+  d.innerHTML = `<p class="qt">${qi + 1}. ${item.q}</p><div class="opts"></div><p class="fb" aria-live="polite"></p>`;
+  const opts = d.querySelector('.opts'), fb = d.querySelector('.fb'); let solved = false, tried = false;
+  item.o.forEach((text, oi) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = text;
+    b.addEventListener('click', () => {
+      if (solved) return;
+      if (oi === item.a) { solved = true; b.classList.add('right'); fb.textContent = 'Correct. ' + item.why; if (!tried) { scoreN++; } $('score').textContent = `${scoreN} of ${QUIZ.length} answered correctly first time`; }
+      else { tried = true; b.classList.add('wrong'); fb.textContent = 'Not that one. Have another go.'; }
+    });
+    opts.appendChild(b);
+  });
+  $('quiz').appendChild(d);
+});
+$('score').textContent = `0 of ${QUIZ.length} answered correctly first time`;
+
+selectAlg('bubble');
+drawChart();
+})();
+</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>
