@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra Worksheets - Yerra</title>
+<meta name="description" content="Seven Leaving Cert Ordinary Level algebra worksheets with hints, worked solutions and a printable copy. New questions every time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, encouraging classroom tool, as clear as an exam paper
+   IDEA: an exam answer booklet: every question gets a 5 mm grid answer box, marked in red pen
+   PICTURE: the worksheet sheet itself, its score hand-ringed in red at the corner
+   COLOUR and TYPE: paper white, booklet blue band, grid blue, teacher's red pen; Source Serif 4 maths, Atkinson Hyperlegible text, Caveat marks
+   LAYOUT: compact blue band with set code, a row of worksheet tabs, one centred paper sheet of question cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#e6eaf0,#0c1119);--paper:light-dark(#fff,#151c28);--ink:light-dark(#14213d,#e6ebf3);--mute:light-dark(#56627a,#9aa7bd);
+--grid:light-dark(#d3e2f0,#22304a);--band:light-dark(#1f3a68,#13284a);--red:light-dark(#c92a2a,#ff7b70);--line:light-dark(#d8dde6,#29344a);
+--soft:light-dark(#f2f5f9,#1b2433);--btn:light-dark(#1f3a68,#3a64ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.top{background:var(--band);color:#fff;padding:22px max(5vw,16px) 0}
+.top .wrap{max-width:900px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+h1{font:700 clamp(30px,5vw,44px)/1.05 "Source Serif 4",Georgia,serif;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;opacity:.85}
+.back{margin:0 0 12px;font-size:15px}.back a{color:#fff;display:inline-block;padding:8px 0;margin-right:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl label{font-size:14px;opacity:.9}
+.code{width:7.5em;height:44px;border-radius:8px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;padding:0 10px;font-size:16px}
+.tb{height:44px;padding:0 14px;border-radius:8px;border:1px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+.tb:hover{background:#ffffff1c}.tb[aria-pressed=true]{background:#fff;color:var(--band)}
+:focus-visible{outline:3px solid #f6c344;outline-offset:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:18px;scrollbar-width:thin}
+.tabs button{flex:none;border:0;border-radius:10px 10px 0 0;padding:10px 14px;background:#ffffff14;color:#fff;cursor:pointer;min-height:44px;text-align:left}
+.tabs button span{display:block;font-size:13px;opacity:.75}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink)}
+.tabs button[aria-selected=true] span{color:var(--red);opacity:1}
+main{padding:0 max(5vw,10px) 48px}
+.sheet{max-width:900px;margin:0 auto;background:var(--paper);border-radius:0 0 12px 12px;box-shadow:0 10px 30px #0b1b3a1f;padding:clamp(18px,4vw,44px)}
+.sh{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.sh h2{font:700 clamp(26px,4vw,34px)/1.1 "Source Serif 4",Georgia,serif;margin:0}
+.sh p{margin:6px 0 0;color:var(--mute)}
+.score{flex:none;font:700 34px/1 Caveat,cursive;color:var(--red);width:96px;height:78px;display:grid;place-items:center;border:3px solid var(--red);border-radius:50% 46% 52% 44%;transform:rotate(-6deg)}
+.tip{margin:14px 0 0;font-size:14px;color:var(--mute);background:var(--soft);border-radius:8px;padding:10px 12px}
+.tip code{font-size:14px;background:var(--paper);padding:1px 5px;border-radius:4px;border:1px solid var(--line)}
+.qc{padding:26px 0 24px;border-bottom:1px solid var(--line);position:relative}
+.qh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start}
+.qn{width:34px;height:34px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;border-radius:4px}
+.qt{font-size:17px;padding-top:4px}
+.m,.qt i,.sol i,.ans i,.box i,.hint i,.pv i{font-family:"Source Serif 4",Georgia,serif}
+.m{font-size:1.12em;white-space:nowrap}
+.eqs{display:block;margin:6px 0 0 2px;line-height:2}
+.mk{font:700 30px/1 Caveat,cursive;color:var(--red);min-width:64px;text-align:right}
+.mk.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mk.pop{animation:none}}
+.box{margin:14px 0 0 48px;border:1.5px solid var(--ink);padding:14px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;
+background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18.9px 18.9px}
+.pre{font-family:"Source Serif 4",Georgia,serif;font-size:19px;white-space:nowrap}
+.pair{display:flex;gap:8px;align-items:center}
+.in{height:46px;border:1.5px solid var(--mute);border-radius:6px;background:var(--paper);padding:0 10px;font-size:17px;width:15em;max-width:100%}
+.in.s{width:8em}.in.w{width:19em}
+.in.right{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 25%,transparent)}
+.sel{height:46px;border:1.5px solid var(--mute);border-radius:6px;background:var(--paper);font-size:19px;padding:0 6px}
+.pv{flex-basis:100%;font-size:15px;color:var(--mute);min-height:0}
+.pv:empty{display:none}
+.acts{margin:12px 0 0 48px;display:flex;flex-wrap:wrap;gap:8px}
+.b{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+.b.p{background:var(--btn);color:#fff;font-weight:700}
+.b:hover{filter:brightness(1.08)}
+.fb{margin:12px 0 0 48px}
+.fb:empty{display:none}
+.fb .msg{font:600 22px/1.25 Caveat,cursive;color:var(--red)}
+.fb .msg.ok{font-size:26px}
+.hint,.sol,.ans{margin:12px 0 0 48px;background:var(--soft);border-left:4px solid var(--btn);padding:10px 14px;border-radius:0 8px 8px 0}
+.sol{border-left-color:var(--red);padding-left:34px}
+.sol li{margin:4px 0}
+.sol li.nl{list-style:none;margin-left:-20px}
+.ans{display:none;border-left-color:var(--ink)}
+.showans .ans{display:block}
+[hidden]{display:none!important}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 .15em;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}
+.h{display:none}
+.ov{border-top:1.5px solid currentColor;padding:0 .1em}
+svg.nl{display:block;width:100%;max-width:460px;height:auto;margin-top:6px}
+svg.nl .ax{stroke:var(--ink);stroke-width:1.5}svg.nl .axh{fill:var(--ink)}
+svg.nl text{fill:var(--ink);font:12px "Atkinson Hyperlegible",sans-serif;text-anchor:middle}
+svg.nl .shl{stroke:var(--red);stroke-width:5;stroke-linecap:round}svg.nl .ar{fill:var(--red)}
+svg.nl .cl{fill:var(--red);stroke:var(--red);stroke-width:2.5}svg.nl .op{fill:var(--paper);stroke:var(--red);stroke-width:2.5}
+.foot{max-width:900px;margin:18px auto 0;font-size:14px;color:var(--mute)}
+.copyarea{width:100%;height:220px;margin-top:10px;font:14px/1.4 ui-monospace,monospace;border-radius:8px;border:1px solid var(--line);background:var(--paper);padding:10px}
+@media(min-width:760px){.tabs button{flex:1 1 auto;width:0;min-width:104px;padding:10px 12px;line-height:1.3;display:flex;flex-direction:column;justify-content:space-between}}
+@media(max-width:600px){.box,.acts,.fb,.hint,.sol,.ans{margin-left:0}.qh{grid-template-columns:auto minmax(0,1fr)}.mk{grid-column:2;text-align:left;min-height:0}
+.score{width:74px;height:62px;font-size:28px}.in,.in.w{width:100%}.in.s{width:7em}}
+/* printed copy: questions with a squared answer box, answers on their own page */
+#paper{display:none}
+@media print{
+@page{size:A4;margin:14mm}
+:root,:root[data-theme=dark]{color-scheme:light}
+body{background:#fff;font-size:11.5pt}
+body>*{display:none!important}
+#paper{display:block!important}
+#paper h2{font:700 20pt/1.1 "Source Serif 4",Georgia,serif;margin:0}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:10mm;border-bottom:1.5pt solid #14213d;padding-bottom:3mm}
+.ph p{margin:1mm 0 0;font-size:10pt}
+.nm{margin:4mm 0 0;display:flex;gap:8mm}.nm span{flex:1;border-bottom:.75pt solid #14213d;padding-bottom:1mm}.nm span+span{flex:0 0 50mm}
+.pq{break-inside:avoid;margin-top:5mm;display:grid;grid-template-columns:9mm 1fr}
+.pq>b{padding-top:.5mm}
+.work{grid-column:2;height:40mm;margin-top:2mm;border:.75pt solid #14213d;background-image:linear-gradient(#c3d5e6 .5pt,transparent .5pt),linear-gradient(90deg,#c3d5e6 .5pt,transparent .5pt);background-size:5mm 5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pa{break-before:page}
+.pa ol{margin:4mm 0 0;padding-left:8mm}.pa li{margin:0 0 4mm;padding-left:1mm}
+.pf{margin:3mm 0 0;font-size:10pt}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <nav class="back" aria-label="Site"><a href="../">← Yerra</a><a href="../leaving-cert-maths/">Leaving Cert Maths</a></nav>
+ <div class="hd">
+  <div><h1>Algebra worksheets</h1><p class="sub">5th Year · Leaving Certificate Ordinary Level · Strand 4</p></div>
+  <div class="ctl">
+   <label for="code">Set code</label><input id="code" class="code" autocomplete="off" aria-describedby="codehelp">
+   <button class="tb" id="load">Load</button>
+   <button class="tb" id="newset">New questions</button>
+   <button class="tb" id="answers" aria-pressed="false">Show answers</button>
+   <button class="tb" id="print">Print</button>
+   <button class="tb" id="copy">Copy worksheet</button>
+  </div>
+ </div>
+ <nav class="tabs" id="tabs" role="tablist" aria-label="Worksheets"></nav>
+</div></header>
+<main>
+ <section class="sheet" id="sheet" aria-live="off"></section>
+ <p class="foot" id="codehelp">Everyone who enters the same set code gets the same questions, so the whole class can work on one set together. Questions are generated fresh for every code; answers are checked automatically, including equivalent forms such as 3/2 and 1.5.</p>
+</main>
+<div id="paper" aria-hidden="true"></div>
+<script>
+{
+/* ---------- random numbers ---------- */
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+let R=Math.random;
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const nz=(a,b)=>{let v;do v=ri(a,b);while(v===0);return v};
+const pick=a=>a[Math.floor(R()*a.length)];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const lcm=(a,b)=>a*b/gcd(a,b);
+
+/* ---------- maths formatting ---------- */
+const M='−',I=s=>`<i>${s}</i>`,X=I('x'),Y=I('y'),H=s=>`<b class="h">${s}</b>`;
+const N=v=>(v<0?M:'')+(Number.isInteger(v)?Math.abs(v):+Math.abs(v).toFixed(4));
+const mt=s=>`<span class="m">${s}</span>`;
+const sq=b=>`${b}${H('^')}<sup>2</sup>`;
+const fr=(t,b)=>`<span class="fr"><span>${H('(')}${t}${H(')')}</span>${H('/')}<span>${H('(')}${b}${H(')')}</span></span>`;
+const rat=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?N(p):(p<0?M:'')+fr(Math.abs(p),q)};
+const B={x3:[`${X}${H('^')}<sup>3</sup>`,'x^3'],x2:[sq(X),'x^2'],x:[X,'x'],y:[Y,'y'],xy:[X+Y,'x*y'],1:['','']};
+function poly(t,asc){let o='';for(const[c,k]of t){if(!c)continue;const b=B[k][asc?1:0],a=Math.abs(c),cf=(a===1&&b)?'':a;
+ o+=o?(c<0?(asc?'-':' − '):(asc?'+':' + ')):(c<0?(asc?'-':M):'');o+=cf+b}return o||'0'}
+const PH=t=>poly(t),PA=t=>poly(t,1);
+const lin=(a,b)=>PH([[a,'x'],[b,1]]),linA=(a,b)=>PA([[a,'x'],[b,1]]);
+const ylin=(a,b)=>PH([[a,'y'],[b,1]]),ylinA=(a,b)=>PA([[a,'y'],[b,1]]);
+const cx=(c,k)=>PH([[c,k]]);
+const sg=v=>v<0?`− ${N(-v)}`:`+ ${N(v)}`;
+const OPS=['<','≤','>','≥'],FLIP={'<':'>','>':'<','≤':'≥','≥':'≤'};
+const eqs=(...l)=>`<span class="eqs">${l.map((e,i)=>`${'①②'[i]}&nbsp; ${mt(e)}`).join('<br>')}</span>`;
+
+/* ---------- number line ---------- */
+function numline(s){
+ const pts=s.t==='dots'?s.vals:s.t==='seg'?[s.lo,s.hi]:[s.v];
+ if(!pts.length||pts.some(v=>!isFinite(v)))return'';
+ const mn=Math.floor(Math.min(...pts)),mx=Math.ceil(Math.max(...pts)),c=Math.round((mn+mx)/2);
+ const lo=Math.min(c-6,mn-1),hi=Math.max(c+6,mx+1),W=420,y=26,x=v=>24+(v-lo)*(W-48)/(hi-lo);
+ let g=`<line x1="4" y1="${y}" x2="${W-4}" y2="${y}" class="ax"/><path d="M4 ${y}l9 -5v10zM${W-4} ${y}l-9 -5v10z" class="axh"/>`;
+ const step=hi-lo>16?2:1;
+ for(let v=lo;v<=hi;v++)g+=`<line x1="${x(v)}" y1="${y-5}" x2="${x(v)}" y2="${y+5}" class="ax"/>`+(v%step===0?`<text x="${x(v)}" y="${y+24}">${N(v)}</text>`:'');
+ const dot=(v,cl)=>`<circle cx="${x(v)}" cy="${y}" r="6.5" class="${cl?'cl':'op'}"/>`;
+ if(s.t==='ray'){const left=s.op==='<'||s.op==='≤',e=left?14:W-14;
+  g+=`<line x1="${x(s.v)}" y1="${y}" x2="${e}" y2="${y}" class="shl"/><path class="ar" d="${left?`M6 ${y}l12 -8v16z`:`M${W-6} ${y}l-12 -8v16z`}"/>`+dot(s.v,s.op==='≤'||s.op==='≥')}
+ else if(s.t==='seg')g+=`<line x1="${x(s.lo)}" y1="${y}" x2="${x(s.hi)}" y2="${y}" class="shl"/>`+dot(s.lo,s.o1==='≤'||s.o1==='≥')+dot(s.hi,s.o2==='≤'||s.o2==='≥');
+ else g+=s.vals.map(v=>dot(v,1)).join('');
+ return`<svg class="nl" viewBox="0 0 ${W} 60" role="img" aria-label="Number line">${g}</svg>`}
+
+/* ---------- expression parser (implicit multiplication binds tighter than ÷) ---------- */
+const norm=s=>s.replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/\s+/g,'');
+function parse(src){
+ const s=norm(src),T=[],vs=new Set();let i=0;
+ while(i<s.length){const c=s[i];
+  if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const v=parseFloat(s.slice(i,j));if(isNaN(v))throw 0;T.push({t:'n',v});i=j}
+  else if(s.slice(i,i+4).toLowerCase()==='sqrt'){T.push({t:'f'});i+=4}
+  else if(s.slice(i,i+2)==='pi'){T.push({t:'n',v:Math.PI});i+=2}
+  else if(/[a-zA-Z]/.test(c)){T.push({t:'v',v:c});vs.add(c);i++}
+  else if('+-*/^()'.includes(c)){T.push({t:c});i++}
+  else throw 0}
+ let p=0;const pk=()=>T[p],eat=t=>T[p]&&T[p].t===t?(p++,true):false;
+ const E=()=>{let f=Tm();while(pk()&&(pk().t==='+'||pk().t==='-')){const o=T[p++].t,g=Tm(),a=f;f=o==='+'?v=>a(v)+g(v):v=>a(v)-g(v)}return f};
+ const Tm=()=>{let f=IM();while(pk()&&(pk().t==='*'||pk().t==='/')){const o=T[p++].t,g=IM(),a=f;f=o==='*'?v=>a(v)*g(v):v=>a(v)/g(v)}return f};
+ const IM=()=>{let f=U();while(pk()&&'nv(f'.includes(pk().t)){const g=P(),a=f;f=v=>a(v)*g(v)}return f};
+ const U=()=>{if(eat('-')){const g=U();return v=>-g(v)}if(eat('+'))return U();return P()};
+ const P=()=>{const b=A();if(eat('^')){const e=U();return v=>Math.pow(b(v),e(v))}return b};
+ const A=()=>{const k=T[p++];if(!k)throw 0;
+  if(k.t==='n')return()=>k.v;
+  if(k.t==='v')return v=>v[k.v];
+  if(k.t==='f'){const g=P();return v=>Math.sqrt(g(v))}
+  if(k.t==='('){const g=E();if(!eat(')'))throw 0;return g}
+  throw 0};
+ const f=E();if(p!==T.length)throw 0;return{f,vs}}
+function equiv(f,g,vars,pos,ratio){let ok=0,k0=null;
+ for(let t=0;t<16&&ok<6;t++){const p={};for(const v of vars)p[v]=pos?0.5+Math.random()*4:Math.random()*6-3;
+  const a=f(p),b=g(p);if(!isFinite(a)||!isFinite(b)||(ratio&&Math.abs(b)<1e-9))continue;
+  if(ratio){const r=a/b;if(k0===null){if(Math.abs(r)<1e-9)return false;k0=r}else if(Math.abs(r-k0)>1e-6*Math.max(1,Math.abs(k0)))return false}
+  else if(Math.abs(a-b)>1e-7*Math.max(1,Math.abs(a),Math.abs(b)))return false;ok++}
+ return ok>=4}
+const near=(a,b,t=1e-6)=>Math.abs(a-b)<=t+1e-9*Math.abs(b);
+function val(s){s=norm(s).replace(/^[a-zA-Z]+=/,'').replace(/^€/,'').replace(/(cm|km|m|euro|€)$/,'');const p=parse(s);if(p.vs.size)throw 0;return p.f({})}
+const list=s=>norm(s).replace(/[{}]/g,'').split(/,|;|or|and/).filter(Boolean).map(val);
+const uniq=a=>a.filter((v,i)=>a.findIndex(w=>near(w,v,1e-6))===i);
+function terms(s){let d=0,k=1;for(let i=0;i<s.length;i++){const c=s[i];if(c==='(')d++;else if(c===')')d--;else if(!d&&(c==='+'||c==='-')&&i>0&&!'^*/('.includes(s[i-1]))k++}return k}
+function bracketOK(src){let P;try{P=parse(src)}catch(e){return true}const e=(x,y)=>P.f({x,y}),vs=[...P.vs];
+ const ints=a=>a.every(v=>Math.abs(v-Math.round(v))<1e-9);
+ if(vs.every(v=>v==='x')){const c=e(0,0),p=e(1,0)-c,q=e(-1,0)-c,a=(p+q)/2,b=(p-q)/2;
+  if(Math.abs(e(2,0)-(4*a+2*b+c))>1e-9||!ints([a,b,c]))return true;
+  const co=[a,b,c].map(Math.round);if(co.reduce((s,v)=>gcd(s,v),0)>1)return false;
+  return !(c===0&&co.filter(Boolean).length>1)}
+ if(vs.every(v=>v==='x'||v==='y')){const c=e(0,0),a=e(1,0)-c,b=e(0,1)-c;
+  if(Math.abs(e(2,3)-(2*a+3*b+c))>1e-9||!ints([a,b,c]))return true;
+  return [a,b,c].map(Math.round).reduce((s,v)=>gcd(s,v),0)<=1}
+ return true}
+function factored(s){let d=0,st=0,rest='';const groups=[];
+ for(let i=0;i<s.length;i++){const c=s[i];
+  if(c==='('){if(!d)st=i+1;d++}else if(c===')'){d--;if(!d)groups.push(s.slice(st,i))}
+  else if(!d){if((c==='+'||c==='-')&&i>0&&!'^*/('.includes(s[i-1]))return'That equals the expression, but it isn’t factorised yet. It should be things multiplied together, like 3x(x + 2).';rest+=c}}
+ if(!groups.length)return'Write your answer as a product, using brackets.';
+ if(groups.length<2&&!rest.replace(/^-/,'').replace(/\*/g,''))return'Take the common factor outside the bracket.';
+ for(const g of groups)if(!bracketOK(g))return'Nearly! One bracket still has a common factor. Factorise fully.';
+ return true}
+
+/* ---------- typed-answer preview ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+function pretty(src){const s=norm(src);let o='',i=0;
+ while(i<s.length){
+  if(s.slice(i,i+4).toLowerCase()==='sqrt'){o+='√';i+=4;continue}
+  if(s.slice(i,i+2)==='pi'){o+='π';i+=2;continue}
+  const c=s[i];
+  if(c==='^'){let j=i+1,e='';
+   if(s[j]==='('){let d=0;for(;j<s.length;j++){if(s[j]==='(')d++;if(s[j]===')'){d--;if(!d){j++;break}}}e=s.slice(i+2,j-1)}
+   else{const m=/^-?(\d+\.?\d*|[a-zA-Z])/.exec(s.slice(j));e=m?m[0]:'';j+=e.length}
+   o+=`<sup>${pretty(e)}</sup>`;i=j;continue}
+  o+=/[a-zA-Z]/.test(c)?`<i>${c}</i>`:c==='*'?'×':c==='-'?' − ':c==='+'?' + ':c==='='?' = ':esc(c);i++}
+ return o.trim()}
+
+/* ---------- worksheet 1: expressions ---------- */
+const W1=[
+()=>{let a,b,c,d;do{a=ri(2,8);b=ri(2,7);c=nz(-6,6);d=nz(-6,6)}while(!(a+c)||!(b+d));const A=[[a+c,'x'],[b+d,'y']];
+ return{q:`Simplify ${mt(PH([[a,'x'],[b,'y'],[c,'x'],[d,'y']]))}`,t:'expr',vars:'xy',form:'simp',maxT:2,ans:PA(A),a:PH(A),
+ hint:`Collect the ${X} terms, then the ${Y} terms. Each sign belongs to the term after it.`,
+ sol:[`${X} terms: ${PH([[a,'x'],[c,'x']])} = ${cx(a+c,'x')}`,`${Y} terms: ${PH([[b,'y'],[d,'y']])} = ${cx(b+d,'y')}`,`Answer: ${PH(A)}`]}},
+()=>{let a,b,c,d,e,f;do{a=ri(2,5);b=ri(1,4);c=nz(-6,6);d=ri(2,4);e=ri(1,3);f=ri(1,6)}while(a*b===d*e||a*c+d*f===0);
+ const A=[[a*b-d*e,'x'],[a*c+d*f,1]];
+ return{q:`Expand and simplify ${mt(`${a}(${lin(b,c)}) − ${d}(${lin(e,-f)})`)}`,t:'expr',vars:'x',form:'simp',maxT:2,ans:PA(A),a:PH(A),
+ mis:[[PA([[a*b-d*e,'x'],[a*c-d*f,1]]),`Watch the minus in front of the second bracket: ${M}${d} × ${M}${f} = +${d*f}.`]],
+ hint:`Multiply every term inside each bracket by the number in front. The second multiplier is ${M}${d}, not ${d}.`,
+ sol:[`${PH([[a*b,'x'],[a*c,1],[-d*e,'x'],[d*f,1]])}`,`Collect like terms: ${PH(A)}`]}},
+()=>{const a=nz(-7,7),b=nz(-7,7),A=[[1,'x2'],[a+b,'x'],[a*b,1]];
+ return{q:`Expand and simplify ${mt(`(${lin(1,a)})(${lin(1,b)})`)}`,t:'expr',vars:'x',form:'simp',maxT:3,ans:PA(A),a:PH(A),
+ hint:`Multiply each term in the first bracket by each term in the second: ${X} by both terms, then ${N(a)} by both terms.`,
+ sol:[`${X}(${lin(1,b)}) ${sg(a)}(${lin(1,b)})`,`= ${PH([[1,'x2'],[b,'x'],[a,'x'],[a*b,1]])}`,`= ${PH(A)}`]}},
+()=>{const p=ri(2,4),qq=ri(1,3),a=nz(-5,5),b=nz(-5,5),A=[[p*qq,'x2'],[p*b+qq*a,'x'],[a*b,1]];
+ return{q:`Expand and simplify ${mt(`(${lin(p,a)})(${lin(qq,b)})`)}`,t:'expr',vars:'x',form:'simp',maxT:3,ans:PA(A),a:PH(A),
+ hint:`Four multiplications: first × first, first × last, second × first, second × last. Then collect the ${X} terms.`,
+ sol:[`${cx(p,'x')}(${lin(qq,b)}) ${sg(a)}(${lin(qq,b)})`,`= ${PH([[p*qq,'x2'],[p*b,'x'],[a*qq,'x'],[a*b,1]])}`,`= ${PH(A)}`]}},
+()=>{const a=nz(-6,6),A=[[1,'x2'],[2*a,'x'],[a*a,1]];
+ return{q:`Expand ${mt(`(${lin(1,a)})${H('^')}<sup>2</sup>`)}`,t:'expr',vars:'x',form:'simp',maxT:3,ans:PA(A),a:PH(A),
+ mis:[[PA([[1,'x2'],[a*a,1]]),`Squaring a bracket means multiplying it by itself: (${lin(1,a)})(${lin(1,a)}). There's a middle term!`]],
+ hint:`Write it as (${lin(1,a)})(${lin(1,a)}) and multiply out.`,
+ sol:[`(${lin(1,a)})(${lin(1,a)})`,`= ${PH([[1,'x2'],[a,'x'],[a,'x'],[a*a,1]])}`,`= ${PH(A)}`]}},
+()=>{const a=ri(2,4),b=nz(-4,4),c=ri(1,5),x=nz(-3,3),y=nz(-3,3),t1=a*x*x,t2=b*x*y,t3=-c*y,v=t1+t2+t3;
+ return{q:`Find the value of ${mt(PH([[a,'x2'],[b,'xy'],[-c,'y']]))} when ${mt(`${X} = ${N(x)}`)} and ${mt(`${Y} = ${N(y)}`)}.`,t:'num',pre:'Value =',ans:v,
+ mis:x<0?[[-t1+t2+t3,`A negative number squared is positive: (${N(x)})² = ${x*x}.`]]:[],
+ hint:'Put each number in brackets when you substitute, especially negatives.',
+ sol:[`${a}(${N(x)})² ${b<0?'−':'+'} ${Math.abs(b)}(${N(x)})(${N(y)}) − ${c}(${N(y)})`,`= ${N(t1)} ${sg(t2)} ${sg(t3)}`,`= ${N(v)}`]}},
+()=>{const a=nz(-4,4),b=nz(-4,4),c=nz(-5,5),A=[[1,'x3'],[a+b,'x2'],[c+a*b,'x'],[a*c,1]],tri=PH([[1,'x2'],[b,'x'],[c,1]]);
+ return{q:`Expand and simplify ${mt(`(${lin(1,a)})(${tri})`)}`,t:'expr',vars:'x',form:'simp',maxT:4,ans:PA(A),a:PH(A),
+ hint:`Multiply ${X} by all three terms in the second bracket, then ${N(a)} by all three. Then collect like terms.`,
+ sol:[`${X}(${tri}) ${sg(a)}(${tri})`,`= ${PH([[1,'x3'],[b,'x2'],[c,'x'],[a,'x2'],[a*b,'x'],[a*c,1]])}`,`= ${PH(A)}`]}},
+()=>{let p,qq;do{p=pick([2,3,4,5]);qq=pick([2,3,4,5])}while(p===qq);const a=nz(-5,5),b=nz(-5,5),L=lcm(p,qq),u=L/p,v=L/qq,num=[[u+v,'x'],[u*a+v*b,1]];
+ return{q:`Write as a single fraction: ${mt(`${fr(lin(1,a),p)} + ${fr(lin(1,b),qq)}`)}`,t:'expr',vars:'x',form:'frac',ans:`(${PA(num)})/${L}`,a:fr(PH(num),L),
+ mis:[[`(${PA([[2,'x'],[a+b,1]])})/${p+qq}`,`You can't add the denominators. Use a common denominator (${L}) first.`]],
+ hint:`The lowest common denominator is ${L}. Multiply the top of each fraction by the same number as its bottom.`,
+ sol:[`= ${fr(`${u}(${lin(1,a)})`,L)} + ${fr(`${v}(${lin(1,b)})`,L)}`,`= ${fr(PH([[u,'x'],[u*a,1],[v,'x'],[v*b,1]]),L)}`,`= ${fr(PH(num),L)}`]}}];
+
+/* ---------- worksheet 2: factorising ---------- */
+const W2=[
+()=>{const g=ri(2,6);let m,k;do{m=ri(1,5);k=nz(-7,7)}while(gcd(m,k)!==1);
+ return{q:`Factorise fully ${mt(PH([[g*m,'x2'],[g*k,'x']]))}`,t:'expr',vars:'x',form:'factor',ans:`${g}x(${linA(m,k)})`,a:`${g}${X}(${lin(m,k)})`,
+ hint:'The highest common factor has a number part and an x part. Take out both.',
+ sol:[`HCF of ${cx(g*m,'x2')} and ${cx(g*k,'x')} is ${g}${X}`,`${g}${X}(${lin(m,k)})`,`Check: multiply back out to get ${PH([[g*m,'x2'],[g*k,'x']])}`]}},
+()=>{const g=ri(2,5);let a,b,c;do{a=ri(1,6);b=nz(-6,6);c=nz(-9,9)}while(gcd(gcd(a,b),c)!==1);const inn=[[a,'x'],[b,'y'],[c,1]];
+ return{q:`Factorise ${mt(PH([[g*a,'x'],[g*b,'y'],[g*c,1]]))}`,t:'expr',vars:'xy',form:'factor',ans:`${g}(${PA(inn)})`,a:`${g}(${PH(inn)})`,
+ hint:'Find the biggest number that divides into all three terms.',
+ sol:[`${g} divides into ${g*a}, ${Math.abs(g*b)} and ${Math.abs(g*c)}`,`${g}(${PH(inn)})`]}},
+()=>{const p=nz(-6,6),qq=nz(-6,6);
+ return{q:`Factorise ${mt(PH([[1,'xy'],[qq,'x'],[p,'y'],[p*qq,1]]))}`,t:'expr',vars:'xy',form:'factor',ans:`(${linA(1,p)})(${ylinA(1,qq)})`,a:`(${lin(1,p)})(${ylin(1,qq)})`,
+ hint:'Group the first two terms and the last two terms. Take a common factor out of each pair.',
+ sol:[`${X}(${ylin(1,qq)}) ${sg(p)}(${ylin(1,qq)})`,`= (${lin(1,p)})(${ylin(1,qq)})`]}},
+()=>{const a=ri(2,12);
+ return{q:`Factorise ${mt(PH([[1,'x2'],[-a*a,1]]))}`,t:'expr',vars:'x',form:'factor',ans:`(x-${a})(x+${a})`,a:`(${X} − ${a})(${X} + ${a})`,
+ hint:`This is a difference of two squares: ${I('a')}² − ${I('b')}² = (${I('a')} − ${I('b')})(${I('a')} + ${I('b')}).`,
+ sol:[`${sq(X)} − ${a*a} = ${sq(X)} − ${a}²`,`= (${X} − ${a})(${X} + ${a})`]}},
+()=>{let b,c;do{b=ri(2,5);c=ri(1,9)}while(gcd(b,c)!==1);
+ return{q:`Factorise ${mt(PH([[b*b,'x2'],[-c*c,1]]))}`,t:'expr',vars:'x',form:'factor',ans:`(${b}x-${c})(${b}x+${c})`,a:`(${lin(b,-c)})(${lin(b,c)})`,
+ hint:`Both terms are perfect squares. What do you square to get ${cx(b*b,'x2')}?`,
+ sol:[`= (${b}${X})² − ${c}²`,`= (${lin(b,-c)})(${lin(b,c)})`]}},
+()=>{let p,qq;do{p=ri(1,8);qq=ri(1,8)}while(p===qq);
+ return{q:`Factorise ${mt(PH([[1,'x2'],[p+qq,'x'],[p*qq,1]]))}`,t:'expr',vars:'x',form:'factor',ans:`(${linA(1,p)})(${linA(1,qq)})`,a:`(${lin(1,p)})(${lin(1,qq)})`,
+ hint:`Find two numbers that multiply to ${p*qq} and add to ${p+qq}.`,
+ sol:[`Product ${p*qq}, sum ${p+qq}: the numbers are ${p} and ${qq}`,`(${lin(1,p)})(${lin(1,qq)})`]}},
+()=>{let p,qq;do{p=ri(1,9);qq=-ri(1,9)}while(p+qq===0);
+ return{q:`Factorise ${mt(PH([[1,'x2'],[p+qq,'x'],[p*qq,1]]))}`,t:'expr',vars:'x',form:'factor',ans:`(${linA(1,p)})(${linA(1,qq)})`,a:`(${lin(1,p)})(${lin(1,qq)})`,
+ mis:[[`(${linA(1,-p)})(${linA(1,-qq)})`,'Your signs are the wrong way round. Multiply your brackets out to see.']],
+ hint:`Find two numbers that multiply to ${N(p*qq)} and add to ${N(p+qq)}. A negative product means one number is negative.`,
+ sol:[`Product ${N(p*qq)}, sum ${N(p+qq)}: the numbers are ${N(p)} and ${N(qq)}`,`(${lin(1,p)})(${lin(1,qq)})`]}},
+()=>{const a=pick([2,3,5]);let m,k,b;do{m=nz(-6,6);k=nz(-6,6);b=a*k+m}while(gcd(a,m)!==1||!b);
+ return{q:`Factorise ${mt(PH([[a,'x2'],[b,'x'],[m*k,1]]))}`,t:'expr',vars:'x',form:'factor',ans:`(${linA(a,m)})(${linA(1,k)})`,a:`(${lin(a,m)})(${lin(1,k)})`,
+ hint:`Multiply ${a} × ${N(m*k)} = ${N(a*m*k)}. Find two numbers that multiply to ${N(a*m*k)} and add to ${N(b)}, then split the middle term.`,
+ sol:[`${a} × ${N(m*k)} = ${N(a*m*k)}. Numbers: ${N(a*k)} and ${N(m)}`,`${PH([[a,'x2'],[a*k,'x'],[m,'x'],[m*k,1]])}`,`= ${cx(a,'x')}(${lin(1,k)}) ${sg(m)}(${lin(1,k)})`,`= (${lin(a,m)})(${lin(1,k)})`]}}];
+
+/* ---------- worksheet 3: linear equations ---------- */
+const W3=[
+()=>{const a=ri(2,9),x=nz(-8,8),b=nz(-12,12),c=a*x+b;
+ return{q:`Solve ${mt(`${lin(a,b)} = ${N(c)}`)}`,t:'num',ans:x,
+ hint:`Get the ${X} term on its own first: deal with the ${N(Math.abs(b))}, then divide.`,
+ sol:[`${cx(a,'x')} = ${N(c)} ${sg(-b)}`,`${cx(a,'x')} = ${N(c-b)}`,`${X} = ${N(c-b)} ÷ ${a} = ${N(x)}`,`Check: ${a}(${N(x)}) ${sg(b)} = ${N(c)} ✓`]}},
+()=>{let a,c;do{a=ri(2,6);c=ri(1,5)}while(a===c);const b=nz(-5,5),x=nz(-6,6),d=a*(x+b)-c*x;
+ return{q:`Solve ${mt(`${a}(${lin(1,b)}) = ${lin(c,d)}`)}`,t:'num',ans:x,
+ hint:`Multiply out the bracket, then get all the ${X} terms on one side.`,
+ sol:[`${PH([[a,'x'],[a*b,1]])} = ${lin(c,d)}`,`${PH([[a,'x'],[-c,'x']])} = ${N(d)} ${sg(-a*b)}`,`${cx(a-c,'x')} = ${N(d-a*b)}`,`${X} = ${N(x)}`]}},
+()=>{let a,c;do{a=ri(3,7);c=ri(1,6)}while(a===c);const b=ri(1,5),d=ri(1,5),x=nz(-6,6),e=a*(x-b)-c*(x+d),w=(e+a*b-c*d)/(a-c);
+ return{q:`Solve ${mt(`${a}(${lin(1,-b)}) − ${c}(${lin(1,d)}) = ${N(e)}`)}`,t:'num',ans:x,
+ mis:near(w,x)?[]:[[w,`Check the second bracket: ${M}${c} × ${d} = ${M}${c*d}.`]],
+ hint:`Careful with the second bracket: you are multiplying by ${M}${c}.`,
+ sol:[`${PH([[a,'x'],[-a*b,1],[-c,'x'],[-c*d,1]])} = ${N(e)}`,`${PH([[a-c,'x'],[-a*b-c*d,1]])} = ${N(e)}`,`${cx(a-c,'x')} = ${N(e+a*b+c*d)}`,`${X} = ${N(x)}`]}},
+()=>{let p,qq,x,a,b,r;for(let i=0;i<999;i++){p=pick([2,3,4,5,6]);qq=pick([2,3,4,5,6]);x=nz(-10,12);a=nz(-6,6);b=nz(-6,6);
+  if(p!==qq&&(qq*(x+a)+p*(x+b))%(p*qq)===0){r=(qq*(x+a)+p*(x+b))/(p*qq);break}}
+ const L=lcm(p,qq),u=L/p,v=L/qq;
+ return{q:`Solve ${mt(`${fr(lin(1,a),p)} + ${fr(lin(1,b),qq)} = ${N(r)}`)}`,t:'num',ans:x,
+ hint:`Multiply every term (including the right-hand side) by ${L} to clear the fractions.`,
+ sol:[`Multiply every term by ${L}:`,`${u}(${lin(1,a)}) + ${v}(${lin(1,b)}) = ${N(r*L)}`,`${PH([[u,'x'],[u*a,1],[v,'x'],[v*b,1]])} = ${N(r*L)}`,`${cx(u+v,'x')} = ${N(r*L-u*a-v*b)}`,`${X} = ${N(x)}`]}},
+()=>{let p,qq,m,x,a,b,r,L,u,v;for(let i=0;i<999;i++){p=pick([2,3,4,5]);qq=pick([2,3,4,5]);m=ri(2,3);x=nz(-8,10);a=nz(-6,6);b=nz(-6,6);
+  if(p===qq)continue;L=lcm(p,qq);u=L/p;v=L/qq;if(u*m===v)continue;const top=qq*(m*x+a)-p*(x+b);if(top%(p*qq)===0){r=top/(p*qq);break}}
+ const w=(r*L-u*a-v*b)/(u*m-v);
+ return{q:`Solve ${mt(`${fr(lin(m,a),p)} − ${fr(lin(1,b),qq)} = ${N(r)}`)}`,t:'num',ans:x,
+ mis:near(w,x)?[]:[[w,`The minus sign in front of the second fraction multiplies everything in its bracket: ${M}${v}(${lin(1,b)}) = ${PH([[-v,'x'],[-v*b,1]])}.`]],
+ hint:`Multiply every term by ${L}. Put the top of the second fraction in a bracket — the minus applies to all of it.`,
+ sol:[`Multiply every term by ${L}:`,`${u}(${lin(m,a)}) − ${v}(${lin(1,b)}) = ${N(r*L)}`,`${PH([[u*m,'x'],[u*a,1],[-v,'x'],[-v*b,1]])} = ${N(r*L)}`,`${cx(u*m-v,'x')} = ${N(r*L-u*a+v*b)}`,`${X} = ${N(x)}`]}},
+()=>{let k,x,s,t;do{k=ri(3,6);x=ri(3,20);s=ri(2,15);t=k*x-s-x}while(t<=0);
+ return{q:`I think of a number. I multiply it by ${k} and subtract ${s}. The answer is ${t} more than the number I started with. Write an equation and find the number.`,t:'num',pre:'Number =',ans:x,
+ hint:`Let the number be ${X}. The left side is "${k} times ${X}, subtract ${s}"; the right side is "${X} plus ${t}".`,
+ sol:[`${PH([[k,'x'],[-s,1]])} = ${lin(1,t)}`,`${cx(k-1,'x')} = ${t+s}`,`${X} = ${x}`]}},
+()=>{const w=ri(3,15),d=ri(2,8),P=2*(2*w+d);
+ return{q:`The length of a rectangle is ${d} cm more than its width. Its perimeter is ${P} cm. Find the width.`,t:'num',pre:'Width =',post:'cm',ans:w,
+ hint:`Let the width be ${X}. Then the length is ${lin(1,d)}. Perimeter = 2 × width + 2 × length.`,
+ sol:[`Width = ${X}, length = ${lin(1,d)}`,`2${X} + 2(${lin(1,d)}) = ${P}`,`${PH([[4,'x'],[2*d,1]])} = ${P}`,`4${X} = ${P-2*d}`,`${X} = ${w} cm`]}},
+()=>{let a,b,c,d;do{a=ri(3,9);c=ri(1,a-1);b=nz(-9,9);d=nz(-9,9)}while((d-b)%(a-c)===0);
+ return{q:`Solve ${mt(`${lin(a,b)} = ${lin(c,d)}`)}. Give your answer as a fraction.`,t:'num',ans:(d-b)/(a-c),tol:0.0051,a:rat(d-b,a-c),
+ hint:`Get the ${X} terms on the left and the numbers on the right. The answer won't be a whole number.`,
+ sol:[`${PH([[a,'x'],[-c,'x']])} = ${N(d)} ${sg(-b)}`,`${cx(a-c,'x')} = ${N(d-b)}`,`${X} = ${rat(d-b,a-c)}`]}}];
+
+/* ---------- worksheet 4: simultaneous equations ---------- */
+function elim(a1,b1,c1,a2,b2,c2,x,y){const L=lcm(a1,a2),k1=L/a1,k2=L/a2,lab=(k,s)=>k===1?s:`${s} × ${k}`;
+ return[`${lab(k1,'①')}: ${PH([[L,'x'],[b1*k1,'y']])} = ${N(c1*k1)}`,`${lab(k2,'②')}: ${PH([[L,'x'],[b2*k2,'y']])} = ${N(c2*k2)}`,
+ `Subtract: ${cx(b1*k1-b2*k2,'y')} = ${N(c1*k1-c2*k2)}, so ${Y} = ${N(y)}`,`Put ${Y} = ${N(y)} into ①: ${cx(a1,'x')} ${sg(b1*y)} = ${N(c1)}, so ${X} = ${N(x)}`]}
+const W4=[
+()=>{let x,y;do{x=nz(-6,9);y=nz(-6,9)}while(x===y);const s=x+y,d=x-y;
+ return{q:`Solve the simultaneous equations ${eqs(`${PH([[1,'x'],[1,'y']])} = ${N(s)}`,`${PH([[1,'x'],[-1,'y']])} = ${N(d)}`)}`,t:'xy',ans:[x,y],
+ hint:`Add the two equations — the ${Y} terms cancel.`,
+ sol:[`① + ②: 2${X} = ${N(s+d)}, so ${X} = ${N(x)}`,`Put into ①: ${N(x)} + ${Y} = ${N(s)}, so ${Y} = ${N(y)}`]}},
+()=>{const a=ri(1,5),b=ri(1,5),x=nz(-6,6),y=nz(-6,6),c=a*x+y,d=b*x-y;
+ return{q:`Solve ${eqs(`${PH([[a,'x'],[1,'y']])} = ${N(c)}`,`${PH([[b,'x'],[-1,'y']])} = ${N(d)}`)}`,t:'xy',ans:[x,y],
+ hint:`The ${Y} terms are +${Y} and ${M}${Y}. Adding the equations gets rid of them.`,
+ sol:[`① + ②: ${cx(a+b,'x')} = ${N(c+d)}, so ${X} = ${N(x)}`,`Put into ①: ${cx(a,'x')} + ${Y} = ${N(c)} → ${N(a*x)} + ${Y} = ${N(c)}, so ${Y} = ${N(y)}`]}},
+()=>{let a1,b1,a2,b2;do{a1=ri(1,5);b1=nz(-5,5);a2=ri(1,5);b2=nz(-5,5)}while(a1*b2-a2*b1===0||a1===a2||Math.abs(b1)===Math.abs(b2));
+ const x=nz(-5,5),y=nz(-5,5),c1=a1*x+b1*y,c2=a2*x+b2*y;
+ return{q:`Solve ${eqs(`${PH([[a1,'x'],[b1,'y']])} = ${N(c1)}`,`${PH([[a2,'x'],[b2,'y']])} = ${N(c2)}`)}`,t:'xy',ans:[x,y],
+ hint:`Multiply one or both equations so the ${X} terms (or the ${Y} terms) match, then add or subtract.`,
+ sol:elim(a1,b1,c1,a2,b2,c2,x,y)}},
+()=>{let m,a,b;do{m=nz(-3,3);a=ri(1,4);b=ri(1,3)}while(a+b*m===0);const k=nz(-5,5),x=nz(-4,4),y=m*x+k,c=a*x+b*y;
+ return{q:`Solve ${eqs(`${Y} = ${lin(m,k)}`,`${PH([[a,'x'],[b,'y']])} = ${N(c)}`)}`,t:'xy',ans:[x,y],
+ hint:`① tells you what ${Y} equals. Substitute (${lin(m,k)}) for ${Y} in ②.`,
+ sol:[`${cx(a,'x')} + ${b}(${lin(m,k)}) = ${N(c)}`,`${PH([[a,'x'],[b*m,'x'],[b*k,1]])} = ${N(c)}`,`${cx(a+b*m,'x')} = ${N(c-b*k)}, so ${X} = ${N(x)}`,`${Y} = ${N(m)}(${N(x)}) ${sg(k)} = ${N(y)}`]}},
+()=>{let p,qq;do{p=pick([2,3,4]);qq=pick([2,3,5])}while(p===qq);let x,y,a,b,L;do{x=p*nz(-3,3);y=qq*nz(-3,3);a=ri(1,3);b=ri(1,3);L=lcm(p,qq)}while((L/p)*(-b)-a*(L/qq)===0);
+ const r=x/p+y/qq,c=a*x-b*y;
+ return{q:`Solve ${eqs(`${fr(X,p)} + ${fr(Y,qq)} = ${N(r)}`,`${PH([[a,'x'],[-b,'y']])} = ${N(c)}`)}`,t:'xy',ans:[x,y],
+ hint:`Multiply ① by ${L} to clear the fractions first.`,
+ sol:[`① × ${L}: ${PH([[L/p,'x'],[L/qq,'y']])} = ${N(r*L)} — call this ①`,...elim(L/p,L/qq,r*L,a,-b,c,x,y)]}},
+()=>{let A,C,a1,k1,a2,k2;do{A=ri(8,20);C=ri(4,A-2);a1=ri(1,4);k1=ri(1,5);a2=ri(1,4);k2=ri(1,5)}while(a1*k2-a2*k1===0||a1===a2);
+ const T1=a1*A+k1*C,T2=a2*A+k2*C;
+ return{q:`A group of ${a1} adult${a1>1?'s':''} and ${k1} child${k1>1?'ren':''} pays €${T1} for cinema tickets. Another group of ${a2} adult${a2>1?'s':''} and ${k2} child${k2>1?'ren':''} pays €${T2}. Find the price of an adult ticket and of a child ticket.`,
+ t:'xy',lab:['Adult €','Child €'],ans:[A,C],
+ hint:`Let an adult ticket cost €${X} and a child ticket €${Y}. Write one equation for each group.`,
+ sol:[`Let adult = €${X}, child = €${Y}`,`① ${PH([[a1,'x'],[k1,'y']])} = ${T1}`,`② ${PH([[a2,'x'],[k2,'y']])} = ${T2}`,...elim(a1,k1,T1,a2,k2,T2,A,C),`Adult €${A}, child €${C}`]}},
+()=>{const f=pick([3,3.5,4,4.5,5]),r=pick([1.5,2,2.5]),d1=ri(3,6),d2=ri(9,15),c1=f+r*d1,c2=f+r*d2,e=v=>v.toFixed(2);
+ return{q:`A taxi charges a fixed fee plus a rate per kilometre. A ${d1} km journey costs €${e(c1)} and a ${d2} km journey costs €${e(c2)}. Find the fixed fee and the rate per km.`,
+ t:'xy',lab:['Fixed fee €','Rate per km €'],ans:[f,r],tol:0.0051,
+ hint:`Let the fee be €${X} and the rate €${Y} per km. Then ${X} + ${d1}${Y} = ${e(c1)}.`,
+ sol:[`① ${X} + ${d1}${Y} = ${e(c1)}`,`② ${X} + ${d2}${Y} = ${e(c2)}`,`② − ①: ${d2-d1}${Y} = ${e(c2-c1)}, so ${Y} = ${e(r)}`,`${X} = ${e(c1)} − ${d1} × ${e(r)} = ${e(f)}`,`Fixed fee €${e(f)}, rate €${e(r)} per km`]}}];
+
+/* ---------- worksheet 5: quadratic equations ---------- */
+const W5=[
+()=>{let p,qq;do{p=nz(-9,9);qq=nz(-9,9)}while(p===qq||p+qq===0);
+ return{q:`Solve ${mt(`${PH([[1,'x2'],[-(p+qq),'x'],[p*qq,1]])} = 0`)}`,t:'roots',ans:[p,qq],
+ hint:`Factorise the left-hand side, then let each bracket equal 0.`,
+ sol:[`(${lin(1,-p)})(${lin(1,-qq)}) = 0`,`${lin(1,-p)} = 0 or ${lin(1,-qq)} = 0`,`${X} = ${N(p)} or ${X} = ${N(qq)}`]}},
+()=>{const a=ri(2,12);
+ return{q:`Solve ${mt(`${PH([[1,'x2'],[-a*a,1]])} = 0`)}`,t:'roots',ans:[a,-a],mis:[[[a],`Good — but there's a second root. ${M}${a} squared is also ${a*a}.`]],
+ hint:'Difference of two squares, or add the number to both sides and take the square root (± !).',
+ sol:[`(${X} − ${a})(${X} + ${a}) = 0`,`${X} = ${a} or ${X} = ${M}${a}`]}},
+()=>{const b=nz(-9,9);
+ return{q:`Solve ${mt(`${PH([[1,'x2'],[b,'x']])} = 0`)}`,t:'roots',ans:[0,-b],mis:[[[-b],`Don't divide both sides by ${X} — you lose the root ${X} = 0. Take ${X} out as a common factor instead.`]],
+ hint:`There's no constant term, so take ${X} out as a common factor.`,
+ sol:[`${X}(${lin(1,b)}) = 0`,`${X} = 0 or ${lin(1,b)} = 0`,`${X} = 0 or ${X} = ${N(-b)}`]}},
+()=>{const a=pick([2,3,5]);let m,k,b;do{m=nz(-7,7);k=nz(-7,7);b=a*k+m}while(gcd(a,m)!==1||!b);
+ return{q:`Solve ${mt(`${PH([[a,'x2'],[b,'x'],[m*k,1]])} = 0`)}`,t:'roots',ans:[-m/a,-k],tol:0.0051,a:`${X} = ${rat(-m,a)} or ${X} = ${N(-k)}`,
+ hint:`Factorise into (${a}${X} ± ?)(${X} ± ?). One root will be a fraction.`,
+ sol:[`(${lin(a,m)})(${lin(1,k)}) = 0`,`${lin(a,m)} = 0 → ${X} = ${rat(-m,a)}`,`${lin(1,k)} = 0 → ${X} = ${N(-k)}`]}},
+()=>{let a,b,c,D;do{a=ri(1,3);b=nz(-7,7);c=nz(-6,6);D=b*b-4*a*c}while(D<=0||Number.isInteger(Math.sqrt(D)));
+ const r1=(-b+Math.sqrt(D))/(2*a),r2=(-b-Math.sqrt(D))/(2*a),f=v=>N(+v.toFixed(2));
+ return{q:`Solve ${mt(`${PH([[a,'x2'],[b,'x'],[c,1]])} = 0`)}, giving your answers correct to two decimal places.`,t:'roots',ans:[r1,r2],tol:0.0051,a:`${X} = ${f(r1)} or ${X} = ${f(r2)}`,
+ hint:`This doesn't factorise. Use the formula ${X} = ${fr(`${M}${I('b')} ± √<span class="ov">${I('b')}² − 4${I('ac')}</span>`,`2${I('a')}`)} (it's on page 20 of the Formulae and Tables).`,
+ sol:[`${I('a')} = ${a}, ${I('b')} = ${N(b)}, ${I('c')} = ${N(c)}`,`${X} = ${fr(`${N(-b)} ± √<span class="ov">${b<0?`(${N(b)})`:b}² − 4(${a})(${N(c)})</span>`,2*a)} = ${fr(`${N(-b)} ± √${D}`,2*a)}`,`${X} = ${f(r1)} or ${X} = ${f(r2)}`]}},
+()=>{let p,qq;do{p=nz(-7,7);qq=nz(-7,7)}while(p===qq||p+qq===0);const k=-(p+qq),m=-p*qq;
+ return{q:`Solve ${mt(`${X}(${lin(1,k)}) = ${N(m)}`)}`,t:'roots',ans:[p,qq],
+ hint:'Multiply out and bring everything to one side so that it equals 0 before you factorise.',
+ sol:[`${PH([[1,'x2'],[k,'x']])} = ${N(m)}`,`${PH([[1,'x2'],[k,'x'],[-m,1]])} = 0`,`(${lin(1,-p)})(${lin(1,-qq)}) = 0`,`${X} = ${N(p)} or ${X} = ${N(qq)}`]}},
+()=>{const w=ri(3,12),k=ri(1,6),A=w*(w+k);
+ return{q:`A rectangular garden is ${k} m longer than it is wide. Its area is ${A} m². Write a quadratic equation and solve it to find the width.`,t:'num',pre:'Width =',post:'m',ans:w,
+ mis:[[-(w+k),`That's a root of the equation, but a width can't be negative. Reject it and use the other root.`]],
+ hint:`Let the width be ${X}, so the length is ${lin(1,k)}. Area = width × length.`,
+ sol:[`${X}(${lin(1,k)}) = ${A}`,`${PH([[1,'x2'],[k,'x'],[-A,1]])} = 0`,`(${lin(1,-w)})(${lin(1,w+k)}) = 0`,`${X} = ${w} or ${X} = ${M}${w+k}`,`A width can't be negative, so the width is ${w} m`]}},
+()=>{let p,qq;do{p=nz(-7,7);qq=nz(-7,7)}while(p===qq||p+qq===0);const A=[[1,'x2'],[-(p+qq),'x'],[p*qq,1]];
+ return{q:`Write a quadratic equation in the form ${mt(`${I('a')}${sq(X)} + ${I('b')}${X} + ${I('c')} = 0`)} whose roots are ${mt(`${X} = ${N(p)}`)} and ${mt(`${X} = ${N(qq)}`)}.`,
+ t:'expr',vars:'x',form:'prop',post:'= 0',ans:PA(A),a:`${PH(A)} = 0`,ph:'e.g. x^2 − 5x + 6',
+ mis:[[PA([[1,'x2'],[p+qq,'x'],[p*qq,1]]),`Check the signs. A root of ${N(p)} comes from the factor (${lin(1,-p)}).`]],
+ hint:`If ${X} = ${N(p)} is a root, then (${lin(1,-p)}) is a factor. Multiply the two factors.`,
+ sol:[`(${lin(1,-p)})(${lin(1,-qq)}) = 0`,`${PH(A)} = 0`]}}];
+
+/* ---------- worksheet 6: changing the subject ---------- */
+const v_=I('v'),u_=I('u'),a_=I('a'),t_=I('t'),A_=I('A'),r_=I('r');
+const SUBJ=[
+{f:`${v_} = ${u_} + ${I('at')}`,s:'t',v:'vua',ans:'(v-u)/a',a:fr(`${v_} − ${u_}`,a_),hint:`Subtract ${u_} from both sides, then divide by ${a_}.`,sol:[`${v_} − ${u_} = ${I('at')}`,`${t_} = ${fr(`${v_} − ${u_}`,a_)}`]},
+{f:`${Y} = ${I('mx')} + ${I('c')}`,s:'x',v:'ymc',ans:'(y-c)/m',a:fr(`${Y} − ${I('c')}`,I('m')),hint:`Subtract ${I('c')}, then divide by ${I('m')}.`,sol:[`${Y} − ${I('c')} = ${I('mx')}`,`${X} = ${fr(`${Y} − ${I('c')}`,I('m'))}`]},
+{f:`${A_} = ${fr(1,2)}${I('bh')}`,s:'h',v:'Ab',ans:'2A/b',a:fr(`2${A_}`,I('b')),hint:'Multiply both sides by 2 to clear the fraction first.',sol:[`2${A_} = ${I('bh')}`,`${I('h')} = ${fr(`2${A_}`,I('b'))}`]},
+{f:`${I('P')} = 2(${I('l')} + ${I('w')})`,s:'w',v:'Pl',ans:'P/2-l',a:`${fr(I('P'),2)} − ${I('l')}`,hint:'Divide both sides by 2 first (or multiply out the bracket).',sol:[`${fr(I('P'),2)} = ${I('l')} + ${I('w')}`,`${I('w')} = ${fr(I('P'),2)} − ${I('l')}`]},
+{f:`${v_}² = ${u_}² + 2${I('as')}`,s:'s',v:'vua',ans:'(v^2-u^2)/(2a)',a:fr(`${v_}² − ${u_}²`,`2${a_}`),hint:`Subtract ${u_}² from both sides, then divide by 2${a_}.`,sol:[`${v_}² − ${u_}² = 2${I('as')}`,`${I('s')} = ${fr(`${v_}² − ${u_}²`,`2${a_}`)}`]},
+{f:`${A_} = π${r_}²`,s:'r',v:'A',ans:'sqrt(A/pi)',a:`√<span class="ov">${fr(A_,'π')}</span>`,hint:`Divide by π to get ${r_}² on its own, then take the square root.`,sol:[`${r_}² = ${fr(A_,'π')}`,`${r_} = √<span class="ov">${fr(A_,'π')}</span>`]},
+{f:`${I('C')} = 2π${r_}`,s:'r',v:'C',ans:'C/(2pi)',a:fr(I('C'),'2π'),hint:'Divide both sides by 2π.',sol:[`${r_} = ${fr(I('C'),'2π')}`]},
+{f:`${I('F')} = ${fr(9,5)}${I('C')} + 32`,s:'C',v:'F',ans:'5(F-32)/9',a:fr(`5(${I('F')} − 32)`,9),hint:'Subtract 32, then multiply both sides by 5 and divide by 9.',sol:[`${I('F')} − 32 = ${fr(9,5)}${I('C')}`,`5(${I('F')} − 32) = 9${I('C')}`,`${I('C')} = ${fr(`5(${I('F')} − 32)`,9)}`]},
+{f:`${I('V')} = ${fr(1,3)}π${r_}²${I('h')}`,s:'h',v:'Vr',ans:'3V/(pi*r^2)',a:fr(`3${I('V')}`,`π${r_}²`),hint:`Multiply by 3, then divide by π${r_}².`,sol:[`3${I('V')} = π${r_}²${I('h')}`,`${I('h')} = ${fr(`3${I('V')}`,`π${r_}²`)}`]},
+{f:`${I('E')} = ${fr(1,2)}${I('mv')}²`,s:'v',v:'Em',ans:'sqrt(2E/m)',a:`√<span class="ov">${fr(`2${I('E')}`,I('m'))}</span>`,hint:`Multiply by 2, divide by ${I('m')}, then take the square root.`,sol:[`2${I('E')} = ${I('mv')}²`,`${v_}² = ${fr(`2${I('E')}`,I('m'))}`,`${v_} = √<span class="ov">${fr(`2${I('E')}`,I('m'))}</span>`]},
+{f:`${fr(X,a_)} + ${I('b')} = ${I('c')}`,s:'x',v:'abc',ans:'a(c-b)',a:`${a_}(${I('c')} − ${I('b')})`,hint:`Subtract ${I('b')} first, then multiply by ${a_}.`,sol:[`${fr(X,a_)} = ${I('c')} − ${I('b')}`,`${X} = ${a_}(${I('c')} − ${I('b')})`]},
+{f:`${I('s')} = ${fr(`(${u_} + ${v_})${t_}`,2)}`,s:'u',v:'svt',ans:'2s/t-v',a:`${fr(`2${I('s')}`,t_)} − ${v_}`,hint:`Multiply by 2, divide by ${t_}, then subtract ${v_}.`,sol:[`2${I('s')} = (${u_} + ${v_})${t_}`,`${fr(`2${I('s')}`,t_)} = ${u_} + ${v_}`,`${u_} = ${fr(`2${I('s')}`,t_)} − ${v_}`]}];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function W6(){const pool=shuffle(SUBJ).slice(0,6).map(F=>()=>({q:`Make ${mt(I(F.s))} the subject of ${mt(F.f)}`,t:'expr',vars:F.v,subj:F.s,pos:1,form:'any',ans:F.ans,a:`${I(F.s)} = ${F.a}`,pre:`${I(F.s)} =`,ph:'e.g. (v − u)/a',hint:F.hint,sol:F.sol}));
+ return[...pool,
+ ()=>{const u=ri(0,10),a=ri(2,9),t=ri(2,8),v=u+a*t;
+  return{q:`Using ${mt(`${v_} = ${u_} + ${I('at')}`)}, find ${mt(t_)} when ${mt(`${v_} = ${v}`)}, ${mt(`${u_} = ${u}`)} and ${mt(`${a_} = ${a}`)}.`,t:'num',pre:`${t_} =`,ans:t,
+  hint:`Rearrange to make ${t_} the subject first, or substitute and solve.`,
+  sol:[`${t_} = ${fr(`${v_} − ${u_}`,a_)}`,`${t_} = ${fr(`${v} − ${u}`,a)} = ${fr(v-u,a)} = ${t}`]}},
+ ()=>{const r=ri(2,9),A=+(Math.PI*r*r).toFixed(1),rr=Math.sqrt(A/Math.PI);
+  return{q:`The area of a circle is ${mt(`${A} cm²`)}. Using ${mt(`${A_} = π${r_}²`)}, find the radius, correct to one decimal place.`,t:'num',pre:`${r_} =`,post:'cm',ans:+rr.toFixed(1),tol:0.051,a:rr.toFixed(1),
+  hint:`Rearrange to ${r_} = √(${A_}/π), then use your calculator.`,
+  sol:[`${r_} = √<span class="ov">${fr(A_,'π')}</span>`,`${r_} = √<span class="ov">${fr(A,'π')}</span> = ${rr.toFixed(3)}…`,`${r_} ≈ ${rr.toFixed(1)} cm`]}}]}
+
+/* ---------- worksheet 7: inequalities ---------- */
+const ray=(v,op)=>numline({t:'ray',v,op});
+const W7=[
+()=>{const a=ri(2,6),k=nz(-6,6),b=nz(-10,10),o=pick(OPS),c=a*k+b;
+ return{q:`Solve ${mt(`${lin(a,b)} ${o} ${N(c)}`)}, ${mt(`${X} ∈ ℝ`)}, and show the solution on a number line.`,t:'ineq',ans:{op:o,v:k},
+ hint:'Solve it just like an equation. The sign only reverses if you multiply or divide by a negative.',
+ sol:[`${cx(a,'x')} ${o} ${N(c)} ${sg(-b)}`,`${cx(a,'x')} ${o} ${N(c-b)}`,`${X} ${o} ${N(k)}`,ray(k,o)]}},
+()=>{const a=ri(2,5),k=nz(-6,6),b=nz(-9,9),o=pick(OPS),c=b-a*k,f=FLIP[o];
+ return{q:`Solve ${mt(`${N(b)} − ${cx(a,'x')} ${o} ${N(c)}`)}, ${mt(`${X} ∈ ℝ`)}.`,t:'ineq',neg:1,ans:{op:f,v:k},
+ hint:`You'll end up dividing by ${M}${a}. What happens to an inequality sign when you divide by a negative?`,
+ sol:[`${M}${cx(a,'x')} ${o} ${N(c)} ${sg(-b)}`,`${M}${cx(a,'x')} ${o} ${N(c-b)}`,`Divide both sides by ${M}${a} and <b>reverse</b> the sign:`,`${X} ${f} ${N(k)}`,ray(k,f)]}},
+()=>{let a,c;do{a=ri(2,6);c=ri(1,7)}while(a===c);const b=nz(-4,4),k=nz(-5,5),o=pick(OPS),d=(a-c)*k+a*b,neg=a<c,f=neg?FLIP[o]:o;
+ return{q:`Solve ${mt(`${a}(${lin(1,b)}) ${o} ${lin(c,d)}`)}, ${mt(`${X} ∈ ℝ`)}.`,t:'ineq',neg,ans:{op:f,v:k},
+ hint:`Multiply out the bracket, then collect the ${X} terms on the left.${neg?' Watch the sign of the x coefficient!':''}`,
+ sol:[`${PH([[a,'x'],[a*b,1]])} ${o} ${lin(c,d)}`,`${PH([[a,'x'],[-c,'x']])} ${o} ${N(d)} ${sg(-a*b)}`,`${cx(a-c,'x')} ${o} ${N(d-a*b)}`,neg?`Divide by ${N(a-c)} and reverse the sign: ${X} ${f} ${N(k)}`:`${X} ${f} ${N(k)}`,ray(k,f)]}},
+()=>{const m=ri(2,4),b=nz(-5,5),k1=nz(-5,3),k2=k1+ri(2,6),o1=pick(['<','≤']),o2=pick(['<','≤']),lo=m*k1+b,hi=m*k2+b;
+ return{q:`Solve ${mt(`${N(lo)} ${o1} ${lin(m,b)} ${o2} ${N(hi)}`)}, ${mt(`${X} ∈ ℝ`)}, and show the solution on a number line.`,t:'range',ans:{lo:k1,o1,hi:k2,o2},
+ hint:'Whatever you do to the middle, do to all three parts.',
+ sol:[`${b<0?`Add ${-b} to`:`Subtract ${b} from`} all three parts: ${N(lo-b)} ${o1} ${cx(m,'x')} ${o2} ${N(hi-b)}`,`Divide all three parts by ${m}: ${N(k1)} ${o1} ${X} ${o2} ${N(k2)}`,numline({t:'seg',lo:k1,o1,hi:k2,o2})]}},
+()=>{const a=ri(2,5),b=ri(1,8),k=ri(2,6),o=pick(['<','≤']),bound=o==='<'?k+1:k,c=a*bound-b,vals=[...Array(k)].map((_,i)=>i+1);
+ return{q:`List the values of ${mt(X)} that satisfy ${mt(`${lin(a,-b)} ${o} ${N(c)}`)}, ${mt(`${X} ∈ ℕ`)}.`,t:'set',nat:1,ans:vals,
+ hint:`Solve the inequality first. ℕ = {1, 2, 3, …}. Is the boundary value included?`,
+ sol:[`${cx(a,'x')} ${o} ${N(c+b)}`,`${X} ${o} ${bound}`,`${X} ∈ {${vals.join(', ')}}`,numline({t:'dots',vals})]}},
+()=>{const m=pick([2,3]),b=nz(-4,4),k1=ri(-4,0),k2=k1+ri(2,5),lo=m*k1+b-1,hi=m*k2+b,vals=[];for(let v=k1;v<=k2;v++)vals.push(v);
+ return{q:`List the values of ${mt(X)} that satisfy ${mt(`${N(lo)} < ${lin(m,b)} ≤ ${N(hi)}`)}, ${mt(`${X} ∈ ℤ`)}.`,t:'set',ans:vals,
+ hint:'Solve for x in all three parts, then list the integers (whole numbers, including negatives and 0) in the range.',
+ sol:[`${N(lo-b)} < ${cx(m,'x')} ≤ ${N(hi-b)}`,`${rat(lo-b,m)} < ${X} ≤ ${N(k2)}`,`${X} ∈ {${vals.map(N).join(', ')}}`,numline({t:'dots',vals})]}},
+()=>{const p=ri(2,5),a=nz(-6,6),qq=nz(-4,6),o=pick(OPS),k=p*qq-a;
+ return{q:`Solve ${mt(`${fr(lin(1,a),p)} ${o} ${N(qq)}`)}, ${mt(`${X} ∈ ℝ`)}.`,t:'ineq',ans:{op:o,v:k},
+ hint:`Multiply both sides by ${p} first. ${p} is positive, so the sign stays the same.`,
+ sol:[`Multiply both sides by ${p}: ${lin(1,a)} ${o} ${N(p*qq)}`,`${X} ${o} ${N(k)}`,ray(k,o)]}}];
+
+const WS=[
+ {id:'expressions',name:'Expressions',blurb:'Simplify, expand, evaluate and add algebraic fractions.',gen:()=>W1},
+ {id:'factorising',name:'Factorising',blurb:'Common factors, grouping, difference of two squares and quadratic trinomials.',gen:()=>W2},
+ {id:'linear',name:'Linear equations',blurb:'Equations with brackets, fractions and word problems.',gen:()=>W3},
+ {id:'simultaneous',name:'Simultaneous equations',blurb:'Two equations, two unknowns — elimination, substitution and problems in context.',gen:()=>W4},
+ {id:'quadratics',name:'Quadratic equations',blurb:'Solve by factorising and by the formula; form equations from roots.',gen:()=>W5},
+ {id:'formulae',name:'Changing the subject',blurb:'Rearrange formulae from Maths and Science, then substitute values.',gen:W6},
+ {id:'inequalities',name:'Inequalities',blurb:'Linear and double inequalities, number lines, ℕ and ℤ solution sets.',gen:()=>W7}];
+
+/* ---------- state ---------- */
+let code='',cur=0,showAns=false,sets=[];
+const genAll=()=>{sets=WS.map(w=>{R=mulberry(hash(code+'|'+w.id));return w.gen().map(g=>Object.assign(g(),{st:{}}))});R=Math.random};
+function defAns(Q){if(Q.a&&Q.t!=='num')return Q.a;
+ switch(Q.t){
+  case'num':return`${Q.pre||X+' ='} ${Q.a??N(Q.ans)}${Q.post?' '+Q.post:''}`;
+  case'roots':return Q.ans.map(r=>`${X} = ${N(+r.toFixed(2))}`).join(' or ');
+  case'xy':{const l=Q.lab||[X,Y];if(Q.lab)return Q.lab.map((s,j)=>`${s.replace(' €','')} = €${Q.tol?Q.ans[j].toFixed(2):Q.ans[j]}`).join(', ');return`${l[0]} = ${Q.tol?Q.ans[0].toFixed(2):N(Q.ans[0])}, ${l[1]} = ${Q.tol?Q.ans[1].toFixed(2):N(Q.ans[1])}`}
+  case'ineq':return`${X} ${Q.ans.op} ${N(Q.ans.v)}`;
+  case'range':return`${N(Q.ans.lo)} ${Q.ans.o1} ${X} ${Q.ans.o2} ${N(Q.ans.hi)}`;
+  case'set':return`{${Q.ans.map(N).join(', ')}}`}}
+function inputs(Q){
+ const box=(k,ph,w='')=>`<input data-k="${k}" class="in ${w}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" aria-label="Answer">`;
+ const sel=k=>`<select data-k="${k}" class="sel" aria-label="Inequality sign">${OPS.map(o=>`<option>${o}</option>`).join('')}</select>`;
+ const pre=s=>s?`<span class="pre">${s}</span>`:'';
+ switch(Q.t){
+  case'num':return pre(Q.pre||`${X} =`)+box('a','e.g. 4 or −5/2','s')+pre(Q.post);
+  case'roots':return pre(`${X} =`)+box('a','e.g. 3, −2');
+  case'expr':return pre(Q.pre)+box('a',Q.ph||'e.g. 3x^2 − 5x + 2','w')+pre(Q.post);
+  case'xy':return(Q.lab||[X,Y]).map((l,j)=>`<label class="pair">${pre(l+' =')}${box(j?'b':'a','','s')}</label>`).join('');
+  case'ineq':return pre(X)+sel('o')+box('a','number','s');
+  case'range':return box('a','','s')+sel('o1')+pre(X)+sel('o2')+box('b','','s');
+  case'set':return pre('{')+box('a','e.g. 1, 2, 3')+pre('}')}}
+function score(i){const qs=sets[i];return[qs.filter(Q=>Q.st.ok).length,qs.length]}
+function renderTabs(){$('#tabs').innerHTML=WS.map((w,i)=>{const[s,t]=score(i);return`<button role="tab" id="tab-${w.id}" aria-selected="${i===cur}" data-w="${i}">${w.name}<span>${s} / ${t}</span></button>`}).join('');const a=$('#tabs [aria-selected=true]'),n=$('#tabs');n.scrollLeft=a.offsetLeft-n.offsetLeft-16}
+function render(){
+ const w=WS[cur],qs=sets[cur],[s,t]=score(cur);
+ $('#sheet').className='sheet'+(showAns?' showans':'');
+ $('#sheet').innerHTML=`<div class="sh"><div><h2>${w.name}</h2><p>${w.blurb} Set ${esc(code)}.</p></div><div class="score" id="score" aria-label="Score">${s}/${t}</div></div>
+ <p class="tip">Type powers with <code>^</code> (x^2), fractions with <code>/</code> (3/4), square roots with <code>sqrt( )</code> and π as <code>pi</code>. Press Enter to check.</p>`+
+ qs.map((Q,i)=>`<article class="qc" data-i="${i}"><div class="qh"><span class="qn">${i+1}</span><div class="qt">${Q.q}</div><span class="mk" aria-live="polite"></span></div>
+ <div class="box">${inputs(Q)}<div class="pv"></div></div>
+ <div class="acts"><button class="b p" data-act="check">Check</button><button class="b" data-act="hint">Hint</button><button class="b" data-act="sol">Show solution</button></div>
+ <div class="fb" aria-live="polite"></div><div class="hint" hidden>${Q.hint}</div>
+ <ol class="sol" hidden>${Q.sol.map(l=>l.startsWith('<svg')?`<li class="nl">${l}</li>`:`<li>${l}</li>`).join('')}</ol>
+ <p class="ans">Answer: ${defAns(Q)}</p></article>`).join('');
+ qs.forEach((Q,i)=>{if(Q.st.ok||Q.st.after)mark(i,true,Q.st.after?'after':'')});
+ renderTabs()}
+const $=s=>document.querySelector(s);
+function mark(i,ok,kind){const c=document.querySelector(`.qc[data-i="${i}"] .mk`);if(!c)return;c.textContent=ok?(kind==='after'?'✓ (after solution)':'✓'):'✗';c.style.fontSize=kind==='after'?'20px':'';c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+const PRAISE=['Well done!','Excellent!','Spot on!','Correct!','Lovely work!'];
+
+/* ---------- checking ---------- */
+function check(Q,card){
+ const g=k=>{const e=card.querySelector(`[data-k="${k}"]`);return e?e.value.trim():''};
+ const r=(ok,msg='',extra='')=>({ok,msg,extra}),tol=Q.tol||1e-6;
+ try{switch(Q.t){
+ case'num':{const s=g('a');if(!s)return r(0,'Type your answer first.');const x=val(s);
+  if(near(x,Q.ans,tol))return r(1);for(const[mv,msg]of Q.mis||[])if(near(x,mv,tol))return r(0,msg);
+  return r(0,'Not quite. Substitute your answer back into the question to check it.')}
+ case'roots':{const s=g('a');if(!s)return r(0,'Type your roots, separated by a comma.');const xs=uniq(list(s)),want=uniq(Q.ans);
+  const hits=want.filter(w=>xs.some(x=>near(x,w,tol))).length;
+  if(hits===want.length&&xs.length===want.length)return r(1);
+  for(const[mv,msg]of Q.mis||[])if(mv.length===xs.length&&mv.every(w=>xs.some(x=>near(x,w,tol))))return r(0,msg);
+  if(xs.length===want.length&&want.every(w=>xs.some(x=>near(x,-w,tol))))return r(0,'Check your signs. If (x − 3) is a factor, the root is x = 3, not −3.');
+  if(hits&&xs.length<want.length)return r(0,'Good start, but there are two roots. Find the other one.');
+  if(hits)return r(0,'One of your roots is right. Check the other one.');
+  return r(0,'Not quite. Substitute each value into the equation — it should give 0.')}
+ case'expr':{let s=g('a');if(!s)return r(0,'Type your answer first.');s=norm(s).replace(/=0$/,'');if(Q.subj)s=s.replace(new RegExp('^'+Q.subj+'='),'');
+  const P=parse(s);for(const v of P.vs)if(!Q.vars.includes(v))return r(0,v===Q.subj?`Your answer still contains ${v}. The subject should appear only on the left-hand side.`:`Your answer uses “${v}”, which isn't in the question.`);
+  const T=parse(Q.ans),pr=Q.form==='prop',same=equiv(P.f,T.f,Q.vars,Q.pos,pr);
+  if(!same){for(const[ma,msg]of Q.mis||[])if(equiv(P.f,parse(ma).f,Q.vars,Q.pos,pr))return r(0,msg);
+   return r(0,Q.form==='factor'?'Multiply your answer back out — it doesn’t give the original expression.':'Not quite. Try putting a number in for each letter in both versions to compare.')}
+  if(Q.form==='simp'){if(s.includes('('))return r(0,'The right value, but expand all the brackets.');if(terms(s)>Q.maxT)return r(0,'The right value, but not fully simplified. Collect the like terms.')}
+  if(Q.form==='factor'){const f=factored(s);if(f!==true)return r(0,f)}
+  if(Q.form==='frac'&&!s.includes('/'))return r(0,'That’s equivalent, but write it as a single fraction.');
+  return r(1)}
+ case'xy':{const a=g('a'),b=g('b');if(!a||!b)return r(0,'Fill in both values.');const x=val(a),y=val(b),[ax,ay]=Q.ans;
+  if(near(x,ax,tol)&&near(y,ay,tol))return r(1);
+  if(near(x,ay,tol)&&near(y,ax,tol))return r(0,'Right numbers, but they’re the wrong way round.');
+  if(near(x,ax,tol)||near(y,ay,tol))return r(0,'One value is right. Substitute it back into an equation to find the other.');
+  return r(0,'Not quite. Your values must work in <b>both</b> equations — try substituting them.')}
+ case'ineq':{const s=g('a');if(!s)return r(0,'Type the boundary number first.');const v=val(s),o=g('o'),{op,v:w}=Q.ans,line=ray(v,o);
+  if(near(v,w)&&o===op)return r(1,'',line);
+  if(near(v,w)&&o===FLIP[op])return r(0,Q.neg?'Right number, but you divided by a negative — so the sign must be reversed.':'Right number. Check which way the inequality sign points.',line);
+  if(near(v,w))return r(0,'Right number. Check whether the boundary value is included (< or ≤).',line);
+  if(o===op)return r(0,'Right sign. Check your arithmetic for the number.',line);
+  return r(0,'Not quite. Test a value of x in the original inequality.',line)}
+ case'range':{const a=g('a'),b=g('b');if(!a||!b)return r(0,'Fill in both boundary numbers.');const lo=val(a),hi=val(b),o1=g('o1'),o2=g('o2'),A=Q.ans,line=numline({t:'seg',lo,o1,hi,o2});
+  const nums=near(lo,A.lo)&&near(hi,A.hi);
+  if(nums&&o1===A.o1&&o2===A.o2)return r(1,'',line);
+  if(nums)return r(0,'Right boundary numbers. Check the signs — which ends are included?',line);
+  return r(0,'Not quite. Make sure you do the same thing to all three parts.',line)}
+ case'set':{const s=g('a');if(!s)return r(0,'List the values, separated by commas.');const xs=uniq(list(s)).sort((p,q)=>p-q),want=Q.ans,line=numline({t:'dots',vals:xs});
+  if(xs.length===want.length&&want.every(w=>xs.some(x=>near(x,w))))return r(1,'',line);
+  if(Q.nat&&xs.some(x=>near(x,0)))return r(0,'ℕ = {1, 2, 3, …} — it doesn’t include 0.',line);
+  if(xs.some(x=>!Number.isInteger(x)))return r(0,`Only whole numbers belong to ${Q.nat?'ℕ':'ℤ'}.`,line);
+  if(want.filter(w=>xs.some(x=>near(x,w))).length)return r(0,'Some of these are right. Check the endpoints — is each boundary included?',line);
+  return r(0,'Not quite. Solve the inequality first, then list the values.',line)}
+ }}catch(e){return r(0,'I couldn’t read that. Check the brackets, and type powers with ^ (e.g. x^2).')}}
+
+/* ---------- events ---------- */
+$('#sheet').addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const card=b.closest('.qc'),i=+card.dataset.i,Q=sets[cur][i],act=b.dataset.act;
+ if(act==='hint'){const h=card.querySelector('.hint');h.hidden=!h.hidden;return}
+ if(act==='sol'){const s=card.querySelector('.sol');s.hidden=!s.hidden;if(!s.hidden&&!Q.st.ok)Q.st.shown=true;return}
+ const res=check(Q,card),fb=card.querySelector('.fb');
+ fb.innerHTML=`<div class="msg ${res.ok?'ok':''}">${res.ok?(Q.st.shown&&!Q.st.ok?'Correct — try the next one without the solution!':PRAISE[Math.floor(Math.random()*PRAISE.length)]):res.msg}</div>${res.extra?`<div>Your answer on a number line:</div>${res.extra}`:''}`;
+ card.querySelectorAll('.in').forEach(x=>x.classList.toggle('right',!!res.ok));
+ if(res.ok){if(Q.st.shown&&!Q.st.ok){Q.st.after=true;mark(i,true,'after')}else{Q.st.ok=true;mark(i,true)}}
+ else if(!Q.st.ok)mark(i,false);
+ const[s,t]=score(cur);$('#score').textContent=`${s}/${t}`;renderTabs()});
+$('#sheet').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.in,.sel')){e.preventDefault();e.target.closest('.qc').querySelector('[data-act=check]').click()}});
+$('#sheet').addEventListener('input',e=>{if(!e.target.matches('.in'))return;const card=e.target.closest('.qc'),Q=sets[cur][+card.dataset.i],pv=card.querySelector('.pv');
+ if(!['expr','num','roots'].includes(Q.t)){pv.innerHTML='';return}const v=e.target.value.trim();pv.innerHTML=v&&/[\^/*a-z]/i.test(v)?`Reads as: <span class="m">${pretty(v)}</span>`:''});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;cur=+b.dataset.w;history.replaceState(null,'','#'+WS[cur].id);render();$('#sheet').scrollIntoView({block:'nearest'})});
+$('#tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;cur=(cur+(e.key==='ArrowRight'?1:WS.length-1))%WS.length;history.replaceState(null,'','#'+WS[cur].id);render();document.querySelector(`#tab-${WS[cur].id}`).focus()});
+function load(c){code=(c||'').trim().slice(0,12)||String(1000+Math.floor(Math.random()*9000));$('#code').value=code;try{localStorage.setItem('alg-ol-code',code)}catch(e){}genAll();render()}
+$('#load').addEventListener('click',()=>load($('#code').value));
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')load($('#code').value)});
+$('#newset').addEventListener('click',()=>load(''));
+$('#answers').addEventListener('click',e=>{showAns=!showAns;e.currentTarget.setAttribute('aria-pressed',showAns);e.currentTarget.textContent=showAns?'Hide answers':'Show answers';$('#sheet').classList.toggle('showans',showAns)});
+$('#copy').addEventListener('click',async e=>{
+ const w=WS[cur],d=document.createElement('div'),txt=h=>{d.innerHTML=h;d.querySelectorAll('.ov').forEach(o=>{o.prepend('(');o.append(')')});return d.textContent.replace(/\s+/g,' ').trim()};
+ const text=`${w.name} (Leaving Cert Ordinary Level algebra, set ${code})\n\n`+sets[cur].map((Q,i)=>`${i+1}. ${txt(Q.q)}`).join('\n\n')+'\n\nAnswers\n'+sets[cur].map((Q,i)=>`${i+1}. ${txt(defAns(Q))}`).join('\n');
+ const btn=e.currentTarget;try{await navigator.clipboard.writeText(text);btn.textContent='Copied ✓';setTimeout(()=>btn.textContent='Copy worksheet',1800)}
+ catch(err){let t=$('#copyarea');if(!t){t=document.createElement('textarea');t.id='copyarea';t.className='copyarea';t.setAttribute('aria-label','Worksheet text to copy');$('#sheet').prepend(t)}t.value=text;t.focus();t.select()}});
+function paper(){
+ const w=WS[cur],qs=sets[cur],top=t=>`<div class="ph"><div><h2>${t}</h2><p>Leaving Cert Ordinary Level algebra</p></div><p>Set ${esc(code)}</p></div>`;
+ $('#paper').innerHTML=top(w.name)+'<p class="nm"><span>Name:</span><span>Date:</span></p>'+`<p class="pf">Check your answers and see worked solutions at yerra.ie/algebra-worksheets: load set code ${esc(code)} and choose ${w.name}.</p>`
+ +qs.map((Q,i)=>`<div class="pq"><b>${i+1}.</b><div>${Q.q}</div><div class="work"></div></div>`).join('')
+ +`<section class="pa">${top(w.name+': answers')}<ol>${qs.map(Q=>`<li>${defAns(Q)}</li>`).join('')}</ol></section>`}
+window.addEventListener('beforeprint',paper);
+$('#print').addEventListener('click',()=>{paper();window.print()});
+let saved='';try{saved=localStorage.getItem('alg-ol-code')||''}catch(e){}
+const h=location.hash.slice(1),hi=WS.findIndex(w=>w.id===h);if(hi>=0)cur=hi;
+load(saved);
+window.addEventListener('hashchange',()=>{const j=WS.findIndex(w=>w.id===location.hash.slice(1));if(j>=0&&j!==cur){cur=j;render()}});
+}
+</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
+</html>
