@@ -261,6 +261,11 @@ const ask=()=>{ans=sh(cur)[0];w.querySelectorAll("[data-k]").forEach(y=>y.setAtt
 el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=+b.dataset.m;el.querySelectorAll("[data-m]").forEach(y=>y.setAttribute("aria-pressed",y===b));score=tries=0;draw();if(mode)ask();else bx.textContent=lang?"Tapáil focal chun a bhrí a fheiceáil.":"Tapáil focal chun a bhrí a fheiceáil."});
 const mo=el.querySelector("[data-more]");if(mo)mo.onclick=()=>{cur=set();draw();if(mode)ask()};draw();bx.textContent="Tapáil focal chun a bhrí a fheiceáil. Ansin bain triail as Tástáil tú féin."};
 
+/* Two games per topic, from the shared file ../yerra-games.js. The word web takes their place if that file does not load. */
+const GJ=new URL("../yerra-games.js",doc.currentScript.src).href;let gp;
+const loadG=()=>gp||(gp=new Promise((yes,no)=>{const s=doc.createElement("script");s.src=GJ;s.onload=()=>globalThis.YERRAGAMES?yes():no();s.onerror=no;setTimeout(no,8000);doc.head.append(s)}).catch(()=>{gp=0;throw 0}));
+const games=(el,c)=>{el.textContent="Na cluichí á lódáil…";loadG().then(()=>{if(el.isConnected)globalThis.YERRAGAMES.mount(el,c,true)}).catch(e=>{if(e)console.error(e);if(!el.isConnected)return;const s=el.closest("section");s.querySelector("h3").textContent="Gréasán focal";s.querySelector(".vzi").textContent="Féach mar a cheanglaíonn na heochairfhocail leis an topaic seo.";web(el,c)})};
+
 /* ---------- 3. Step-by-step flow (ordered processes) ---------- */
 const flow=(el,c)=>{const O=c.u.o.filter(o=>o.s&&o.s.length>2&&o.s.length<10);let j=0;
 el.innerHTML=`${O.length>1?`<label class="vr"><span>Próiseas</span><select>${O.map((o,k)=>`<option value="${k}">${E(P(o.q)).slice(0,90)}</option>`).join("")}</select></label>`:`<p style="margin:0 0 8px"><b>${M(O[0].q)}</b></p>`}
@@ -566,7 +571,7 @@ if(/science|biolog|agricultur|home economics/.test(SITE)){const dg=/\bcells?\b|c
 if(c.ev.length>=4&&!/careers/.test(SITE))out.unshift([0,0,"Amlíne","Tapáil na dátaí chun a fheiceáil cad a tharla. Ansin cuir imeachtaí in ord.",timeline]);
 if(c.u.o&&c.u.o.some(o=>o.s&&o.s.length>2&&o.s.length<10))out.push([0,0,"Céim ar chéim","Féach ar na céimeanna ceann ar cheann, ansin tóg an t-ord tú féin.",flow]);
 if(LG&&c.u.k&&c.u.k.length>=4&&"speechSynthesis"in window)out.push([0,0,"Éist","Hear the words spoken, then test your listening.",listen]);
-if(c.u.k&&c.u.k.filter(x=>P(x.k).length<46).length>=4)out.push([0,0,c.lang?"Gréasán focal":"Gréasán focal","Féach mar a cheanglaíonn na heochairfhocail leis an topaic seo.",web]);return out};
+if(c.u.k&&c.u.k.filter(x=>P(x.k).length<46).length>=4)out.push([0,0,"Cluichí","Dhá chluiche leis na heochairfhocail ón topaic seo.",games]);return out};
 const ctx=t=>{const b=B.uni(t),u=b.u;const title=P(Array.isArray(u.t)?u.t[1]||u.t[0]:u.t||"");return{u,t,title,en:typeof YQ!=="undefined"&&YQ[t.id]||title,lang:b.lang,ev:/french|german|irish|gaeilge|russian|ukrain/.test(SITE)?[]:events(u)}};
 globalThis.VIZ={pickW,ctx,kit,plot,R,live,tone,f2,fm,E,sh,ri,rnd,noMo};
 const show=(box,t,sub)=>{if(!t)return;const c=ctx(t),ws=pickW(c);box.innerHTML=`<div class="vz"${sub?' style="margin-top:28px;border-top:3px solid var(--line,#8886);padding-top:18px"':""}><h2 tabindex="-1">${sub?"Tuilleadh le taiscéaladh":"Taiscéal"}</h2><p>Bealaí idirghníomhacha chun a fheiceáil conas a oibríonn an topaic seo.</p>${ws.map((w,i)=>`<section class="vzc"><h3>${E(w[2])}</h3><p class="vzi">${E(w[3])}</p><div data-w="${i}"></div></section>`).join("")}</div>`;
