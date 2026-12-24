@@ -74,6 +74,7 @@ var css=':host{all:initial;color-scheme:inherit}*{box-sizing:border-box;min-widt
 '.p{--bg:light-dark(#fff,#171f22);--ink:light-dark(#1c2529,#eef4f5);--soft:light-dark(#4c5a61,#b3c3c8);--line:light-dark(#cfdadd,#3b4b50);--card:light-dark(#f2f7f8,#212c30);--c:#0b6170;--k:light-dark(#0b6170,#7fd6e4);--good:light-dark(#dff3f6,#143f47);'+
 'position:fixed;z-index:950;left:16px;bottom:16px;width:min(500px,calc(100vw - 32px));max-height:min(780px,calc(100vh - 32px));max-height:min(780px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:2px solid var(--c);border-radius:18px;box-shadow:0 18px 50px #0007;font:16px/1.5 Lexend,system-ui,sans-serif;overflow:hidden;text-align:left}'+
 '.p.wide{width:min(1040px,calc(100vw - 32px))}.p.full{inset:0;width:100%;max-height:none;border-radius:0;border-width:0}.p.full .b{width:min(1240px,100%);margin:0 auto}'+
+'header{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.p.full header{cursor:auto;user-select:auto;-webkit-user-select:auto}'+
 'header{display:flex;align-items:center;gap:8px;background:var(--c);color:#fff;padding:8px 8px 8px 16px;flex:none}header h2{flex:1;margin:0;font:800 20px/1.2 Fraunces,Georgia,serif}'+
 'button,select,input{font:inherit;color:inherit}button{min-height:44px;padding:8px 14px;border-radius:11px;border:2px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;line-height:1.25}button:hover{border-color:var(--k)}:focus-visible{outline:3px solid #ffc83d;outline-offset:2px}'+
 'header button{background:none;border-color:#fff8;color:#fff}header button:hover{border-color:#fff}.go{background:var(--c);border-color:var(--c);color:#fff}'+
@@ -84,13 +85,27 @@ var css=':host{all:initial;color-scheme:inherit}*{box-sizing:border-box;min-widt
 '.out{background:var(--good);border-radius:12px;padding:12px 14px;margin:4px 0 12px}.out b.n{display:block;font:800 26px/1.2 Fraunces,Georgia,serif;overflow-wrap:anywhere}.out p{margin:4px 0 0}.s{font-size:14px;color:var(--soft)}'+
 'dl{display:grid;grid-template-columns:auto 1fr;gap:0 14px;margin:0}dt,dd{margin:0;padding:7px 0;border-top:1px solid var(--line)}dt:first-of-type,dt:first-of-type+dd{border-top:0}dt{color:var(--soft)}dd{font-weight:600;overflow-wrap:anywhere}'+
 'table{border-collapse:collapse;width:100%}a{color:var(--k)}sup,sub{font-size:.75em;line-height:0}'+
-'@media(max-width:700px){.p,.p.wide{left:0;right:0;bottom:0;width:100%;max-height:88vh;max-height:88dvh;border-radius:18px 18px 0 0;border-width:2px 0 0}.p.full{max-height:none;border-radius:0}.b{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.tabs{padding-inline:8px;gap:4px}.tabs{flex-wrap:wrap}.tabs button{font-size:14px;min-width:min-content}[data-big]{display:none}}@media print{.p{display:none}}';
+'@media(max-width:700px){header{cursor:auto}.p,.p.wide{left:0;right:0;bottom:0;width:100%;max-height:88vh;max-height:88dvh;border-radius:18px 18px 0 0;border-width:2px 0 0}.p.full{max-height:none;border-radius:0}.b{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.tabs{padding-inline:8px;gap:4px}.tabs{flex-wrap:wrap}.tabs button{font-size:14px;min-width:min-content}[data-big]{display:none}}@media print{.p{display:none}}';
 function build(){host=doc.createElement("div");host.id="yerra-pop";root=host.attachShadow({mode:"open"});
  root.innerHTML="<style>"+css+'</style><style id="own"></style><div class="p" role="dialog" hidden><header><h2></h2><button type="button" data-big></button><button type="button" data-x></button></header><div class="tabs" role="tablist" hidden></div><div class="b" id="yb" tabindex="-1"></div></div>';
  doc.body.append(host);panel=root.querySelector(".p");body=root.querySelector(".b");
  root.querySelector("[data-x]").onclick=close;root.querySelector("[data-big]").onclick=function(){panel.classList.toggle("full");names()};
+ movable(panel,root.querySelector("header"),function(){return panel.classList.contains("full")});
  /* the subject pages listen for keys too, so keep typing inside the panel */
  panel.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();close()}e.stopPropagation()})}
+/* Move a pop-up by its title bar (the same function is in yerra-tools.js, yerra-toolkit.js and yerra-language.js).
+   Part of the bar always stays on screen. A pop-up that was fully on screen stays so when its contents grow.
+   fixed() is true while it can't move, such as full screen; on phones it is always a sheet at the bottom. */
+function movable(p,bar,fixed){var pos=null,g=null,s=p.style,stuck=function(){return innerWidth<=700||fixed&&fixed()};
+ function place(){if(p.hidden)return;if(!pos||stuck()){s.left=s.top=s.right=s.bottom="";return}
+  var w=p.offsetWidth,h=p.offsetHeight;if(!g){if(pos.fx)pos.x=Math.max(0,Math.min(innerWidth-w,pos.x));if(pos.fy)pos.y=Math.max(0,Math.min(innerHeight-h,pos.y))}
+  pos.x=Math.max(140-w,Math.min(innerWidth-140,pos.x));pos.y=Math.max(0,Math.min(innerHeight-52,pos.y));s.left=pos.x+"px";s.top=pos.y+"px";s.right=s.bottom="auto"}
+ bar.addEventListener("pointerdown",function(e){if(e.button||stuck()||e.target.closest("button,a,select,input"))return;var r=p.getBoundingClientRect();g={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId);bar.style.cursor="grabbing"});
+ /* without this, the browser can start dragging a link that the moving pop-up has just uncovered */
+ bar.addEventListener("mousedown",function(e){if(!e.target.closest("button,a,select,input"))e.preventDefault()});
+ bar.addEventListener("pointermove",function(e){if(g){pos={x:e.clientX-g.x,y:e.clientY-g.y};place()}});
+ ["pointerup","pointercancel"].forEach(function(k){bar.addEventListener(k,function(){if(!g)return;g=null;bar.style.cursor="";if(pos){pos.fx=pos.x>=0&&pos.x+p.offsetWidth<=innerWidth;pos.fy=pos.y+p.offsetHeight<=innerHeight}})});
+ addEventListener("resize",place);new ResizeObserver(place).observe(p)}
 function names(){var p=POPS[now],n=T(p[0],p[1]),f=panel.classList.contains("full");panel.setAttribute("aria-label",n);root.querySelector("h2").textContent=n;root.querySelector("[data-x]").textContent=T("Close","Dún")+" ✕";root.querySelector("[data-big]").textContent=f?T("Smaller","Níos lú"):T("Full screen","Lánscáileán")}
 /* tabs: [[id, name, draw(body)]]; tabs(list, first) shows the row and draws the first */
 var api={T:T,E:E,base:BASE,folder:folder,tabs:function(l,first){var bar=root.querySelector(".tabs");bar.hidden=false;bar.innerHTML=l.map(function(t){return'<button type="button" role="tab" aria-controls="yb" id="t-'+t[0]+'">'+E(t[1])+"</button>"}).join("");var bs=[].slice.call(bar.children),go=function(i,f){bs.forEach(function(b,j){b.setAttribute("aria-selected",i===j);b.tabIndex=i===j?0:-1});body.innerHTML="";body.scrollTop=0;defs[now].tab=l[i][0];l[i][2](body);if(f)bs[i].focus()};

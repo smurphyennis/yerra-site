@@ -566,6 +566,8 @@ function place(){if(FULL)return;if(innerWidth<=700){P.style.cssText="";return}
   const w=P.offsetWidth,h=P.offsetHeight;P.style.right=Math.min(Math.max(0,pos.r),Math.max(0,innerWidth-w))+"px";P.style.bottom=Math.min(Math.max(0,pos.b),Math.max(0,innerHeight-h))+"px"}
 function drag(bar){let s=null;
   bar.addEventListener("pointerdown",e=>{if(e.target.closest("button")||innerWidth<=700)return;const r=P.getBoundingClientRect();s={x:e.clientX,y:e.clientY,r:innerWidth-r.right,b:innerHeight-r.bottom};bar.setPointerCapture(e.pointerId)});
+  /* without this, the browser can start dragging a link that the moving pop-up has just uncovered */
+  bar.addEventListener("mousedown",e=>{if(!e.target.closest("button"))e.preventDefault()});
   bar.addEventListener("pointermove",e=>{if(s){pos={r:s.r-(e.clientX-s.x),b:s.b-(e.clientY-s.y)};place()}});
   const end=()=>{if(s){s=null;if(pos){pos={r:parseFloat(P.style.right)||0,b:parseFloat(P.style.bottom)||0};save()}}};bar.addEventListener("pointerup",end);bar.addEventListener("pointercancel",end);
   addEventListener("resize",()=>{if(!P.hidden)place()})}

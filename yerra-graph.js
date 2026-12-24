@@ -231,6 +231,8 @@ function place(){const s=panel.style;if(!pos||panel.classList.contains("big")||i
  const w=panel.offsetWidth;pos.x=Math.max(140-w,Math.min(innerWidth-140,pos.x));pos.y=Math.max(0,Math.min(innerHeight-52,pos.y));s.left=pos.x+"px";s.top=pos.y+"px";s.bottom="auto"}
 function drag(bar){let g=null;
  bar.addEventListener("pointerdown",e=>{if(e.button||e.target.closest("button")||panel.classList.contains("big")||innerWidth<=700)return;const r=panel.getBoundingClientRect();g={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId);panel.classList.add("mv")});
+ /* without this, the browser can start dragging a link that the moving pop-up has just uncovered */
+ bar.addEventListener("mousedown",e=>{if(!e.target.closest("button"))e.preventDefault()});
  bar.addEventListener("pointermove",e=>{if(g){pos={x:e.clientX-g.x,y:e.clientY-g.y};place()}});
  for(const k of["pointerup","pointercancel"])bar.addEventListener(k,()=>{g=null;panel.classList.remove("mv")});
  addEventListener("resize",()=>{if(!panel.hidden)place()})}

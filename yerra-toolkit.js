@@ -28,6 +28,7 @@ var opts=function(a,v){return a.map(function(o){return'<option value="'+E(o[0])+
 var css=':host{all:initial;color-scheme:inherit}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}'+
 '.p{--bg:light-dark(#fff,#171f22);--ink:light-dark(#1c2529,#eef4f5);--soft:light-dark(#526067,#a9babf);--line:light-dark(#cfdadd,#3b4b50);--card:light-dark(#f2f7f8,#212c30);--c:#0b6170;--k:light-dark(#0b6170,#7fd6e4);--good:light-dark(#dff3f6,#143f47);'+
 'position:fixed;z-index:950;left:16px;bottom:16px;width:min(480px,calc(100vw - 32px));max-height:min(760px,calc(100vh - 32px));max-height:min(760px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:2px solid var(--c);border-radius:18px;box-shadow:0 18px 50px #0007;font:16px/1.5 Lexend,system-ui,sans-serif;overflow:hidden;text-align:left}'+
+'header{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}'+
 'header{display:flex;align-items:center;gap:10px;background:var(--c);color:#fff;padding:8px 8px 8px 16px;flex:none}header h2{flex:1;margin:0;font:800 20px/1.2 Fraunces,Georgia,serif}'+
 'button,select,input,textarea{font:inherit;color:inherit}button{min-height:44px;padding:8px 14px;border-radius:11px;border:2px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;line-height:1.25}button:hover{border-color:var(--k)}:focus-visible{outline:3px solid #ffc83d;outline-offset:2px}'+
 'header button{background:none;border-color:#fff8;color:#fff}header button:hover{border-color:#fff}.go{background:var(--c);border-color:var(--c);color:#fff}'+
@@ -44,7 +45,7 @@ var css=':host{all:initial;color-scheme:inherit}*{box-sizing:border-box;min-widt
 'input[type=range]{padding:0;border:0;background:none;accent-color:var(--c)}'+
 '.tm{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}.tm .n{font-weight:600;overflow-wrap:anywhere}.tm .c{font:800 30px/1.1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}.tm .f{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.tm .f button{flex:1 1 auto;padding:6px 10px;font-size:15px}.tm.up{background:#ffc83d;color:#221a1f;border-color:#ffc83d}.tm.up button{background:#221a1f;border-color:#221a1f;color:#fff}'+
 '.v{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a{color:var(--k)}'+
-'@media(max-width:700px){.p{left:0;right:0;bottom:0;width:100%;max-height:86vh;max-height:86dvh;border-radius:18px 18px 0 0;border-width:2px 0 0}.b{padding-bottom:calc(20px + env(safe-area-inset-bottom))}}@media(max-width:360px){.g4{grid-template-columns:1fr 1fr}}@media print{.p{display:none}}';
+'@media(max-width:700px){header{cursor:auto}.p{left:0;right:0;bottom:0;width:100%;max-height:86vh;max-height:86dvh;border-radius:18px 18px 0 0;border-width:2px 0 0}.b{padding-bottom:calc(20px + env(safe-area-inset-bottom))}}@media(max-width:360px){.g4{grid-template-columns:1fr 1fr}}@media print{.p{display:none}}';
 
 var NAME=KITCHEN?T("Kitchen toolkit","Uirlisí cistine"):T("Workshop toolkit","Uirlisí ceardlainne");
 var TABS=KITCHEN?[["recipe",T("Recipe","Oideas")],["convert",T("Convert","Tiontaigh")],["timers",T("Timers","Amadóirí")]]:[["scale",T("Scale","Scála")],["cut",T("Cutting list","Liosta gearrtha")],["what",T("What is it?","Cad é seo?")]];
@@ -65,11 +66,24 @@ function build(){
  host=doc.createElement("div");host.id="yerra-toolkit";root=host.attachShadow({mode:"open"});
  root.innerHTML="<style>"+css+'</style><div class="p" role="dialog" aria-label="'+E(NAME)+'" hidden><header><h2>'+E(NAME)+'</h2><button type="button" data-x>'+T("Close","Dún")+' ✕</button></header><div class="tabs" role="tablist">'+TABS.map(function(t){return'<button type="button" role="tab" id="t-'+t[0]+'" aria-controls="yb" data-t="'+t[0]+'">'+E(t[1])+"</button>"}).join("")+'</div><div class="b" id="yb" role="tabpanel" tabindex="-1"></div></div>';
  doc.body.append(host);panel=root.querySelector(".p");body=root.querySelector(".b");
- root.querySelector("[data-x]").onclick=close;
+ root.querySelector("[data-x]").onclick=close;movable(panel,root.querySelector("header"));
  var bs=[].slice.call(root.querySelectorAll("[data-t]"));
  bs.forEach(function(b,i){b.onclick=function(){show(b.dataset.t)};b.onkeydown=function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){var n=bs[(i+d+bs.length)%bs.length];show(n.dataset.t);n.focus();e.preventDefault()}}});
  /* the subject pages listen for keys too, so keep typing inside the panel */
  panel.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();close()}e.stopPropagation()})}
+/* Move a pop-up by its title bar (the same function is in yerra-tools.js, yerra-toolkit.js and yerra-language.js).
+   Part of the bar always stays on screen. A pop-up that was fully on screen stays so when its contents grow.
+   fixed() is true while it can't move, such as full screen; on phones it is always a sheet at the bottom. */
+function movable(p,bar,fixed){var pos=null,g=null,s=p.style,stuck=function(){return innerWidth<=700||fixed&&fixed()};
+ function place(){if(p.hidden)return;if(!pos||stuck()){s.left=s.top=s.right=s.bottom="";return}
+  var w=p.offsetWidth,h=p.offsetHeight;if(!g){if(pos.fx)pos.x=Math.max(0,Math.min(innerWidth-w,pos.x));if(pos.fy)pos.y=Math.max(0,Math.min(innerHeight-h,pos.y))}
+  pos.x=Math.max(140-w,Math.min(innerWidth-140,pos.x));pos.y=Math.max(0,Math.min(innerHeight-52,pos.y));s.left=pos.x+"px";s.top=pos.y+"px";s.right=s.bottom="auto"}
+ bar.addEventListener("pointerdown",function(e){if(e.button||stuck()||e.target.closest("button,a,select,input"))return;var r=p.getBoundingClientRect();g={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId);bar.style.cursor="grabbing"});
+ /* without this, the browser can start dragging a link that the moving pop-up has just uncovered */
+ bar.addEventListener("mousedown",function(e){if(!e.target.closest("button,a,select,input"))e.preventDefault()});
+ bar.addEventListener("pointermove",function(e){if(g){pos={x:e.clientX-g.x,y:e.clientY-g.y};place()}});
+ ["pointerup","pointercancel"].forEach(function(k){bar.addEventListener(k,function(){if(!g)return;g=null;bar.style.cursor="";if(pos){pos.fx=pos.x>=0&&pos.x+p.offsetWidth<=innerWidth;pos.fy=pos.y+p.offsetHeight<=innerHeight}})});
+ addEventListener("resize",place);new ResizeObserver(place).observe(p)}
 function show(t){tab=t;root.querySelectorAll("[data-t]").forEach(function(b){var on=b.dataset.t===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});body.setAttribute("aria-labelledby","t-"+t);body.scrollTop=0;VIEWS[t]()}
 function open(t){if(!host)build();if(!isOpen)try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:"Toolkit: "+(KITCHEN?"kitchen":"workshop"),title:"Toolkit opened",event:true})}catch(e){}
  isOpen=true;panel.hidden=false;btn.setAttribute("aria-expanded","true");window.dispatchEvent(new CustomEvent("yerra-tool-open",{detail:"toolkit"}));show(t||tab);root.querySelector('[data-t="'+tab+'"]').focus()}
