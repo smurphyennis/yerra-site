@@ -36,6 +36,8 @@ What is here
                            (add #cba to the address to open it)
   yerra-aac.js             the "Your AAC" panel on the home screen of Leaving Cert subjects
                            with an Additional Assessment Component, English and Irish
+  yerra-hub.js             the CBA hub (cba-hub/) and AAC hub (aac-hub/), ?ga for Irish. They read
+                           their wording from yerra-cba.js and yerra-aac.js, so edit it there
   yerra-count.js           counts presses on links that still go to claude.ai
 
 Links
