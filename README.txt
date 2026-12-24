@@ -23,6 +23,8 @@ What is here
   yerra-links.js           link helper (see below)
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
+  yerra-aac.js             the "Your AAC" panel on the home screen of Leaving Cert subjects
+                           with an Additional Assessment Component, English and Irish
   yerra-count.js           counts presses on links that still go to claude.ai
 
 Links
