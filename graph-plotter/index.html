@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graph plotter - Yerra</title>
+<meta name="description" content="A free, simple graph plotter for Junior and Leaving Cert students. Type an equation to see its graph, key points and table of values.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;min-height:480px;display:flex;flex-direction:column;background:light-dark(#e9f0f2,#081317);font:16px/1.4 Lexend,system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:0 18px;padding:2px 16px;background:#081f26}
+nav a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+nav a:focus-visible{outline:3px solid #ffc83d;outline-offset:-3px}
+main{flex:1;min-height:0;padding:12px}
+@media(max-width:700px){main{padding:0}}
+</style></head><body>
+<nav><a id="n0" href="../">Yerra home</a><a id="n1" href="../junior-cycle-maths/">Junior Cycle Maths</a><a id="n2" href="../leaving-cert-maths/">Leaving Cert Maths</a><a id="n3" href="?ga" lang="ga">Gaeilge</a></nav>
+<main id="graph-here"></main>
+<script>if(/^\?ga/.test(location.search)){document.documentElement.lang="ga";document.title="Plotálaí graf - Yerra";
+const s=(i,t,h,l)=>{const a=document.getElementById(i);a.textContent=t;a.href=h;if(l)a.lang=l};s("n0","Baile Yerra","../");s("n1","Matamaitic na Sraithe Sóisearaí","../matamaitic/");s("n2","Matamaitic na hArdteiste","../matamaitic-ardteist/");s("n3","English","./","en")}</script>
+<script src="../yerra-graph.js"></script><script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
