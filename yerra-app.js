@@ -22,11 +22,10 @@ const GUIDE=[
 
 const st=doc.createElement("style");st.textContent=`
 .tools{align-items:center}
-.tools .app-btn{gap:10px;min-height:56px;padding:10px 24px 10px 18px;font-size:20px;font-weight:700;background:#ffc83d;border-color:#ffc83d;color:#221a1f;box-shadow:0 6px 18px #0006}
+.tools .app-btn{gap:7px;padding:8px 14px 8px 11px;font-size:17px;font-weight:700;background:#ffc83d;border-color:#ffc83d;color:#221a1f}
 .tools .app-btn:hover{background:#ffd566}
 .tools .app-btn:focus-visible{outline-color:#fff}
-.tools .app-btn svg{flex:none;width:26px;height:26px}
-@media(max-width:640px){.tools .app-btn{width:100%;justify-content:center}}
+.tools .app-btn svg{flex:none;width:22px;height:22px}
 .app{margin:0 0 30px;padding:22px clamp(18px,4vw,30px);border-radius:20px;background:#fffdf6;color:#1b2326}
 .app[hidden],.app [hidden]{display:none}
 .app-top{display:flex;gap:16px;align-items:center;margin-bottom:14px}
