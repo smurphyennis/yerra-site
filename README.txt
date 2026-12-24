@@ -51,3 +51,6 @@ GitHub Pages
   Settings > Pages set the custom domain to yerra.ie. At your domain registrar,
   point yerra.ie at GitHub Pages (A records 185.199.108.153, .109.153,
   .110.153, .111.153, and a CNAME for www to <username>.github.io).
+
+python-exam/ (English) and scrudu-python/ (Irish) are the Python exam tutorial. Both use the files in python-exam/: lessons.js, papers.js and ab.js hold the content as [English, Irish] pairs, check.js marks output, app.js is the page. Python runs in the browser with Skulpt (python-exam/skulpt/, MIT licence).
+yerra-pyguide.js adds the pop-up Python reference guide to the tutorial and both Leaving Cert Computer Science pages.
