@@ -231,7 +231,7 @@ const live=(el,f)=>{let t0=performance.now(),id;const loop=now=>{if(!el.isConnec
 const noMo=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- 1. Timeline (topics with dates) ---------- */
-const YR=/\b(1[0-9]{3}|20[0-2][0-9])\b(?!\s?(%|km|m\b|metres|people|euro|million|kg|tonnes|,\d))|\b(\d{1,4})\s?(BC|BCE)\b/;
+const YR=/\b(1[0-9]{3}|20[0-2][0-9])\b(?!\s?(%|km|m\b|metres|people|euro|million|kg|tonnes|BCE?\b|,\d)|\s?(?:to|–|-)\s?\d{1,4}\s?BCE?\b)|\b(\d{1,4})(?:\s?(?:to|–|-)\s?\d{1,4})?\s?(BCE?)\b/;
 const events=u=>{const S=[];const add=(s,h)=>{P(s).split(/(?<=[.!?])\s+(?=[A-Z‘"(])/).forEach(x=>{x=x.trim();const m=YR.exec(x);if(!m||x.length<12||x.length>260||/[√×]|\^/.test(x))return;if(/^\d/.test(x)&&x.length<20)return;
 const y=m[1]?+m[1]:-(+m[3]);if(m[1]&&/€\s?$/.test(x.slice(0,m.index)))return;S.push({y,x,l:m[0]})})};
 (u.n||[]).forEach(n=>add(n.x));(u.e||[]).forEach(e=>{add(e.q);(e.s||[]).forEach(s=>add(s))});(u.k||[]).forEach(k=>YR.test(P(k.m))&&add(P(k.k)+": "+P(k.m)));
