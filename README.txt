@@ -28,6 +28,8 @@ What is here
                            graph-plotter/ is the same tool as a full page (?ga for Irish).
   yerra-stats.js           the statistics lab: a tab in the statistics topics on the maths pages.
                            statistics-lab/ is the same lab as a full page (?ga for Irish)
+  yerra-probability.js     the Probability lab tab on the maths probability topics (listed at the top
+                           of the file). probability-lab/ is the same lab as a full page (?ga for Irish).
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-cba.js             the "Your CBAs" panel on each Junior Cycle subject page
