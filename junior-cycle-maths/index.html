@@ -1502,7 +1502,7 @@ terms:[
 ],
 quiz:[
 ["Meán: 3, 5, 7, 9?","Mean of 3, 5, 7, 9?",[["6","6"],["24","24"],["5","5"],["7","7"]]],
-["Airmheán: 8, 2, 5, 9, 1?","Median of 8, 2, 5, 9, 1?",[["5","5"],["2","2"],["9","9"],["5·0 ar an meán","5.0 average"]]],
+["Airmheán: 8, 2, 5, 9, 1?","Median of 8, 2, 5, 9, 1?",[["5","5"],["2","2"],["9","9"],["8","8"]]],
 ["Modh: 4, 7, 4, 2, 7, 7, 1?","Mode of 4, 7, 4, 2, 7, 7, 1?",[["7","7"],["4","4"],["1","1"],["6","6"]]],
 ["Raon: 12, 5, 20, 8?","Range of 12, 5, 20, 8?",[["15","15"],["20","20"],["5","5"],["11·25","11.25"]]],
 ["Airmheán: 3, 4, 8, 10?","Median of 3, 4, 8, 10?",[["6","6"],["4","4"],["8","8"],["12","12"]]],
@@ -1542,7 +1542,7 @@ terms:[
 quiz:[
 ["Tá 53 dalta ag dul ar thuras. Coinníonn gach mionbhus 12. Cé mhéad mionbhus?","53 students are going on a trip. Each minibus holds 12. How many minibuses?",[["5","5"],["4","4"],["4·4","4.4"],["4·42","4.42"]]],
 ["Smaoinigh mé ar uimhir, mhéadaigh mé faoi 3 í agus chuir mé 4 léi. Fuair mé 19. Cén uimhir?","I thought of a number, multiplied by 3 and added 4. I got 19. What number?",[["5","5"],["7","7"],["15","15"],["69","69"]]],
-["Cén straitéis atá san áireamh sa cheist thuas?","Which strategy fits the question above?",[["Oibrigh siar","Work backwards"],["Tarraing píchairt","Draw a pie chart"],["Faigh an modh","Find the mode"],["Úsáid Píotagarás","Use Pythagoras"]]],
+["Smaoinigh mé ar uimhir, mhéadaigh mé faoi 3 í agus chuir mé 4 léi. Fuair mé 19. Cén straitéis is fearr chun an uimhir a aimsiú?","I thought of a number, multiplied it by 3 and added 4. I got 19. Which strategy is best for finding the number?",[["Oibrigh siar","Work backwards"],["Tarraing píchairt","Draw a pie chart"],["Faigh an modh","Find the mode"],["Úsáid Píotagarás","Use Pythagoras"]]],
 ["Fuair tú 250 m mar airde dorais. Cad ba chóir a dhéanamh?","You got 250 m for a door's height. What should you do?",[["Seiceáil d'aonaid agus d'obair","Check your units and work"],["Scríobh síos é","Write it down"],["Iolraigh faoi 2","Multiply by 2"],["Níl aon rud mícheart","Nothing is wrong"]]],
 ["Cad is ciall le 'matamaitiú'?","What does 'mathematise' mean?",[["Fadhb a athrú ina matamaitic","Turn a problem into maths"],["Áireamhán a úsáid","Use a calculator"],["Graf a tharraingt","Draw a graph"],["Freagra a mheas","Estimate an answer"]]]
 ],
@@ -1789,12 +1789,12 @@ GEN.indices=()=>{
 };
 GEN.rounding=()=>{
   const t=R(0,2);
-  if(t===0){const x=R(1000,99999)/100;const a=rnd(x,1);return {q:B2(l=>l?`Round ${N(x,1)} to 1 decimal place.`:`Slánaigh ${N(x,0)} go 1 ionad deachúlach.`),k:"num",a,
+  if(t===0){const m=R(1000,99999),x=m/100;const a=Math.round(m/10)/10;return {q:B2(l=>l?`Round ${N(x,1)} to 1 decimal place.`:`Slánaigh ${N(x,0)} go 1 ionad deachúlach.`),k:"num",a,
     s:[L2(`Féach ar an dara digit i ndiaidh an phointe: ${String(x.toFixed(2)).slice(-1)}`,`Look at the second digit after the point: ${String(x.toFixed(2)).slice(-1)}`),(+String(x.toFixed(2)).slice(-1)>=5?L2("5 nó níos mó → suas","5 or more → up"):L2("4 nó níos lú → fan mar atá","4 or less → stay")),L2(`Freagra: ${N(a,0)}`,`Answer: ${N(a,1)}`)]}}
-  if(t===1){const x=R(1001,9999),u=pick([10,100]);const a=Math.round(x/u)*u;return {q:L2(`Slánaigh ${x} go dtí an ${u===10?"deich":"céad"} is gaire.`,`Round ${x} to the nearest ${u===10?"ten":"hundred"}.`),k:"num",a,
+  if(t===1){const u=pick([10,100]);let x;do x=R(1001,9999);while(x%u===u/2);const a=Math.round(x/u)*u;return {q:L2(`Slánaigh ${x} go dtí an ${u===10?"deich":"céad"} is gaire.`,`Round ${x} to the nearest ${u===10?"ten":"hundred"}.`),k:"num",a,
     s:[L2(`Idir ${Math.floor(x/u)*u} agus ${Math.floor(x/u)*u+u}`,`Between ${Math.floor(x/u)*u} and ${Math.floor(x/u)*u+u}`),L2(`Tá sé níos gaire do ${a}`,`It is closer to ${a}`)]}}
-  const x=R(1001,9999)/Math.pow(10,R(2,6));const a=+x.toPrecision(2);
-  return {q:B2(l=>l?`Round ${N(x,1,7)} to 2 significant figures.`:`Slánaigh ${N(x,0,7)} go 2 fhigiúr bhunúsacha.`),k:"num",a,
+  const m=R(1001,9999),e=Math.pow(10,R(2,6)),x=m/e;const a=+(Math.round(m/100)*100/e).toPrecision(3);
+  return {q:B2(l=>l?`Round ${N(x,1,7)} to 2 significant figures.`:`Slánaigh ${N(x,0,7)} go 2 fhigiúr bhunúsacha.`),k:"num",a,tol:a*1e-6,
     s:[L2("Tosaigh ag an gcéad digit nach nialas í agus comhair 2 dhigit","Start at the first non-zero digit and count 2 digits"),L2("Féach ar an tríú digit chun slánú","Look at the third digit to round"),L2(`Freagra: ${N(a,0,7)}`,`Answer: ${N(a,1,7)}`)]};
 };
 GEN.fractions=()=>{
@@ -1860,7 +1860,7 @@ GEN.sets=()=>{
 };
 const hm=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
 GEN.time=()=>{
-  const s=R(6*12,20*12)*5,dur=R(5,60*4/5)*5,e=s+dur;
+  const s=R(6*12,20*12)*5,dur=R(12,48)*5,e=s+dur;
   const toNext=(60-s%60)%60;
   return {q:L2(`Fágann bus ag ${hm(s)} agus sroicheann sé ag ${hm(e)}. Cé chomh fada atá an turas? (uaireanta, nóiméid)`,`A bus leaves at ${hm(s)} and arrives at ${hm(e)}. How long is the trip? (hours, minutes)`),k:"list",a:[Math.floor(dur/60),dur%60],
     s:[L2(`Go dtí an uair iomlán: ${toNext} nóim`,`Up to the full hour: ${toNext} min`),L2(`Ansin go ${hm(e)}: ${dur-toNext} nóim`,`Then to ${hm(e)}: ${dur-toNext} min`),L2(`Iomlán: ${dur} nóim = ${Math.floor(dur/60)} u ${dur%60} nóim`,`Total: ${dur} min = ${Math.floor(dur/60)} h ${dur%60} min`)],h:L2("m.sh. 1, 35","e.g. 1, 35")};

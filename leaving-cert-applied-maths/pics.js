@@ -136,7 +136,7 @@ const uni=t=>{if(memo.has(t))return memo.get(t);const u=isM?t:JTA(t);const lang=
 const hi=x=>!x.h||globalThis.hl_!==0||t.h,K=[],sk=new Set,sm=new Set;(u.k||[]).forEach(x=>{const a=lo(x.k),b=lo(x.m);if(a&&b&&!sk.has(a)&&!sm.has(b)){sk.add(a);sm.add(b);K.push(x)}});
 const G1=[],C1=[];const w3=(a,bad)=>uniq(sh(a.filter(x=>!bad(x)))).slice(0,3);
 if(K.length>3)K.forEach(x=>{const O=K.filter(y=>y!==x&&hi(y));
-const a=w3(O.map(y=>y.m),y=>same(y,x.m)),b=w3(O.map(y=>y.k),y=>same(y,x.k));
+const a=w3(O.map(y=>y.m),y=>same(y,x.m)),b=w3(O.filter(y=>!same(y.m,x.m)).map(y=>y.k),y=>same(y,x.k));
 if(a.length>2)G1.push({h:x.h,k:x.k,q:lang?`What does “${x.k}” mean?`:`What goes with “${x.k}”?`,r:x.m,w:a});
 if(b.length>2)G1.push({h:x.h,k:x.k,q:lang?`How do you say this in ${lang}? ${x.m}`:`Which one matches this? ${x.m}`,r:x.k,w:b})});
 if(!lang)(u.n||[]).forEach(n=>{if(n.x.length>230||/[`[\]]/.test(n.x))return;const x=sh(K.filter(y=>word(y.k)&&re(y.k).test(n.x)))[0];if(!x)return;const g=n.x.replace(re(x.k),"$1_____");if(g.length<x.k.length+30||/_____ \d+:|\d, _____/.test(g))return;
