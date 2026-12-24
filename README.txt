@@ -21,8 +21,13 @@ What is here
   one folder per subject   e.g. leaving-cert-maths/, junior-cycle-science/ (81 subject
   or tool page             and tool pages, each with its own pictures and scripts)
   yerra-links.js           link helper (see below)
+  yerra-toolkit.js         the pop-out Toolkit on the practical subjects: a workshop one (scale,
+                           cutting list, picture look-up) and a kitchen one for Home Economics.
+                           toolkit/ holds the look-up's words, drawings, photos and credits
   yerra-graph.js           the pop-out graph plotter on the maths, science and technical pages.
                            graph-plotter/ is the same tool as a full page (?ga for Irish).
+  yerra-stats.js           the statistics lab: a tab in the statistics topics on the maths pages.
+                           statistics-lab/ is the same lab as a full page (?ga for Irish)
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-cba.js             the "Your CBAs" panel on each Junior Cycle subject page
