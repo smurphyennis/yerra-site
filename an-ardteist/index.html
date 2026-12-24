@@ -55,6 +55,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-w
 .steps b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;margin-bottom:4px}
 .steps .alt{color:var(--soft);opacity:1}
 footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--soft)}
+.hubgo{display:flex;align-items:center;gap:16px;max-width:760px;margin-top:22px;padding:14px 18px;border-radius:14px;background:#ffc83d;color:#14201b;text-decoration:none}.hubgo:hover{background:#ffd769}.hubgo:focus-visible{outline-color:#fff}.hubgo svg{flex:none;width:44px}.hubgo b{display:block;font:600 22px/1.15 Fredoka,Fraunces,Lexend,sans-serif}.hubgo span span{display:block;font-size:16px;line-height:1.35;margin-top:3px}
 @media(min-width:1100px){.books{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.books{grid-template-columns:minmax(0,1fr)}.book{min-height:0}.pic svg{width:84px}}
@@ -78,7 +79,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="5" width="18" height="22" rx="2" fill="#ffc83d"/><rect x="9" y="3" width="18" height="22" rx="2" fill="#5cc3d1" stroke="#10343d" stroke-width="1.5"/><rect x="12" y="7" width="12" height="5" rx="1" fill="#fff"/></svg><span id="brand">LC</span><a href="../" class="home" id="home">Yerra</a></div>
 <div class="tog" hidden aria-hidden="true"><button id="b-ga" data-l="ga">Gaeilge</button><button id="b-en" data-l="en">English</button></div>
 </div></header>
-<section class="hero"><div class="wrap"><h1 id="h1"></h1><p id="intro"></p></div></section>
+<section class="hero"><div class="wrap"><h1 id="h1"></h1><p id="intro"></p><a class="hubgo" id="hubgo" href="../aac-hub/?ga"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="36" rx="5" fill="#10343d"/><rect x="16" y="4" width="16" height="9" rx="3" fill="#fff" stroke="#10343d" stroke-width="2"/><path d="M14 22l3 3 5-6M14 34l3 3 5-6" fill="none" stroke="#ffc83d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 23h9M26 35h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span><b></b><span></span></span></a></div></section>
 <main>
 <section class="desk"><div class="wrap"><div class="books" id="books"></div><p class="note" id="note"></p></div></section>
 <section class="how"><div class="wrap"><h2 id="howH"></h2><ol class="steps" id="steps"></ol></div></section>
@@ -121,12 +122,12 @@ const SUBJ=[
 {id:"ukr",c:"#1d4f91",ga:"\u00dacr\u00e1inis",en:"Ukrainian",links:{one:"https://claude.ai/artifact/KcBKzVuMtcWUw5m6LME3AC"},note:{ga:"Mínithe as Béarla, Úcráinis le fuaim",en:"Explained in English, Ukrainian with sound"},pic:CHAT}
 ];
 const S={
-ga:{brand:"An Ardteist as Gaeilge",h1:"An Ardteist as Gaeilge",intro:"Roghnaigh ábhar chun a shuíomh staidéir a oscailt. Tá Béarla, Fraincis, Gearmáinis, Rúisis agus Úcráinis mínithe as Béarla.",
+ga:{hub:["Mol na gComhpháirteanna Breise Measúnaithe", "Gach ábhar le chéile: na dátaí, na céatadáin agus cad a chuireann tú isteach."],brand:"An Ardteist as Gaeilge",h1:"An Ardteist as Gaeilge",intro:"Roghnaigh ábhar chun a shuíomh staidéir a oscailt. Tá Béarla, Fraincis, Gearmáinis, Rúisis agus Úcráinis mínithe as Béarla.",
  subj:"Ábhar",open:"Oscail as Gaeilge",other:"English",soon:"Ag teacht go luath",oneOpen:"Oscail an suíomh",oneNote:"As Béarla amháin",bothNote:"As Gaeilge agus as Béarla",
  note:"Leid: is féidir leat an teanga a athrú ar gach suíomh freisin.",howH:"Conas é a úsáid",
  steps:[["Roghnaigh ábhar","Brúigh ar chóipleabhar thuas."],["Foghlaim agus imir","Cártaí cuimhne, tráth na gceist agus cluichí i ngach topaic."],["Athraigh an teanga","Úsáid an cnaipe Gaeilge / English nuair is gá."]],
  foot:"Suíomhanna staidéir bunaithe ar shonraíochtaí na hArdteistiméireachta (CNCM). Seiceáil le do mhúinteoir cé na topaicí atá á ndéanamh i do rang."},
-en:{brand:"Leaving Cert in Irish",h1:"Leaving Cert in Irish",intro:"Pick a subject to open its study site. English, French, German, Russian and Ukrainian are explained in English.",
+en:{hub:["AAC hub", "Every subject's Additional Assessment Components together: dates, percentages and what you hand in."],brand:"Leaving Cert in Irish",h1:"Leaving Cert in Irish",intro:"Pick a subject to open its study site. English, French, German, Russian and Ukrainian are explained in English.",
  subj:"Subject",open:"Open in English",other:"Gaeilge",soon:"Coming soon",oneOpen:"Open the site",oneNote:"English only",bothNote:"In Irish and English",
  note:"Tip: you can switch language inside each site too.",howH:"How to use it",
  steps:[["Pick a subject","Tap a copybook above."],["Learn and play","Flashcards, quizzes and games in every topic."],["Switch language","Use the Gaeilge / English button whenever you need."]],
@@ -159,6 +160,7 @@ function render(){
  document.title=t.brand;
  $("brand").textContent=t.brand;$("home").textContent=L==="ga"?"Abhaile":"Home";$("h1").textContent=t.h1;$("intro").textContent=t.intro;
  $("note").textContent=t.note;$("howH").textContent=t.howH;$("foot").textContent=t.foot;
+ {const h=$("hubgo");h.href="../aac-hub/"+(L==="ga"?"?ga":"");h.querySelector("b").textContent=t.hub[0];h.querySelector("span span").textContent=t.hub[1]}
  $("books").innerHTML=SUBJ.map(tile).join("");
  $("steps").innerHTML=t.steps.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join("");
  for(const b of document.querySelectorAll(".tog button"))b.setAttribute("aria-pressed",b.dataset.l===L);

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AAC hub - Yerra</title>
+<meta name="description" content="Every Leaving Cert Additional Assessment Component (AAC) in one place: the percentage, the dates, what you hand in, and links to steps, tips and tick-lists.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:light-dark(#fff,#0c171a);color:light-dark(#122127,#e6eff1);font:17px/1.5 Lexend,system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:0 18px;padding:2px max(16px,4vw);background:#081f26;font-size:15px}
+nav a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+nav a:focus-visible{outline:3px solid #ffc83d;outline-offset:-3px}
+</style></head><body>
+<nav id="nav" aria-label="Main pages"><a href="../" data-t="Baile Yerra" data-h="../">Yerra home</a><a href="../leaving-cert/" data-t="An Ardteist" data-h="../an-ardteist/">Leaving Cert</a><a href="../cba-hub/" data-t="Mol na MRBanna" data-h="../cba-hub/?ga">CBA hub</a><a href="?ga" lang="ga" data-t="English" data-h="./">Gaeilge</a></nav>
+<main id="hub"></main>
+<script>if(/^\?ga/.test(location.search)){document.documentElement.lang="ga";document.title="Mol na gComhpháirteanna Breise Measúnaithe - Yerra";
+const n=document.getElementById("nav");n.setAttribute("aria-label","Príomhleathanaigh");
+n.querySelectorAll("a").forEach(a=>{a.textContent=a.dataset.t;a.href=a.dataset.h;a.lang=a.dataset.t==="English"?"en":"ga"})}</script>
+<script src="../yerra-aac.js"></script><script src="../yerra-hub.js"></script><script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

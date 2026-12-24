@@ -326,8 +326,9 @@ var U={
  j1:["Your teacher picks the description that fits your work best:","Roghnaíonn do mhúinteoir an tuairisc is fearr a oireann do do chuid oibre:"],
  lv:[["Exceptional","Above expectations","In line with expectations","Yet to meet expectations"],["Thar barr ar fad","Os cionn na n-ionchas","Ag teacht leis na hionchais","Níor chomhlíon na hionchais go fóill"]],
  j2:["It appears on your Junior Cycle Profile of Achievement (JCPA). It is separate from your exam grade.","Bíonn sé ar do Phróifíl Gnóthachtála na Sraithe Sóisearaí (PGSS). Tá sé ar leithligh ó do ghrád scrúdaithe."],
- more:["More on this site:","Tuilleadh ar an suíomh seo:"],doc:["Official NCCA assessment guidelines","Treoirlínte oifigiúla an CNCM"],docen:["","(i mBéarla)"],other:"See those CBAs"
+ more:["More on this site:","Tuilleadh ar an suíomh seo:"],doc:["Official NCCA assessment guidelines","Treoirlínte oifigiúla an CNCM"],docen:["","(i mBéarla)"],other:"See those CBAs",hub:["CBA hub: every subject's CBAs","Mol na MRBanna: MRBanna gach ábhair"]
 };
+window.YERRA_CBA={SUBJECTS:SUBJECTS,U:U}; /* read by yerra-hub.js for cba-hub/ */
 var folder=location.pathname.replace(/\/(index\.html)?$/,"").split("/").pop(),P=PAGES[folder],S=P&&SUBJECTS[P[0]],app=document.getElementById("app");
 if(!S||!app)return;
 var KEY="yerra-cba",saved={},open={};
@@ -366,6 +367,7 @@ function html(){
     (S.short||S.rule?"":"<h3>"+L(U.judge)+"</h3>")+"<p>"+L(U.j1)+"</p><ul>"+U.lv[g].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><p>"+L(U.j2)+"</p></div></details>";
   var f=[];
   if(P[1])f.push(L(U.more)+" "+P[1].map(function(x){return'<a href="#'+x[0]+'">'+esc(L(x[1]))+"</a>"}).join(", "));
+  f.push('<a href="../cba-hub/'+(lang()?"?ga":"")+'">'+L(U.hub)+"</a>");
   f.push('<a href="'+esc(L(S.doc))+'" target="_blank" rel="noopener">'+esc(S.docName||L(U.doc))+"</a>"+(S.docga?(g?"":" (in Irish)"):g&&!Array.isArray(S.doc)?" "+L(U.docen):""));
   return h+'<p class="sm">'+f.join("<br>")+"</p>";
 }
