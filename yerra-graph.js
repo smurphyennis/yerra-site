@@ -142,6 +142,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .h{display:flex;align-items:center;gap:6px;background:#10343d;color:#fff;padding:4px 6px 4px 16px;min-height:52px;flex:none}
+.p:not(.in,.big) .h{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.p.mv .h{cursor:grabbing!important}
 .h h2{margin:0;font:700 17px/1.2 Lexend,system-ui,sans-serif;flex:1}
 .h button{height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:#fff;font-weight:600;font-size:15px}
 .h button:hover{background:#ffffff1f}.h button:focus-visible{outline-color:#ffc83d}
@@ -181,7 +182,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .z svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .pr{position:absolute;visibility:hidden}
-@media(max-width:700px){.p:not(.in){left:0;right:0;bottom:0;width:auto;height:min(94dvh,100dvh);border-radius:16px 16px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}.p .bigb{display:none}
+@media(max-width:700px){.p:not(.in) .h{cursor:auto}.p:not(.in){left:0;right:0;bottom:0;width:auto;height:min(94dvh,100dvh);border-radius:16px 16px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}.p .bigb{display:none}
 .b{grid-template-columns:1fr;grid-template-rows:minmax(200px,46%) 1fr}.g{order:-1;border-bottom:1px solid var(--line)}.s{border-right:0}.z{flex-direction:row}.z button+button{border-top:0;border-left:1px solid var(--line)}.keys{grid-template-columns:repeat(9,1fr)}}
 @media print{.p:not(.in){display:none}}`;
 const I={x:'<path d="M6 6l12 12M18 6L6 18"/>',d:'<path d="M6 9l6 6 6-6"/>',p:'<path d="M12 5v14M5 12h14"/>',m:'<path d="M5 12h14"/>',h:'<path d="M4 11l8-7 8 7M6 10v10h12V10"/>'};
@@ -211,7 +212,7 @@ function build(){host=document.createElement("div");host.id="yerra-graph";root=h
  /* keep typing here away from the page's own keyboard shortcuts */
  for(const e of["keydown","keyup","keypress"])host.addEventListener(e,v=>v.stopPropagation());
  panel.addEventListener("keydown",e=>{if(e.key==="Escape"&&!page)close()});
- if(!page){$(".cl").onclick=close;$(".bigb").onclick=()=>{panel.classList.toggle("big");words()}}
+ if(!page){$(".cl").onclick=close;$(".bigb").onclick=()=>{panel.classList.toggle("big");place();words()};drag($(".h"))}
  $(".add").onclick=()=>add("");
  $(".keys").addEventListener("mousedown",e=>e.preventDefault());
  $(".keys").onclick=e=>{const b=e.target.closest("button");if(b)press(KEYS[+b.dataset.i])};
@@ -222,6 +223,17 @@ function build(){host=document.createElement("div");host.id="yerra-graph";root=h
  matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{colours();draw()});
  new MutationObserver(()=>{const n=isGa()?T.ga:T.en;if(n!==L){L=n;words();rows();update()}colours();draw()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-theme"]});
  words();rows();size();update()}
+
+/* move the panel by its title bar. It can hang off the sides or the bottom, but
+   enough of the bar always stays on screen to drag it back. Phones: a fixed sheet. */
+let pos=null;
+function place(){const s=panel.style;if(!pos||panel.classList.contains("big")||innerWidth<=700){s.left=s.top=s.bottom="";return}
+ const w=panel.offsetWidth;pos.x=Math.max(140-w,Math.min(innerWidth-140,pos.x));pos.y=Math.max(0,Math.min(innerHeight-52,pos.y));s.left=pos.x+"px";s.top=pos.y+"px";s.bottom="auto"}
+function drag(bar){let g=null;
+ bar.addEventListener("pointerdown",e=>{if(e.button||e.target.closest("button")||panel.classList.contains("big")||innerWidth<=700)return;const r=panel.getBoundingClientRect();g={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId);panel.classList.add("mv")});
+ bar.addEventListener("pointermove",e=>{if(g){pos={x:e.clientX-g.x,y:e.clientY-g.y};place()}});
+ for(const k of["pointerup","pointercancel"])bar.addEventListener(k,()=>{g=null;panel.classList.remove("mv")});
+ addEventListener("resize",()=>{if(!panel.hidden)place()})}
 
 function words(){const q=(s,t)=>{const e=$(s);if(e)e.textContent=t},a=(s,t)=>{const e=$(s);if(e){e.setAttribute("aria-label",t);e.title=t}};
  panel.setAttribute("aria-label",L.title);q("h2",L.title);q(".cl",L.close);q(".bigb",panel.classList.contains("big")?L.small:L.big);q(".add",L.add);
@@ -389,7 +401,7 @@ function paint(forPicture){if(!W||!ctx)return;const d=cv.width/W;ctx.setTransfor
 
 /* ---------- button and dock ---------- */
 let btn;
-function open(){if(!host)build();panel.hidden=false;btn.setAttribute("aria-expanded","true");size();draw();window.dispatchEvent(new CustomEvent("yerra-tool-open",{detail:"graph"}));
+function open(){if(!host)build();panel.hidden=false;if(!page)place();btn.setAttribute("aria-expanded","true");size();draw();window.dispatchEvent(new CustomEvent("yerra-tool-open",{detail:"graph"}));
  if(!matchMedia("(pointer:coarse)").matches)$(".q").focus({preventScroll:true});else $(page?"canvas":".cl").focus({preventScroll:true});
  if(!opened){opened=true;if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"Opened: Graph plotter",title:"Graph plotter",event:true})}}
 function close(){if(!panel||panel.hidden)return;const had=root.activeElement;panel.hidden=true;btn.setAttribute("aria-expanded","false");if(had)btn.focus({preventScroll:true})}
