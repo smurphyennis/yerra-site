@@ -77,7 +77,7 @@ const MORE=[
 ["The journey of your lunch","JC Science","QKzedLmhLNn89WRXWe1nXN","What happens to a sandwich after you swallow it? Put the steps in order.",W.flow,{o:{q:"The journey of food through your body",s:["Mouth: teeth break up the food and saliva starts to digest starch.","Oesophagus: muscles push the food down.","Stomach: food is churned and mixed with acid and enzymes.","Small intestine: digestion finishes and nutrients pass into the blood.","Large intestine: water is taken back into the body.","Rectum and anus: the waste is stored, then leaves the body."]}}],
 ["French numbers machine","French","3izKU3EBT6uX9ij4z2g228","Why is 97 “four-twenty-seventeen”? Type any number and hear it in French.",W.numbers,"fr"],
 ["Ukrainian typewriter","LC Ukrainian","KcBKzVuMtcWUw5m6LME3AC","Type your name in English letters and watch it turn into Ukrainian.",W.cyrillic,"uk"],
-["Branch Quest: the evolution tree","LC Biology","McCyYMPRDmYSZE99jc55Cm","Place living things on the tree of life. Who is related to whom?","leaving-cert-biology/branch-quest.html"],
+["Branch Quest: the evolution tree","LC Biology","McCyYMPRDmYSZE99jc55Cm","Follow the branches to find where two living things last shared an ancestor.","leaving-cert-biology/branch-quest.html"],
 ["Turing Machine Lab","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Run the simple imaginary machine behind every computer.","turing-machine-lab/"],
 ["Von Neumann Machine","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Look inside a computer as it runs a program, one step at a time.","von-neumann-machine/"],
 ["Ratio Workshop","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Mix, share and scale to get the hang of ratios.","ratio-workshop/"]];
