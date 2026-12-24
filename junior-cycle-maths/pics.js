@@ -302,6 +302,11 @@ const ask=()=>{ans=sh(cur)[0];w.querySelectorAll("[data-k]").forEach(y=>y.setAtt
 el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=+b.dataset.m;el.querySelectorAll("[data-m]").forEach(y=>y.setAttribute("aria-pressed",y===b));score=tries=0;draw();if(mode)ask();else bx.textContent=lang?"Tap a word to see what it means.":"Tap a word to see what it means."});
 const mo=el.querySelector("[data-more]");if(mo)mo.onclick=()=>{cur=set();draw();if(mode)ask()};draw();bx.textContent="Tap a word to see what it means. Then try Test yourself."};
 
+/* Two games per topic, from the shared file ../yerra-games.js. The word web takes their place if that file does not load. */
+const GJ=new URL("../yerra-games.js",doc.currentScript.src).href;let gp;
+const loadG=()=>gp||(gp=new Promise((yes,no)=>{const s=doc.createElement("script");s.src=GJ;s.onload=()=>globalThis.YERRAGAMES?yes():no();s.onerror=no;setTimeout(no,8000);doc.head.append(s)}).catch(()=>{gp=0;throw 0}));
+const games=(el,c)=>{el.textContent="Loading the games…";loadG().then(()=>{if(el.isConnected)globalThis.YERRAGAMES.mount(el,c,false)}).catch(e=>{if(e)console.error(e);if(!el.isConnected)return;const s=el.closest("section");s.querySelector("h3").textContent="Word web";s.querySelector(".vzi").textContent="See how the key words connect to this topic.";web(el,c)})};
+
 /* ---------- 3. Step-by-step flow (ordered processes) ---------- */
 const flow=(el,c)=>{const O=c.u.o.filter(o=>o.s&&o.s.length>2&&o.s.length<10);let j=0;
 el.innerHTML=`${O.length>1?`<label class="vr"><span>Process</span><select>${O.map((o,k)=>`<option value="${k}">${E(P(o.q)).slice(0,90)}</option>`).join("")}</select></label>`:`<p style="margin:0 0 8px"><b>${M(O[0].q)}</b></p>`}
@@ -607,7 +612,7 @@ if(/science|biolog|agricultur|home economics/.test(SITE)){const dg=/\bcells?\b|c
 if(c.ev.length>=4&&!/careers/.test(SITE))out.unshift([0,0,"Timeline","Tap the dates to see what happened. Then put events in order.",timeline]);
 if(c.u.o&&c.u.o.some(o=>o.s&&o.s.length>2&&o.s.length<10))out.push([0,0,"Step by step","Watch the steps one at a time, then build the order yourself.",flow]);
 if(LG&&c.u.k&&c.u.k.length>=4&&"speechSynthesis"in window)out.push([0,0,"Listen","Hear the words spoken, then test your listening.",listen]);
-if(c.u.k&&c.u.k.filter(x=>P(x.k).length<46).length>=4)out.push([0,0,c.lang?"Word web":"Word web","See how the key words connect to this topic.",web]);return out};
+if(c.u.k&&c.u.k.filter(x=>P(x.k).length<46).length>=4)out.push([0,0,"Games","Two games with the key words from this topic.",games]);return out};
 const ctx=t=>{const b=B.uni(t),u=b.u;const title=P(Array.isArray(u.t)?u.t[1]||u.t[0]:u.t||"");return{u,t,title,lang:b.lang,ev:/french|german|irish|gaeilge|russian|ukrain/.test(SITE)?[]:events(u)}};
 globalThis.VIZ={pickW,ctx,kit,plot,R,live,tone,f2,fm,E,sh,ri,rnd,noMo};
 const show=(box,t,sub)=>{if(!t)return;const c=ctx(t),ws=pickW(c);box.innerHTML=`<div class="vz"${sub?' style="margin-top:28px;border-top:3px solid var(--line,#8886);padding-top:18px"':""}><h2 tabindex="-1">${sub?"More to explore":"Explore"}</h2><p>Interactive ways to see how this topic works.</p>${ws.map((w,i)=>`<section class="vzc"><h3>${E(w[2])}</h3><p class="vzi">${E(w[3])}</p><div data-w="${i}"></div></section>`).join("")}</div>`;

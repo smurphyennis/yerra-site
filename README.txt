@@ -21,6 +21,8 @@ What is here
   one folder per subject   e.g. leaving-cert-maths/, junior-cycle-science/ (81 subject
   or tool page             and tool pages, each with its own pictures and scripts)
   yerra-links.js           link helper (see below)
+  yerra-games.js           the eight games in the Explore section of every subject page.
+                           Each pics.js loads it; if it's missing, the word web shows instead
   yerra-count.js           counts presses on links that still go to claude.ai
 
 Links
