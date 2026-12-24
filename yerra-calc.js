@@ -570,18 +570,6 @@ function drag(bar){let s=null;
   const end=()=>{if(s){s=null;if(pos){pos={r:parseFloat(P.style.right)||0,b:parseFloat(P.style.bottom)||0};save()}}};bar.addEventListener("pointerup",end);bar.addEventListener("pointercancel",end);
   addEventListener("resize",()=>{if(!P.hidden)place()})}
 let said="";
-/* Thanks the maths teachers' association, whose copy of the booklet the Maths tables button opens */
-let thanks,thanksT;
-function credit(){
-  clearTimeout(thanksT);if(thanks)thanks.remove();
-  const n=thanks=doc.createElement("div"),off=()=>{clearTimeout(thanksT);n.remove()};n.setAttribute("role","status");n.id="yerra-tables-note";
-  n.style.cssText="position:fixed;z-index:940;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));box-sizing:border-box;width:min(340px,calc(100vw - 32px));padding:14px 52px 14px 16px;border:2px solid #ffc83d;border-radius:16px;background:#14343d;color:#fff;font:400 16px/1.45 Lexend,system-ui,sans-serif;box-shadow:0 10px 30px #0006";
-  const a=`<a href="https://imta.ie/" target="_blank" rel="noopener" lang="en" style="color:#ffc83d;font-weight:600;text-decoration:underline">Irish Mathematics Teachers’ Association (imta.ie)</a>`;
-  n.innerHTML=T(`This copy of the official Formulae and Tables booklet is provided by the ${a}.`,`Tá an chóip seo den leabhrán oifigiúil Foirmlí agus Táblaí ar fáil ón ${a}.`)+`<button type="button" aria-label="${T("Close","Dún")}" style="all:unset;box-sizing:border-box;position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
-  const x=n.querySelector("button");x.onclick=off;x.onfocus=()=>{x.style.outline=x.matches(":focus-visible")?"3px solid #ffc83d":""};x.onblur=()=>{x.style.outline=""};
-  n.querySelector("a").onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"imta.ie opened",title:"imta.ie opened",event:true})};
-  doc.body.append(n);
-  const wait=()=>{thanksT=setTimeout(()=>doc.hidden||!doc.hasFocus()||n.matches(":hover,:focus-within")?wait():off(),15000)};wait()} // stays while they're reading the booklet
 function draw(){
   if(!P)return;const s=top();
   P.classList.toggle("on",shift);
@@ -605,7 +593,7 @@ function dock(){
   const st=doc.createElement("style");st.textContent="#yerra-tools>*:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}@media(max-width:700px){#yerra-tools .yt-w{display:none}#yerra-tools>*{min-width:48px!important;padding:0!important;justify-content:center}}@media print{#yerra-tools{display:none!important}}";doc.head.append(st);
   const pill="order:2;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:48px;width:auto;margin:0;padding:8px 18px 8px 14px;border:2px solid #ffc83d;border-radius:999px;background:#14343d;color:#fff;font:600 16px/1.2 Lexend,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px #0005";
   const tab=doc.createElement("a");tab.id="yerra-tables-btn";tab.href=TABLES;tab.target="_blank";tab.rel="noopener";tab.style.cssText=pill;
-  tab.onclick=e=>{credit();if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"Maths tables opened",title:"Maths tables opened",event:true});
+  tab.onclick=e=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"Maths tables opened",title:"Maths tables opened",event:true});
     if(innerWidth<=700||e.ctrlKey||e.metaKey||e.shiftKey)return;
     const h=Math.min(900,screen.availHeight-80),w=window.open(TABLES,"yerra-tables",`popup,width=720,height=${h},left=20,top=20`);if(w){e.preventDefault();w.focus()}};
   if(!ME||ME.dataset.tables!=="off")d.append(tab);
