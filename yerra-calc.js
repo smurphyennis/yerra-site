@@ -1,13 +1,14 @@
 /* Pop-out scientific calculator for the maths, science and technical pages.
    Adds "Calculator" and "Maths tables" buttons in the bottom right corner (in #yerra-tools, shared with other tools).
-   Maths tables opens the State Examinations Commission's own Formulae and Tables booklet (one booklet, in both languages).
+   Maths tables opens the State Examinations Commission's Formulae and Tables booklet (one booklet, in both languages),
+   from the Irish Mathematics Teachers' Association's site: examinations.ie shows a robot check first.
    The keys and menus follow the layout of the calculators most students bring to the exams.
    /calculator/ shows the same calculator filling its own window (data-full on the script tag).
    Three parts: exact numbers and the parser (engine), the screens, then the panel and keys. */
 (function(){
 "use strict";
 if(window.yerraCalc)return;
-const TABLES="https://www.examinations.ie/misc-doc/BI-EX-7266997.pdf";
+const TABLES="https://imta.ie/wp-content/uploads/2024/10/BI-EX-7266997.pdf";
 const doc=document,ME=doc.currentScript,FULL=!!(ME&&ME.dataset.full!==undefined);
 
 /* ---------- 1. Numbers: x is the decimal value, e the exact value when there is one.
@@ -600,7 +601,7 @@ function dock(){
   btn.style.cssText=pill;
   const label=()=>{btn.innerHTML=`<svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="#ffc83d" stroke-width="2" aria-hidden="true"><rect x="2" y="1.5" width="16" height="21" rx="3"/><path d="M6 6.5h8M6 12h.01M10 12h.01M14 12h.01M6 17h.01M10 17h.01M14 17h.01" stroke-linecap="round" stroke-width="2.4"/></svg><span class="yt-w">${T("Calculator","Áireamhán")}</span>`;btn.setAttribute("aria-label",T("Calculator","Áireamhán"));
     tab.innerHTML=`<svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="#ffc83d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5A2.5 2.5 0 0 1 5.500 2H17v20H5.500A2.500 2.500 0 0 1 3 19.500zM3 19.500A2.500 2.500 0 0 1 5.500 17H17M7 6.500h6M7 11h6"/></svg><span class="yt-w">${T("Maths tables","Táblaí mata")}</span>`;
-    tab.setAttribute("aria-label",T("Maths tables: opens the official Formulae and Tables booklet","Táblaí mata: osclaítear an leabhrán oifigiúil Foirmlí agus Táblaí"));tab.title=T("Formulae and Tables booklet (examinations.ie)","Foirmlí agus Táblaí (examinations.ie)")};label();
+    tab.setAttribute("aria-label",T("Maths tables: opens the official Formulae and Tables booklet","Táblaí mata: osclaítear an leabhrán oifigiúil Foirmlí agus Táblaí"));tab.title=T("Formulae and Tables booklet (imta.ie)","Foirmlí agus Táblaí (imta.ie)")};label();
   new MutationObserver(label).observe(doc.documentElement,{attributes:true,attributeFilter:["lang"]});
   btn.onclick=()=>P&&!P.hidden?close():show();d.append(btn);
   addEventListener("yerra-tool-open",e=>{if(e.detail!=="calc"&&innerWidth<=700&&P&&!P.hidden){P.hidden=true;btn.setAttribute("aria-expanded","false")}})}
