@@ -1,4 +1,5 @@
-/* Today's interactive: a different subject showpiece on the front page each day. */
+/* Today's interactive: a different one on the front page each day, and "Surprise me" for a random one.
+   The list is the subject showpieces (INFO) plus everything in MORE. To add one, add a line to MORE. */
 (()=>{const S=globalThis.SHOW,box=document.getElementById("today");if(!S||!box)return;
 const A="https://claude.ai/artifact/";
 /* name in the showpiece list → [subject, site, one line for students] */
@@ -29,22 +30,86 @@ const INFO={
 "CAO points calculator":["LC Careers","2wPCCAuN9ciDBHNqyc6pCA","Enter grades and work out CAO points."],
 "The Game of Life":["Transition Year","79mhUwPogwzZPgvR3dKGrP","Simple rules, amazing patterns. Draw cells and press play."],
 "The forgetting curve: how to remember more":["Study skills","Gg6h4AzfpFQ7EaJmycv9SD","See why spaced revision beats cramming."]};
-const L=S.PICK.filter(p=>INFO[p[1]]);if(!L.length)return;
+/* the smaller interactives from the Explore tabs, some timelines and processes, and a few full-page tools:
+   [name, subject, site, one line for students, what to run (or the page to open), settings for it] */
+const W=S.parts||{};
+const MORE=[
+["Quadratic graph explorer","LC Maths","WoPSVn8n4j7BUDezbGanqX","Slide a, h and k and watch the curve stretch, flip and move.",W.grapher,{title:"Quadratic"}],
+["Slope explorer: calculus you can see","LC Maths","WoPSVn8n4j7BUDezbGanqX","Move along a curve and watch the tangent tilt. Where is the slope zero?",W.grapher,{title:"Differentiation"}],
+["Area under a curve","LC Maths","WoPSVn8n4j7BUDezbGanqX","Shade the area under a graph and see what integration really means.",W.grapher,{title:"Integration"}],
+["Sin, cos and tan explorer","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Change the angle of a triangle and see which numbers stay the same.",W.tri],
+["Probability simulator","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Roll two dice 1,000 times. Which total comes up most?",W.prob],
+["Data explorer","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Type any numbers, add an outlier and see what happens to the mean.",W.stats],
+["Money growth calculator","Business","9ViaBWA5NHXaKVNLChoF3z","How much would your savings grow in 30 years? Move the sliders and see.",W.money],
+["Projectile launcher","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Which angle makes the ball land farthest away?",W.proj],
+["Motion graphs","LC Physics","CVE9WBBeqYV6DSrfFjiER9","Speed up a car and watch its distance and velocity graphs change.",W.motion],
+["Wave machine","LC Physics","CVE9WBBeqYV6DSrfFjiER9","Make a wave, then change its height, frequency and speed.",W.wave],
+["Circuit builder","JC Science","QKzedLmhLNn89WRXWe1nXN","Switch between series and parallel. Which resistor uses the most power?",W.circuit],
+["Half-life simulator","LC Physics","CVE9WBBeqYV6DSrfFjiER9","Watch 100 atoms decay at random and see a pattern appear.",W.decay],
+["Balance the lever","Engineering","P2ZTZUz2UAV4gJwZYGfnC9","Move the weights until the beam balances.",W.lever],
+["Atom builder","LC Chemistry","4TbvMMnKoRj7ZcQMHNf1mj","Pick an element, then add or take away electrons.",W.atom],
+["The pH scale","JC Science","QKzedLmhLNn89WRXWe1nXN","Slide from strong acid to strong base and meet everyday examples.",W.ph],
+["Binary converter","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Tap the bits on and off and build any number a computer way.",W.binary],
+["Logic gates","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Flip the inputs and see what each gate decides.",W.logic],
+["Sorting visualiser","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Watch three ways to sort a list, one step at a time.",W.sorter],
+["Supply and demand","LC Business","Dtkg5i8333iJGcW2ECRc5S","Shift the curves, set a price, and cause a shortage or a surplus.",W.market],
+["Break-even chart","LC Business","Dtkg5i8333iJGcW2ECRc5S","How many do you need to sell before you make a profit?",W.breakeven],
+["Demographic transition model","Geography","223HXUixxu1kiVzZbZo2vp","Move through time and see why populations boom, then settle.",W.dtm],
+["Grid reference trainer","Geography","223HXUixxu1kiVzZbZo2vp","Tap the map to read grid references, then take the challenge.",W.gridref],
+["Plate boundaries","Geography","223HXUixxu1kiVzZbZo2vp","Push plates together, pull them apart, and see what happens.",W.plates],
+["Keyboard and scale builder","LC Music","5JQRhXfrqBhY1koEaMtkgY","Play the keys, then build scales and chords in any key.",W.keys],
+["The water cycle","Geography","223HXUixxu1kiVzZbZo2vp","Follow a drop of water from the sea to the clouds and back.",W.cycle,{cy:"water"}],
+["The rock cycle","Geography","223HXUixxu1kiVzZbZo2vp","See how magma, sandstone and marble are all connected.",W.cycle,{cy:"rock"}],
+["The carbon cycle","LC Biology","McCyYMPRDmYSZE99jc55Cm","Track carbon through plants, animals, fossil fuels and the air.",W.cycle,{cy:"carbon"}],
+["The nitrogen cycle","LC Agricultural Science","PYQEA1Mi7JxUKfw3FngZtR","Find out how tiny bacteria keep plants fed.",W.cycle,{cy:"nitrogen"}],
+["Inside a cell","JC Science","QKzedLmhLNn89WRXWe1nXN","Tap the parts of animal and plant cells, then test yourself.",W.diagram,{dg:"cell"}],
+["Inside the heart","LC Biology","McCyYMPRDmYSZE99jc55Cm","Follow the blood around the heart and learn each part.",W.diagram,{dg:"heart"}],
+["Parts of a flower","JC Science","QKzedLmhLNn89WRXWe1nXN","Tap each part to see what it does, then test yourself.",W.diagram,{dg:"flower"}],
+["Irish history: put it in order","History","Su73ssG5Ea1QUAqLRNP1bJ","From Clontarf to the Good Friday Agreement. Can you get the order right?",W.timeline,{ev:[
+[1014,"Brian Boru's army wins the Battle of Clontarf."],[1169,"The first Normans land in Wexford."],[1601,"The Irish and Spanish lose the Battle of Kinsale."],[1607,"The Flight of the Earls: Ulster chiefs leave Ireland."],[1690,"William of Orange wins the Battle of the Boyne."],[1798,"The United Irishmen rebel."],[1829,"Catholic Emancipation is won by Daniel O'Connell's campaign."],[1845,"Potato blight arrives and the Great Famine begins."],[1879,"The Land League is founded in Co. Mayo."],[1916,"The Easter Rising takes place in Dublin."],[1919,"The First Dáil meets in the Mansion House."],[1922,"The Irish Free State is set up."],[1937,"Voters approve a new constitution, Bunreacht na hÉireann."],[1973,"Ireland joins the EEC, now the European Union."],[1998,"The Good Friday Agreement is signed."]]}],
+["The 20th century: put it in order","LC History","QrvLBR9yL2iHxtgMBtsxSa","Wars, walls and a Moon landing. Which came first?",W.timeline,{ev:[
+[1914,"The First World War begins."],[1917,"The Bolsheviks take power in Russia."],[1919,"The Treaty of Versailles is signed."],[1929,"The Wall Street Crash starts the Great Depression."],[1933,"Hitler becomes Chancellor of Germany."],[1939,"Germany invades Poland and the Second World War begins."],[1944,"Allied troops land in Normandy on D-Day."],[1948,"The state of Israel is declared."],[1961,"The Berlin Wall is built."],[1962,"The Cuban Missile Crisis brings the world close to nuclear war."],[1963,"Martin Luther King gives his “I have a dream” speech."],[1969,"Neil Armstrong walks on the Moon."],[1989,"The Berlin Wall falls."],[1991,"The Soviet Union breaks up."]]}],
+["The story of computers: put it in order","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","From Ada Lovelace to ChatGPT. Can you put the big moments in order?",W.timeline,{ev:[
+[1843,"Ada Lovelace publishes a program for Babbage's planned Analytical Engine."],[1936,"Alan Turing describes the Turing machine."],[1947,"The transistor is invented at Bell Labs."],[1969,"The first message is sent on ARPANET, the network that led to the internet."],[1971,"Intel sells the first microprocessor on a single chip."],[1981,"IBM launches its Personal Computer."],[1989,"Tim Berners-Lee proposes the World Wide Web."],[1998,"Google is founded."],[2007,"Apple releases the first iPhone."],[2016,"AlphaGo beats champion Lee Sedol at the board game Go."],[2022,"ChatGPT is released to the public."]]}],
+["Exploring space: put it in order","JC Science","QKzedLmhLNn89WRXWe1nXN","Moons, pulsars and black holes. What did we find out first?",W.timeline,{ev:[
+[1610,"Galileo sees moons going around Jupiter."],[1687,"Newton publishes his law of gravity."],[1781,"William Herschel discovers Uranus."],[1957,"Sputnik 1 becomes the first satellite in orbit."],[1961,"Yuri Gagarin is the first person in space."],[1963,"Valentina Tereshkova is the first woman in space."],[1967,"Jocelyn Bell Burnell, from Co. Armagh, discovers pulsars."],[1969,"Apollo 11 lands on the Moon."],[1977,"The two Voyager probes are launched."],[1990,"The Hubble Space Telescope is launched."],[2012,"The Curiosity rover lands on Mars."],[2019,"The first picture of a black hole is published."],[2021,"The James Webb Space Telescope is launched."]]}],
+["How a bill becomes a law","CSPE","SwKeqCCrEPX6YjsLs1CD2e","Follow a bill through the Dáil and Seanad, then build the steps yourself.",W.flow,{o:{q:"How a bill becomes a law in Ireland",s:["First Stage: the bill is introduced in the Dáil or the Seanad.","Second Stage: members debate the main idea of the bill.","Committee Stage: the bill is examined section by section and can be changed.","Report Stage: the changes are checked and more can be suggested.","Final Stage: the House votes to pass the bill.","The other House goes through the bill too.","The President signs the bill and it becomes law."]}}],
+["The journey of your lunch","JC Science","QKzedLmhLNn89WRXWe1nXN","What happens to a sandwich after you swallow it? Put the steps in order.",W.flow,{o:{q:"The journey of food through your body",s:["Mouth: teeth break up the food and saliva starts to digest starch.","Oesophagus: muscles push the food down.","Stomach: food is churned and mixed with acid and enzymes.","Small intestine: digestion finishes and nutrients pass into the blood.","Large intestine: water is taken back into the body.","Rectum and anus: the waste is stored, then leaves the body."]}}],
+["French numbers machine","French","3izKU3EBT6uX9ij4z2g228","Why is 97 “four-twenty-seventeen”? Type any number and hear it in French.",W.numbers,"fr"],
+["Ukrainian typewriter","LC Ukrainian","KcBKzVuMtcWUw5m6LME3AC","Type your name in English letters and watch it turn into Ukrainian.",W.cyrillic,"uk"],
+["Branch Quest: the evolution tree","LC Biology","McCyYMPRDmYSZE99jc55Cm","Follow the branches to find where two living things last shared an ancestor.","leaving-cert-biology/branch-quest.html"],
+["Turing Machine Lab","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Run the simple imaginary machine behind every computer.","turing-machine-lab/"],
+["Von Neumann Machine","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Look inside a computer as it runs a program, one step at a time.","von-neumann-machine/"],
+["Ratio Workshop","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Mix, share and scale to get the hang of ratios.","ratio-workshop/"]];
+/* gives each piece the kind of topic it expects */
+const topic=o=>typeof o==="string"||!o?o:{...o,ev:(o.ev||[]).map(e=>({y:e[0],x:e[1],l:String(e[0])})),u:{o:o.o?[o.o]:[]}};
+const all=S.PICK.filter(p=>INFO[p[1]]);
+MORE.forEach(([name,sub,site,line,run,opt])=>{if(!run)return;INFO[name]=[sub,site,line];
+all.push(typeof run==="string"?[0,name,null,run]:[0,name,el=>{const v=document.createElement("div"),b=document.createElement("div");v.className="vz";v.innerHTML=`<p>${E(line)}</p>`;v.append(b);el.append(v);run(b,topic(opt))}])});
+if(!all.length)return;
+/* spread the subjects out: step through the list in big jumps that still reach every one */
+const gcd=(a,b)=>b?gcd(b,a%b):a,N=all.length;let jump=Math.max(1,Math.round(N*.38));while(gcd(jump,N)>1)jump++;
+const L=all.map((_,k)=>all[k*jump%N]);
+/* the ones this student has seen, so Surprise me doesn't repeat until they have seen them all */
+const KEY="yerra-try-seen";let seen=[];try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))seen=v}catch(e){}
+const saw=n=>{if(!seen.includes(n)){seen.push(n);try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}};
+const next=k=>{const o=L.filter((p,j)=>j!==k);let c=o.filter(p=>!seen.includes(p[1]));if(!c.length){seen=[];c=o}
+const d=c.filter(p=>INFO[p[1]][0]!==INFO[L[k][1]][0]);if(d.length)c=d;return L.indexOf(c[Math.floor(Math.random()*c.length)])};
 /* the day number in Irish time, so it changes at midnight here */
 const day=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Dublin"}));return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const q=new URLSearchParams(location.search).get("sim");
-let i=q!==null&&!isNaN(+q)?(+q)%L.length:(day()*7)%L.length;
+let i=q!==null&&!isNaN(+q)?(+q)%L.length:day()%L.length;
 const open=p=>{const last=document.activeElement,o=document.createElement("div");o.className="smo";o.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${E(p[1])}"><header><h2>✨ ${E(p[1])}</h2><button data-x>Close ✕</button></header><div class="sb"></div></div>`;document.body.append(o);const b=o.querySelector(".sb");document.body.style.overflow="hidden";
 const close=()=>{b.dispatchEvent(new Event("vzclose"));o.remove();document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}last&&last.focus&&last.focus()};
 o.querySelector("[data-x]").onclick=close;o.addEventListener("keydown",e=>{if(e.key==="Escape")close()});o.addEventListener("click",e=>{if(e.target===o)close()});o.querySelector("[data-x]").focus();
 try{p[2](b);S.lab(b)}catch(e){console.error(e);b.textContent="Sorry, this did not load."}};
-const show=(k,isToday)=>{const p=L[k],f=INFO[p[1]],n=L[(k+1)%L.length];
+const show=(k,isToday)=>{saw(L[k][1]);const p=L[k],f=INFO[p[1]],n=L[(k+1)%L.length];
 box.innerHTML=`<div class="td-top"><h2 id="td-h">${isToday?"Today's interactive":"Try this one"}</h2><span class="td-sub">${E(f[0])}</span></div>
 <h3>${E(p[1])}</h3><p>${E(f[2])}</p>
-<div class="td-row"><button type="button" class="td-go">✨ Try it now</button><a class="td-site" href="${A+f[1]}" target="_blank" rel="noopener">Open the ${E(f[0])} site</a><button type="button" class="td-any">🎲 Surprise me</button></div>
-${isToday?`<p class="td-next">Tomorrow: ${E(n[1])} (${E(INFO[n[1]][0])}). A new one every day.</p>`:`<p class="td-next"><button type="button" class="td-back">Back to today's</button></p>`}`;
-box.querySelector(".td-go").onclick=()=>open(p);
-box.querySelector(".td-any").onclick=()=>{let r;do r=Math.floor(Math.random()*L.length);while(r===k&&L.length>1);show(r,0)};
+<div class="td-row">${p[3]?`<a class="td-site td-go" href="${E(p[3])}">✨ Try it now</a>`:`<button type="button" class="td-go">✨ Try it now</button>`}<a class="td-site" href="${A+f[1]}" target="_blank" rel="noopener">Open the ${E(f[0])} site</a><button type="button" class="td-any">🎲 Surprise me</button></div>
+${isToday?`<p class="td-next">Tomorrow: ${E(n[1])} (${E(INFO[n[1]][0])}). A new one every day.</p>`:`<p class="td-next"><button type="button" class="td-back">Back to today's</button> ${N} to discover, and no repeats until you've seen them all.</p>`}`;
+if(!p[3])box.querySelector(".td-go").onclick=()=>open(p);
+box.querySelector(".td-any").onclick=()=>{show(next(k),0);box.querySelector(".td-any").focus()};
 const bk=box.querySelector(".td-back");if(bk)bk.onclick=()=>show(i,1)};
 show(i,1)})();
