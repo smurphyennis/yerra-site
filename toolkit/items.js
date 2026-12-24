@@ -1,8 +1,8 @@
 /* What the workshop toolkit's "What is it?" tab can look up. Loaded by yerra-toolkit.js when that tab is opened.
    Each line: key, subjects, English name, Irish name, what it's for in English, and in Irish.
    Subjects: e Engineering, c Construction, w Wood Technology, d DCG.
-   tool and material need a photo, photos/<key>.webp, with its credit in credits.js.
-   joint needs a drawing in JOINTS and symbol needs one in SYMBOLS, both in yerra-toolkit.js's helper, draw.js. */
+   tool and material need a photo, photos/<key>.webp, with its credit in credits.js, or a drawing in PIC in draw.js.
+   joint needs a drawing in JOINTS and symbol needs one in SYM, both in draw.js. */
 window.YERRAITEMS={
 tool:[
 ["trysquare","ecw","Try square","Bacart","Marks and checks lines at 90° to an edge.","Marcálann agus seiceálann sé línte ag 90° le ciumhais."],

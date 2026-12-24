@@ -1,6 +1,6 @@
-/* Pictures the workshop toolkit draws itself: joints in 3D and drawing symbols. Loaded by yerra-toolkit.js.
+/* Pictures the workshop toolkit draws itself: joints in 3D, drawing symbols, and tools and materials with no good free photo. Loaded by yerra-toolkit.js.
    YERRADRAW.joint(canvas, key, apart 0..1, turn in radians) draws a joint.
-   YERRADRAW.symbol(key) gives the symbol as SVG text. */
+   YERRADRAW.symbol(key) and picture(key) give SVG text. */
 (function(){"use strict";
 /* ---------- joints ----------
    Each part is a convex outline pushed along one axis (z is up), so any joint is a list of parts.
@@ -130,5 +130,39 @@ var uid=0;
 var symbol=function(k){var s=SYM[k];if(!s)return"";uid++;
  /* clip ids must differ each time a symbol is on the page */
  return'<svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">'+s.replace(/(id="|url\(#)(y\w)/g,"$1$2"+uid)+"</svg>"};
-window.YERRADRAW={joint:joint,symbol:symbol,joints:JOINTS,symbols:SYM};
+
+/* ---------- drawn tools and materials, used where there's no good free photo: 240 x 160 ---------- */
+var q=function(d,f,x){return'<path d="'+d+'" fill="'+f+'"'+(x||"")+"/>"},b=function(x,y,w,h,f,r,z){return'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||0)+'" fill="'+f+'"'+(z||"")+"/>"},o=function(x,y,r,f){return'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>'},
+ln=function(d,w,c){return'<path d="'+d+'" fill="none" stroke-width="'+(w||2)+'"'+(c?' stroke="'+c+'"':"")+"/>"},g=function(t,s){return'<g transform="'+t+'">'+s+"</g>"},
+wd="#c98a4b",dk="#8a5427",sl="#c3ced4",sd="#8697a1",rd="#d8432f",yl="#ffc83d",bk="#33424a";
+var teeth=function(x0,x1,y,n,h){var d="M"+x0+" "+y,w=(x1-x0)/n;for(var i=0;i<n;i++)d+="l"+w/2+" "+h+"l"+w/2+" "+-h;return d};
+var slab=function(top,front,side,extra){return q("M20 62L96 26L222 62L146 98z",top)+q("M20 62L146 98V126L20 90z",front)+q("M146 98L222 62V90L146 126z",side)+(extra||"")};
+var bars=function(a,c,e){return[[60,96],[104,96],[148,96],[82,62],[126,62]].map(function(p){return q("M"+p[0]+" "+(p[1]-20)+"L"+(p[0]+62)+" "+(p[1]-52)+"A20 20 0 0 1 "+(p[0]+74)+" "+(p[1]-16)+"L"+(p[0]+12)+" "+(p[1]+16)+"z",c)+o(p[0],p[1],20,a)+ln("M"+(p[0]-9)+" "+(p[1]-9)+"a13 13 0 0 1 9-4",3,e)}).join("")};
+var PIC={
+coping:ln("M40 112V44Q40 28 56 28H150Q166 28 166 44V112",8,sd)+ln(teeth(40,166,112,21,5),2.5)+b(160,100,14,22,sl)+b(174,102,54,18,wd,9)+b(34,102,12,20,sl),
+hacksaw:ln("M30 116V52H172V84",9,sd)+b(24,108,150,9,sl)+ln(teeth(34,168,117,26,5),2)+q("M168 70H204Q222 70 222 90V120Q222 136 204 136H184Q168 136 168 120z",rd)+q("M184 90H204V118H184z","#fff"),
+cordless:b(36,34,104,42,rd,12)+b(20,42,20,26,bk,4)+b(4,51,18,8,sd,2)+q("M96 74H136L148 120H108z",bk)+b(92,118,70,26,rd,6)+q("M94 82q-12 8-4 22h12z",yl)+b(134,44,14,22,bk,3),
+router:b(78,28,84,62,rd,14)+b(92,16,56,16,bk,6)+q("M84 90H156L166 112H74z",sd)+b(54,112,132,12,bk,3)+o(56,76,15,bk)+o(184,76,15,bk)+b(68,70,14,12,bk)+b(158,70,14,12,bk)+b(114,124,12,14,sl)+q("M111 138H129L126 152H114z",sd),
+snips:q("M120 74L212 34Q222 32 216 42L136 88z",sl)+q("M120 86L214 104Q224 108 214 112L128 102z",sd)+ln("M122 88Q76 112 26 126",15,rd)+ln("M122 80Q74 76 30 44",15,rd)+o(126,86,11,sd)+o(126,86,3,bk),
+chisel:g("rotate(-18 120 80)",b(16,64,84,32,wd,14)+b(96,68,12,24,sd)+q("M108 72H124L132 66H204L222 80V94H132L124 88H108z",sl)+ln("M204 66V94",2)+b(12,68,8,24,sd,3)),
+mallet:b(108,62,24,92,wd,6)+q("M62 14H178L186 70H54z",dk)+ln("M66 28H176M62 44H180M58 58H184",1.5,"#5f3714"),
+vice:b(24,124,150,16,bk,3)+q("M60 124L72 92H130L142 124z","#3f7fa8")+q("M64 40H98V92H64z","#3f7fa8")+q("M128 40H162V92H128z","#4f93bf")+b(98,40,7,20,sl)+b(121,40,7,20,sl)+b(98,68,30,12,sl)+b(162,70,48,10,sl)+b(204,44,8,62,sd,4)+o(208,44,6,sd)+o(208,106,6,sd)+b(80,132,14,4,sl)+b(118,132,14,4,sl),
+scriber:g("rotate(-22 120 80)",b(66,74,96,12,sd,4)+ln("M74 74V86M82 74V86M90 74V86M98 74V86M106 74V86",1.5)+q("M162 75L226 80L162 85z",sl)+q("M66 75L30 78L22 98L16 96L24 72L66 74z",sl)),
+tapdie:g("translate(66 0)",b(-52,36,104,12,sd,5)+b(-14,28,28,28,bk,4)+b(-9,56,18,18,sl)+q("M-10 74H10V136L5 146H-5L-10 136z",sl)+ln("M-10 82L10 87M-10 92L10 97M-10 102L10 107M-10 112L10 117M-10 122L10 127",2))+o(172,86,42,sd)+o(172,86,30,sl)+q("M172 72a14 14 0 1 0 .1 0z","#fff")+o(157,71,6,"#fff")+o(187,71,6,"#fff")+o(172,107,6,"#fff")+ln("M172 44V58",3),
+compass:ln("M116 26L74 140",9,sd)+ln("M124 26L164 122",9,sd)+q("M70 134L78 138L68 154z",bk)+b(113,6,14,18,bk,3)+o(120,28,11,sl)+g("rotate(-22 168 120)",b(162,76,13,58,yl)+q("M162 134H175L168.500 150z","#f0cfa0"))+ln("M92 92H150",3,bk),
+protractor:q("M20 122A100 100 0 0 1 220 122V134H20z","#cfe9f2")+q("M66 122A54 54 0 0 1 174 122z","#fff")+many(19,function(i){var a=i*Math.PI/18,r=i%3?88:82,c=Math.cos(a),t=Math.sin(a);return ln("M"+(120-100*c).toFixed(1)+" "+(122-100*t).toFixed(1)+"L"+(120-r*c).toFixed(1)+" "+(122-r*t).toFixed(1),1.8)})+ln("M120 122V112M112 122H128",2)+'<text x="120" y="54" font-size="13" text-anchor="middle">90</text><text x="42" y="118" font-size="13" text-anchor="middle">0</text><text x="198" y="118" font-size="13" text-anchor="middle">180</text>',
+rule:g("rotate(-12 120 80)",b(8,58,224,44,sl,3)+o(220,80,5,"#fff")+many(39,function(i){return ln("M"+(16+i*5)+" 58V"+(i%10===0?80:i%5===0?74:68),1.4)})+[0,10,20,30].map(function(n){return'<text x="'+(16+n*5+(n?0:3))+'" y="95" font-size="12" text-anchor="middle">'+n+"</text>"}).join("")),
+scalerule:g("rotate(-10 120 80)",q("M8 62L232 62L232 84L8 84z","#fbf4e2")+q("M8 84L232 84L224 104L16 104z","#e3d5b0")+many(41,function(i){return ln("M"+(16+i*5)+" 62V"+(i%10===0?76:i%5===0?72:68),1.3)})+many(21,function(i){return ln("M"+(20+i*10)+" 104V"+(i%5===0?94:98),1.3)})+'<text x="206" y="81" font-size="11" text-anchor="middle">1:20</text><text x="190" y="95" font-size="10" text-anchor="middle">1:50</text>'),
+drawingboard:q("M36 20H204L226 128H14z",wd)+q("M58 32H182L194 104H46z","#fff")+ln("M78 88V60H122V88zM78 60L100 44L122 60M140 88V60H166V88z",2.2)+q("M8 108H232V120H8z","#f0c98f")+b(4,98,12,32,dk,2)+q("M20 134H34L28 154H16zM206 134H220L226 154H212z",dk),
+pine:slab("#f1cf93","#e6bd7a","#d3a562",ln("M44 60Q92 34 152 52T200 62M70 74Q110 44 176 64M96 82Q132 60 190 68",1.6,"#c08a45")+ln("M20 74L146 110M20 82L146 118",1.4,"#c08a45")+'<ellipse cx="104" cy="58" rx="9" ry="4.500" fill="#a4662c"/>'+ln("M150 104q34-28 68-28M150 114q34-24 68-26",1.4,"#a87436")),
+oak:slab("#c79a63","#b5864f","#9b6f3c",ln("M40 62L112 34M58 68L134 38M78 74L156 44M100 80L178 50M122 86L200 56",1.6,"#7d5427")+many(16,function(i){return ln("M"+(38+i*10)+" "+(58+(i*7)%20)+"l9-4",2.6,"#e2c08e")})+ln("M20 72L146 108M20 81L146 117",1.4,"#7d5427")+ln("M150 106q30-14 68-30M152 114l64-28",1.4,"#6d4519")),
+steel:bars("#b4bfc6","#8e9ca5","#e6edf0"),
+brass:bars("#e8c04a","#b98f22","#fff0b0"),
+castiron:b(30,122,180,18,"#4a5358",3)+q("M52 122L64 84H176L188 122z","#5d676c")+q("M42 40H198L190 84H50z","#6a757b")+q("M42 40L14 48Q18 72 50 74z","#5d676c")+many(26,function(i){return o(68+(i*37)%104,50+(i*23)%68,1.6,"#3a4246")})+b(60,128,10,6,"#22292c")+b(170,128,10,6,"#22292c"),
+eps:slab("#fff","#eef3f5","#dbe4e8",many(34,function(i){var x=44+(i*41)%150,y=62+((i*17)%30-15)*(1-Math.abs(x-121)/110);return'<circle cx="'+x+'" cy="'+y.toFixed(1)+'" r="4" fill="none" stroke="#b5c4cb" stroke-width="1.300"/>'})+many(12,function(i){return'<circle cx="'+(28+i*10)+'" cy="'+(78+i*2.86).toFixed(1)+'" r="4" fill="none" stroke="#a9bac2" stroke-width="1.300"/>'})),
+slates:[0,1,2,3].map(function(r){return many(6,function(i){return b(-20+i*48+(r%2)*24,104-r*32,46,48,["#56636e","#64727e","#4c5863"][(i+r*2)%3],1)})}).reverse().join(""),
+acrylic:q("M28 48L150 20V108L28 136z","#48b8d8",' fill-opacity=".75"')+q("M58 54L180 26V114L58 142z","#ffc83d",' fill-opacity=".7"')+q("M88 60L210 32V120L88 148z","#e2553f",' fill-opacity=".65"')+ln("M104 74L140 66M104 88L126 83",4,"#fff")
+};
+var picture=function(k){return PIC[k]?'<svg viewBox="0 0 240 160" aria-hidden="true" stroke="#1c2529" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+PIC[k]+"</svg>":""};
+window.YERRADRAW={joint:joint,symbol:symbol,picture:picture,pictures:PIC,joints:JOINTS,symbols:SYM};
 })();
