@@ -6,8 +6,8 @@
    and Irish pages of a subject.
    "res" lists free resources by other people: [link, title, who made it, type and
    note]. A page's 2027-only ones can carry a year as a fifth item, which hides
-   them after that brief's "until" date. Computer Science has ordinary coursework
-   and no AAC, so it sits apart in COURSEWORK and stays out of the AAC hub.
+   them after that brief's "until" date. Computer Science and History have ordinary
+   coursework and no AAC, so they sit apart in COURSEWORK and stay out of the AAC hub.
    Each year: check every "res" link, and update the "brief" part (theme, dates, "until") when the State
    Examinations Commission (SEC) publishes the new brief. After "until" the old
    brief hides itself. Another subject also needs this file's script tag added
@@ -23,6 +23,7 @@ var PAGES={
 "leaving-cert-engineering-5th-year":"engineering","innealtoireacht-5":"engineering",
 "leaving-cert-pe-5th-year":"pe","corpoideachas-5":"pe",
 "leaving-cert-enterprise-5th-year":"lcw","life-community-and-work":"lcw","fiontraiocht-5":"lcw",
+"leaving-cert-history":"history","stair-ardteist":"history",
 "leaving-cert-computer-science":"cs","riomheolaiocht":"cs"};
 
 var CO="https://curriculumonline.ie/getmedia/",SEC="https://www.examinations.ie/docs/viewer.php?q=";
@@ -274,7 +275,32 @@ res:[[YT+"fkzoF3HOP-A",["Coursework 2027: your first mistake, and good ideas","O
 [YT+"b7ANaoNDqXk",["The whole coursework explained","An obair chúrsa ar fad mínithe"],"Danny Murray",["Video, 24 minutes. Made for the 2026 project, so the theme and requirements are different.","Físeán, 24 nóiméad. Rinneadh do thionscadal 2026 é, mar sin tá an téama agus na riachtanais difriúil."]],
 ["https://www.youtube.com/@DannyBMurray",["Danny Murray's channel","Cainéal Danny Murray"],"Danny Murray",["More coursework videos and exam solutions.","Tuilleadh físeán ar an obair chúrsa agus réitigh scrúdaithe."]],
 ["https://lccomputerscience.com/content/project27",["Project 2027 guide","Treoir do thionscadal 2027"],"LCComputerScience.com",["Web page. Every requirement of the 2027 brief, with project ideas. This page is free, but the step-by-step guides need a paid account.","Leathanach gréasáin. Gach riachtanas i dtreoir 2027, le smaointe do thionscadail. Tá an leathanach seo saor in aisce, ach teastaíonn cuntas íoctha do na treoracha céim ar chéim."],2027]],
-links:[[SEC+"148171c9beed4d06fd3e983b4737fe45ee320916",["The 2027 brief (SEC)","Treoir 2027 (CSS, as Béarla)"],2027]]}]};
+links:[[SEC+"148171c9beed4d06fd3e983b4737fe45ee320916",["The 2027 brief (SEC)","Treoir 2027 (CSS, as Béarla)"],2027]]}],
+
+history:[{pct:20,name:["Research Study Report (RSR)","Tuarascáil an Staidéir Taighde (RSR)"],
+check:["Checked in December 2026 against a State Examinations Commission circular from 2023 and an NCCA paper from 2024. Your teacher has this year's date and rules.","Seiceáilte i mí na Nollag 2026 le ciorclán ó Choimisiún na Scrúduithe Stáit ó 2023 agus le páipéar ó CNCM ó 2024. Tá dáta agus rialacha na bliana seo ag do mhúinteoir."],
+what:[["You pick a historical question of your own, research it and write a report. It is worth 20%. The written exam is worth the other 80%.","Roghnaíonn tú ceist staire de do chuid féin, déanann tú taighde uirthi agus scríobhann tú tuarascáil. Is fiú 20% í. Is fiú an 80% eile an scrúdú scríofa."],
+["Your topic must matter in history. Nothing after 1993 gets marks for Ireland, or after 1992 for Europe and the wider world.","Caithfidh tábhacht staire a bheith le do thopaic. Ní thugtar marcanna d'aon rud tar éis 1993 in Éirinn, ná tar éis 1992 san Eoraip agus sa domhan mór."]],
+when:[["You work on it during 5th Year, 6th Year or both. It is usually due in April of 6th Year. Ask your teacher for this year's date.","Oibríonn tú air sa 5ú Bliain, sa 6ú Bliain nó sa dá bhliain. Is gnách go mbíonn sí le cur isteach in Aibreán na 6ú Bliana. Fiafraigh de do mhúinteoir faoi dháta na bliana seo."]],
+hand:[["One report booklet with three parts: outline plan, evaluation of sources, and extended essay. It has been digital since 2025.","Leabhrán tuarascála amháin le trí chuid: plean achomair, meastóireacht ar fhoinsí, agus aiste leathnaithe. Tá sé digiteach ó 2025."],
+["The essay is 1,200 to 1,500 words at Higher Level, or 600 to 800 at Ordinary Level. It ends with a review of how the research went.","Tá 1,200 go 1,500 focal san aiste ag an Ardleibhéal, nó 600 go 800 ag an nGnáthleibhéal. Críochnaíonn sí le hathbhreithniú ar an gcaoi ar éirigh leis an taighde."]],
+marks:[[["Outline plan","Plean achomair"],15],[["Evaluation of sources","Meastóireacht ar fhoinsí"],25],[["Extended essay, with the review","Aiste leathnaithe, leis an athbhreithniú"],60]],
+steps:[[["Choose a narrow question","Roghnaigh ceist chúng"],0,["Pick a person, event or issue you can argue about. Check that you can find sources first.","Roghnaigh duine, imeacht nó ceist ar féidir leat argóint a dhéanamh fúithi. Deimhnigh ar dtús gur féidir leat foinsí a fháil."]],
+[["Find your sources","Aimsigh do chuid foinsí"],0,["Try the library, archives, old newspapers and the census. Aim for three good ones.","Bain triail as an leabharlann, cartlanna, seannuachtáin agus an daonáireamh. Bíodh trí cinn mhaithe mar sprioc agat."]],
+[["Write the outline plan","Scríobh an plean achomair"],0,["Give your aims, your approach and your sources, and say why the topic matters.","Tabhair d'aidhmeanna, do chur chuige agus do chuid foinsí, agus abair cén fáth a bhfuil tábhacht leis an topaic."]],
+[["Judge each source","Meas gach foinse"],0,["Say why it is useful, and give its strengths and weaknesses.","Abair cén fáth a bhfuil sí úsáideach, agus tabhair a láidreachtaí agus a laigí."]],
+[["Write the essay and review","Scríobh an aiste agus an t-athbhreithniú"],0,["Answer your question with evidence. Then say how well you kept to your plan.","Freagair do cheist le fianaise. Ansin abair cé chomh maith is a chloígh tú le do phlean."]]],
+tips:[["Write each part in its own place in the booklet. A plan or evaluation in the wrong place gets no marks.","Scríobh gach cuid ina háit féin sa leabhrán. Ní thugtar marcanna do phlean ná do mheastóireacht san áit mhícheart."],SAVE,OWN,
+["If you use AI, give it as a reference like any other source. If you hide it, that counts as plagiarism.","Má úsáideann tú intleacht shaorga (IS), tabhair í mar thagairt cosúil le haon fhoinse eile. Má cheileann tú í, is bradaíl í."]],
+ticks:[["My question is narrow, and my teacher has agreed to it","Tá mo cheist cúng, agus tá mo mhúinteoir sásta léi"],["I have found my sources and noted the full details","D'aimsigh mé mo chuid foinsí agus scríobh mé síos na sonraí iomlána"],["My outline plan has aims, approach and sources","Tá aidhmeanna, cur chuige agus foinsí i mo phlean achomair"],["I have given strengths and weaknesses for each source","Thug mé láidreachtaí agus laigí gach foinse"],["My essay answers my question and is within the word limit","Freagraíonn m'aiste mo cheist agus tá sí laistigh den teorainn focal"],["I have written the review","Scríobh mé an t-athbhreithniú"]],
+topics:["research"],
+res:[[YT+"l3yM864h7fE",["Finding sources quickly","Foinsí a aimsiú go tapa"],"Leaving Cert History Tutor",["Video, 9 minutes. Start here.","Físeán, 9 nóiméad. Tosaigh anseo."]],
+[YT+"5oo8OamEJz0",["Full marks in the outline plan","Marcanna iomlána sa phlean achomair"],"Leaving Cert History Tutor",["Video, 8 minutes. What to do and what to avoid.","Físeán, 8 nóiméad. Cad is ceart a dhéanamh agus cad is ceart a sheachaint."]],
+[YT+"yar1Ed75Fd0",["The outline plan","An plean achomair"],"Miss Stout's History Class",["Video, 5 minutes.","Físeán, 5 nóiméad."]],
+[YT+"rdRDAd8BCUs",["The evaluation of sources","An mheastóireacht ar fhoinsí"],"Miss Stout's History Class",["Video, 8 minutes.","Físeán, 8 nóiméad."]],
+[YT+"i9UA8YPoeME",["Citing sources in your outline plan","Foinsí a lua i do phlean achomair"],"Leaving Cert History Tutor",["Video, 6 minutes. Made about 2020, when the booklet was on paper.","Físeán, 6 nóiméad. Rinneadh é thart ar 2020, nuair a bhí an leabhrán ar pháipéar."]],
+["https://www.wicklow.ie/Portals/0/adam/Documents/nO_l6SBzLEKRl7puLGNNmA/Link/StudentsGuide_totheRSR.pdf",["Student's guide to the RSR","Treoir an dalta don RSR"],"Wicklow County Archives",["Guide (PDF). Every part of the report explained.","Treoir (PDF). Míniú ar gach cuid den tuarascáil."]]],
+links:[]}]};
 
 var WORDS={
 h:["Your AAC","Do Chomhpháirt Bhreise Mheasúnaithe"],h2:["Your AACs","Do Chomhpháirteanna Breise Measúnaithe"],
