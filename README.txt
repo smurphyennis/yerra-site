@@ -32,6 +32,8 @@ What is here
                            of the file). probability-lab/ is the same lab as a full page (?ga for Irish).
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
+  yerra-calc.js            the pop-out calculator and Maths tables button on the maths, science
+                           and technical pages. calculator/ shows it in its own window
   yerra-cba.js             the "Your CBAs" panel on each Junior Cycle subject page
                            (add #cba to the address to open it)
   yerra-aac.js             the "Your AAC" panel on the home screen of Leaving Cert subjects
