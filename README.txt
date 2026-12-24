@@ -45,6 +45,10 @@ What is here
                            with an Additional Assessment Component, English and Irish
   yerra-hub.js             the CBA hub (cba-hub/) and AAC hub (aac-hub/), ?ga for Irish. They read
                            their wording from yerra-cba.js and yerra-aac.js, so edit it there
+  manifest.webmanifest     makes the site installable as an app, with the pictures in icons/. Every page's
+                           <head> links to it, so copy that line into any new page. There is no service
+                           worker on purpose, so the app always shows the live site
+  yerra-app.js             the "Get the app" button and guide on the front page (yerra.ie/#app opens it)
   yerra-count.js           counts presses on links that still go to claude.ai
 
 Links

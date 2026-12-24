@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Yerra: study smarter",
+  "short_name": "Yerra",
+  "description": "Free study site for Junior Cycle and Leaving Cert students.",
+  "lang": "en-IE",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#10343d",
+  "theme_color": "#10343d",
+  "icons": [
+    { "src": "/icons/yerra-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/yerra-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/yerra-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
