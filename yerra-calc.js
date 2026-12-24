@@ -319,7 +319,8 @@ function calcApp(){
       if((k==="UP"||k==="DOWN")&&(res||!typeInto(ed,k))){const n=res?at+(k==="UP"?1:-1):(k==="UP"&&hist.length?0:-1);if(n>=0&&n<hist.length){at=n;ed.set(clone(hist[n].row));res=hist[n].res;view=null}return}
       if(k==="UP"||k==="DOWN")return;
       if(k==="FORMAT"){if(res&&!res.pair)push(formatMenu(res,r=>{view=r}));return}
-      if(k==="OK"||k==="BACK"||k==="PGUP"||k==="PGDN")return;
+      if(k==="OK"||k==="BACK")return;
+      if(k==="PGUP"||k==="PGDN"){res=view=null;ed.row=ed.root;ed.i=k==="PGUP"?0:ed.root.length;return}
       if(res){
         if(k==="AC"){ed.clear();res=view=null;return}
         if(k==="LEFT"){res=view=null;return}if(k==="RIGHT"){res=view=null;ed.row=ed.root;ed.i=0;return}
@@ -438,10 +439,11 @@ function open(n){const a=APPS.find(p=>p[0]===n),first=!live[n];app=live[n]=live[
 const home=()=>push(menu("Home",APPS.map(([l])=>({l,run:()=>open(l)}))));
 const opt=(k,l,v)=>({l,on:set[k]===v,run(){set[k]=v;save()}});
 const settings=()=>menu("Settings",[
+  {l:"Calc Settings",sub:()=>[
   {l:"Input/Output",sub:()=>[opt("io","MathI/MathO","MathO"),opt("io","MathI/DecimalO","DecO")]},
   {l:"Angle Unit",sub:()=>[opt("ang","Degree","D"),opt("ang","Radian","R"),opt("ang","Gradian","G")]},
   {l:"Number Format",sub:()=>[{l:"Fix",sub:()=>Array.from({length:10},(_,i)=>opt("num","Fix "+i,"Fix"+i))},{l:"Sci",sub:()=>Array.from({length:10},(_,i)=>opt("num","Sci "+(i+1),"Sci"+(i+1)))},opt("num","Norm 1","Norm1"),opt("num","Norm 2","Norm2")]},
-  {l:"Fraction Result",sub:()=>[opt("mixed","Mixed Number",true),opt("mixed","Improper Fraction",false)]},
+  {l:"Fraction Result",sub:()=>[opt("mixed","Mixed Number",true),opt("mixed","Improper Fraction",false)]}]},
   {l:"Reset",sub:[{l:"Settings",run(){Object.assign(set,{io:"MathO",ang:"D",num:"Norm2",mixed:false});save()}},{l:"Variable Memory",run(){VARS.concat("Ans").forEach(k=>mem[k]=Q(0));save()}},{l:"Initialize All",run(){Object.assign(set,{io:"MathO",ang:"D",num:"Norm2",mixed:false});VARS.concat("Ans").forEach(k=>mem[k]=Q(0));fns.f=[];fns.g=[];hist.length=0;for(const k in live)delete live[k];save();open("Calculate")}}]}]);
 const canType=()=>app.name==="Calculate"||top().ed||app.name==="Statistics";
 /* Menus that insert something must put it in the screen they were opened from */
@@ -480,13 +482,13 @@ function press(k){
 const fr=`<svg viewBox="0 0 20 24"><path d="M5 2h10v7H5zM5 15h10v7H5zM1 12h18"/></svg>`,mx=`<svg viewBox="0 0 26 24"><path d="M1 8h6v8H1zM12 2h10v7H12zM12 15h10v7H12zM9 12h16"/></svg>`,bx=`<i class="bx"></i>`;
 const KEYS={
   SHIFT:{l:"SHIFT",c:"sh"},VARIABLE:{l:"<em>x</em>=",n:"Variable"},FUNCTION:{l:"f(<em>x</em>)",n:"Function"},CATALOG:{l:`<svg viewBox="0 0 24 24"><path d="M4 4h7a2 2 0 0 1 1 1 2 2 0 0 1 1-1h7v15h-7a2 2 0 0 0-1 1 2 2 0 0 0-1-1H4zM12 5v15"/></svg>`,n:"Catalog"},TOOLS:{l:"•••",n:"Tools"},
-  x:{l:"<em>x</em>"},frac:{l:fr,n:"Fraction",s:"mix",sl:mx,sn:"mixed number"},sqrt:{l:"√"+bx,n:"Square root",s:"root",sl:"<sup>▫</sup>√"+bx,sn:"any root"},pow:{l:bx+"<sup>▫</sup>",n:"Power",s:"inv",sl:bx+"<sup>−1</sup>",sn:"reciprocal"},sqr:{l:bx+"<sup>2</sup>",n:"Squared",s:"logb",sl:"log<sub>▫</sub>"+bx,sn:"log to any base"},"log(":{l:"log",s:"ln(",sl:"ln"},
-  Ans:{l:"Ans"},"sin(":{l:"sin",s:"asin(",sl:"sin<sup>−1</sup>",sn:"inverse sin"},"cos(":{l:"cos",s:"acos(",sl:"cos<sup>−1</sup>",sn:"inverse cos"},"tan(":{l:"tan",s:"atan(",sl:"tan<sup>−1</sup>",sn:"inverse tan"},"(":{l:"(",n:"Open bracket",s:"%",sl:"%",sn:"percent"},")":{l:")",n:"Close bracket",s:",",sl:",",sn:"comma"},
+  x:{l:"<em>x</em>"},frac:{l:fr,n:"Fraction",s:"mix",sl:mx,sn:"mixed number"},sqrt:{l:"√"+bx,n:"Square root",s:"root",sl:"<sup>▫</sup>√"+bx,sn:"any root"},pow:{l:bx+"<sup>▫</sup>",n:"Power",s:"inv",sl:bx+"<sup>−1</sup>",sn:"reciprocal"},sqr:{l:bx+"<sup>2</sup>",n:"Squared"},logb:{l:"log<sub>▫</sub>"+bx,n:"Log to any base",s:"ln(",sl:"ln"},
+  Ans:{l:"Ans"},"sin(":{l:"sin",s:"asin(",sl:"sin<sup>−1</sup>",sn:"inverse sin"},"cos(":{l:"cos",s:"acos(",sl:"cos<sup>−1</sup>",sn:"inverse cos"},"tan(":{l:"tan",s:"atan(",sl:"tan<sup>−1</sup>",sn:"inverse tan"},"(":{l:"(",n:"Open bracket"},")":{l:")",n:"Close bracket",s:",",sl:",",sn:"comma"},
   7:{s:"π",sl:"π",sn:"pi"},8:{s:"e",sl:"<em>e</em>"},9:{},DEL:{l:"⌫",n:"Delete",s:"INS",sl:"INS",sn:"insert",c:"rd"},AC:{l:"AC",s:"OFF",sl:"OFF",c:"rd"},
   4:{s:"A"},5:{s:"B"},6:{s:"C"},"×":{n:"Multiply"},"÷":{n:"Divide"},
   1:{s:"D"},2:{s:"E"},3:{s:"F"},"+":{n:"Add",s:"°",sl:"°′″",sn:"degrees minutes seconds"},"−":{n:"Subtract",s:"−",sl:"(−)"},
   0:{s:"x"},".":{l:"·",n:"Decimal point",s:"y"},e10:{l:"×10<sup><em>x</em></sup>",n:"Times ten to the power of",s:"z"},FORMAT:{l:"FORMAT",c:"sm"},EXE:{l:"EXE",s:"APPROX",sl:"≈",sn:"decimal answer",c:"ex"}};
-const ROWS=[["SHIFT","VARIABLE","FUNCTION","CATALOG","TOOLS"],["x","frac","sqrt","pow","sqr","log("],["Ans","sin(","cos(","tan(","(",")"],["7","8","9","DEL","AC"],["4","5","6","×","÷"],["1","2","3","+","−"],["0",".","e10","FORMAT","EXE"]];
+const ROWS=[["SHIFT","VARIABLE","FUNCTION","CATALOG","TOOLS"],["x","frac","sqrt","pow","sqr","logb"],["Ans","sin(","cos(","tan(","(",")"],["7","8","9","DEL","AC"],["4","5","6","×","÷"],["1","2","3","+","−"],["0",".","e10","FORMAT","EXE"]];
 function keyHTML(k,i){const o=KEYS[k],l=o.l||k,sl=o.s&&(o.sl||`<em>${o.s}</em>`),n=o.n||(/^</.test(l)?k:l);
   return`<button type="button" data-k="${esc(k)}" class="k ${o.c||(/^[\d.+−×÷]$|^e10$/.test(k)?"nu":"")}" aria-label="${n}${o.s?`, shift ${o.sn||o.s}`:""}"><span class="s">${sl||""}</span><span class="m">${l}</span></button>`}
 const NAV=[["ON","⏻","On",1,1],["HOME",`<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>`,"Home",1,2],["SETTINGS",`<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,"Settings",2,1],["BACK","↩","Back",2,2],["PGUP","⌃","Page up",1,5],["PGDN","⌄","Page down",2,5]];
@@ -528,7 +530,7 @@ table{border-collapse:collapse;width:100%;font-size:.82em}th{position:sticky;top
 .m{height:calc(33*var(--u));border-radius:9px;background:#2b5f6d;display:grid;grid-auto-flow:column;place-content:center;align-items:center;font-weight:600;font-size:calc(15*var(--u))}
 .nu .m{background:#f1f4ee;color:#14262c;font-size:calc(19*var(--u))}.rd .m{background:#c9462f;color:#fff}.sh .m{background:#ffc83d;color:#14201b;font-size:calc(12*var(--u))}.sm .m{font-size:calc(10.5*var(--u))}.ex.k{overflow:visible;padding:0;min-height:0}.k.ex .m{background:#0e8f86}
 .on .sh .m{box-shadow:0 0 0 3px #fff}.on .s:not(:empty){background:#ffc83d;color:#14201b;border-radius:4px}
-.m sup,.s sup{font-size:.66em;vertical-align:.5em;align-self:start}.bx{display:inline-block;width:.6em;height:.72em;border:1.5px solid;border-radius:1px;margin:0 1px;vertical-align:-.05em}.s .bx{border-width:1px}
+.m sub{font-size:.6em}.m sup,.s sup{font-size:.66em;vertical-align:.5em;align-self:start}.bx{display:inline-block;width:.6em;height:.72em;border:1.5px solid;border-radius:1px;margin:0 1px;vertical-align:-.05em}.s .bx{border-width:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:700px){.p{--u:min(calc((100vw - 8px)/336),calc((100dvh - 16px)/630));right:50%;transform:translateX(50%);bottom:0;border-radius:calc(22*var(--u)) calc(22*var(--u)) 0 0}.bar{cursor:default}}
 .p.full{--u:min(calc(100vw/336),calc(100dvh/624));right:50%;transform:translateX(50%);top:0;bottom:auto;box-shadow:none;border-radius:0}.full .bar{cursor:default}
