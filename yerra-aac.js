@@ -228,9 +228,11 @@ intro:["An Additional Assessment Component (AAC) is part of your Leaving Cert th
 of:["of your marks","de do mharcanna"],what:["What it is","Cad é féin"],when:["When it happens","Cathain a tharlaíonn sé"],hand:["What you hand in","Cad a chuireann tú isteach"],marks:["Where the marks go","Cá dtéann na marcanna"],steps:["Steps to do it","Céimeanna"],tips:["Tips for doing well","Leideanna le déanamh go maith"],ticks:["Tick-list","Ticliosta"],topics:["Topics here that help","Topaicí anseo a chabhraíonn"],links:["Official documents","Doiciméid oifigiúla"],
 brief:["The brief for the {y} Leaving Cert","An treoir d'Ardteist {y}"],due:["Give your report to your teacher by {d}.","Tabhair do thuairisc do do mhúinteoir faoin {d}."],past:["The date for this one was {d}. If you are in 5th Year, wait for your own brief in the second term.","Ba é {d} an dáta deiridh dó seo. Má tá tú sa 5ú Bliain, fan le do threoir féin sa dara téarma."],
 other:["If you sit the Leaving Cert after {y}, you will get a different brief.","Má dhéanann tú an Ardteist tar éis {y}, gheobhaidh tú treoir eile."],
-done:["{a} of {b} ticked","{a} as {b} ticeáilte"],sec:["State Examinations Commission: briefs and dates","Coimisiún na Scrúduithe Stáit: treoracha agus dátaí"],
+done:["{a} of {b} ticked","{a} as {b} ticeáilte"],hub:["AAC hub: every subject's AACs and dates","Mol na gComhpháirteanna: gach ábhar agus gach dáta"],
+sec:["State Examinations Commission: briefs and dates","Coimisiún na Scrúduithe Stáit: treoracha agus dátaí"],
 check:["Checked against the official documents in December 2026. Your teacher and the brief have the final word.","Seiceáilte leis na doiciméid oifigiúla i mí na Nollag 2026. Is ag do mhúinteoir agus ag an treoir atá an focal scoir."]};
 
+window.YERRA_AAC={SUBJECTS:SUBJECTS,WORDS:WORDS,RULES:[OWN,AI,SAVE]}; /* read by yerra-hub.js for aac-hub/ */
 var folder=location.pathname.split("/").filter(function(x){return x&&x!=="index.html"}).pop(),key=PAGES[folder],app=document.getElementById("app");
 if(!key||!app)return;
 var L=document.documentElement.lang==="ga"?1:0,list=SUBJECTS[key],open={},saved={};
@@ -254,6 +256,7 @@ function topicLinks(ids){
 function part(c,i){
  var b=live(c)?c.brief:0,tl=topicLinks(c.topics),
  links=c.links.filter(function(x){return!x[2]||live(c)}).map(function(x){return[url(x[0]),T(x[1])]}).concat([["https://www.examinations.ie/scr/",W("sec")]]);
+ var hub='<p><a href="../aac-hub/'+(L?"?ga":"")+'">'+W("hub")+"</a></p>";
  return'<details data-i="'+i+'"'+(open[i]?" open":"")+"><summary><b>"+T(c.name)+"</b><span>"+c.pct+"% "+W("of")+' · <i data-n="'+i+'">'+count(c,i)+"</i></span></summary><div>"+
  (b?'<div class="aacb"><h3>'+W("brief",{y:b.year})+"</h3><p>"+T(b.theme)+"</p><p><b>"+W(today<=b.due?"due":"past",{d:day(b.due)})+"</b></p><p>"+W("other",{y:b.year})+"</p></div>":"")+
  sec("what",c.what.map(function(x){return"<p>"+T(x)+"</p>"}).join(""))+sec("when",ul(c.when))+sec("hand",ul(c.hand))+
@@ -263,7 +266,7 @@ function part(c,i){
  sec("ticks",'<div class="aact">'+c.ticks.map(function(t,j){var k=i+"."+j;return'<label><input type="checkbox" data-k="'+k+'"'+(mine[k]?" checked":"")+"><span>"+T(t)+"</span></label>"}).join("")+"</div>")+
  sec("topics",tl&&"<ul>"+tl+"</ul>")+
  sec("links","<ul>"+links.map(function(x){return'<li><a href="'+x[0]+'" target="_blank" rel="noopener">'+x[1]+"</a></li>"}).join("")+"</ul>")+
- "<p><small>"+W("check")+"</small></p></div></details>"}
+ hub+"<p><small>"+W("check")+"</small></p></div></details>"}
 function add(){
  var start=app.querySelector(".start");
  if(!start||document.getElementById("aac"))return;
