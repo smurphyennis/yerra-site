@@ -4,7 +4,11 @@
    piece of text is [English, Irish]. A page's address with #aac opens the panel.
    Ticks are saved in the browser under "yerra-aac" and are shared by the English
    and Irish pages of a subject.
-   Each year: update the "brief" part (theme, dates, "until") when the State
+   "res" lists free resources by other people: [link, title, who made it, type and
+   note]. A page's 2027-only ones can carry a year as a fifth item, which hides
+   them after that brief's "until" date. Computer Science has ordinary coursework
+   and no AAC, so it sits apart in COURSEWORK and stays out of the AAC hub.
+   Each year: check every "res" link, and update the "brief" part (theme, dates, "until") when the State
    Examinations Commission (SEC) publishes the new brief. After "until" the old
    brief hides itself. Another subject also needs this file's script tag added
    to its index.html before yerra-links.js. */
@@ -18,9 +22,16 @@ var PAGES={
 "leaving-cert-construction-5th-year":"construction","foirgniocht-5":"construction",
 "leaving-cert-engineering-5th-year":"engineering","innealtoireacht-5":"engineering",
 "leaving-cert-pe-5th-year":"pe","corpoideachas-5":"pe",
-"leaving-cert-enterprise-5th-year":"lcw","life-community-and-work":"lcw","fiontraiocht-5":"lcw"};
+"leaving-cert-enterprise-5th-year":"lcw","life-community-and-work":"lcw","fiontraiocht-5":"lcw",
+"leaving-cert-computer-science":"cs","riomheolaiocht":"cs"};
 
 var CO="https://curriculumonline.ie/getmedia/",SEC="https://www.examinations.ie/docs/viewer.php?q=";
+
+var YT="https://www.youtube.com/watch?v=";
+/* Resources that suit more than one subject */
+var MASTER=["https://instituteofeducation.ie/app/uploads/2026/01/In_Practice_Investigation_Masterclass_Jan-2026.pdf",["Guide to the science investigations","Treoir d'fhiosrúcháin na heolaíochta"],"The Institute of Education",["Guide (PDF). The steps, the seven headings and where the marks go, for the 2027 briefs.","Treoir (PDF). Na céimeanna, na seacht gceannteideal agus cá dtéann na marcanna, do threoracha 2027."],2027],
+REFS=[YT+"xBnyjxWSzfM",["How to add references in Word","Conas tagairtí a chur isteach in Word"],"DrM@KCK",["Video, 6 minutes.","Físeán, 6 nóiméad."]],
+DESIGN=["https://www.teachengineering.org/populartopics/designprocess",["The engineering design process","An próiseas dearaidh innealtóireachta"],"TeachEngineering",["Web page. Each step from the problem to testing and improving. It is American, so use your own brief for the rules.","Leathanach gréasáin. Gach céim ón bhfadhb go dtí an tástáil agus an feabhsú. Is suíomh Meiriceánach é, mar sin lean do threoir féin le haghaidh na rialacha."]];
 
 /* Rules that are the same for every subject */
 var OWN=["The work must be your own. Your teacher has to be satisfied that you did it, so show them your progress often. They can give general advice, but they can't correct or rewrite your work.",
@@ -67,22 +78,28 @@ tips:[["A simple experiment done carefully beats a clever one that doesn't work.
 ["Join it all up: your research leads to your question, your question to your experiment, and your conclusion goes back to the question.","Ceangail gach rud le chéile: leanann do cheist ó do chuid taighde, leanann do thurgnamh ó do cheist, agus filleann do chonclúid ar an gceist."],
 ["Say why it matters to people, and link it to the work of scientists.","Abair cén tábhacht atá leis do dhaoine, agus ceangail le hobair eolaithe é."],OWN,AI],
 ticks:[["I have read the brief and started my log","Léigh mé an treoir agus thosaigh mé mo loga"],["I have a question and a hypothesis I can test","Tá ceist agus hipitéis in-tástáilte agam"],["My teacher has seen my plan","Chonaic mo mhúinteoir mo phlean"],["I have done my experiment and repeated it","Rinne mé mo thurgnamh agus rinne mé arís é"],["I have a graph and I have explained the pattern","Tá graf agam agus mhínigh mé an patrún"],["I have written about errors and improvements","Scríobh mé faoi earráidí agus feabhsuithe"],["My report has all seven sections and at most 1,500 words","Tá na seacht gcuid i mo thuairisc agus 1,500 focal ar a mhéad"],["All sources, and any AI, are in my references","Tá gach foinse, agus aon úsáid a bhain mé as IS, sna tagairtí"],["I have given the PDF to my teacher","Thug mé an PDF do mo mhúinteoir"]],
-topics:o.topics,links:o.links}}
+topics:o.topics,res:[MASTER].concat(o.res,[REFS]),links:o.links}}
 
 var SUBJECTS={
 biology:[science({name:["Biology in Practice Investigation","Fiosrúchán Bitheolaíochta i gCleachtas"],
 brief:{year:2027,due:"2027-02-26",until:"2027-06-30",theme:["Membranes, osmosis and food preservation. You investigate one or more things that matter here, such as temperature, concentration gradient or surface area.","Seicní, osmóis agus caomhnú bia. Fiosraíonn tú rud amháin nó níos mó a bhaineann leis seo, mar shampla teocht, grádán tiúchana nó achar dromchla."]},
 topics:["investigating","nature"],
+res:[["https://barebones.ie/leaving-cert-biology/investigating-in-science/the-biology-in-practice-investigation/",["Notes on the Biology investigation","Nótaí ar an bhfiosrúchán Bitheolaíochta"],"barebones",["Web page. Clear notes on the 2027 brief, section by section. You don't need an account to read them.","Leathanach gréasáin. Nótaí soiléire ar threoir 2027, cuid ar chuid. Ní gá cuntas a bheith agat chun iad a léamh."],2027],
+[YT+"3XQY6lF32Cc",["Biology in Practice AAC","Comhpháirt Bitheolaíocht i gCleachtas"],"DrM@KCK",["Video, 24 minutes. A teacher's talk on the AAC.","Físeán, 24 nóiméad. Caint ó mhúinteoir faoin gcomhpháirt."]],
+[YT+"0-zUmoOj6ko",["Biology investigation: the experiment","Fiosrúchán Bitheolaíochta: an turgnamh"],"The Institute of Education",["Video, 30 minutes, with Róisín Doyle.","Físeán, 30 nóiméad, le Róisín Doyle."]]],
 links:[[SEC+"7b87644280731ea78cad6d9b87c5a1890e6041bf",["The 2027 brief (SEC)","Treoir 2027 (CSS, as Béarla)"],2027],[[CO+"fc6493fa-f5d7-4c8e-9c82-3fcd268ce1ba/AAC_Guidelines_Biology_Final.pdf","https://www.curriculumonline.ie/getmedia/65f42508-63d6-4d50-b5cd-f9c7f9f20ff6/AAC_Guidelines_Biology_Final_GA_1.pdf"],["Guidelines for the investigation (NCCA)","Treoirlínte don fhiosrúchán (CNCM)"]]]})],
 
 chemistry:[science({name:["Chemistry in Practice Investigation","Fiosrúchán Ceimice i gCleachtas"],
 brief:{year:2027,due:"2027-04-23",until:"2027-06-30",theme:["Controlling the rate of chemical reactions, and why that matters for health, sustainability and technology. Things that affect the rate include concentration, surface area, temperature, pressure and catalysts.","Ráta imoibrithe ceimiceacha a rialú, agus an tábhacht atá leis sin don tsláinte, don inbhuanaitheacht agus don teicneolaíocht. I measc na rudaí a théann i bhfeidhm ar an ráta tá tiúchan, achar dromchla, teocht, brú agus catalaígh."]},
 topics:["investigating","nature","rates","rategraphs","catalysts"],
+res:[[YT+"NezLSHCAQj4",["Chemistry in Practice AAC","Comhpháirt Ceimic i gCleachtas"],"DrM@KCK",["Video, 17 minutes. A teacher's talk on the AAC.","Físeán, 17 nóiméad. Caint ó mhúinteoir faoin gcomhpháirt."]],
+["https://edu.rsc.org/download?ac=505513",["Investigating rates of reaction on screen","Rátaí imoibrithe a fhiosrú ar scáileán"],"Royal Society of Chemistry",["Activity (download). Practise collecting data, drawing the graph and explaining it. It is practice only: your own investigation needs your own experiment.","Gníomhaíocht (íoslódáil). Cleacht sonraí a bhailiú, an graf a tharraingt agus é a mhíniú. Níl ann ach cleachtadh: teastaíonn do thurgnamh féin ón bhfiosrúchán."]]],
 links:[[[CO+"fbcaa25e-596b-4269-a9ed-cdfcd281ee9c/AAC_Guidelines_Chemistry_Final.pdf",CO+"1cb1fc8f-0b88-46c8-831c-af15e09bba54/AAC_Guidelines_Chemistry_Final_GA.pdf"],["Guidelines for the investigation (NCCA)","Treoirlínte don fhiosrúchán (CNCM)"]]]})],
 
 physics:[science({name:["Physics in Practice Investigation","Fiosrúchán Fisice i gCleachtas"],
 brief:{year:2027,due:"2026-12-11",until:"2027-06-30",theme:["Domestic sustainability: energy sources, energy use and energy losses in a home. The aim is a comfortable home that needs less energy.","Inbhuanaitheacht sa bhaile: foinsí fuinnimh, úsáid fuinnimh agus caillteanais fuinnimh i dteach. Is é an aidhm teach compordach a bhfuil níos lú fuinnimh ag teastáil uaidh."]},
 topics:["investigating","nature","transfer","heatcapacity"],
+res:[["https://phyphox.org/",["phyphox: your phone as a physics lab","phyphox: do ghuthán mar shaotharlann fisice"],"RWTH Aachen University",["Free app. It uses the sensors in your phone to take measurements. Ask your teacher before you use it for your investigation.","Aip saor in aisce. Úsáideann sí na braiteoirí i do ghuthán chun tomhais a dhéanamh. Fiafraigh de do mhúinteoir sula n-úsáideann tú í don fhiosrúchán."]]],
 links:[[SEC+"6b3c0a2e43b00815830cdb979f80156798661d5a",["The 2027 brief (SEC)","Treoir 2027 (CSS, as Béarla)"],2027],[["https://www.curriculumonline.ie/getmedia/661fe09e-2b93-4f55-b548-ff87d7e38331/AAC_Guidelines_Physics_Final.pdf","https://www.curriculumonline.ie/getmedia/438c6207-066e-4522-8a88-79aa43b7afe1/AAC_Guidelines_Physics_Final_GA.pdf"],["Guidelines for the investigation (NCCA)","Treoirlínte don fhiosrúchán (CNCM)"]]]})],
 
 business:[{pct:40,name:["Business Alive Investigative Study","Staidéar Imscrúdaitheach, Gnó Beo"],
@@ -107,6 +124,11 @@ tips:[["Half of the marks are for finding and judging evidence, so give that par
 ["Use a graph or table only when it helps to answer your question.","Ná húsáid graf ná tábla ach nuair a chabhraíonn sé le do cheist a fhreagairt."],SAVE,OWN,AI],
 ticks:[["I have read the brief","Léigh mé an treoir"],["My research question is clear and my teacher has seen it","Tá mo cheist taighde soiléir agus chonaic mo mhúinteoir í"],["I have a plan with dates","Tá plean le dátaí agam"],["I have more than one kind of source","Tá níos mó ná cineál amháin foinse agam"],["I have said how far each source can be trusted","Dúirt mé cé chomh hiontaofa is atá gach foinse"],["My conclusion answers my question","Freagraíonn mo chonclúid mo cheist"],["I am within the limits for words and images","Tá mé laistigh de na teorainneacha focal agus íomhánna"],["All sources, and any AI, are in my references","Tá gach foinse, agus aon úsáid a bhain mé as IS, sna tagairtí"],["I have given the report to my teacher","Thug mé an tuairisc do mo mhúinteoir"]],
 topics:["questions","project","presenting","research"],
+res:[["https://www.cso.ie/en/interactivezone/learningresources/schoolresources/leavingcertbusinessaliveinvestigativestudy/",["Statistics for your Business Alive study","Staitisticí do do staidéar Gnó Beo"],"Central Statistics Office (CSO)",["Data. Irish figures picked out for the 2027 study, and a source you can trust.","Sonraí. Figiúirí Éireannacha a roghnaíodh do staidéar 2027, agus foinse iontaofa."],2027],
+["https://bizteach.ie/business-alive/step-by-step-guide/",["Step-by-step guide to the 2027 study","Treoir chéim ar chéim do staidéar 2027"],"BizTeach",["Web page. The guide is free to read. The site also sells a toolkit, which you don't need.","Leathanach gréasáin. Tá an treoir saor in aisce le léamh. Díolann an suíomh pacáiste uirlisí freisin, ach ní gá duit é."],2027],
+[YT+"WaHmLGDOnG0",["Section 1: Introduction","Cuid 1: Réamhrá"],"Jason Ryan",["Video, 7 minutes.","Físeán, 7 nóiméad."]],
+[YT+"kiXzRZNxhjg",["Section 2: Investigation and findings","Cuid 2: Imscrúdú agus torthaí"],"Jason Ryan",["Video, 7 minutes.","Físeán, 7 nóiméad."]],
+[YT+"Km3oxv1lGNI",["Section 3: Analysis and evaluation","Cuid 3: Anailís agus meastóireacht"],"Jason Ryan",["Video, 8 minutes.","Físeán, 8 nóiméad."]]],
 links:[[SEC+"db4ef45cb5bbe9d0b115a50e2bb747e53406fa27",["The 2027 brief (SEC)","Treoir 2027 (CSS, as Béarla)"],2027],[["https://www.curriculumonline.ie/getmedia/875b16f7-be29-4fc0-acec-42eefcb88f75/AAC_Guidelines_LCBusiness_November-2024_EN.pdf","https://oide.ie/ga/post-primary-news/treoirlinte-chun-tacu-le-cur-i-gcrich-an-staideir-imscrudaithigh-gno-beo-gno-na-hardteistimeireachta/"],["Guidelines for the study (NCCA)","Treoirlínte don staidéar (Oide)"]]]}],
 
 geography:[{pct:40,name:["Applied Geography Project","Tionscadal Tíreolaíochta Feidhmí"],
@@ -129,6 +151,9 @@ tips:[["Pick somewhere you can go back to if you need more data.","Roghnaigh ái
 ["Every graph or map should help to answer your question. If it doesn't, leave it out.","Ba cheart go gcabhródh gach graf nó léarscáil le do cheist a fhreagairt. Mura gcabhraíonn, fág ar lár é."],SAVE,OWN,AI],
 ticks:[["I have read the brief","Léigh mé an treoir"],["My inquiry question is clear and small enough","Tá mo cheist fiosrúcháin soiléir agus beag go leor"],["I have permission and a safety plan for any fieldwork","Tá cead agus plean sábháilteachta agam d'aon obair allamuigh"],["I have collected my evidence and noted where and when","Bhailigh mé an fhianaise agus scríobh mé síos cén áit agus cathain"],["I have explained the patterns in my data","Mhínigh mé na patrúin i mo chuid sonraí"],["I have said what the limits of my evidence are","Dúirt mé cad iad teorainneacha mo chuid fianaise"],["All sources, and any AI, are in my references","Tá gach foinse, agus aon úsáid a bhain mé as IS, sna tagairtí"],["I have checked the report against the brief and handed it in","Sheiceáil mé an tuairisc leis an treoir agus chuir mé isteach í"]],
 topics:["investigation","mapskills","graphskills"],
+res:[["https://visual.cso.ie/?body=entity/ima/cop/2022",["Census 2022 maps","Léarscáileanna Dhaonáireamh 2022"],"Central Statistics Office (CSO)",["Data. See facts about your own area on a map.","Sonraí. Féach ar eolas faoi do cheantar féin ar léarscáil."]],
+["https://rgs.org/schools/resources-for-schools/a-student-guide-to-the-a-level-independent-investigation-non-examined-assessment-nea",["Student guide to a geography investigation","Treoir do dhaltaí d'imscrúdú tíreolaíochta"],"Royal Geographical Society",["Guide (PDFs). Good on planning, collecting data and evaluation. It is written for British A Levels, so ignore its lengths and marks.","Treoir (PDFanna). Go maith ar phleanáil, ar bhailiú sonraí agus ar mheastóireacht. Is do A Levels na Breataine a scríobhadh í, mar sin déan neamhaird den fhad agus de na marcanna."]],
+[YT+"81H0XZdYDeg",["The Applied Geography Project","An Tionscadal Tíreolaíochta Feidhmí"],"Hani Misdari",["Video, 6 minutes. A short introduction.","Físeán, 6 nóiméad. Réamhrá gairid."]]],
 links:[[["https://www.curriculumonline.ie/getmedia/e59372b0-ef87-44a4-8db0-bff434e54a29/Guidelines-to-support-the-Applied-Geography-Project.pdf",CO+"98e11b5d-00cd-47d9-8c33-b09436bd10cb/Treoirlinte-chun-tacu-leis-an-Tionscadal-Tireolaiochta-Feidhmi.pdf"],["Guidelines for the project (NCCA)","Treoirlínte don tionscadal (CNCM)"]]]}],
 
 construction:[{pct:30,name:["Exploring the Constructed Environment","Iniúchadh ar an Timpeallacht Thógtha"],
@@ -146,6 +171,7 @@ marksNote:["Your work is judged on four things: investigate; design; create; eva
 tips:[["Do the folio as you go, not at the end.","Déan an portfóilió de réir mar a théann tú ar aghaidh, ní ag an deireadh."],["Choose a design you can make well in 20 hours.","Roghnaigh dearadh is féidir leat a dhéanamh go maith in 20 uair an chloig."],OWN,AI],
 ticks:[["I have read the brief and done my research","Léigh mé an treoir agus rinne mé mo thaighde"],["I have sketched several ideas and said why I chose one","Rinne mé sceitsí de roinnt smaointe agus dúirt mé cén fáth ar roghnaigh mé ceann amháin"],["I have drawings with sizes and a making plan","Tá líníochtaí le toisí agus plean déantúis agam"],["I have photos of each stage of making","Tá grianghraif agam de gach céim den déantús"],["I have judged my work against the brief","Mheas mé mo chuid oibre leis an treoir"],["My folio has the right number of pages","Tá líon ceart na leathanach i mo phortfóilió"]],
 topics:["design","drawing","wproject"],
+res:[DESIGN],
 links:[[[CO+"237bfb25-4205-4c6f-9e4f-298530e1e603/Guidelines-to-support-the-Additional-Assessment-Components-in-Leaving-Certificate-Construction-Technology.pdf",CO+"224e8d3c-21ab-403d-8c57-fbc47ce624f5/Treoirlinte-chun-tacu-leis-na-Comhphairteanna-Measunaithe-Breise-i-dTeicneolaiocht-Foirgniochta-na-hArdteistimeireachta.pdf"],["Guidelines for both AACs (NCCA)","Treoirlínte don dá chomhpháirt (CNCM)"]]]},
 {pct:20,name:["Craft Skills Assessment","Measúnú ar Scileanna Ceardaíochta"],
 what:[["A practical test. You make a set piece from drawings, on your own. It is worth 20%.","Tástáil phraiticiúil. Déanann tú píosa atá leagtha síos ó líníochtaí, i d'aonar. Is fiú 20% é."]],
@@ -159,7 +185,8 @@ marksNote:["You are judged on reading the drawings and marking out, your craft s
 tips:[["Practise the common joints against the clock.","Cleacht na hailt choitianta in aghaidh an chloig."],["You can't pause the three hours, so plan your time for marking out, cutting and assembly.","Ní féidir na trí huaire a chur ar sos, mar sin pleanáil do chuid ama le haghaidh marcála, gearrtha agus cóimeála."],
 ["Your teacher is there for safety and can't help you with the work.","Tá do mhúinteoir ann ar mhaithe le sábháilteacht agus ní féidir leo cabhrú leat leis an obair."]],
 ticks:[["I can read a drawing of joined parts","Is féidir liom líníocht de pháirteanna ceangailte a léamh"],["I can mark out accurately","Is féidir liom marcáil amach go cruinn"],["I have practised the common joints","Chleacht mé na hailt choitianta"],["I have done a full practice in three hours","Rinne mé cleachtadh iomlán i dtrí huaire"]],
-topics:["craft","wmark","wframe","wtest"],links:[]}],
+topics:["craft","wmark","wframe","wtest"],
+res:[[YT+"vqVvxNHP110",["Practical exam 2023: marking out the parts","Scrúdú praiticiúil 2023: na páirteanna a mharcáil amach"],"Sean King",["Video, 67 minutes. From the older Construction Studies course. The skills still help, but your test will be different.","Físeán, 67 nóiméad. Ón seanchúrsa Staidéar Foirgníochta. Cabhraíonn na scileanna fós, ach beidh do thástáil féin difriúil."]]],links:[]}],
 
 engineering:[{pct:50,name:["Design and Manufacture Project","Tionscadal Deartha agus Déantúsaíochta"],
 what:[["You design, make and test a model that solves a problem set by the State Examinations Commission (SEC). It is worth 50%. The written exam is worth the other 50%.","Dearann, déanann agus tástálann tú samhail a réitíonn fadhb a leagann Coimisiún na Scrúduithe Stáit (CSS) síos. Is fiú 50% é. Is fiú an 50% eile an scrúdú scríofa."],
@@ -179,6 +206,7 @@ tips:[["Keep changes and failures in the folio. They show how your design got be
 ["Get a simple version working early, then improve it.","Bíodh leagan simplí ag obair go luath, ansin cuir feabhas air."],OWN,AI],
 ticks:[["I have listed what the brief asks for","Rinne mé liosta dá bhfuil á lorg sa treoir"],["I have a work plan with dates","Tá plean oibre le dátaí agam"],["I have compared ideas and said why I chose one","Chuir mé smaointe i gcomparáid agus dúirt mé cén fáth ar roghnaigh mé ceann"],["I have working drawings with sizes and a parts list","Tá líníochtaí oibre le toisí agus liosta páirteanna agam"],["My model works","Oibríonn mo shamhail"],["I have test results and improvements in my folio","Tá torthaí tástála agus feabhsuithe i mo phunann"],["All sources, and any AI, are in my references","Tá gach foinse, agus aon úsáid a bhain mé as IS, sna tagairtí"]],
 topics:["design","drawing","control","mechanisms"],
+res:[DESIGN],
 links:[[CO+"1ebe54a8-d8f7-4fb4-ae0f-3d6159e4e175/AAC_Guidelines_Engineering_EN.pdf",["Guidelines for the project (NCCA)","Treoirlínte don tionscadal (CNCM, as Béarla)"]]]}],
 
 pe:[{pct:50,name:["Physical Education Project","Tionscadal Corpoideachais"],
@@ -199,6 +227,7 @@ tips:[["Keep the diary on the day. It is hard to remember a session three weeks 
 ["If you get hurt or miss sessions, stop, tell your teacher, and write about how you changed your plan.","Má ghortaítear tú nó má chailleann tú seisiúin, stad, inis do do mhúinteoir, agus scríobh faoin gcaoi ar athraigh tú do phlean."],OWN,AI],
 ticks:[["I have read the brief and chosen my activity","Léigh mé an treoir agus roghnaigh mé mo ghníomhaíocht"],["I have tested my starting point","Thástáil mé mo phointe tosaigh"],["I have clear goals and a session plan","Tá spriocanna soiléire agus plean seisiún agam"],["I have a record of every session","Tá taifead agam ar gach seisiún"],["I have compared my start and finish results","Chuir mé mo thorthaí tosaigh agus deiridh i gcomparáid"],["All sources, and any AI, are in my references","Tá gach foinse, agus aon úsáid a bhain mé as IS, sna tagairtí"],["I have checked my report against the brief and handed it in","Sheiceáil mé mo thuairisc leis an treoir agus chuir mé isteach í"]],
 topics:["planning","principles","testing","analysis"],
+res:[["https://oide.ie/wp-content/uploads/2023/09/Physical-Education-Sample-Brief.pdf",["Sample brief for the project","Treoir shamplach don tionscadal"],"State Examinations Commission",["Sample (PDF). It shows the sections, the marks, and limits of 2,000 words and 20 images. Your own brief may differ.","Sampla (PDF). Léiríonn sé na codanna, na marcanna, agus teorainn 2,000 focal agus 20 íomhá. D'fhéadfadh do threoir féin a bheith difriúil."]]],
 links:[[CO+"2acfd0b3-f9b4-416c-a711-fd7f6428d8cf/GuidelinesAAC_EN.pdf",["Guidelines for the project (NCCA)","Treoirlínte don tionscadal (CNCM, as Béarla)"]]]}],
 
 lcw:[{pct:60,name:["Portfolio in Action","An Phunann i nGníomh"],
@@ -219,13 +248,40 @@ tips:[["Start now. Two lines and a photo after each activity will save you hours
 ["Ask before you use a photo of someone else.","Iarr cead sula n-úsáideann tú grianghraf de dhuine eile."],OWN,AI],
 ticks:[["I have set up my digital portfolio","Chuir mé mo phunann dhigiteach ar bun"],["I add evidence and a reflection after each activity","Cuirim fianaise agus machnamh léi tar éis gach gníomhaíochta"],["I have finished my four Applied Learning Tasks","Chríochnaigh mé mo cheithre Thasc Foghlama Fheidhmeacha"],["I have read the brief and made a plan","Léigh mé an treoir agus rinne mé plean"],["I have chosen my best evidence","Roghnaigh mé an fhianaise is fearr"],["My answer says what I learned and how I used it","Deir mo fhreagra cad a d'fhoghlaim mé agus conas a d'úsáid mé é"],["I have acknowledged all sources and any AI","D'admhaigh mé gach foinse agus aon úsáid a bhain mé as IS"]],
 topics:["goals","statement","diary","development","design","placement"],
+res:[["https://oide.ie/wp-content/uploads/2026/11/LCW-Webinar-SMARTER-Goals-FILLABLE.pdf",["SMARTER goals worksheet","Bileog oibre ar spriocanna SMARTER"],"Oide",["Worksheet (PDF) you can type in. Made for teachers, but Activity 2 is a good way to write your own goal and list your evidence.","Bileog oibre (PDF) ar féidir clóscríobh inti. Rinneadh do mhúinteoirí í, ach is bealach maith í Gníomhaíocht 2 chun do sprioc féin a scríobh agus do chuid fianaise a liostú."]]],
 links:[["https://www.curriculumonline.ie/getmedia/f28c9dd5-236d-4336-a7e8-2ce4fd6a0c58/Guidelines-to-complete-the-Portfolio-in-Action-AAC-EN.pdf",["Guidelines for the portfolio (NCCA)","Treoirlínte don phunann (CNCM, as Béarla)"]]]}]
 };
+
+/* Ordinary coursework, not an AAC, on the same kind of panel */
+var COURSEWORK={cs:[{pct:30,name:["Computer Science coursework project","Tionscadal obair chúrsa Ríomheolaíochta"],
+past:["The date for this one was {d}. If you are in 5th Year, your own brief comes near the end of the first term of 6th Year.","Ba é {d} an dáta deiridh dó seo. Má tá tú sa 5ú Bliain, tiocfaidh do threoir féin gar do dheireadh an chéad téarma den 6ú Bliain."],
+check:["The 2027 theme and date come from LCComputerScience.com's summary of the brief, read in December 2026. Check them in your own copy of the brief.","Is ó achoimre LCComputerScience.com ar an treoir, a léadh i mí na Nollag 2026, a tháinig téama agus dáta 2027. Seiceáil iad i do chóip féin den treoir."],
+due:["Hand in your project by {d}.","Cuir do thionscadal isteach faoin {d}."],
+what:[["You build a computer artefact and a report about it, on your own, from a brief set by the State Examinations Commission (SEC). It is worth 30%. The written exam is worth the other 70%.","Tógann tú déantán ríomhaireachta agus tuairisc faoi, i d'aonar, ó threoir a leagann Coimisiún na Scrúduithe Stáit (CSS) síos. Is fiú 30% é. Is fiú an 70% eile an scrúdú scríofa."]],
+brief:{year:2027,due:"2027-03-19",until:"2027-06-30",theme:["School life. Find a problem in school life, gather or create data about it, and build an interactive website, with charts and analysis in Python.","Saol na scoile. Aimsigh fadhb i saol na scoile, bailigh nó cruthaigh sonraí fúithi, agus tóg suíomh gréasáin idirghníomhach, le cairteacha agus anailís i Python."]},
+when:[["The brief comes out near the end of the first term of 6th Year. For 2027 you have 12 school weeks.","Foilsítear an treoir gar do dheireadh an chéad téarma den 6ú Bliain. Do 2027 tá 12 sheachtain scoile agat."]],
+hand:[["The code of your artefact.","Cód do dhéantáin."],["A report as a website that you code yourself. For 2027 it is at most 2,500 words.","Tuairisc i bhfoirm suíomh gréasáin a chódálann tú féin. Do 2027, 2,500 focal ar a mhéad."],["A video of at most 5 minutes that shows the artefact working.","Físeán 5 nóiméad ar a mhéad a thaispeánann an déantán ag obair."]],
+steps:[[["Read the brief","Léigh an treoir"],0,["List every requirement. Pick a problem you know well.","Déan liosta de gach riachtanas. Roghnaigh fadhb a bhfuil aithne mhaith agat uirthi."]],
+[["Investigate and plan","Déan taighde agus pleanáil"],0,["Look at other solutions, choose your user and sketch your design.","Féach ar réitigh eile, roghnaigh d'úsáideoir agus sceitseáil do dhearadh."]],
+[["Build and test in small steps","Tóg agus tástáil i gcéimeanna beaga"],0,["Finish the basic requirements first. Keep a dated log of changes and reasons.","Críochnaigh na bunriachtanais ar dtús. Coinnigh log le dátaí, athruithe agus cúiseanna."]],
+[["Make the report and video","Déan an tuairisc agus an físeán"],0,["Use your log. Then test everything on another computer with no internet.","Úsáid do log. Ansin tástáil gach rud ar ríomhaire eile gan idirlíon."]]],
+marksNote:0,
+tips:[["Choose a small idea that works over a big one that doesn't.","Is fearr smaoineamh beag a oibríonn ná ceann mór nach n-oibríonn."],["Back up your work every day.","Déan cúltaca de do chuid oibre gach lá."],OWN,AI],
+ticks:[["I have listed every requirement in the brief","Rinne mé liosta de gach riachtanas sa treoir"],["I have a clear problem and data to work with","Tá fadhb shoiléir agus sonraí agam"],["The basic requirements work","Oibríonn na bunriachtanais"],["My log has dates and reasons","Tá dátaí agus cúiseanna i mo log"],["My report and video are within the limits","Tá mo thuairisc agus mo fhíseán laistigh de na teorainneacha"],["Everything works on another computer with no internet","Oibríonn gach rud ar ríomhaire eile gan idirlíon"]],
+topics:["coursework"],
+res:[[YT+"fkzoF3HOP-A",["Coursework 2027: your first mistake, and good ideas","Obair chúrsa 2027: an chéad bhotún, agus smaointe maithe"],"Danny Murray",["Video, 11 minutes. Watch it before you pick your project.","Físeán, 11 nóiméad. Féach air sula roghnaíonn tú do thionscadal."],2027],
+[YT+"xHpgmjuA8fI",["Coursework 2027 report: the investigation","Tuairisc 2027: an taighde"],"Danny Murray",["Video, 15 minutes.","Físeán, 15 nóiméad."],2027],
+[YT+"b7ANaoNDqXk",["The whole coursework explained","An obair chúrsa ar fad mínithe"],"Danny Murray",["Video, 24 minutes. Made for the 2026 project, so the theme and requirements are different.","Físeán, 24 nóiméad. Rinneadh do thionscadal 2026 é, mar sin tá an téama agus na riachtanais difriúil."]],
+["https://www.youtube.com/@DannyBMurray",["Danny Murray's channel","Cainéal Danny Murray"],"Danny Murray",["More coursework videos and exam solutions.","Tuilleadh físeán ar an obair chúrsa agus réitigh scrúdaithe."]],
+["https://lccomputerscience.com/content/project27",["Project 2027 guide","Treoir do thionscadal 2027"],"LCComputerScience.com",["Web page. Every requirement of the 2027 brief, with project ideas. This page is free, but the step-by-step guides need a paid account.","Leathanach gréasáin. Gach riachtanas i dtreoir 2027, le smaointe do thionscadail. Tá an leathanach seo saor in aisce, ach teastaíonn cuntas íoctha do na treoracha céim ar chéim."],2027]],
+links:[[SEC+"148171c9beed4d06fd3e983b4737fe45ee320916",["The 2027 brief (SEC)","Treoir 2027 (CSS, as Béarla)"],2027]]}]};
 
 var WORDS={
 h:["Your AAC","Do Chomhpháirt Bhreise Mheasúnaithe"],h2:["Your AACs","Do Chomhpháirteanna Breise Measúnaithe"],
 intro:["An Additional Assessment Component (AAC) is part of your Leaving Cert that you do before the June exam. The SEC marks it, not your teacher.","Is cuid den Ardteist í Comhpháirt Bhreise Mheasúnaithe (AAC i mBéarla) a dhéanann tú roimh scrúdú an Mheithimh. CSS a mharcálann í, ní do mhúinteoir."],
-of:["of your marks","de do mharcanna"],what:["What it is","Cad é féin"],when:["When it happens","Cathain a tharlaíonn sé"],hand:["What you hand in","Cad a chuireann tú isteach"],marks:["Where the marks go","Cá dtéann na marcanna"],steps:["Steps to do it","Céimeanna"],tips:["Tips for doing well","Leideanna le déanamh go maith"],ticks:["Tick-list","Ticliosta"],topics:["Topics here that help","Topaicí anseo a chabhraíonn"],links:["Official documents","Doiciméid oifigiúla"],
+of:["of your marks","de do mharcanna"],what:["What it is","Cad é féin"],when:["When it happens","Cathain a tharlaíonn sé"],hand:["What you hand in","Cad a chuireann tú isteach"],marks:["Where the marks go","Cá dtéann na marcanna"],steps:["Steps to do it","Céimeanna"],tips:["Tips for doing well","Leideanna le déanamh go maith"],ticks:["Tick-list","Ticliosta"],topics:["Topics here that help","Topaicí anseo a chabhraíonn"],res:["Helpful resources","Acmhainní cabhracha"],resp:["Made by other people. They are free, but the brief and your teacher come first.","Daoine eile a rinne iad. Tá siad saor in aisce, ach tá an tosaíocht ag an treoir agus ag do mhúinteoir."],en:[""," (as Béarla)"],
+cw:["Your coursework","D'obair chúrsa"],cwi:["The SEC marks this part of your Leaving Cert, and you do it before the June exam.","CSS a mharcálann an chuid seo den Ardteist, agus déanann tú í roimh scrúdú an Mheithimh."],
+links:["Official documents","Doiciméid oifigiúla"],
 brief:["The brief for the {y} Leaving Cert","An treoir d'Ardteist {y}"],due:["Give your report to your teacher by {d}.","Tabhair do thuairisc do do mhúinteoir faoin {d}."],past:["The date for this one was {d}. If you are in 5th Year, wait for your own brief in the second term.","Ba é {d} an dáta deiridh dó seo. Má tá tú sa 5ú Bliain, fan le do threoir féin sa dara téarma."],
 other:["If you sit the Leaving Cert after {y}, you will get a different brief.","Má dhéanann tú an Ardteist tar éis {y}, gheobhaidh tú treoir eile."],
 done:["{a} of {b} ticked","{a} as {b} ticeáilte"],hub:["AAC hub: every subject's AACs and dates","Mol na gComhpháirteanna: gach ábhar agus gach dáta"],
@@ -235,7 +291,7 @@ check:["Checked against the official documents in December 2026. Your teacher an
 window.YERRA_AAC={SUBJECTS:SUBJECTS,WORDS:WORDS,RULES:[OWN,AI,SAVE]}; /* read by yerra-hub.js for aac-hub/ */
 var folder=location.pathname.split("/").filter(function(x){return x&&x!=="index.html"}).pop(),key=PAGES[folder],app=document.getElementById("app");
 if(!key||!app)return;
-var L=document.documentElement.lang==="ga"?1:0,list=SUBJECTS[key],open={},saved={};
+var L=document.documentElement.lang==="ga"?1:0,list=SUBJECTS[key]||COURSEWORK[key],cw=!!COURSEWORK[key],open={},saved={};
 function T(x){return x[L]}
 function W(k,o){return WORDS[k][L].replace(/\{(\w)\}/g,function(_,c){return o[c]})}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -253,26 +309,30 @@ function count(c,i){return W("done",{a:c.ticks.filter(function(_,j){return mine[
 function topicLinks(ids){
  if(typeof DATA==="undefined"||!DATA.t)return"";
  return ids.map(function(id){var t=DATA.t.find(function(x){return x.id===id});return t?'<li><a href="#'+id+'">'+esc(t.t)+"</a></li>":""}).join("")}
+function resources(c){
+ var a=(c.res||[]).filter(function(x){return!x[4]||live(c)});
+ return a.length?"<p>"+W("resp")+"</p><ul>"+a.map(function(x){return'<li><a href="'+x[0]+'" target="_blank" rel="noopener">'+T(x[1])+"</a>"+W("en")+"<br><small>"+x[2]+". "+T(x[3])+"</small></li>"}).join("")+"</ul>":""}
 function part(c,i){
  var b=live(c)?c.brief:0,tl=topicLinks(c.topics),
  links=c.links.filter(function(x){return!x[2]||live(c)}).map(function(x){return[url(x[0]),T(x[1])]}).concat([["https://www.examinations.ie/scr/",W("sec")]]);
- var hub='<p><a href="../aac-hub/'+(L?"?ga":"")+'">'+W("hub")+"</a></p>";
+ var hub=cw?"":'<p><a href="../aac-hub/'+(L?"?ga":"")+'">'+W("hub")+"</a></p>";
  return'<details data-i="'+i+'"'+(open[i]?" open":"")+"><summary><b>"+T(c.name)+"</b><span>"+c.pct+"% "+W("of")+' · <i data-n="'+i+'">'+count(c,i)+"</i></span></summary><div>"+
- (b?'<div class="aacb"><h3>'+W("brief",{y:b.year})+"</h3><p>"+T(b.theme)+"</p><p><b>"+W(today<=b.due?"due":"past",{d:day(b.due)})+"</b></p><p>"+W("other",{y:b.year})+"</p></div>":"")+
+ (b?'<div class="aacb"><h3>'+W("brief",{y:b.year})+"</h3><p>"+T(b.theme)+"</p><p><b>"+(today<=b.due?c.due||WORDS.due:c.past||WORDS.past)[L].replace("{d}",day(b.due))+"</b></p><p>"+W("other",{y:b.year})+"</p></div>":"")+
  sec("what",c.what.map(function(x){return"<p>"+T(x)+"</p>"}).join(""))+sec("when",ul(c.when))+sec("hand",ul(c.hand))+
- sec("marks",(c.marks?"<table>"+c.marks.map(function(m){return"<tr><th scope=row>"+T(m[0])+"</th><td>"+m[1]+"</td></tr>"}).join("")+"</table>":"")+"<p>"+T(c.marksNote)+"</p>")+
+ sec("marks",(c.marks?"<table>"+c.marks.map(function(m){return"<tr><th scope=row>"+T(m[0])+"</th><td>"+m[1]+"</td></tr>"}).join("")+"</table>":"")+(c.marksNote?"<p>"+T(c.marksNote)+"</p>":""))+
  sec("steps","<ol>"+c.steps.map(function(s){return"<li><b>"+T(s[0])+"</b>"+(s[1]?" <small>("+T(s[1])+")</small>":"")+"<br>"+T(s[2])+"</li>"}).join("")+"</ol>")+
  sec("tips",ul(c.tips.concat(L&&c.brief?[BONUS]:[])))+
  sec("ticks",'<div class="aact">'+c.ticks.map(function(t,j){var k=i+"."+j;return'<label><input type="checkbox" data-k="'+k+'"'+(mine[k]?" checked":"")+"><span>"+T(t)+"</span></label>"}).join("")+"</div>")+
  sec("topics",tl&&"<ul>"+tl+"</ul>")+
+ sec("res",resources(c))+
  sec("links","<ul>"+links.map(function(x){return'<li><a href="'+x[0]+'" target="_blank" rel="noopener">'+x[1]+"</a></li>"}).join("")+"</ul>")+
- hub+"<p><small>"+W("check")+"</small></p></div></details>"}
+ hub+"<p><small>"+(c.check?T(c.check):W("check"))+"</small></p></div></details>"}
 function add(){
  var start=app.querySelector(".start");
  if(!start||document.getElementById("aac"))return;
  var s=document.createElement("section");s.id="aac";s.setAttribute("aria-labelledby","aach");
  if(location.hash==="#aac")open[0]=1;
- s.innerHTML='<h2 id="aach" tabindex="-1">'+W(list.length>1?"h2":"h")+"</h2><p>"+W("intro")+"</p>"+list.map(part).join("");
+ s.innerHTML='<h2 id="aach" tabindex="-1">'+W(cw?"cw":list.length>1?"h2":"h")+"</h2><p>"+W(cw?"cwi":"intro")+"</p>"+list.map(part).join("");
  s.addEventListener("change",function(e){
   var k=e.target.dataset.k;if(!k)return;
   if(e.target.checked)mine[k]=1;else delete mine[k];
