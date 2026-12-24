@@ -23,6 +23,8 @@ What is here
   yerra-links.js           link helper (see below)
   yerra-graph.js           the pop-out graph plotter on the maths, science and technical pages.
                            graph-plotter/ is the same tool as a full page (?ga for Irish).
+  yerra-stats.js           the statistics lab: a tab in the statistics topics on the maths pages.
+                           statistics-lab/ is the same lab as a full page (?ga for Irish)
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-aac.js             the "Your AAC" panel on the home screen of Leaving Cert subjects
