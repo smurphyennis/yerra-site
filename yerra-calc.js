@@ -593,7 +593,7 @@ function dock(){
   tab.onclick=e=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"Maths tables opened",title:"Maths tables opened",event:true});
     if(innerWidth<=700||e.ctrlKey||e.metaKey||e.shiftKey)return;
     const h=Math.min(900,screen.availHeight-80),w=window.open(TABLES,"yerra-tables",`popup,width=720,height=${h},left=20,top=20`);if(w){e.preventDefault();w.focus()}};
-  d.append(tab);
+  if(!ME||ME.dataset.tables!=="off")d.append(tab);
   btn=doc.createElement("button");btn.type="button";btn.id="yerra-calc-btn";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-haspopup","dialog");
   btn.style.cssText=pill;
   const label=()=>{btn.innerHTML=`<svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="#ffc83d" stroke-width="2" aria-hidden="true"><rect x="2" y="1.5" width="16" height="21" rx="3"/><path d="M6 6.5h8M6 12h.01M10 12h.01M14 12h.01M6 17h.01M10 17h.01M14 17h.01" stroke-linecap="round" stroke-width="2.4"/></svg><span class="yt-w">${T("Calculator","Áireamhán")}</span>`;btn.setAttribute("aria-label",T("Calculator","Áireamhán"));
