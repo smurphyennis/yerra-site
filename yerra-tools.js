@@ -12,13 +12,23 @@ var POPS={
 periodic:["Periodic table","Tábla peiriadach",'<path d="M3 4v16h18V4h-4v5H7V4z"/><path d="M3 9h4M3 14.5h18M7 9v11M12 9v11M17 9v11"/>'],
 spectrum:["Electromagnetic spectrum","Speictream leictreamaighnéadach",'<path d="M2 12c1.5-9 4.5-9 6 0s4 9 5.5 0 2.5-7 3.5 0 1.5 5 2 0 1-3 2-1"/>'],
 pe:["PE charts","Cairteacha corpoideachais",'<path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 14.5 12 20 12 20z"/><path d="M5 12h4l1.5-3 3 5 1.5-2h4"/>'],
+map:["Map of Ireland","Léarscáil na hÉireann",'<path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5z"/><path d="M9 4v13M15 6.5v13"/>'],
+history:["History timeline","Líne ama staire",'<path d="M12 3v18M12 7h7M12 12H5M12 17h7"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/>'],
+music:["Keyboard and keys","Méarchlár agus gléasanna",'<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M9 12v7M15 12v7M7.5 5v7h3V5M13.5 5v7h3V5"/>'],
+accounts:["Accounts and formulas","Cuntais agus foirmlí",'<path d="M5 3h14v18H5zM8.5 8h7M8.5 12h7M8.5 16h3.5"/>'],
+english:["English terms and planner","English terms and planner",'<path d="M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>'],
 tearma:["Téarma.ie search","Cuardach téarma.ie",'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 9h5M10.5 9v5"/>']};
 var T1=["tearma"],PAGES={
+"leaving-cert-accounting":["accounts"],"cuntasaiocht":["accounts","tearma"],"leaving-cert-business":["accounts"],"gno":["accounts","tearma"],"junior-cycle-business":["accounts"],"staidear-gno":["accounts","tearma"],
+"junior-cycle-music":["music"],"leaving-cert-music":["music"],"ceol-ardteist":["music","tearma"],
+"junior-cycle-history":["history"],"leaving-cert-history":["history"],"stair":["history","tearma"],"stair-ardteist":["history","tearma"],
+"junior-cycle-geography":["map"],"leaving-cert-geography-5th-year":["map"],"leaving-cert-geography-6th-year":["map"],"tireolaiocht":["map","tearma"],"tireolaiocht-ardteist-5":["map","tearma"],"tireolaiocht-ardteist-6":["map","tearma"],
+"junior-cycle-english":["english"],"junior-cycle-english-2nd-3rd-year":["english"],"leaving-cert-english":["english"],"lca-english":["english"],
 "leaving-cert-chemistry":["periodic"],"ceimic":["periodic","tearma"],
 "leaving-cert-physics":["spectrum","periodic"],"fisic":["spectrum","periodic","tearma"],
 "junior-cycle-science":["periodic","spectrum"],"eolaiocht":["periodic","spectrum","tearma"],
 "leaving-cert-pe-5th-year":["pe"],"leaving-cert-pe-6th-year":["pe"],"corpoideachas-5":["pe","tearma"],"corpoideachas-6":["pe","tearma"]};
-"bitheolaiocht ceol-ardteist cuntasaiocht eacnamaiocht-bhaile ealain-ardteist eolaiocht-talmhaiochta fiontraiocht-5 fiontraiocht-6 foirgniocht-5 foirgniocht-6 gairmeacha-ardteist gno grafaic-dhearaidh innealtoireacht-5 innealtoireacht-6 matamaitic matamaitic-ardteist matamaitic-fheidhmeach oideachas-reiligiunach riomheolaiocht scrudu-python staidear-gno stair stair-ardteist tireolaiocht tireolaiocht-ardteist-5 tireolaiocht-ardteist-6".split(" ").forEach(function(f){PAGES[f]=T1});
+"bitheolaiocht eacnamaiocht-bhaile ealain-ardteist eolaiocht-talmhaiochta fiontraiocht-5 fiontraiocht-6 foirgniocht-5 foirgniocht-6 gairmeacha-ardteist grafaic-dhearaidh innealtoireacht-5 innealtoireacht-6 matamaitic matamaitic-ardteist matamaitic-fheidhmeach oideachas-reiligiunach riomheolaiocht scrudu-python".split(" ").forEach(function(f){PAGES[f]=T1});
 
 var doc=document,me=doc.currentScript,BASE=(me&&me.src||"/yerra-tools.js").replace(/[^/]*$/,"")+"tools/";
 var folder=location.pathname.split("/").filter(function(s){return s&&s!=="index.html"}).pop()||"",list=PAGES[folder]||[];
@@ -74,7 +84,7 @@ var css=':host{all:initial;color-scheme:inherit}*{box-sizing:border-box;min-widt
 '.out{background:var(--good);border-radius:12px;padding:12px 14px;margin:4px 0 12px}.out b.n{display:block;font:800 26px/1.2 Fraunces,Georgia,serif;overflow-wrap:anywhere}.out p{margin:4px 0 0}.s{font-size:14px;color:var(--soft)}'+
 'dl{display:grid;grid-template-columns:auto 1fr;gap:0 14px;margin:0}dt,dd{margin:0;padding:7px 0;border-top:1px solid var(--line)}dt:first-of-type,dt:first-of-type+dd{border-top:0}dt{color:var(--soft)}dd{font-weight:600;overflow-wrap:anywhere}'+
 'table{border-collapse:collapse;width:100%}a{color:var(--k)}sup,sub{font-size:.75em;line-height:0}'+
-'@media(max-width:700px){.p,.p.wide{left:0;right:0;bottom:0;width:100%;max-height:88vh;max-height:88dvh;border-radius:18px 18px 0 0;border-width:2px 0 0}.p.full{max-height:none;border-radius:0}.b{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.tabs{padding-inline:8px;gap:4px}.tabs button{font-size:14px}[data-big]{display:none}}@media print{.p{display:none}}';
+'@media(max-width:700px){.p,.p.wide{left:0;right:0;bottom:0;width:100%;max-height:88vh;max-height:88dvh;border-radius:18px 18px 0 0;border-width:2px 0 0}.p.full{max-height:none;border-radius:0}.b{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.tabs{padding-inline:8px;gap:4px}.tabs{flex-wrap:wrap}.tabs button{font-size:14px;min-width:min-content}[data-big]{display:none}}@media print{.p{display:none}}';
 function build(){host=doc.createElement("div");host.id="yerra-pop";root=host.attachShadow({mode:"open"});
  root.innerHTML="<style>"+css+'</style><style id="own"></style><div class="p" role="dialog" hidden><header><h2></h2><button type="button" data-big></button><button type="button" data-x></button></header><div class="tabs" role="tablist" hidden></div><div class="b" id="yb" tabindex="-1"></div></div>';
  doc.body.append(host);panel=root.querySelector(".p");body=root.querySelector(".b");
