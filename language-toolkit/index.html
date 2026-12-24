@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Language Toolkit - Yerra</title>
+<meta name="description" content="Verb tables, read-aloud and accent letters for French, German, Spanish and Irish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:light-dark(#e9f0f1,#0a1114);color:light-dark(#14242a,#eaf1f2);font:17px/1.6 Lexend,system-ui,sans-serif}
+nav{background:#081f26;font-size:15px;display:flex;flex-wrap:wrap;padding:2px max(4px,calc(4vw - 12px))}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;color:#fff;text-decoration:none}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.15}
+main>p{margin:8px 0 20px}
+</style>
+</head>
+<body>
+<nav aria-label="Main pages"><a href="../">Home</a><a href="../junior-cycle/">Junior Cycle</a><a href="../leaving-cert/">Leaving Cert</a></nav>
+<main>
+<h1>Language toolkit</h1>
+<p>Look up a verb, hear a sentence read aloud, or copy an accent. Pick your language in the bar below.</p>
+<div id="toolkit"></div>
+</main>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script src="../yerra-language.js" data-lang="fr" data-full="toolkit"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
