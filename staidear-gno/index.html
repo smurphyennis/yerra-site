@@ -195,6 +195,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.chips .btn{min-height:40px;padding:8px 14px}
 .okt{color:var(--ok);font-weight:700;font-size:18px}.bad{color:var(--bad);font-weight:600}
 .chart{width:100%;height:auto;display:block}
+@media(max-width:600px){.chart text{font-size:17px!important}}
 .invoice{max-width:720px;margin-top:10px}
 .taccs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:8px 0 18px}
 .tacc2{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -1401,7 +1402,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // mark an input right or wrong; returns true if right
 const judge=(inp,want)=>{const v=pnum(inp.value),ok=Math.abs(v-want)<0.011;inp.classList.toggle("okf",ok);inp.classList.toggle("nof",!ok);return ok};
 // simple bar chart: vals = [[label, value, colour]]
-const bars=(vals,h)=>{h=h||200;const W=520,top=16,bot=34,max=Math.max(1,...vals.map(v=>Math.abs(v[1]))),neg=vals.some(v=>v[1]<0);
+const bars=(vals,h)=>{h=h||200;const W=520,top=24,bot=34,max=Math.max(1,...vals.map(v=>Math.abs(v[1]))),neg=vals.some(v=>v[1]<0);
   const zero=neg?top+(h-top-bot)/2:h-bot,sc=(neg?(h-top-bot)/2:(h-top-bot))/max,bw=Math.min(70,(W-40)/vals.length-14);
   return `<svg viewBox="0 0 ${W} ${h}" class="chart" role="img"><line x1="20" x2="${W-10}" y1="${zero}" y2="${zero}" stroke="currentColor" stroke-opacity=".4"/>${vals.map((v,i)=>{const x=30+i*((W-40)/vals.length),y=v[1]>=0?zero-v[1]*sc:zero,hh=Math.abs(v[1])*sc;
   return `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(1,hh)}" rx="3" fill="${v[2]||(v[1]<0?"var(--bad)":"var(--green)")}"/><text x="${x+bw/2}" y="${v[1]>=0?y-4:zero-4}" text-anchor="middle" class="svt" style="font-size:11px">${esc(eur(v[1]))}</text><text x="${x+bw/2}" y="${h-12}" text-anchor="middle" class="svt" style="font-size:12px">${esc(v[0])}</text>`}).join("")}</svg>`};

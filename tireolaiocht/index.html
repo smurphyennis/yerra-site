@@ -153,7 +153,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 .fig{position:relative;min-height:260px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 .svt{font:13px Lexend,system-ui,sans-serif;fill:currentColor}
-.svp{font:bold 11px Lexend,system-ui,sans-serif;fill:#fff;pointer-events:none}
+.svp{font:bold 13px Lexend,system-ui,sans-serif;fill:#fff;pointer-events:none}
 .sl{display:grid;gap:4px;margin-top:10px;max-width:520px}
 .sl input{width:100%;height:32px;accent-color:var(--green)}
 .pbtns{display:flex;flex-wrap:wrap;gap:6px}
@@ -1854,7 +1854,7 @@ SIM.pyramid=el=>{
   const svg=document.getElementById("ys");
   const draw=()=>{const d=PY[k][2],tot=d.reduce((a,b)=>a+b,0),bh=16,mid=220,sc=190/12;let h=`<rect width="440" height="330" fill="var(--card)"/>`;
     d.forEach((v,i)=>{const p=v/tot*100,f=i>=14?.56:.5,y=290-i*bh,m=p*(1-f)*2*sc/2,w=p*f*2*sc/2;
-      h+=`<rect x="${mid-16-m}" y="${y}" width="${m}" height="${bh-2}" fill="#1d5f9a"/><rect x="${mid+16}" y="${y}" width="${w}" height="${bh-2}" fill="#c2412d"/>`+(i%2===0?`<text x="${mid}" y="${y+12}" text-anchor="middle" class="svt" style="font-size:11px">${i===16?"80+":i*5}</text>`:"")});
+      h+=`<rect x="${mid-16-m}" y="${y}" width="${m}" height="${bh-2}" fill="#1d5f9a"/><rect x="${mid+16}" y="${y}" width="${w}" height="${bh-2}" fill="#c2412d"/>`+(i%2===0?`<text x="${mid}" y="${y+12}" text-anchor="middle" class="svt" style="font-size:14px">${i===16?"80+":i*5}</text>`:"")});
     h+=tx(20,20,T1(["Fir","Males"]),'fill="#1d5f9a" style="font-weight:700"')+tx(380,20,T1(["Mná","Females"]),'fill="#c2412d" style="font-weight:700"');
     svg.innerHTML=h;
     const y15=d.slice(0,3).reduce((a,b)=>a+b,0)/tot*100,o65=d.slice(13).reduce((a,b)=>a+b,0)/tot*100;
@@ -1872,8 +1872,8 @@ const baseMap=()=>{let h=`<rect width="${OX*2+NX*SQ}" height="${OY*2+NY*SQ+20}" 
   h+=`<path d="M${mx(32.5)} ${my(45)} L${mx(32.5)} ${my(40)}" stroke="#222" stroke-width="7"/><path d="M${mx(32.5)} ${my(45)} L${mx(32.5)} ${my(40)}" stroke="#f2d33a" stroke-width="5"/><path d="M${mx(30)} ${my(42.5)} L${mx(36)} ${my(42.5)}" stroke="#222" stroke-width="5"/><path d="M${mx(30)} ${my(42.5)} L${mx(36)} ${my(42.5)}" stroke="#fff" stroke-width="3"/>`;
   for(let i=0;i<3;i++)h+=`<ellipse cx="${mx(35.3)}" cy="${my(41.3)}" rx="${30+i*28}" ry="${22+i*20}" fill="none" stroke="#a0522d" stroke-width="1.4"/>`;
   [[30.3,43.6],[30.8,43.2],[34.2,44.2],[34.6,44.4]].forEach(p=>h+=`<path d="M${mx(p[0])-6} ${my(p[1])+6}l6 -14 6 14z" fill="#2f7d32"/>`);
-  for(let i=0;i<=NX;i++)h+=`<path d="M${mx(E0+i)} ${OY} V${OY+NY*SQ}" stroke="#1d5f9a" stroke-width="1"/><text x="${mx(E0+i)}" y="${OY+NY*SQ+16}" text-anchor="middle" font-size="13" fill="#1d5f9a">${E0+i}</text>`;
-  for(let j=0;j<=NY;j++)h+=`<path d="M${OX} ${my(N0+j)} H${OX+NX*SQ}" stroke="#1d5f9a" stroke-width="1"/><text x="${OX-6}" y="${my(N0+j)+4}" text-anchor="end" font-size="13" fill="#1d5f9a">${N0+j}</text>`;
+  for(let i=0;i<=NX;i++)h+=`<path d="M${mx(E0+i)} ${OY} V${OY+NY*SQ}" stroke="#1d5f9a" stroke-width="1"/><text x="${mx(E0+i)}" y="${OY+NY*SQ+16}" text-anchor="middle" font-size="16" fill="#1d5f9a">${E0+i}</text>`;
+  for(let j=0;j<=NY;j++)h+=`<path d="M${OX} ${my(N0+j)} H${OX+NX*SQ}" stroke="#1d5f9a" stroke-width="1"/><text x="${OX-6}" y="${my(N0+j)+4}" text-anchor="end" font-size="16" fill="#1d5f9a">${N0+j}</text>`;
   return h+FEAT.map(feat).join("")+`<text x="${OX+NX*SQ-4}" y="${OY+16}" text-anchor="end" font-size="16" font-weight="700" fill="#1d5f9a">M</text><path d="M${OX+12} ${OY+34}v-22m-6 8l6 -8 6 8" stroke="#123" stroke-width="2.5" fill="none"/><text x="${OX+12}" y="${OY+48}" text-anchor="middle" font-size="12" font-weight="700" fill="#123">N</text>`};
 const VBM=`0 0 ${OX*2+NX*SQ} ${OY*2+NY*SQ+20}`;
 const toEN=p=>[E0+(p.x-OX)/SQ,N0+NY-(p.y-OY)/SQ];
@@ -1926,11 +1926,11 @@ SIM.contour=el=>{
   // radius (distance from summit) of each 10 m contour, 0..100 m hill: f(h)
   const R={0:h=>140*(1-h/100),1:h=>200*(1-h/100),2:h=>200*Math.pow(1-h/100,2.2),3:h=>200*(1-Math.pow(h/100,2.2))};
   const draw=()=>{const f=R[k],cx=220;let h=`<rect width="440" height="150" fill="#fffdf3"/>`;
-    for(let v=10;v<=90;v+=10){const r=Math.max(2,f(v));h+=`<ellipse cx="${cx}" cy="75" rx="${r}" ry="${Math.max(2,r*.32)}" fill="none" stroke="#a0522d" stroke-width="${v%50?1.2:2.2}"/>`;if(v%20===0)h+=`<text x="${cx+r+2}" y="78" font-size="10" fill="#a0522d">${v}</text>`}
-    h+=`<path d="M${cx} 75 h-6 M${cx} 75 h6" stroke="#222"/><text x="${cx+4}" y="70" font-size="10">100</text><path d="M10 75 H430" stroke="#e0441b" stroke-dasharray="5 4"/>`;
+    for(let v=10;v<=90;v+=10){const r=Math.max(2,f(v));h+=`<ellipse cx="${cx}" cy="75" rx="${r}" ry="${Math.max(2,r*.32)}" fill="none" stroke="#a0522d" stroke-width="${v%50?1.2:2.2}"/>`;if(v%20===0)h+=`<text x="${cx+r+2}" y="80" font-size="14" fill="#a0522d">${v}</text>`}
+    h+=`<path d="M${cx} 75 h-6 M${cx} 75 h6" stroke="#222"/><text x="${cx+4}" y="70" font-size="14">100</text><path d="M10 75 H430" stroke="#e0441b" stroke-dasharray="5 4"/>`;
     let pts=[];for(let v=0;v<=100;v+=2){const r=f(v);pts.push([cx-r,v],[cx+r,v])}
     pts.sort((a,b)=>a[0]-b[0]);const Y=v=>320-v*1.5;
-    h+=`<rect y="160" width="440" height="180" fill="var(--card)"/>`+[0,50,100].map(v=>`<path d="M30 ${Y(v)} H430" stroke="var(--line)"/><text x="4" y="${Y(v)+4}" font-size="11" fill="currentColor">${v} m</text>`).join("");
+    h+=`<rect y="160" width="440" height="180" fill="var(--card)"/>`+[0,50,100].map(v=>`<path d="M30 ${Y(v)} H430" stroke="var(--line)"/><text x="4" y="${Y(v)+4}" font-size="13" fill="currentColor">${v} m</text>`).join("");
     h+=`<path d="M${cx-210} 320 ${pts.map(p=>`L${p[0]} ${Y(p[1])}`).join(" ")} L${cx+210} 320Z" fill="#8fb37a" stroke="#4f7a3a" stroke-width="2"/>`;
     svg.innerHTML=h;
     const tips=[["Línte gar dá chéile ar fud na fána.","Lines close together all the way."],["Línte i bhfad óna chéile.","Lines far apart."],["Línte gar dá chéile gar don bharr, i bhfad óna chéile ag an mbun.","Lines close near the top, far apart at the bottom."],["Línte i bhfad óna chéile ag an mbarr, gar dá chéile ag an mbun.","Lines far apart at the top, close at the bottom."]];
