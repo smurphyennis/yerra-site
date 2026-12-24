@@ -570,6 +570,18 @@ function drag(bar){let s=null;
   const end=()=>{if(s){s=null;if(pos){pos={r:parseFloat(P.style.right)||0,b:parseFloat(P.style.bottom)||0};save()}}};bar.addEventListener("pointerup",end);bar.addEventListener("pointercancel",end);
   addEventListener("resize",()=>{if(!P.hidden)place()})}
 let said="";
+/* Thanks the maths teachers' association, whose copy of the booklet the Maths tables button opens */
+let thanks,thanksT;
+function credit(){
+  clearTimeout(thanksT);if(thanks)thanks.remove();
+  const n=thanks=doc.createElement("div"),off=()=>{clearTimeout(thanksT);n.remove()};n.setAttribute("role","status");n.id="yerra-tables-note";
+  n.style.cssText="position:fixed;z-index:940;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));box-sizing:border-box;width:min(340px,calc(100vw - 32px));padding:14px 52px 14px 16px;border:2px solid #ffc83d;border-radius:16px;background:#14343d;color:#fff;font:400 16px/1.45 Lexend,system-ui,sans-serif;box-shadow:0 10px 30px #0006";
+  const a=`<a href="https://imta.ie/" target="_blank" rel="noopener" lang="en" style="color:#ffc83d;font-weight:600;text-decoration:underline">Irish Mathematics Teachers’ Association (imta.ie)</a>`;
+  n.innerHTML=T(`This copy of the official Formulae and Tables booklet is provided by the ${a}.`,`Tá an chóip seo den leabhrán oifigiúil Foirmlí agus Táblaí ar fáil ón ${a}.`)+`<button type="button" aria-label="${T("Close","Dún")}" style="all:unset;box-sizing:border-box;position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+  const x=n.querySelector("button");x.onclick=off;x.onfocus=()=>{x.style.outline=x.matches(":focus-visible")?"3px solid #ffc83d":""};x.onblur=()=>{x.style.outline=""};
+  n.querySelector("a").onclick=()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"imta.ie opened",title:"imta.ie opened",event:true})};
+  doc.body.append(n);
+  const wait=()=>{thanksT=setTimeout(()=>doc.hidden||!doc.hasFocus()||n.matches(":hover,:focus-within")?wait():off(),15000)};wait()} // stays while they're reading the booklet
 function draw(){
   if(!P)return;const s=top();
   P.classList.toggle("on",shift);
@@ -593,15 +605,15 @@ function dock(){
   const st=doc.createElement("style");st.textContent="#yerra-tools>*:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}@media(max-width:700px){#yerra-tools .yt-w{display:none}#yerra-tools>*{min-width:48px!important;padding:0!important;justify-content:center}}@media print{#yerra-tools{display:none!important}}";doc.head.append(st);
   const pill="order:2;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:48px;width:auto;margin:0;padding:8px 18px 8px 14px;border:2px solid #ffc83d;border-radius:999px;background:#14343d;color:#fff;font:600 16px/1.2 Lexend,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px #0005";
   const tab=doc.createElement("a");tab.id="yerra-tables-btn";tab.href=TABLES;tab.target="_blank";tab.rel="noopener";tab.style.cssText=pill;
-  tab.onclick=e=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"Maths tables opened",title:"Maths tables opened",event:true});
+  tab.onclick=e=>{credit();if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"Maths tables opened",title:"Maths tables opened",event:true});
     if(innerWidth<=700||e.ctrlKey||e.metaKey||e.shiftKey)return;
     const h=Math.min(900,screen.availHeight-80),w=window.open(TABLES,"yerra-tables",`popup,width=720,height=${h},left=20,top=20`);if(w){e.preventDefault();w.focus()}};
   if(!ME||ME.dataset.tables!=="off")d.append(tab);
   btn=doc.createElement("button");btn.type="button";btn.id="yerra-calc-btn";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-haspopup","dialog");
   btn.style.cssText=pill;
   const label=()=>{btn.innerHTML=`<svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="#ffc83d" stroke-width="2" aria-hidden="true"><rect x="2" y="1.5" width="16" height="21" rx="3"/><path d="M6 6.5h8M6 12h.01M10 12h.01M14 12h.01M6 17h.01M10 17h.01M14 17h.01" stroke-linecap="round" stroke-width="2.4"/></svg><span class="yt-w">${T("Calculator","Áireamhán")}</span>`;btn.setAttribute("aria-label",T("Calculator","Áireamhán"));
-    tab.innerHTML=`<svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="#ffc83d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5A2.5 2.5 0 0 1 5.500 2H17v20H5.500A2.500 2.500 0 0 1 3 19.500zM3 19.500A2.500 2.500 0 0 1 5.500 17H17M7 6.500h6M7 11h6"/></svg><span class="yt-w">${T("Maths tables","Táblaí mata")}</span>`;
-    tab.setAttribute("aria-label",T("Maths tables: opens the official Formulae and Tables booklet","Táblaí mata: osclaítear an leabhrán oifigiúil Foirmlí agus Táblaí"));tab.title=T("Formulae and Tables booklet (imta.ie)","Foirmlí agus Táblaí (imta.ie)")};label();
+    tab.innerHTML=`<svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="#ffc83d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5A2.5 2.5 0 0 1 5.500 2H17v20H5.500A2.500 2.500 0 0 1 3 19.500zM3 19.500A2.500 2.500 0 0 1 5.500 17H17M7 6.500h6M7 11h6"/></svg><span class="yt-w">${T("Maths tables","Táblaí mata")}<small style="display:block;font-size:13px;font-weight:400">${T("from imta.ie","ó imta.ie")}</small></span>`;
+    tab.setAttribute("aria-label",T("Maths tables: opens the official Formulae and Tables booklet, from imta.ie","Táblaí mata: osclaítear an leabhrán oifigiúil Foirmlí agus Táblaí, ó imta.ie"));tab.title=T("Formulae and Tables booklet (imta.ie)","Foirmlí agus Táblaí (imta.ie)")};label();
   new MutationObserver(label).observe(doc.documentElement,{attributes:true,attributeFilter:["lang"]});
   btn.onclick=()=>P&&!P.hidden?close():show();d.append(btn);
   addEventListener("yerra-tool-open",e=>{if(e.detail!=="calc"&&innerWidth<=700&&P&&!P.hidden){P.hidden=true;btn.setAttribute("aria-expanded","false")}})}
