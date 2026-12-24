@@ -153,7 +153,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 .fig{position:relative;min-height:260px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 .svt{font:13px Lexend,system-ui,sans-serif;fill:currentColor}
-.svp{font:bold 11px Lexend,system-ui,sans-serif;fill:#fff;pointer-events:none}
+.svp{font:bold 13px Lexend,system-ui,sans-serif;fill:#fff;pointer-events:none}
 .sl{display:grid;gap:4px;margin-top:10px;max-width:520px}
 .sl input{width:100%;height:32px;accent-color:var(--green)}
 .pbtns{display:flex;flex-wrap:wrap;gap:6px}
@@ -389,7 +389,7 @@ SIM.timeline=(el,t)=>{
   <div class="row"><button class="btn ghost" id="tlb">← ${esc(U().prev)}</button><button class="btn" id="tln">${esc(U().next)} →</button></div>`;
   const X=y=>30+580*(y-y0)/(y1-y0);
   const draw=()=>{let h=`<line x1="20" y1="60" x2="620" y2="60" stroke="currentColor" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>`;
-    ev.forEach((e,i)=>{const x=X(e[0]),on=i===k;h+=`<g data-p="${i}" style="cursor:pointer"><circle cx="${x}" cy="60" r="${on?11:7}" fill="${on?"#e3a72f":"#5b3c8c"}" stroke="#fff" stroke-width="2"/>${on?`<text x="${x}" y="${i%2?95:38}" text-anchor="middle" class="svt" style="font-weight:700">${e[0]}</text>`:""}</g>`});
+    ev.forEach((e,i)=>{const x=X(e[0]),on=i===k;h+=`<g data-p="${i}" style="cursor:pointer"><circle cx="${x}" cy="60" r="${on?11:7}" fill="${on?"#e3a72f":"#5b3c8c"}" stroke="#fff" stroke-width="2"/>${on?`<text x="${x}" y="${i%2?95:38}" text-anchor="middle" class="svt" style="font-weight:700;font-size:20px">${e[0]}</text>`:""}</g>`});
     const s=document.getElementById("tls");s.innerHTML=h;
     document.getElementById("tlp").innerHTML=`<p class="big" style="font-size:40px">${ev[k][0]}</p><p style="font-size:19px;margin:6px 0 0">${B([ev[k][1],ev[k][2]])}</p><p class="note">${k+1} / ${ev.length}</p>`};
   document.getElementById("tls").onclick=e=>{const g=e.target.closest("[data-p]");if(g){k=+g.dataset.p;draw()}};
