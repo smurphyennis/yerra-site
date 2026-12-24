@@ -1,4 +1,4 @@
-/* "Get the app" on the front page: a button beside "How to use this site" that opens
+/* "Get the app" on the front page: the yellow button above the subjects, which opens
    a short guide to installing Yerra on a phone, tablet or computer. yerra.ie/#app opens it directly.
    The app itself is just this site (manifest.webmanifest and icons/ make it installable).
    There is no service worker on purpose: nothing is stored for offline use, so the app
@@ -21,6 +21,12 @@ const GUIDE=[
 ].sort((a,b)=>(b[0]===mine)-(a[0]===mine));
 
 const st=doc.createElement("style");st.textContent=`
+.tools{align-items:center}
+.tools .app-btn{gap:10px;min-height:56px;padding:10px 24px 10px 18px;font-size:20px;font-weight:700;background:#ffc83d;border-color:#ffc83d;color:#221a1f;box-shadow:0 6px 18px #0006}
+.tools .app-btn:hover{background:#ffd566}
+.tools .app-btn:focus-visible{outline-color:#fff}
+.tools .app-btn svg{flex:none;width:26px;height:26px}
+@media(max-width:640px){.tools .app-btn{width:100%;justify-content:center}}
 .app{margin:0 0 30px;padding:22px clamp(18px,4vw,30px);border-radius:20px;background:#fffdf6;color:#1b2326}
 .app[hidden],.app [hidden]{display:none}
 .app-top{display:flex;gap:16px;align-items:center;margin-bottom:14px}
@@ -43,8 +49,9 @@ ${GUIDE.map(([k,t,steps,note])=>`<details${k===mine?" open":""}><summary>${t}</s
 <button type="button" class="app-x">Close</button>`;
 tools.after(box);
 
-const btn=doc.createElement("button");btn.type="button";btn.textContent="Get the app";btn.setAttribute("aria-expanded","false");
-tools.querySelector("[data-how]").after(btn);
+const btn=doc.createElement("button");btn.type="button";btn.className="app-btn";
+btn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 6.5v8M8.8 11.5l3.2 3.2 3.2-3.2M10.5 18.5h3"/></svg>Get the app`;btn.setAttribute("aria-expanded","false");
+tools.prepend(btn);
 const show=o=>{box.hidden=!o;btn.setAttribute("aria-expanded",String(o))};
 const open=()=>{show(true);box.querySelector("h2").focus({preventScroll:true});box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"})};
 btn.onclick=()=>box.hidden?open():show(false);
