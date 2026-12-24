@@ -34,6 +34,10 @@ What is here
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-calc.js            the pop-out calculator and Maths tables button on the maths, science
                            and technical pages. calculator/ shows it in its own window
+  yerra-tools.js           the one Tools button that folds away a page's pop-ups, and four pop-ups of its own:
+                           periodic table, electromagnetic spectrum, PE charts and téarma.ie search.
+                           PAGES at the top says which page has which; each one's code is in tools/.
+                           Its script tag goes after the other pop-up tools' tags
   yerra-cba.js             the "Your CBAs" panel on each Junior Cycle subject page
                            (add #cba to the address to open it)
   yerra-aac.js             the "Your AAC" panel on the home screen of Leaving Cert subjects

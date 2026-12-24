@@ -57,7 +57,7 @@ var dock=doc.getElementById("yerra-tools");
 if(!dock){dock=doc.createElement("div");dock.id="yerra-tools";dock.style.cssText="position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:900";doc.body.append(dock)}
 var st=doc.createElement("style");st.textContent="@media print{#yerra-tools{display:none!important}}#yerra-tools .ytk{order:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:48px;padding:8px 18px;margin:0;border:2px solid #fff;border-radius:999px;background:#0b6170;color:#fff;font:600 16px/1.2 Lexend,system-ui,sans-serif;box-shadow:0 4px 14px #0006;cursor:pointer}#yerra-tools .ytk:hover{background:#084b57}#yerra-tools .ytk:focus-visible{outline:3px solid #ffc83d;outline-offset:2px}#yerra-tools .ytk svg{flex:none}#yerra-tools .ytk .yt-t:empty{display:none}#yerra-tools .ytk .yt-t{font-variant-numeric:tabular-nums}#yerra-tools .ytk.up{background:#ffc83d;color:#221a1f;border-color:#221a1f}@media(max-width:700px){#yerra-tools .ytk .yt-w{display:none}#yerra-tools .ytk{padding:8px 12px}}";doc.head.append(st);
 var btn=doc.createElement("button");btn.type="button";btn.className="ytk";btn.setAttribute("aria-label",NAME);btn.setAttribute("aria-expanded","false");
-btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(KITCHEN?'<path d="M4 11h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 11h20M9 7c-1.5-1.5 1.5-2.5 0-4M15 7c-1.5-1.5 1.5-2.5 0-4"/>':'<path d="M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l3 3M13 6l2 2"/>')+'</svg><span class="yt-w">'+T("Toolkit","Uirlisí")+'</span><span class="yt-t"></span>';
+btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(KITCHEN?'<path d="M4 11h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 11h20M9 7c-1.5-1.5 1.5-2.5 0-4M15 7c-1.5-1.5 1.5-2.5 0-4"/>':'<path d="M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l3 3M13 6l2 2"/>')+'</svg><span class="yt-w">'+NAME+'</span><span class="yt-t"></span>';
 dock.append(btn);
 btn.onclick=function(){isOpen?close():open()};
 
@@ -75,7 +75,7 @@ function open(t){if(!host)build();if(!isOpen)try{window.goatcounter&&window.goat
  isOpen=true;panel.hidden=false;btn.setAttribute("aria-expanded","true");window.dispatchEvent(new CustomEvent("yerra-tool-open",{detail:"toolkit"}));show(t||tab);root.querySelector('[data-t="'+tab+'"]').focus()}
 function close(){if(!isOpen)return;var had=root.activeElement;isOpen=false;panel.hidden=true;btn.setAttribute("aria-expanded","false");if(had)btn.focus()}
 /* the graph also opens on the left; the calculator only gets in the way on a phone */
-window.addEventListener("yerra-tool-open",function(e){if(e.detail==="graph"||e.detail!=="toolkit"&&phone())close()});
+window.addEventListener("yerra-tool-open",function(e){if(e.detail==="graph"||e.detail==="pop"||e.detail!=="toolkit"&&phone())close()});
 var press=function(q,f){$$(q).forEach(function(b){b.onclick=function(){$$(q).forEach(function(o){o.setAttribute("aria-pressed",o===b)});f(b)}})};
 
 /* ---------- converter, used by both toolkits ---------- */
