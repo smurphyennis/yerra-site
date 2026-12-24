@@ -315,4 +315,4 @@ app.querySelector(".ag").onclick=()=>run(sec);app.querySelector(".ch").onclick=s
 const card=()=>{const st=app.querySelector(".start");if(st&&!st.querySelector(".qnc")){const a=document.createElement("a");a.className="big qnc";a.href="#questionnaire";a.innerHTML=`<b>Ceistneoir CAO</b><span>${total} ceist faoin CAO, UCAS, HEAR, DARE, díolúintí HEI agus SUSI</span>`;st.append(a)}};
 const route=()=>{if(location.hash==="#questionnaire")start();else card()};
 addEventListener("hashchange",route);new MutationObserver(card).observe(app,{childList:true});route()})();
-</script><script src="pics.js"></script><script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
+</script><script src="pics.js"></script><script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script src="../yerra-tools.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

@@ -401,7 +401,7 @@ function dock(){let d=document.getElementById("yerra-tools");if(!d){d=document.c
  const name=()=>{const t=isGa()?T.ga:T.en;btn.querySelector("span").textContent=t.btn;btn.setAttribute("aria-label",t.title);btn.title=t.title};name();
  btn.onclick=()=>panel&&!panel.hidden?close():open();d.append(btn);
  new MutationObserver(name).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
- window.addEventListener("yerra-tool-open",e=>{if(e.detail==="toolkit"||(e.detail!=="graph"&&innerWidth<=700))close()})}
+ window.addEventListener("yerra-tool-open",e=>{if(e.detail==="toolkit"||e.detail==="pop"||(e.detail!=="graph"&&innerWidth<=700))close()})}
 if(page)build();else dock();
 window.YerraGraph={open,close};
 })();
