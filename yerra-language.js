@@ -1,4 +1,4 @@
-/* The pop-out language toolkit: Verbs, Say it and Accents, for French, German,
+/* The pop-out language toolkit: Verbs, Dictionary, Say it and Accents, for French, German,
    Spanish and Irish. Each language page loads this file once:
      <script src="../yerra-language.js" data-lang="fr" data-level="jc"></script>
    data-lang: fr, de, es or ga. data-level="jc" shows the Junior Cycle tenses
@@ -6,6 +6,7 @@
    thing as a page, with data-full naming the element to fill.
    The button sits in #yerra-tools, shared with yerra-calc.js and yerra-graph.js.
    Verb forms are worked out by rule, plus the tables of irregular verbs below.
+   The dictionary's words are in yerra-words.js, loaded when the tab is first used.
    To add a verb, add it to that language's LIST. If it is irregular and not in
    its table, add it there too, then check its forms in a dictionary. */
 (function(){
@@ -672,7 +673,9 @@ var LANGS={fr:FR,de:DE,es:ES,ga:GA};
 var me=document.currentScript,opt=me?me.dataset:{},root=me?me.src.replace(/yerra-language\.js.*$/,""):"/";
 var lang=LANGS[opt.lang]?opt.lang:"fr",junior=opt.level==="jc",full=opt.full?document.getElementById(opt.full):null;
 var hashLang=full&&location.hash.slice(1);if(LANGS[hashLang])lang=hashLang;
-var GAUI={"Language toolkit":"Uirlisí teanga","Verbs":"Briathra","Say it":"Abair é","Accents":"Síntí fada","Close":"Dún","Open in its own window":"Oscail i bhfuinneog eile","Language":"Teanga",
+var GAUI={"Language toolkit":"Uirlisí teanga","Verbs":"Briathra","Dictionary":"Foclóir","Type a word, in either language":"Scríobh focal, i nGaeilge nó i mBéarla","Pick a topic, or type a word.":"Roghnaigh topaic, nó scríobh focal.","All topics":"Gach topaic","Topics":"Topaicí",
+"Double-click a word on the page to look it up here.":"Cliceáil faoi dhó ar fhocal ar an leathanach chun é a lorg anseo.","Not in our word list. Try one of these dictionaries:":"Níl an focal ar ár liosta. Bain triail as ceann de na foclóirí seo:","More in a full dictionary:":"Tuilleadh i bhfoclóir iomlán:",
+"See its tenses":"Féach ar na haimsirí","The word list didn't load. Check your connection and try again.":"Níor lódáil an liosta focal. Seiceáil do cheangal agus bain triail eile as.","masculine":"firinscneach","feminine":"baininscneach","plural":"iolra","Loading…":"Ag lódáil…","Say it":"Abair é","Accents":"Síntí fada","Close":"Dún","Open in its own window":"Oscail i bhfuinneog eile","Language":"Teanga",
 "Type a verb, in either language":"Scríobh briathar, i nGaeilge nó i mBéarla","All verbs":"Gach briathar","Statement":"Ráiteas","Negative":"Diúltach","Question":"Ceist","More tenses":"Tuilleadh aimsirí","Fewer tenses":"Níos lú aimsirí","Tense":"Aimsir",
 "Hear it":"Éist leis","Slowly":"Go mall","Stop":"Stop","Record yourself":"Taifead do ghuth féin","Stop recording":"Stop an taifeadadh","Play my recording":"Seinn mo thaifeadadh","Type or paste a sentence":"Scríobh nó greamaigh abairt","Clear":"Glan",
 "Capital letters":"Ceannlitreacha","Verbal noun":"Ainm briathartha",
@@ -701,7 +704,7 @@ header .ib:hover{background:#ffffff22}
 button,input,textarea,select{font-family:inherit}button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #d99a00;outline-offset:2px}
 .tabs{display:flex;border-bottom:1px solid var(--line);padding:0 8px}
-.tabs button{flex:1;min-height:48px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font-size:16px;font-weight:600}
+.tabs button{flex:1 1 auto;padding:0 4px;min-height:48px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font-size:16px;font-weight:600}
 .tabs [aria-selected=true]{color:var(--ink);border-color:var(--on)}
 .b{flex:1;overflow:auto;padding:14px 16px 18px;overscroll-behavior:contain}
 input,textarea{width:100%;font-size:17px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -727,11 +730,13 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0 6px}
 .k button:active{background:var(--on);color:var(--onink)}
 .st{min-height:24px;margin:10px 0 0;font-size:15px;color:var(--ink)}.st.bad{color:var(--bad)}
 a{color:var(--on)}
+.w{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:54px;padding:7px 0}.w>div{flex:1;min-width:0;overflow-wrap:anywhere}.w b{display:block;font-size:18px;font-weight:600;line-height:1.35}.w span{display:block;font-size:16px}.w small{display:block;color:var(--soft);font-size:15px}.w .ib{color:var(--on);flex:none}.w .tl{display:inline-block;min-height:44px;padding:0;border:0;background:none;color:var(--on);font-size:15px;font-weight:600;text-decoration:underline}
+.x{margin:16px 0 0;font-size:15px}.x a{display:block;padding:10px 0;font-size:16px}
 label.c{display:flex;align-items:center;gap:10px;min-height:44px}label.c input{width:22px;height:22px;accent-color:var(--on)}
 @media(max-width:700px){.p:not(.full){right:0;left:0;bottom:0;width:100%;height:min(600px,86vh);height:min(600px,86dvh);border-radius:18px 18px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
 @media print{.p:not(.full){display:none}}`;
 var host,sh,box,btn,tab="verbs",state={};
-function fresh(){state={q:"",verb:"",mode:"yes",tense:"",more:!junior,text:"",rec:""};}
+function fresh(){state={q:"",verb:"",mode:"yes",tense:"",more:!junior,text:"",dq:"",topic:-1};}
 fresh();
 function L(){return LANGS[lang];}
 function $(q){return sh.querySelector(q);}
@@ -818,9 +823,72 @@ function card(){
   return'<div class="row"><span lang="'+lang+'">'+esc(f)+(l.modes&&i===6?" <small>(saorbhriathar)</small>":"")+"</span>"+(sp?'<button type="button" class="ib" data-s="'+esc(speech(f))+'" aria-label="'+T("Hear it")+": "+esc(speech(f))+'">'+IC.ear+"</button>":"")+"</div>";}).join("");}
 function keys(small,up){return'<div class="k'+(small?" s":"")+'">'+L().keys.split(" ").map(function(k){var c=up&&k!=="ß"?k.toUpperCase():k;return'<button type="button" lang="'+lang+'" data-k="'+c+'">'+c+"</button>";}).join("")+"</div>";}
 
+/* the dictionary */
+var WI={fr:1,de:2,es:3,ga:4},topics=null,loading=false,failed=false;
+var OUT={fr:[["WordReference","https://www.wordreference.com/fren/","French to English"],["WordReference","https://www.wordreference.com/enfr/","English to French"]],
+ de:[["WordReference","https://www.wordreference.com/deen/","German to English"],["WordReference","https://www.wordreference.com/ende/","English to German"]],
+ es:[["WordReference","https://www.wordreference.com/es/en/translation.asp?spen=","Spanish to English"],["WordReference","https://www.wordreference.com/es/translation.asp?tranword=","English to Spanish"]],
+ ga:[["teanglann.ie","https://www.teanglann.ie/en/fgb/","Gaeilge → English"],["focloir.ie","https://www.focloir.ie/en/dictionary/ei/","English → Gaeilge"]]};
+function loadWords(){
+ if(topics||loading)return;loading=true;failed=false;
+ var s=document.createElement("script");s.src=root+"yerra-words.js";
+ s.onload=function(){loading=false;topics=[];window.YERRA_WORDS.split("\n").forEach(function(l){
+   if(l.charAt(0)==="#"){var t=l.slice(2).split("|");topics.push({en:t[0],ga:t[1],rows:[]});}else if(l)topics[topics.length-1].rows.push(l.split("|"));});
+  if(tab==="dict"&&!box.hidden)dictResults();};
+ s.onerror=function(){loading=false;failed=true;s.remove();if(tab==="dict"&&!box.hidden)dictResults();};
+ document.head.appendChild(s);}
+/* One word as shown: the word itself, then its gender and plural. */
+function entry(row){
+ var t=row[WI[lang]],m,o={w:t,en:row[0],info:""};
+ if(lang==="de"&&(m=t.match(/^((?:der|die|das) [^,]+), (?!der |die |das )(.+)$/))){o.w=m[1];o.info=T("plural")+": <b2>"+m[2];}
+ if(lang==="ga"&&(m=t.match(/^(.+?) ([mf])(?:, (.+))?$/))){o.w=m[1];o.info=T(m[2]==="m"?"masculine":"feminine")+(m[3]?", "+T("plural")+": <b2>"+m[3]:"");}
+ return o;}
+function bare(t){return plain(t).replace(/\([^)]*\)/g,"").replace(/^(le |la |les |l'|un |une |der |die |das |el |los |las |an |na )/,"").replace(/ [mf]$/,"").replace(/[?¿!¡.]/g,"").trim();}
+/* Other shapes the word may have on a page: plurals, and Irish words with a changed first letter. */
+function shapes(p){
+ var o=[];
+ if(lang==="ga"){var h=p.replace(/^([bcdfgmpst])h/,"$1"),e=p.replace(/^(?:m(?=b)|g(?=c)|n(?=[dg])|bh(?=f)|b(?=p)|d(?=t))/,""),v=p.replace(/^(?:t-?(?=[aeious])|h(?=[aeiou])|n-(?=[aeiou])|d')/,"");[h,e,v].forEach(function(x){if(x!==p)o.push(x);});}
+ else{if(/^(l|d|j|m|t|s|n|c|qu)'/.test(p))o.push(p.replace(/^[a-z]+'/,""));
+  if(/[sx]$/.test(p))o.push(p.slice(0,-1));if(/es$/.test(p))o.push(p.slice(0,-2));if(/ces$/.test(p))o.push(p.slice(0,-3)+"z");}
+ return o;}
+function score(list,p){var s=0;list.forEach(function(x){if(x===p)s=Math.max(s,5);else if(x.indexOf(p)===0)s=Math.max(s,p.length>1?3:1);else if(p.length>2&&(" "+x).indexOf(" "+p)>=0)s=Math.max(s,2);});return s;}
+function lookup(q){
+ var p=bare(q).replace(/^to /,"");if(!p)return[];
+ function run(p,exact){var out=[];
+  topics.forEach(function(t){t.rows.forEach(function(r){
+   var s=Math.max(score(r[0].split(", ").map(bare),p),score(r[WI[lang]].split(", ").map(bare),p));
+   if(s&&(!exact||s===5))out.push([s,r]);});});
+  var by=forms()[p]||[];
+  L().list.forEach(function(e){var i=bare(e[0]).replace(/^(se |s'|sich )/,"").replace(/([aei]r)se$/,"$1"),en=e[1].split(", ").map(function(x){return bare(x.replace(/^to /,""));}),
+   s=Math.max(score([i],p),score(en,p),by.indexOf(e[0])>=0?4:0);if(s&&(!exact||s>3))out.push([s,null,e]);});
+  return out;}
+ var out=run(p);
+ if(!out.some(function(x){return x[0]>3;}))shapes(p).forEach(function(x){if(x.length>1)out=out.concat(run(x,true));});
+ var seen=[];
+ return out.sort(function(a,b){return b[0]-a[0];}).filter(function(x){var k=x[1]||x[2];if(seen.indexOf(k)>=0)return false;seen.push(k);return true;}).slice(0,40);}
+function wrow(r,verb){
+ var o=verb?{w:verb[0],en:verb[1],info:""}:entry(r),sp=canSay(),say=o.w.replace(/\([^)]*\)/g,"").replace(/ \?/,"?").replace(/\.\.\./g,"");
+ return'<div class="w"><div><b lang="'+lang+'">'+esc(o.w)+"</b><span>"+esc(o.en)+"</span>"+(o.info?"<small>"+esc(o.info).replace(/&lt;b2&gt;(.*)$/,'<i lang="'+lang+'" style="font-style:normal;color:var(--ink)">$1</i>')+"</small>":"")+
+  (verb?'<button type="button" class="tl" data-tv="'+esc(verb[0])+'">'+T("See its tenses")+"</button>":"")+"</div>"+(sp?'<button type="button" class="ib" data-s="'+esc(say)+'" aria-label="'+T("Hear it")+": "+esc(say)+'">'+IC.ear+"</button>":"")+"</div>";}
+function dictResults(){
+ var b=$(".res"),q=state.dq.trim(),ga=T("Verbs")!=="Verbs",h="";if(!b)return;
+ if(!topics){b.innerHTML='<p class="n">'+T(failed?"The word list didn't load. Check your connection and try again.":"Loading…")+"</p>";if(!failed)loadWords();return;}
+ if(q){
+  var r=lookup(q);h=r.map(function(x){return wrow(x[1],x[2]);}).join("");
+  h+='<div class="x">'+T(r.length?"More in a full dictionary:":"Not in our word list. Try one of these dictionaries:")+OUT[lang].map(function(o){return'<a href="'+esc(o[1]+encodeURIComponent(q.toLowerCase().replace(/^to /,"")))+'" target="_blank" rel="noopener">'+esc(q)+" · "+o[0]+" ("+o[2]+")</a>";}).join("")+"</div>";
+ }else if(state.topic>=0){
+  h='<div class="chips"><button type="button" class="more" data-tp="-1">← '+T("All topics")+'</button></div><p class="tn"><b>'+esc(ga?topics[state.topic].ga:topics[state.topic].en)+"</b></p>"+topics[state.topic].rows.map(function(x){return wrow(x);}).join("");
+ }else{
+  h='<p class="f" style="margin-top:12px">'+T("Pick a topic, or type a word.")+(!full&&matchMedia("(hover:hover)").matches?" "+T("Double-click a word on the page to look it up here."):"")+'</p><div class="chips" role="group" aria-label="'+T("Topics")+'">'+topics.map(function(t,i){return'<button type="button" data-tp="'+i+'">'+esc(ga?t.ga:t.en)+"</button>";}).join("")+"</div>";}
+ b.innerHTML=h;}
+/* A word the student has selected on the page. */
+function chosen(){var s=String(getSelection()||"").replace(/[.,;:!?"“”«»()¿¡…]/g," ").replace(/\s+/g," ").trim();return s&&s.length<=40&&s.split(" ").length<=4?s:"";}
+var pressed="";
+
 function draw(){
  var h="";
  if(tab==="verbs")h='<input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+T("Type a verb, in either language")+'" aria-label="'+T("Type a verb, in either language")+'"><div class="res"></div>';
+ if(tab==="dict")h='<input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+T("Type a word, in either language")+'" aria-label="'+T("Type a word, in either language")+'"><div class="res"></div>';
  if(tab==="say"){var ok=canSay();
   h='<textarea lang="'+lang+'" aria-label="'+T("Type or paste a sentence")+'" placeholder="'+esc(L().sample)+'"></textarea>'+keys(true)+
   (ok?'<div class="bar"><button type="button" class="act on" data-a="hear">'+IC.ear+T("Hear it")+'</button><button type="button" class="act" data-a="slow">'+T("Slowly")+'</button><button type="button" class="act" data-a="hush">'+T("Stop")+"</button></div>":noVoice())+
@@ -830,6 +898,7 @@ function draw(){
  sh.querySelectorAll("[role=tab]").forEach(function(b){var on=b.dataset.tab===tab;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;});
  $(".b").setAttribute("aria-labelledby","t-"+tab);
  if(tab==="verbs"){$("input").value=state.verb||state.q;results();}
+ if(tab==="dict"){$("input").value=state.dq;dictResults();}
  if(tab==="say"){$("textarea").value=state.text;recButtons();}
 }
 function results(){$(".res").innerHTML=state.verb?card():vlist();}
@@ -842,15 +911,15 @@ function shell(){
  /* Keep the page's own keyboard shortcuts from firing while someone types here. */
  ["keydown","keyup","keypress"].forEach(function(n){host.addEventListener(n,function(e){e.stopPropagation();});});
  sh.addEventListener("keydown",key);
- sh.addEventListener("focusin",function(e){if(e.target.type==="search"&&state.verb)e.target.select();});
+ sh.addEventListener("focusin",function(e){if(e.target.type==="search"&&(tab==="dict"?state.dq:state.verb))e.target.select();});
  sh.addEventListener("pointerdown",function(e){if(e.target.closest("[data-k]"))e.preventDefault();});
  sh.addEventListener("mousedown",function(e){if(e.target.closest("[data-k]"))e.preventDefault();});
- if(synth&&synth.addEventListener)synth.addEventListener("voiceschanged",function(){if(box.hidden)return;if(tab==="verbs"&&state.verb&&!sh.activeElement)results();else if(tab==="say"&&!rec&&!!$("[data-a=hear]")!==canSay()){var had=sh.activeElement===$("textarea");draw();if(had)$("textarea").focus();}});
+ if(synth&&synth.addEventListener)synth.addEventListener("voiceschanged",function(){if(box.hidden)return;if(tab==="verbs"&&state.verb&&!sh.activeElement)results();else if(tab==="dict"&&!sh.activeElement)dictResults();else if(tab==="say"&&!rec&&!!$("[data-a=hear]")!==canSay()){var had=sh.activeElement===$("textarea");draw();if(had)$("textarea").focus();}});
 }
 function labels(){
  $("h2").textContent=T("Language toolkit");$("select").value=lang;$("select").setAttribute("aria-label",T("Language"));
  var a=$("a.ib");if(a){a.href=root+"language-toolkit/"+(location.protocol==="file:"?"index.html":"")+"#"+lang;a.setAttribute("aria-label",T("Open in its own window"));a.title=T("Open in its own window");$("[data-a=close]").setAttribute("aria-label",T("Close"));}
- $(".tabs").innerHTML=[["verbs","Verbs"],["say","Say it"],["acc","Accents"]].map(function(t){return'<button type="button" role="tab" id="t-'+t[0]+'" data-tab="'+t[0]+'">'+T(t[1])+"</button>";}).join("");}
+ $(".tabs").innerHTML=[["verbs","Verbs"],["dict","Dictionary"],["say","Say it"],["acc","Accents"]].map(function(t){return'<button type="button" role="tab" id="t-'+t[0]+'" data-tab="'+t[0]+'">'+T(t[1])+"</button>";}).join("");}
 function pick(v){state.verb=v;state.q="";$("input").value=v;results();$(".b").scrollTop=0;}
 function put(field,c){var a=field.selectionStart,b=field.selectionEnd;field.setRangeText(c,a,b,"end");field.dispatchEvent(new Event("input",{bubbles:true}));}
 function letter(c){
@@ -863,6 +932,8 @@ function click(e){
  var b=e.target.closest("button");if(!b)return;var d=b.dataset;
  if(d.tab){go(d.tab);return;}
  if(d.v){pick(d.v);return;}
+ if(d.tv){quiet();tab="verbs";state.verb=d.tv;state.q="";draw();$("#t-verbs").focus();return;}
+ if(d.tp){state.topic=+d.tp;state.dq="";draw();($("[data-tp]")||$("input")).focus();return;}
  if(d.k){letter(d.k);return;}
  if(d.s){say(d.s);return;}
  if(d.m||d.t||d.a==="more"){if(d.m)state.mode=d.m;else if(d.t)state.tense=d.t;else state.more=!state.more;results();
@@ -874,19 +945,20 @@ function click(e){
  if(d.a==="mine"&&clip){if(synth)synth.cancel();if(player)player.pause();player=new Audio(clip);player.play();}
 }
 function go(t){if(t===tab)return;quiet();tab=t;draw();}
-function input(e){if(tab==="verbs"){state.q=e.target.value;state.verb="";results();}else if(tab==="say")state.text=e.target.value;}
+function input(e){if(tab==="verbs"){state.q=e.target.value;state.verb="";results();}else if(tab==="dict"){state.dq=e.target.value;dictResults();}else if(tab==="say")state.text=e.target.value;}
 function change(e){
  if(e.target.tagName==="SELECT"){quiet();lang=e.target.value;var m=state.more;fresh();state.more=m;if(full)history.replaceState(null,"","#"+lang);labels();draw();}
  else if(e.target.type==="checkbox"){state.up=e.target.checked;draw();$("[type=checkbox]").focus();}}
 function key(e){
  if(e.key==="Escape"&&!full){close();return;}
  if(e.key==="Enter"&&tab==="verbs"&&e.target.tagName==="INPUT"){var f=$(".vl [data-v]");if(f){e.preventDefault();pick(f.dataset.v);}}
- if(e.target.getAttribute("role")==="tab"&&/^Arrow(Left|Right)$/.test(e.key)){var o=["verbs","say","acc"],i=(o.indexOf(tab)+(e.key==="ArrowRight"?1:2))%3;go(o[i]);$("#t-"+o[i]).focus();}}
+ if(e.target.getAttribute("role")==="tab"&&/^Arrow(Left|Right)$/.test(e.key)){var o=["verbs","dict","say","acc"],i=(o.indexOf(tab)+(e.key==="ArrowRight"?1:3))%4;go(o[i]);$("#t-"+o[i]).focus();}}
 var counted=false;
 function open(){
+ var sel=chosen()||pressed;pressed="";if(sel){tab="dict";state.dq=sel;}
  if(!host)shell();box.hidden=false;labels();draw();
  btn.setAttribute("aria-expanded","true");
- if(matchMedia("(min-width:701px)").matches&&tab==="verbs")$("input").focus();else $("#t-"+tab).focus();
+ if(matchMedia("(min-width:701px)").matches&&(tab==="verbs"||tab==="dict"))$("input").focus();else $("#t-"+tab).focus();
  dispatchEvent(new CustomEvent("yerra-tool-open",{detail:"language"}));
  if(!counted&&window.goatcounter&&window.goatcounter.count){counted=true;window.goatcounter.count({path:"Language toolkit: "+L().name,title:"Language toolkit: "+L().name,event:true});}}
 function close(){quiet();box.hidden=true;btn.setAttribute("aria-expanded","false");btn.focus();}
@@ -898,6 +970,8 @@ function dock(){
  btn=document.createElement("button");btn.id="yerra-lang-btn";btn.type="button";btn.setAttribute("aria-expanded","false");
  function name(){btn.innerHTML=IC.talk+"<span>"+T("Language toolkit")+"</span>";btn.setAttribute("aria-label",T("Language toolkit"));}
  name();new MutationObserver(function(){name();if(host&&!box.hidden){labels();draw();}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ btn.addEventListener("pointerdown",function(){pressed=chosen();});
+ document.addEventListener("dblclick",function(e){if(!host||box.hidden||tab!=="dict"||e.target===host)return;var s=chosen();if(s){state.dq=s;draw();}});
  btn.onclick=function(){if(host&&!box.hidden)close();else open();};d.appendChild(btn);
  addEventListener("yerra-tool-open",function(e){if(e.detail!=="language"&&host&&!box.hidden&&matchMedia("(max-width:700px)").matches){quiet();box.hidden=true;btn.setAttribute("aria-expanded","false");}});
 }
