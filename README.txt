@@ -32,6 +32,9 @@ What is here
                            of the file). probability-lab/ is the same lab as a full page (?ga for Irish).
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
+  yerra-explore.js         the Explore (Taiscéal) tab on the five Junior Cycle subjects in Irish: stair, matamaitic,
+                           eolaiocht, tireolaiocht, staidear-gno. The activities are in yerra-explore-ga.js and
+                           yerra-explore-en.js. Every other subject has its own copy of them in its pics.js
   yerra-calc.js            the pop-out calculator and Maths tables button on the maths, science
                            and technical pages. calculator/ shows it in its own window
   yerra-tools.js           the one Tools button that folds away a page's pop-ups, and nine pop-ups of its own:
