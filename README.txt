@@ -21,6 +21,8 @@ What is here
   one folder per subject   e.g. leaving-cert-maths/, junior-cycle-science/ (81 subject
   or tool page             and tool pages, each with its own pictures and scripts)
   yerra-links.js           link helper (see below)
+  yerra-graph.js           the pop-out graph plotter on the maths, science and technical pages.
+                           graph-plotter/ is the same tool as a full page (?ga for Irish).
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-aac.js             the "Your AAC" panel on the home screen of Leaving Cert subjects
@@ -53,3 +55,6 @@ GitHub Pages
   Settings > Pages set the custom domain to yerra.ie. At your domain registrar,
   point yerra.ie at GitHub Pages (A records 185.199.108.153, .109.153,
   .110.153, .111.153, and a CNAME for www to <username>.github.io).
+
+python-exam/ (English) and scrudu-python/ (Irish) are the Python exam tutorial. Both use the files in python-exam/: lessons.js, papers.js and ab.js hold the content as [English, Irish] pairs, check.js marks output, app.js is the page. Python runs in the browser with Skulpt (python-exam/skulpt/, MIT licence).
+yerra-pyguide.js adds the pop-up Python reference guide to the tutorial and both Leaving Cert Computer Science pages.
