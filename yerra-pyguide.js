@@ -50,6 +50,8 @@ function build(){
   sh.querySelector(".cl").addEventListener("click",close);P.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Escape")close()});
   const bar=sh.querySelector(".bar");let s=null;
   bar.addEventListener("pointerdown",e=>{if(e.target.closest("button")||innerWidth<=700)return;const r=P.getBoundingClientRect();s={x:e.clientX,y:e.clientY,r:innerWidth-r.right,b:innerHeight-r.bottom};bar.setPointerCapture(e.pointerId)});
+  /* without this, the browser can start dragging a link that the moving pop-up has just uncovered */
+  bar.addEventListener("mousedown",e=>{if(!e.target.closest("button"))e.preventDefault()});
   bar.addEventListener("pointermove",e=>{if(s){pos={r:s.r-(e.clientX-s.x),b:s.b-(e.clientY-s.y)};place()}});["pointerup","pointercancel"].forEach(k=>bar.addEventListener(k,()=>s=null));
   addEventListener("resize",()=>{if(!P.hidden)place()})}
 /* beside the buttons, or wherever it was dragged */

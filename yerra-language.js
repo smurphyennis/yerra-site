@@ -696,6 +696,7 @@ var CSS=`:host{all:initial;color-scheme:inherit}
 .p{--bg:light-dark(#fff,#10191d);--ink:light-dark(#14242a,#eaf1f2);--soft:light-dark(#50636a,#a9babf);--line:light-dark(#d5dfe2,#2d3d43);--card:light-dark(#f1f6f7,#19262b);--on:light-dark(#0b4a59,#ffc83d);--onink:light-dark(#fff,#14242a);--bad:light-dark(#a32222,#ff9d94);
 position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:950;width:min(430px,calc(100vw - 32px));height:min(660px,calc(100vh - 32px));height:min(660px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0006;font:16px/1.45 Lexend,system-ui,sans-serif;overflow:hidden}
 .p.full{position:static;width:100%;height:auto;min-height:560px;box-shadow:none}
+.p:not(.full) header{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 header{display:flex;align-items:center;gap:4px;background:#14343d;color:#fff;padding:6px 6px 6px 16px}
 h2{margin:0;flex:1;font:600 17px/1.2 Lexend,system-ui,sans-serif}
 header select{font:600 15px Lexend,system-ui,sans-serif;color:#fff;background:#24505c;border:1px solid #4c7683;border-radius:10px;min-height:40px;padding:0 8px;color-scheme:dark}
@@ -733,7 +734,7 @@ a{color:var(--on)}
 .w{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:54px;padding:7px 0}.w>div{flex:1;min-width:0;overflow-wrap:anywhere}.w b{display:block;font-size:18px;font-weight:600;line-height:1.35}.w span{display:block;font-size:16px}.w small{display:block;color:var(--soft);font-size:15px}.w .ib{color:var(--on);flex:none}.w .tl{display:inline-block;min-height:44px;padding:0;border:0;background:none;color:var(--on);font-size:15px;font-weight:600;text-decoration:underline}
 .x{margin:16px 0 0;font-size:15px}.x a{display:block;padding:10px 0;font-size:16px}
 label.c{display:flex;align-items:center;gap:10px;min-height:44px}label.c input{width:22px;height:22px;accent-color:var(--on)}
-@media(max-width:700px){.p:not(.full){right:0;left:0;bottom:0;width:100%;height:min(600px,86vh);height:min(600px,86dvh);border-radius:18px 18px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
+@media(max-width:700px){.p:not(.full) header{cursor:auto}.p:not(.full){right:0;left:0;bottom:0;width:100%;height:min(600px,86vh);height:min(600px,86dvh);border-radius:18px 18px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
 @media print{.p:not(.full){display:none}}`;
 var host,sh,box,btn,tab="verbs",state={};
 function fresh(){state={q:"",verb:"",mode:"yes",tense:"",more:!junior,text:"",dq:"",topic:-1};}
@@ -905,7 +906,7 @@ function results(){$(".res").innerHTML=state.verb?card():vlist();}
 function shell(){
  host=document.createElement("div");host.id="yerra-language";sh=host.attachShadow({mode:"open"});
  sh.innerHTML="<style>"+CSS+'</style><section class="p'+(full?" full":"")+'" '+(full?"":'role="dialog" ')+'aria-labelledby="h"><header><h2 id="h"></h2><select></select>'+(full?"":'<a class="ib" target="_blank" rel="noopener">'+IC.out+'</a><button type="button" class="ib" data-a="close">'+IC.x+"</button>")+'</header><div class="tabs" role="tablist"></div><div class="b" role="tabpanel"></div></section>';
- (full||document.body).appendChild(host);box=$(".p");
+ (full||document.body).appendChild(host);box=$(".p");if(!full)movable(box,$("header"));
  $("select").innerHTML=Object.keys(LANGS).map(function(k){return'<option value="'+k+'" lang="'+k+'">'+LANGS[k].own+"</option>";}).join("");
  sh.addEventListener("click",click);sh.addEventListener("input",input);sh.addEventListener("change",change);
  /* Keep the page's own keyboard shortcuts from firing while someone types here. */
@@ -916,6 +917,19 @@ function shell(){
  sh.addEventListener("mousedown",function(e){if(e.target.closest("[data-k]"))e.preventDefault();});
  if(synth&&synth.addEventListener)synth.addEventListener("voiceschanged",function(){if(box.hidden)return;if(tab==="verbs"&&state.verb&&!sh.activeElement)results();else if(tab==="dict"&&!sh.activeElement)dictResults();else if(tab==="say"&&!rec&&!!$("[data-a=hear]")!==canSay()){var had=sh.activeElement===$("textarea");draw();if(had)$("textarea").focus();}});
 }
+/* Move a pop-up by its title bar (the same function is in yerra-tools.js, yerra-toolkit.js and yerra-language.js).
+   Part of the bar always stays on screen. A pop-up that was fully on screen stays so when its contents grow.
+   fixed() is true while it can't move, such as full screen; on phones it is always a sheet at the bottom. */
+function movable(p,bar,fixed){var pos=null,g=null,s=p.style,stuck=function(){return innerWidth<=700||fixed&&fixed()};
+ function place(){if(p.hidden)return;if(!pos||stuck()){s.left=s.top=s.right=s.bottom="";return}
+  var w=p.offsetWidth,h=p.offsetHeight;if(!g){if(pos.fx)pos.x=Math.max(0,Math.min(innerWidth-w,pos.x));if(pos.fy)pos.y=Math.max(0,Math.min(innerHeight-h,pos.y))}
+  pos.x=Math.max(140-w,Math.min(innerWidth-140,pos.x));pos.y=Math.max(0,Math.min(innerHeight-52,pos.y));s.left=pos.x+"px";s.top=pos.y+"px";s.right=s.bottom="auto"}
+ bar.addEventListener("pointerdown",function(e){if(e.button||stuck()||e.target.closest("button,a,select,input"))return;var r=p.getBoundingClientRect();g={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId);bar.style.cursor="grabbing"});
+ /* without this, the browser can start dragging a link that the moving pop-up has just uncovered */
+ bar.addEventListener("mousedown",function(e){if(!e.target.closest("button,a,select,input"))e.preventDefault()});
+ bar.addEventListener("pointermove",function(e){if(g){pos={x:e.clientX-g.x,y:e.clientY-g.y};place()}});
+ ["pointerup","pointercancel"].forEach(function(k){bar.addEventListener(k,function(){if(!g)return;g=null;bar.style.cursor="";if(pos){pos.fx=pos.x>=0&&pos.x+p.offsetWidth<=innerWidth;pos.fy=pos.y+p.offsetHeight<=innerHeight}})});
+ addEventListener("resize",place);new ResizeObserver(place).observe(p)}
 function labels(){
  $("h2").textContent=T("Language toolkit");$("select").value=lang;$("select").setAttribute("aria-label",T("Language"));
  var a=$("a.ib");if(a){a.href=root+"language-toolkit/"+(location.protocol==="file:"?"index.html":"")+"#"+lang;a.setAttribute("aria-label",T("Open in its own window"));a.title=T("Open in its own window");$("[data-a=close]").setAttribute("aria-label",T("Close"));}
