@@ -84,6 +84,8 @@ const MORE=[
 ["Virtual chemistry lab","JC Science","QKzedLmhLNn89WRXWe1nXN","Mix, heat and test chemicals safely on screen, and see what each one does.","chemistry-lab/?jc"],
 ["Explosions in the chemistry lab","LC Chemistry","4TbvMMnKoRj7ZcQMHNf1mj","Set off reactions you could never try at school, and find out why they go bang.","chemistry-lab/?lc#explosions"],
 ["The loudest balloon","LC Chemistry","4TbvMMnKoRj7ZcQMHNf1mj","Which gas makes the loudest bang? Fill the balloons and find out.","chemistry-lab/?lc#balloon"],
+["Dissect a heart","JC Science","QKzedLmhLNn89WRXWe1nXN","Pick your tool, open both sides and watch the valves beat. No mess, drawings only.","dissection/?jc#heart"],
+["Dissect an eye","LC Biology","McCyYMPRDmYSZE99jc55Cm","Lift out the lens, peel back the retina and find the shiny layer that makes a cow's eyes glow.","dissection/?lc#eye"],
 ["Drawing pad","Art","VFaHr9mVHozC3u3N77aTjK","Learn to shade a ball, draw a face or mix a colour, one step at a time.","drawing-pad/"],
 ["Music studio","Music","9vqMG47ML57iDoncYE4Whs","Write a tune, add a band and see it as sheet music.","music-studio/"],
 ["Ear trainer","LC Music","5JQRhXfrqBhY1koEaMtkgY","Can you name the instrument, the chord or the dance just by listening?","ear-trainer/"],
