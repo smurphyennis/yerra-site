@@ -108,6 +108,7 @@ const MORE=[
 ["Ear trainer","LC Music","5JQRhXfrqBhY1koEaMtkgY","Can you name the instrument, the chord or the dance just by listening?","ear-trainer/"],
 ["Trad session","Music","9vqMG47ML57iDoncYE4Whs","Bring in the fiddle, flute, pipes and bodhrán one at a time, then switch from a reel to a jig.","trad-session/"],
 ["Sing it back","LC Music","5JQRhXfrqBhY1koEaMtkgY","Sing a note or a tune and watch your voice draw a line. Nothing is recorded.","sing-it-back/"],
+["Collisions lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Crash two spheres, play a ricochet at mini golf, or stop one dead. Work out the answer, then watch.","collisions-lab/"],
 ["Projectiles lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Get a pumpkin over a castle wall or a sliotar over the bar. Work out the angle, then fire and see.","projectiles-lab/"],
 ["Run a company","Business","9ViaBWA5NHXaKVNLChoF3z","You're the boss for 12 months. Set prices, hire staff and see if you can make a profit.","run-a-company/"],
 ["Escape the space station","JC Science","QKzedLmhLNn89WRXWe1nXN","Open four locks with what you know about space, then crack the code on the door. How fast can you get out?",game("escape","space")],
