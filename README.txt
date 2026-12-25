@@ -18,6 +18,8 @@ What is here
   jcsp/                    JCSP hub
   an-tsraith-shoisearach/  Junior Cycle as Gaeilge hub
   an-ardteist/             Leaving Cert as Gaeilge hub
+  for-parents/             the For parents page, linked from the front page (mine.js). Each year, update its
+                           key dates (each one hides itself once it has passed), exam fee and book scheme link
   one folder per subject   e.g. leaving-cert-maths/, junior-cycle-science/ (81 subject
   or tool page             and tool pages, each with its own pictures and scripts)
   yerra-links.js           link helper (see below)
