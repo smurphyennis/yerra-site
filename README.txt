@@ -18,6 +18,8 @@ What is here
   jcsp/                    JCSP hub
   an-tsraith-shoisearach/  Junior Cycle as Gaeilge hub
   an-ardteist/             Leaving Cert as Gaeilge hub
+  for-parents/             the For parents page, linked from the front page (mine.js). Each year, update its
+                           key dates (each one hides itself once it has passed), exam fee and book scheme link
   one folder per subject   e.g. leaving-cert-maths/, junior-cycle-science/ (81 subject
   or tool page             and tool pages, each with its own pictures and scripts)
   yerra-links.js           link helper (see below)
@@ -37,13 +39,16 @@ What is here
                            drawing-pad/ is the pad (?ga for Irish, #ball opens one exercise): data.js holds the exercises
                            and their words in both languages, pad.js the brushes and the drawing screen. Drawings are
                            kept only on the student's own device
-  yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
-                           you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
-                           in both languages, decide.js the screens, pics.js the picture credits
-  yerra-music.js           the Music studio and Ear trainer cards on the Music pages, and the links under the topics listed at
+  yerra-music.js           the four music tool cards on the Music pages, and the links under the topics listed at
                            the top of the file. music-studio/ writes tunes: tune.js holds the music rules and ready-made
                            openings, studio.js the page, notation.js draws sheet music, sound.js plays samples/ (recorded
-                           instruments). ear-trainer/ uses the same sound and notation. ?ga for Irish on both
+                           instruments). ear-trainer/, trad-session/ and sing-it-back/ use the same sound and notation.
+                           trad.js holds the traditional tunes and what each player does with them. sing.js listens to the
+                           microphone on the device only: nothing is recorded or sent. ?ga for Irish on all four
+  yerra-quiz.js            the class quiz battle tile on every subject's home screen, and the button under each topic's Quiz tab.
+                           class-quiz/ is the battle itself (?ga for Irish, ?s=folder picks a subject, &t=topic a topic):
+                           subjects.js lists the subjects, quiz.js reads the questions from each subject's own page, so
+                           correct a question there. A new subject page needs a line in subjects.js and the script tag
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-explore.js         the Explore (Taiscéal) tab on the five Junior Cycle subjects in Irish: stair, matamaitic,
