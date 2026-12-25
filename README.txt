@@ -42,6 +42,9 @@ What is here
                            drawing-pad/ is the pad (?ga for Irish, #ball opens one exercise): data.js holds the exercises
                            and their words in both languages, pad.js the brushes and the drawing screen. Drawings are
                            kept only on the student's own device
+  yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
+                           you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
+                           in both languages, decide.js the screens, pics.js the picture credits
   yerra-bridge.js          the links from the Engineering, Construction and Physics pages to the bridge builder (its topics are
                            listed at the top of the file). bridge-builder/ is the builder (?ga for Irish, #river opens one level):
                            data.js holds the levels and their words in both languages, engine.js works out the forces,
