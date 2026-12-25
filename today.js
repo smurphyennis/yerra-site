@@ -31,7 +31,7 @@ const INFO={
 "The Game of Life":["Transition Year","79mhUwPogwzZPgvR3dKGrP","Simple rules, amazing patterns. Draw cells and press play."],
 "The forgetting curve: how to remember more":["Study skills","Gg6h4AzfpFQ7EaJmycv9SD","See why spaced revision beats cramming."]};
 /* the smaller interactives from the Explore tabs, some timelines and processes, and a few full-page tools:
-   [name, subject, site, one line for students, what to run (or the page to open), settings for it] */
+   [name, subject, site, one line for students, what to run (or the page to open), settings for it]. Leave the site empty for something that belongs to no one subject */
 const W=S.parts||{};
 const MORE=[
 ["Quadratic graph explorer","LC Maths","WoPSVn8n4j7BUDezbGanqX","Slide a, h and k and watch the curve stretch, flip and move.",W.grapher,{title:"Quadratic"}],
@@ -81,7 +81,16 @@ const MORE=[
 ["Turing Machine Lab","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Run the simple imaginary machine behind every computer.","turing-machine-lab/"],
 ["Von Neumann Machine","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Look inside a computer as it runs a program, one step at a time.","von-neumann-machine/"],
 ["Bridge builder","Engineering","P2ZTZUz2UAV4gJwZYGfnC9","Design a bridge on a budget, then drive a lorry over it and see where it breaks.","bridge-builder/"],
-["Ratio Workshop","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Mix, share and scale to get the hang of ratios.","ratio-workshop/"]];
+["Ratio Workshop","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Mix, share and scale to get the hang of ratios.","ratio-workshop/"],
+["Virtual chemistry lab","JC Science","QKzedLmhLNn89WRXWe1nXN","Mix, heat and test chemicals safely on screen, and see what each one does.","chemistry-lab/?jc"],
+["Explosions in the chemistry lab","LC Chemistry","4TbvMMnKoRj7ZcQMHNf1mj","Set off reactions you could never try at school, and find out why they go bang.","chemistry-lab/?lc#explosions"],
+["The loudest balloon","LC Chemistry","4TbvMMnKoRj7ZcQMHNf1mj","Which gas makes the loudest bang? Fill the balloons and find out.","chemistry-lab/?lc#balloon"],
+["Drawing pad","Art","VFaHr9mVHozC3u3N77aTjK","Learn to shade a ball, draw a face or mix a colour, one step at a time.","drawing-pad/"],
+["Music studio","Music","9vqMG47ML57iDoncYE4Whs","Write a tune, add a band and see it as sheet music.","music-studio/"],
+["Ear trainer","LC Music","5JQRhXfrqBhY1koEaMtkgY","Can you name the instrument, the chord or the dance just by listening?","ear-trainer/"],
+["Trad session","Music","9vqMG47ML57iDoncYE4Whs","Bring in the fiddle, flute, pipes and bodhrán one at a time, then switch from a reel to a jig.","trad-session/"],
+["Sing it back","LC Music","5JQRhXfrqBhY1koEaMtkgY","Sing a note or a tune and watch your voice draw a line. Nothing is recorded.","sing-it-back/"],
+["Class quiz battle","Whole class","","Split into teams and battle it out on the whiteboard, in any subject.","class-quiz/"]];
 /* gives each piece the kind of topic it expects */
 const topic=o=>typeof o==="string"||!o?o:{...o,ev:(o.ev||[]).map(e=>({y:e[0],x:e[1],l:String(e[0])})),u:{o:o.o?[o.o]:[]}};
 const all=S.PICK.filter(p=>INFO[p[1]]);
@@ -100,15 +109,18 @@ const d=c.filter(p=>INFO[p[1]][0]!==INFO[L[k][1]][0]);if(d.length)c=d;return L.i
 const day=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Dublin"}));return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const q=new URLSearchParams(location.search).get("sim");
-let i=q!==null&&!isNaN(+q)?(+q)%L.length:day()%L.length;
+/* the newest ones take every second day from Christmas Day 2026, then the list goes on as usual. To feature another, add its name */
+const NEWEST=["Trad session","Explosions in the chemistry lab","Sing it back","Drawing pad","Music studio","The loudest balloon","Class quiz battle","Ear trainer","Virtual chemistry lab"],FROM=Date.UTC(2026,11,25)/864e5;
+const onDay=d=>{const k=(d-FROM)/2,j=k>=0&&Number.isInteger(k)&&k<NEWEST.length?L.findIndex(p=>p[1]===NEWEST[k]):-1;return j<0?d%L.length:j};
+const i=q!==null&&!isNaN(+q)?(+q)%L.length:onDay(day());
 const open=p=>{const last=document.activeElement,o=document.createElement("div");o.className="smo";o.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${E(p[1])}"><header><h2>✨ ${E(p[1])}</h2><button data-x>Close ✕</button></header><div class="sb"></div></div>`;document.body.append(o);const b=o.querySelector(".sb");document.body.style.overflow="hidden";
 const close=()=>{b.dispatchEvent(new Event("vzclose"));o.remove();document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}last&&last.focus&&last.focus()};
 o.querySelector("[data-x]").onclick=close;o.addEventListener("keydown",e=>{if(e.key==="Escape")close()});o.addEventListener("click",e=>{if(e.target===o)close()});o.querySelector("[data-x]").focus();
 try{p[2](b);S.lab(b)}catch(e){console.error(e);b.textContent="Sorry, this did not load."}};
-const show=(k,isToday)=>{saw(L[k][1]);const p=L[k],f=INFO[p[1]],n=L[(k+1)%L.length];
+const show=(k,isToday)=>{saw(L[k][1]);const p=L[k],f=INFO[p[1]],n=L[onDay(day()+1)];
 box.innerHTML=`<div class="td-top"><h2 id="td-h">${isToday?"Today's interactive":"Try this one"}</h2><span class="td-sub">${E(f[0])}</span></div>
 <h3>${E(p[1])}</h3><p>${E(f[2])}</p>
-<div class="td-row">${p[3]?`<a class="td-site td-go" href="${E(p[3])}">✨ Try it now</a>`:`<button type="button" class="td-go">✨ Try it now</button>`}<a class="td-site" href="${A+f[1]}" target="_blank" rel="noopener">Open the ${E(f[0])} site</a><button type="button" class="td-any">🎲 Surprise me</button></div>
+<div class="td-row">${p[3]?`<a class="td-site td-go" href="${E(p[3])}">✨ Try it now</a>`:`<button type="button" class="td-go">✨ Try it now</button>`}${f[1]?`<a class="td-site" href="${A+f[1]}" target="_blank" rel="noopener">Open the ${E(f[0])} site</a>`:""}<button type="button" class="td-any">🎲 Surprise me</button></div>
 ${isToday?`<p class="td-next">Tomorrow: ${E(n[1])} (${E(INFO[n[1]][0])}). A new one every day.</p>`:`<p class="td-next"><button type="button" class="td-back">Back to today's</button> ${N} to discover, and no repeats until you've seen them all.</p>`}`;
 if(!p[3])box.querySelector(".td-go").onclick=()=>open(p);
 box.querySelector(".td-any").onclick=()=>{show(next(k),0);box.querySelector(".td-any").focus()};
