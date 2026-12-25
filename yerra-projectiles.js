@@ -1,0 +1,20 @@
+/* Links from the Applied Maths pages to the projectiles lab (projectiles-lab/): a banner on the home screen, and a row
+   under the tabs of the topics listed in WHERE. The names in WHERE are the lab's own: a challenge id from
+   projectiles-lab/data.js, "explore" or "air". */
+(()=>{"use strict";
+if(window.__yerraProj)return;window.__yerraProj=1;
+const app=document.getElementById("app");if(!app)return;
+const WHERE={projectiles:["explore","castle"],drag:["air"]};
+const ga=/^ga/i.test(document.documentElement.lang)?1:0,T=p=>p[ga];
+const NAME={explore:["Projectiles lab","Saotharlann teilgeán"],castle:["Challenge: over the wall","Dúshlán: thar an mballa"],air:["Projectiles in real air","Teilgeáin i bhfíoraer"]};
+const src=(document.querySelector('script[src*="yerra-projectiles.js"]')||{}).src||location.origin+"/",to=id=>new URL("projectiles-lab/"+(ga?"?ga":"")+(id?"#"+id:""),src).href;
+const css=document.createElement("style");css.textContent=`.ypj-home,.ypj-home:hover{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:18px 0;padding:16px 20px;border-radius:16px;background:#10343d;color:#fff;text-decoration:none}.ypj-home>span{flex:1 1 230px}.ypj-home b{display:block;font-size:24px;line-height:1.2;margin-bottom:6px}.ypj-home i{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:4px 18px;border-radius:12px;background:#ffc83d;color:#1b1503;font-weight:700;font-style:normal}.ypj-home svg{flex:none;width:300px;max-width:100%;height:auto;margin:0 auto}.ypj-home:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+.ypj-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 20px}.ypj-row a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:12px;background:#10343d;color:#fff;font-weight:600;text-decoration:none}.ypj-row a:hover{background:#24505c}
+@media print{.ypj-home,.ypj-row{display:none!important}}`;document.head.append(css);
+const ART=`<svg viewBox="0 0 300 170" aria-hidden="true"><rect width="300" height="170" rx="14" fill="#3d879b"/><path d="M0 138h300v18a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z" fill="#3b5f30"/><path d="M0 138h300v5H0z" fill="#5f9148"/><path d="M40 122Q140 -92 262 126" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/><path d="M196 74h6v7h6v-7h7v7h6v-7h6v64h-31z" fill="#9aa3a6"/><path d="M196 96h31M196 112h31M196 127h31M211 81v15M204 96v16M219 96v16M211 112v15" stroke="#6d777a" stroke-width="1.5"/><path d="M22 136L40 112L58 136" fill="none" stroke="#7a4a22" stroke-width="5"/><path d="M14 136h52" stroke="#7a4a22" stroke-width="6"/><path d="M40 114L50 78" stroke="#b07a3e" stroke-width="6" stroke-linecap="round"/><circle cx="262" cy="129" r="13" fill="#1d2326"/><path d="M248 116h28" stroke="#0f1315" stroke-width="5"/><ellipse cx="143" cy="16" rx="13" ry="11" fill="#ef7d1a"/><path d="M143 6v20M136 7q-5 9 0 18M150 7q5 9 0 18" stroke="#b9560b" stroke-width="1.5" fill="none"/><path d="M143 6l3-5" stroke="#2f7d3f" stroke-width="3"/></svg>`;
+function add(){const id=decodeURIComponent(location.hash.slice(1)).split("/")[0];
+ if(!id||id==="aac"){const s=app.querySelector(".start");if(!s||app.querySelector(".ypj-home"))return;const a=document.createElement("a");a.className="ypj-home";a.href=to();
+  a.innerHTML=ART+`<span><b>${T(NAME.explore)}</b>${T(["Get a pumpkin over a castle wall or a sliotar over the bar. Work out the angle, then fire and see.","Cuir puimcín thar bhalla caisleáin nó sliotar thar an trasnán. Oibrigh amach an uillinn, ansin scaoil agus féach."])}<br><i>${T(["Open the lab","Oscail an tsaotharlann"])}</i></span>`;s.after(a);return}
+ const tabs=app.querySelector(".tabs.tt,.tabs[role=tablist]");if(!Object.hasOwn(WHERE,id)||!tabs||app.querySelector(".ypj-row"))return;
+ const d=document.createElement("div");d.className="ypj-row";d.innerHTML=`<b>${T(["Try it out:","Bain triail as:"])}</b>${WHERE[id].map(k=>`<a href="${to(k)}">${T(NAME[k])}</a>`).join("")}`;tabs.after(d)}
+new MutationObserver(add).observe(app,{childList:true,subtree:true});addEventListener("hashchange",()=>setTimeout(add));add()})();
