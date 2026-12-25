@@ -39,6 +39,9 @@ What is here
                            drawing-pad/ is the pad (?ga for Irish, #ball opens one exercise): data.js holds the exercises
                            and their words in both languages, pad.js the brushes and the drawing screen. Drawings are
                            kept only on the student's own device
+  yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
+                           you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
+                           in both languages, decide.js the screens, pics.js the picture credits
   yerra-music.js           the four music tool cards on the Music pages, and the links under the topics listed at
                            the top of the file. music-studio/ writes tunes: tune.js holds the music rules and ready-made
                            openings, studio.js the page, notation.js draws sheet music, sound.js plays samples/ (recorded
