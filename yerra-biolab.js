@@ -1,0 +1,31 @@
+/* The Virtual biology lab tab on the Science and Biology topics listed in WHERE, and a link to the full lab on each
+   subject's home screen. The lab itself is biology-lab/ (data.js, protein.js and lab.js), which is only loaded when the
+   tab is opened. biology-lab/ is the same lab as a full page: ?ga for Irish, and #osmosis (or any other id in data.js)
+   opens that experiment. Works like yerra-chemlab.js: Leaving Cert topics have .tabs.tt with [data-t] and #body,
+   Junior Cycle ones .tabs with [data-tab] and #pane. */
+(()=>{"use strict";
+if(window.__yerraBio)return;window.__yerraBio=1;
+const app=document.getElementById("app");if(!app)return;
+const JC={"an-chill":"microscope","oidhreacht":"cross","diolea":"foodtests","imshruthu":"pulse","riospraid-chorras":"breath","fotaisinteis":"photo","gnathog":"woodlice","eiceachorais":"quadrat","slainte":"handwash"},
+LC={foodtests:"foodtests",biomolecules:"foodtests",nucleic:"dna",organelles:"microscope",microscope:"microscope",mono:"cross",enzymes:"enzsub",enzrate:"enztemp",photosynthesis:"leaf",photorate:"photo",respiration:"seedheat",fermentation:"yeast",protein:"protein",mutations:"protein",plantresponse:"tropism",seeds:"germinate",membranes:"osmosis",osmosislab:"osmosis",digestion:"enzph",breathing:"breath",pulse:"pulse",planttransport:"potometer",transpiration:"potometer",biodiversity:"diversity",simpson:"diversity",fieldwork:"quadrat",microbes:"discs",growth:"growth",geneng:"dna",profiling:"gel"};
+const lc=/leaving-cert|bitheolaiocht/.test(location.pathname),WHERE=lc?LC:JC,ga=()=>/^ga/i.test(document.documentElement.lang||""),base=(document.currentScript||{}).src||"/yerra-biolab.js",at=p=>new URL("biology-lab/"+p,base).href;
+let lab=null,ready=null;
+const load=()=>ready||(ready=["data.js","protein.js","lab.js"].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=at(f);s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)})),Promise.resolve()).catch(e=>{ready=null;throw e}));
+const css=document.createElement("style");css.textContent=`.yo-on>:not(.yerra-biolab):not(.yo-msg){display:none!important}
+.yo-home,.yo-home:hover{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:18px 0;padding:16px 20px;border-radius:16px;background:#17492f;color:#fff;text-decoration:none}.yo-home>span{flex:1 1 230px}.yo-home b{display:block;font-size:24px;line-height:1.2;margin-bottom:6px}.yo-home i{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:4px 18px;border-radius:12px;background:#ffc83d;color:#1b1503;font-weight:700;font-style:normal}.yo-home:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+.yo-home svg{flex:none;width:240px;max-width:100%;height:auto;margin:0 auto}`;document.head.append(css);
+/* a microscope and what it shows: the picture on the way in from each subject's home screen */
+const scope=`<svg viewBox="0 0 240 180" aria-hidden="true"><circle cx="172" cy="90" r="60" fill="#f6f2dc" stroke="#ffc83d" stroke-width="6"/>${[[150,66],[196,70],[142,108],[182,112],[208,96]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="13" fill="#bfe3a8" stroke="#2f6b2a" stroke-width="2.5"/><circle cx="${x+3}" cy="${y}" r="4.5" fill="#5b3a8a"/>`).join("")}<path d="M22 164H98M60 164V146M34 118H84" stroke="#ffc83d" stroke-width="9" stroke-linecap="round"/><path d="M60 148Q98 140 92 98Q88 72 66 66" fill="none" stroke="#ffc83d" stroke-width="10"/><path d="M28 28l20-8 22 60-20 8z" fill="#dfe9ee" stroke="#0b1e17" stroke-width="2.5"/><path d="M52 90l14-6 6 16-14 6z" fill="#8fb0bf" stroke="#0b1e17" stroke-width="2.5"/></svg>`;
+function tab(){const id=decodeURIComponent(location.hash.slice(1));
+ if(!id||id==="cba"||id==="aac"){const s=app.querySelector(".start")||app.querySelector(".hero"),m=s&&(s.classList.contains("start")?s:app.querySelector("main"));if(!m||app.querySelector(".yo-home"))return;
+  const g=ga(),d=document.createElement("a");d.className="yo-home";d.href=at((g?"?ga&":"?")+(lc?"lc":"jc"));d.innerHTML=scope+(g?"<span><b>Saotharlann fhíorúil bhitheolaíochta</b>Féach ar chealla, fás síolta, lean géin go próitéin agus faigh amach conas a oibríonn rudaí beo.<br><i>Oscail an tsaotharlann</i></span>":"<span><b>Virtual biology lab</b>Look at cells, grow seeds, follow a gene to a protein and find out how living things work.<br><i>Open the lab</i></span>");
+  s===m?s.after(d):m.prepend(d);return}
+ if(!Object.hasOwn(WHERE,id))return;const bar=app.querySelector(".tabs.tt,.tabs[role=tablist]"),pane=document.getElementById("pane")||document.getElementById("body");if(!bar||!pane||bar.querySelector(".yo-tab"))return;
+ const jc=bar.getAttribute("role")==="tablist",on=jc?"aria-selected":"aria-pressed",b=document.createElement("button");b.type="button";b.className="yo-tab";b.textContent=ga()?"Saotharlann bhitheolaíochta":"Biology lab";if(jc)b.setAttribute("role","tab");b.setAttribute(on,"false");bar.append(b);
+ const others=()=>[...bar.querySelectorAll("button")].filter(x=>x!==b),shut=()=>{if(lab){lab.close();lab=null}pane.querySelectorAll(".yo-msg").forEach(x=>x.remove())};
+ b.onclick=e=>{e.stopPropagation();if(b.getAttribute(on)==="true")return;const was=others().find(x=>x.getAttribute(on)==="true");if(was&&/^y[a-z]-tab$/.test(was.className))was.click();
+  others().forEach(x=>x.setAttribute(on,"false"));b.setAttribute(on,"true");pane.classList.add("yo-on");shut();const m=document.createElement("p");m.className="yo-msg";m.setAttribute("role","status");m.textContent=ga()?"Á lódáil…":"Loading…";pane.append(m);
+  load().then(()=>{if(b.getAttribute(on)!=="true"||!pane.isConnected||lab)return;m.remove();lab=YBIO.mount(pane,{ga:ga(),level:lc?"l":"j",open:WHERE[id]})},()=>{m.textContent=ga()?"Níorbh fhéidir an tsaotharlann a lódáil. Seiceáil do nasc agus bain triail eile as.":"The lab couldn't load. Check your connection and try again.";b.setAttribute(on,"false")})};
+ bar.addEventListener("click",e=>{const x=e.target.closest("button");if(!x||x===b||!pane.classList.contains("yo-on"))return;b.setAttribute(on,"false");pane.classList.remove("yo-on");shut()},true)}
+new MutationObserver(tab).observe(app,{childList:true,subtree:true});addEventListener("hashchange",()=>setTimeout(tab));tab();
+})();

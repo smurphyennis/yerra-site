@@ -46,6 +46,10 @@ What is here
                            on those subjects' home screens. physics-lab/ is the full page (?ga for Irish, #hooke opens one
                            experiment): data.js holds the experiments, their physics and words in both languages, lab.js
                            draws the apparatus and runs the notebook and graphs
+  yerra-biolab.js          the Biology lab tab on the Science and Biology topics (listed at the top of the file), and the link
+                           on those subjects' home screens. biology-lab/ is the full page (?ga for Irish, #osmosis opens one
+                           experiment): data.js holds the experiments and their words in both languages, protein.js the DNA
+                           to protein animation, lab.js draws the rest and runs the notebook and graphs
   yerra-dissect.js         the Virtual dissection tab on the heart topics (listed at the top of the file) and the card on the home
                            screens of Science and Biology. dissection/ is the full page (?ga for Irish, #heart or #eye):
                            draw.js holds the drawings, data.js the steps and words in both languages, lab.js the page

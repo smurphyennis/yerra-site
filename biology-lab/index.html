@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" href="/icons/favicon-96.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<title>Virtual biology lab - Yerra</title>
+<meta name="description" content="Do 26 biology experiments on screen: cells, food tests, osmosis, enzymes, photosynthesis, yeast, pulse, seeds, genetics, DNA to protein, microbes, quadrats and woodlice. Keep a notebook and plot the graph. For Junior Cycle Science and Leaving Cert Biology.">
+<link href="../fonts/lexend.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:light-dark(#e9f0f2,#081317);font:16px/1.4 Lexend,system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:0 18px;padding:2px 16px;background:#081f26}
+nav a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+nav a:focus-visible{outline:3px solid #ffc83d;outline-offset:-3px}
+main{max-width:1200px;margin:0 auto;padding:16px}
+@media(max-width:700px){main{padding:8px}}
+</style></head><body>
+<nav><a id="n0" href="../">Yerra home</a><a id="n1" href="../junior-cycle-science/">Junior Cycle Science</a><a id="n2" href="../leaving-cert-biology/">Leaving Cert Biology</a><a id="n3" href="?ga" lang="ga">Gaeilge</a></nav>
+<main id="lab-here"></main>
+<script>const GA=/[?&]ga\b/.test(location.search);if(GA){document.documentElement.lang="ga";document.title="Saotharlann fhíorúil bhitheolaíochta - Yerra";
+const s=(i,t,h,l)=>{const a=document.getElementById(i);a.textContent=t;a.href=h;if(l)a.lang=l};s("n0","Baile Yerra","../");s("n1","Eolaíocht na Sraithe Sóisearaí","../eolaiocht/");s("n2","Bitheolaíocht na hArdteiste","../bitheolaiocht/");s("n3","English","./","en")}</script>
+<script src="data.js"></script><script src="protein.js"></script><script src="lab.js"></script>
+<script>(()=>{const at=()=>location.hash.slice(1),lv=/[?&](jc|lc)\b/.exec(location.search);
+const lang=()=>{const a=document.getElementById("n3");a.href=(GA?"./":"?ga")+(at()?"#"+at():"")};
+/* the address follows the open experiment, so Back works and an experiment can be linked */
+const lab=YBIO.mount(document.getElementById("lab-here"),{ga:GA,level:lv?lv[1][0]:undefined,open:at(),onopen:id=>{if(id!==at())history.pushState(null,"",id?"#"+id:location.pathname+location.search);lang()}});lang();
+addEventListener("popstate",()=>{at()?lab.open(at()):lab.home();lang()})})()</script>
+<script src="../yerra-links.js"></script><script src="../yerra-count.js"></script><script data-goatcounter="https://yerra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
