@@ -74,6 +74,10 @@ What is here
                            with an Additional Assessment Component, English and Irish
   yerra-hub.js             the CBA hub (cba-hub/) and AAC hub (aac-hub/), ?ga for Irish. They read
                            their wording from yerra-cba.js and yerra-aac.js, so edit it there
+  yerra-oral.js            the Oral practice card on the French, German, Irish and Russian pages, and the links under the topics
+                           listed at the top of the file. oral-practice/ has the page: fr.js, de.js, ga.js and ru.js hold the
+                           questions and sample answers, oral.js the page. ?l=fr picks the language, &y=jc Junior Cycle, &ga
+                           Irish wording. Recordings stay in the browser and are never uploaded
   manifest.webmanifest     makes the site installable as an app, with the pictures in icons/. Every page's
                            <head> links to it, so copy that line into any new page. There is no service
                            worker on purpose, so the app always shows the live site
