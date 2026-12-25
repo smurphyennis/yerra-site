@@ -11,7 +11,7 @@ const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const FAV="ecs-fav",REC="ecs-recent";
 
 const st=doc.createElement("style");st.textContent=`
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin:-10px 0 26px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:44px 0 20px}
 .tools a,.tools button{font:600 16px Lexend,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #ffffff59;background:transparent;color:#fff;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
 .tools a:hover,.tools button:hover{background:#ffffff1a}
 .tools :focus-visible,.how :focus-visible,.my :focus-visible,.pick :focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
@@ -23,7 +23,7 @@ const st=doc.createElement("style");st.textContent=`
 .how li b{display:block;font-size:17px}
 .how.flash{animation:howflash 1.2s ease-out}@keyframes howflash{0%{box-shadow:0 0 0 0 #ffc83d}30%{box-shadow:0 0 0 8px #ffc83d}100%{box-shadow:0 0 0 0 #ffc83d00}}@media(prefers-reduced-motion:reduce){.how.flash{animation:none}}
 .how .x{margin-top:16px;font:700 16px Lexend,system-ui,sans-serif;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:#0e6a78;color:#fff;cursor:pointer}
-.my{margin:0 0 30px;padding:20px clamp(18px,4vw,28px);border-radius:20px;background:#ffffff12;border:1px solid #ffffff2e}
+.my{margin:24px 0 0;padding:20px clamp(18px,4vw,28px);border-radius:20px;background:#ffffff12;border:1px solid #ffffff2e}
 .my h2{font:600 clamp(22px,3vw,28px)/1.15 Fredoka,Lexend,system-ui,sans-serif;margin:0 0 4px}
 .my p{margin:0 0 12px;font-size:16px;color:#d5e4e7}
 .my h3{font-size:15px;font-weight:700;margin:14px 0 8px;color:#ffe29a}
@@ -46,11 +46,11 @@ const st=doc.createElement("style");st.textContent=`
 .tfoot{margin:30px 0 0;font-size:16px;color:#d5e4e7}.tfoot a{color:#ffe29a;font-weight:600}
 `;doc.head.append(st);
 
-/* row of small buttons under the intro */
-const intro=m.querySelector("h1+p"),pill=m.querySelector(".newpill");
+/* row of small buttons lower down the page, above the updates */
+const pill=m.querySelector(".newpill");
 const tools=doc.createElement("div");tools.className="tools";
 tools.innerHTML=`<button type="button" data-how>How to use this site</button><a href="${A}XhjZQtaogAK6hW7K3GFBnJ" target="_blank" rel="noopener">School calendar 2026/27</a><a href="${A}7uxd4QSJppf8cnAUn7RvrN" target="_blank" rel="noopener">For teachers</a><a href="for-parents/" target="_blank" rel="noopener">For parents</a><a href="class-quiz/">Class quiz battle</a>`;
-(pill||intro).after(tools);
+pill?pill.before(tools):m.append(tools);
 /* Language switch: a small English / Gaeilge control at the top right of the page.
    English is this page; Gaeilge opens a short menu of the Irish-language pages. */
 {
@@ -88,7 +88,7 @@ L.addEventListener("focusout",e=>{if(!L.contains(e.relatedTarget))lset(false)});
 const how=doc.createElement("section");how.className="how";how.setAttribute("aria-labelledby","how-h");
 how.innerHTML=`<h2 id="how-h" tabindex="-1">New here? How to use this site</h2><ol>
 <li><b>Pick your year</b>Press Junior Cycle, Leaving Cert or your programme to see every subject.</li>
-<li><b>Choose your subjects</b>Press "Choose my subjects" below and they will be waiting here next time.</li>
+<li><b>Choose your subjects</b>Press "Choose my subjects" and they will be waiting here next time.</li>
 <li><b>Search any topic</b>Type a word like photosynthesis or the Famine in the search box.</li>
 <li><b>Learn, then test yourself</b>Each topic has notes, worked examples, flashcards and a quiz.</li></ol>
 <button type="button" class="x">Got it</button>`;
@@ -108,7 +108,9 @@ const chips=l=>`<div class="row">${l.map(id=>`<a href="${A}${E(id)}" target="_bl
 my.innerHTML=`<h2 id="my-h">My subjects</h2>${fav.length||rec.length?"":`<p>Choose your subjects once and they will be here every time you come back on this device.</p>`}
 ${fav.length?`<h3>Your subjects</h3>${chips(fav)}`:""}${rec.length?`<h3>Recently opened</h3>${chips(rec)}`:""}
 <button type="button" class="ed">${fav.length?"Change my subjects":"Choose my subjects"}</button>`;
-my.querySelector(".ed").onclick=pick};
+my.querySelector(".ed").onclick=pick;
+/* once there is something in it, it goes above the years */
+fav.length||rec.length?(nav.previousElementSibling&&nav.previousElementSibling.matches(".pick-h")?nav.previousElementSibling:nav).before(my):nav.after(my)};
 const pick=()=>{const fav=new Set(get(FAV,[])),last=doc.activeElement,o=doc.createElement("div");o.className="pick";
 const used=new Set();const sect=groups.map(([g,re])=>{const l=SUB.filter(s=>!used.has(s[1])&&re.test(s[0])).sort((x,y)=>x[0].localeCompare(y[0]));l.forEach(s=>used.add(s[1]));return l.length?`<h3>${g}</h3><div class="grid">${l.map(s=>`<label><input type="checkbox" value="${E(s[1])}" ${fav.has(s[1])?"checked":""}>${E(s[0])}</label>`).join("")}</div>`:""}).join("");
 o.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="pk-h"><header><h2 id="pk-h">Choose my subjects</h2></header><div class="body">${sect}</div><footer><button type="button" class="no">Cancel</button><button type="button" class="ok">Save</button></footer></div>`;
@@ -117,7 +119,7 @@ const close=()=>{o.remove();doc.body.style.overflow="";last&&last.focus&&last.fo
 o.querySelector(".no").onclick=close;o.addEventListener("click",e=>{if(e.target===o)close()});o.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 o.querySelector(".ok").onclick=()=>{put(FAV,[...o.querySelectorAll("input:checked")].map(i=>i.value));draw();close()};
 (o.querySelector("input")||o.querySelector(".ok")).focus()};
-draw();nav.before(my);
+draw();
 
 /* remember what was opened from this page */
 doc.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest(`a[href^="${A}"]`);if(!a)return;const id=a.href.slice(A.length).split(/[#?]/)[0];if(!SUB.some(s=>s[1]===id))return;

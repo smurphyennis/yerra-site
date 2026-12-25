@@ -84,6 +84,8 @@ const MORE=[
 ["Virtual chemistry lab","JC Science","QKzedLmhLNn89WRXWe1nXN","Mix, heat and test chemicals safely on screen, and see what each one does.","chemistry-lab/?jc"],
 ["Explosions in the chemistry lab","LC Chemistry","4TbvMMnKoRj7ZcQMHNf1mj","Set off reactions you could never try at school, and find out why they go bang.","chemistry-lab/?lc#explosions"],
 ["The loudest balloon","LC Chemistry","4TbvMMnKoRj7ZcQMHNf1mj","Which gas makes the loudest bang? Fill the balloons and find out.","chemistry-lab/?lc#balloon"],
+["Dissect a heart","JC Science","QKzedLmhLNn89WRXWe1nXN","Pick your tool, open both sides and watch the valves beat. No mess, drawings only.","dissection/?jc#heart"],
+["Dissect an eye","LC Biology","McCyYMPRDmYSZE99jc55Cm","Lift out the lens, peel back the retina and find the shiny layer that makes a cow's eyes glow.","dissection/?lc#eye"],
 ["Drawing pad","Art","VFaHr9mVHozC3u3N77aTjK","Learn to shade a ball, draw a face or mix a colour, one step at a time.","drawing-pad/"],
 ["Music studio","Music","9vqMG47ML57iDoncYE4Whs","Write a tune, add a band and see it as sheet music.","music-studio/"],
 ["Ear trainer","LC Music","5JQRhXfrqBhY1koEaMtkgY","Can you name the instrument, the chord or the dance just by listening?","ear-trainer/"],
@@ -117,11 +119,11 @@ const open=p=>{const last=document.activeElement,o=document.createElement("div")
 const close=()=>{b.dispatchEvent(new Event("vzclose"));o.remove();document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}last&&last.focus&&last.focus()};
 o.querySelector("[data-x]").onclick=close;o.addEventListener("keydown",e=>{if(e.key==="Escape")close()});o.addEventListener("click",e=>{if(e.target===o)close()});o.querySelector("[data-x]").focus();
 try{p[2](b);S.lab(b)}catch(e){console.error(e);b.textContent="Sorry, this did not load."}};
-const show=(k,isToday)=>{saw(L[k][1]);const p=L[k],f=INFO[p[1]],n=L[onDay(day()+1)];
+const show=(k,isToday)=>{saw(L[k][1]);const p=L[k],f=INFO[p[1]],n=L[onDay(day()+1)],of=f[1]?` <a class="td-of" href="${A+f[1]}" target="_blank" rel="noopener">More ${E(f[0])}</a>`:"";
 box.innerHTML=`<div class="td-top"><h2 id="td-h">${isToday?"Today's interactive":"Try this one"}</h2><span class="td-sub">${E(f[0])}</span></div>
 <h3>${E(p[1])}</h3><p>${E(f[2])}</p>
-<div class="td-row">${p[3]?`<a class="td-site td-go" href="${E(p[3])}">✨ Try it now</a>`:`<button type="button" class="td-go">✨ Try it now</button>`}${f[1]?`<a class="td-site" href="${A+f[1]}" target="_blank" rel="noopener">Open the ${E(f[0])} site</a>`:""}<button type="button" class="td-any">🎲 Surprise me</button></div>
-${isToday?`<p class="td-next">Tomorrow: ${E(n[1])} (${E(INFO[n[1]][0])}). A new one every day.</p>`:`<p class="td-next"><button type="button" class="td-back">Back to today's</button> ${N} to discover, and no repeats until you've seen them all.</p>`}`;
+<div class="td-row">${p[3]?`<a class="td-site td-go" href="${E(p[3])}">✨ Try it now</a>`:`<button type="button" class="td-go">✨ Try it now</button>`}<button type="button" class="td-any">🎲 Surprise me</button></div>
+${isToday?`<p class="td-next">Tomorrow: ${E(n[1])} (${E(INFO[n[1]][0])}). A new one every day.${of}</p>`:`<p class="td-next"><button type="button" class="td-back">Back to today's</button> ${N} to discover, and no repeats until you've seen them all.${of}</p>`}`;
 if(!p[3])box.querySelector(".td-go").onclick=()=>open(p);
 box.querySelector(".td-any").onclick=()=>{show(next(k),0);box.querySelector(".td-any").focus()};
 const bk=box.querySelector(".td-back");if(bk)bk.onclick=()=>show(i,1)};
