@@ -104,7 +104,7 @@ q:[["Cad a thugann fuinneamh don timthriall uisce?","What gives energy to the wa
 ["Cad as a ndéantar scamaill?","What are clouds made of?",["Braoiníní uisce","Tiny drops of water"],["Deatach","Smoke"],["Dé-ocsaíd charbóin","Carbon dioxide"],["Deannach amháin","Dust only"]],
 ["Cé acu próiseas a chuireann dé-ocsaíd charbóin SAN aer?","Which process puts carbon dioxide INTO the air?",["Riospráid","Respiration"],["Fótaisintéis","Photosynthesis"],["Comhdhlúthú","Condensation"],["Reo","Freezing"]]]},
 "foinsi-fuinnimh":{s:[
-["Tá go leor feirmeacha gaoithe in Éirinn, ar thalamh agus ar muir. Tagann thart ar trian dár leictreachas ón ngaoth.","Ireland has many wind farms, on land and at sea. About a third of our electricity comes from wind."],
+["Tá go leor feirmeacha gaoithe in Éirinn, ar thalamh agus ar muir. Tagann thart ar thrian dár leictreachas ón ngaoth.","Ireland has many wind farms, on land and at sea. About a third of our electricity comes from wind."],
 ["Is stáisiún hidrileictreach é Ard na Croise ar an tSionainn, a tógadh sna 1920idí.","Ardnacrusha on the Shannon is a hydroelectric station, built in the 1920s."],
 ["Is í an Ghrian foinse an chuid is mó d'fhuinneamh an Domhain, fiú i mbreoslaí iontaise.","The Sun is the source of most of Earth's energy, even in fossil fuels."],
 ["Ní bhíonn foinsí in-athnuaite ar fáil i gcónaí: ní shéideann an ghaoth i gcónaí agus ní bhíonn an ghrian ag taitneamh san oíche.","Renewable sources are not always available: the wind doesn't always blow and the sun doesn't shine at night."],

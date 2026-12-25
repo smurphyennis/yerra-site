@@ -100,7 +100,7 @@ VG=(t,reg)=>()=>{const L=reg?VB.filter(v=>reg<0?VB.indexOf(v)>=10:VB.indexOf(v)<
 VP=(t,reg)=>()=>{const L=VB.filter(v=>reg<0?VB.indexOf(v)>=10:VB.indexOf(v)<10),v=P(L),p=R(0,2),r=v[2+t][p];return C(`${v[0]} (${v[1]}), ${TN[t]}: which form is ${PN[p]}?`,r,[0,1,2].filter(x=>x!==p).map(x=>v[2+t][x]),[`${PN[p]}: ${r}.`])},
 VT=()=>{const v=P(VB),k=R(0,3),p=R(0,2);return C(`Which tense or mood is “${v[2+k][p]}” (from ${v[0]})?`,TN[k],TN.filter((x,i)=>i!==k),[`${v[2+k][p]}: ${TN[k]}.`])};
 
-const PLN=[["cara","chara","gcara"],["teach","theach","dteach"],["bád","bhád","mbád"],["dinnéar","dhinnéar","ndinnéar"],["gúna","ghúna","ngúna"],["peann","pheann","bpeann"],["fón","fhón","bhfón"],["tuairim","thuairim","dtuairim"],["baile","bhaile","mbaile"],["carr","charr","gcarr"]],
+const PLN=[["cara","chara","gcara"],["teach","theach","dteach"],["bád","bhád","mbád"],["dinnéar","dhinnéar","ndinnéar"],["gúna","ghúna","ngúna"],["peann","pheann","bpeann"],["cóta","chóta","gcóta"],["tuairim","thuairim","dtuairim"],["baile","bhaile","mbaile"],["carr","charr","gcarr"]],
 PPL=["","duine","beirt","triúr","ceathrar","cúigear","seisear","seachtar","ochtar","naonúr","deichniúr"],
 HRS=["","a haon","a dó","a trí","a ceathair","a cúig","a sé","a seacht","a hocht","a naoi","a deich","a haon déag","a dó dhéag"],
 CMI=[["mór","níos mó","big"],["beag","níos lú","small"],["maith","níos fearr","good"],["olc","níos measa","bad"],["ard","níos airde","tall"],["óg","níos óige","young"],["sean","níos sine","old"],["te","níos teo","hot"],["fada","níos faide","long"]],
