@@ -43,10 +43,16 @@ What is here
                            listed at the top of the file). bridge-builder/ is the builder (?ga for Irish, #river opens one level):
                            data.js holds the levels and their words in both languages, engine.js works out the forces,
                            bridge.js is the screen. Bridges are kept only on the student's own device
-  yerra-music.js           the Music studio and Ear trainer cards on the Music pages, and the links under the topics listed at
+  yerra-music.js           the four music tool cards on the Music pages, and the links under the topics listed at
                            the top of the file. music-studio/ writes tunes: tune.js holds the music rules and ready-made
                            openings, studio.js the page, notation.js draws sheet music, sound.js plays samples/ (recorded
-                           instruments). ear-trainer/ uses the same sound and notation. ?ga for Irish on both
+                           instruments). ear-trainer/, trad-session/ and sing-it-back/ use the same sound and notation.
+                           trad.js holds the traditional tunes and what each player does with them. sing.js listens to the
+                           microphone on the device only: nothing is recorded or sent. ?ga for Irish on all four
+  yerra-quiz.js            the class quiz battle tile on every subject's home screen, and the button under each topic's Quiz tab.
+                           class-quiz/ is the battle itself (?ga for Irish, ?s=folder picks a subject, &t=topic a topic):
+                           subjects.js lists the subjects, quiz.js reads the questions from each subject's own page, so
+                           correct a question there. A new subject page needs a line in subjects.js and the script tag
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-explore.js         the Explore (Taiscéal) tab on the five Junior Cycle subjects in Irish: stair, matamaitic,

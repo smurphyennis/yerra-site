@@ -80,6 +80,7 @@ const MORE=[
 ["Branch Quest: the evolution tree","LC Biology","McCyYMPRDmYSZE99jc55Cm","Follow the branches to find where two living things last shared an ancestor.","leaving-cert-biology/branch-quest.html"],
 ["Turing Machine Lab","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Run the simple imaginary machine behind every computer.","turing-machine-lab/"],
 ["Von Neumann Machine","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Look inside a computer as it runs a program, one step at a time.","von-neumann-machine/"],
+["Bridge builder","Engineering","P2ZTZUz2UAV4gJwZYGfnC9","Design a bridge on a budget, then drive a lorry over it and see where it breaks.","bridge-builder/"],
 ["Ratio Workshop","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Mix, share and scale to get the hang of ratios.","ratio-workshop/"]];
 /* gives each piece the kind of topic it expects */
 const topic=o=>typeof o==="string"||!o?o:{...o,ev:(o.ev||[]).map(e=>({y:e[0],x:e[1],l:String(e[0])})),u:{o:o.o?[o.o]:[]}};

@@ -61,7 +61,7 @@ function vehicle(type,pts,load){/* pts: the road points under each end of each s
   else if(big&&k===1){box(-V.over[1],1.05,L+V.over[1]+.9,2.95,"#f4f6f7",.1);box(-V.over[1],1.05,L+V.over[1]+.9,.25,"#0f5f73",.05)}
   else{if(!big)box(-V.over[1],1,L+V.over[1]-.6,2.3,"#f4f6f7",.1);box(-(big?.7:0),.55,L+1.2,.35,"#33474f",.05);box(L-.9,.5,2.2,2.5,"#ffb81c",.25);box(L+.35,1.65,.85,.95,"#d9eef7",.1)}
   V.axles.forEach(([d])=>{const mine=k===V.units.length-1?d>=f&&(k===0||d>f):d<=r;if(!mine)return;const R=type==="car"?.32:.5;c.fillStyle="#1b1f22";c.beginPath();c.arc((r-d)*sc,-R*sc,R*sc,0,7);c.fill();c.fillStyle="#b9c3c8";c.beginPath();c.arc((r-d)*sc,-R*sc,R*.45*sc,0,7);c.fill()});
-  if(load&&k===V.units.length-1&&type!=="car"){c.fillStyle=type==="bus"?"#fff":"#16272e";c.font=`700 ${Math.max(9,sc*1.15)}px Lexend,sans-serif`;c.textAlign="center";c.fillText(load+" t",(big?(L-V.over[1]+.9)/2:type==="bus"?(L-.4)/2:(L-V.over[1]-.6)/2)*sc,-(type==="bus"?.75:big?2.1:1.7)*sc)}
+  if(load&&k===V.units.length-1&&type!=="car"){c.fillStyle=type==="bus"?"#fff":"#16272e";c.font=`700 ${Math.max(9,sc*1.15)}px Lexend,sans-serif`;c.textAlign="center";c.fillText(load+" t",(big?(L-V.over[1]+.9)/2:type==="bus"?(L-.4)/2:(L-V.over[1]-.6)/2)*sc,-(type==="bus"?.75:big?2.65:2.35)*sc)}
   c.restore()})}
 const roadAt=(R,x)=>{if(!R||x<=0||x>=lv.w)return 0;const k=Math.min(S.road.length-2,Math.floor(x/4)),t=x/4-k,y=i=>R.u[2*S.road[i]+1]*BEND;return y(k)*(1-t)+y(k+1)*t};
 const points=(R,s)=>[...new Set(B.VEH[run.veh].units.flat())].map(d=>({x:s-d,y:roadAt(R,s-d)}));

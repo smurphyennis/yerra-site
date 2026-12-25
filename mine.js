@@ -49,7 +49,7 @@ const st=doc.createElement("style");st.textContent=`
 /* row of small buttons under the intro */
 const intro=m.querySelector("h1+p"),pill=m.querySelector(".newpill");
 const tools=doc.createElement("div");tools.className="tools";
-tools.innerHTML=`<button type="button" data-how>How to use this site</button><a href="${A}XhjZQtaogAK6hW7K3GFBnJ" target="_blank" rel="noopener">School calendar 2026/27</a><a href="${A}7uxd4QSJppf8cnAUn7RvrN" target="_blank" rel="noopener">For teachers</a><a href="for-parents/" target="_blank" rel="noopener">For parents</a>`;
+tools.innerHTML=`<button type="button" data-how>How to use this site</button><a href="${A}XhjZQtaogAK6hW7K3GFBnJ" target="_blank" rel="noopener">School calendar 2026/27</a><a href="${A}7uxd4QSJppf8cnAUn7RvrN" target="_blank" rel="noopener">For teachers</a><a href="for-parents/" target="_blank" rel="noopener">For parents</a><a href="class-quiz/">Class quiz battle</a>`;
 (pill||intro).after(tools);
 /* Language switch: a small English / Gaeilge control at the top right of the page.
    English is this page; Gaeilge opens a short menu of the Irish-language pages. */
