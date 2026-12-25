@@ -35,6 +35,9 @@ What is here
   yerra-chemlab.js         the Virtual lab tab on the Chemistry and Science topics (listed at the top of the file), and the
                            lab door on those subjects' home screens. chemistry-lab/ is the full page (?ga for Irish):
                            data.js holds the experiments and their words in both languages, lab.js draws and runs them
+  yerra-dissect.js         the Virtual dissection tab on the heart topics (listed at the top of the file) and the card on the home
+                           screens of Science and Biology. dissection/ is the full page (?ga for Irish, #heart or #eye):
+                           draw.js holds the drawings, data.js the steps and words in both languages, lab.js the page
   yerra-drawpad.js         the links from the three Art pages to the drawing pad (its topics are listed at the top of the file).
                            drawing-pad/ is the pad (?ga for Irish, #ball opens one exercise): data.js holds the exercises
                            and their words in both languages, pad.js the brushes and the drawing screen. Drawings are
@@ -42,6 +45,10 @@ What is here
   yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
                            you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
                            in both languages, decide.js the screens, pics.js the picture credits
+  yerra-bridge.js          the links from the Engineering, Construction and Physics pages to the bridge builder (its topics are
+                           listed at the top of the file). bridge-builder/ is the builder (?ga for Irish, #river opens one level):
+                           data.js holds the levels and their words in both languages, engine.js works out the forces,
+                           bridge.js is the screen. Bridges are kept only on the student's own device
   yerra-music.js           the four music tool cards on the Music pages, and the links under the topics listed at
                            the top of the file. music-studio/ writes tunes: tune.js holds the music rules and ready-made
                            openings, studio.js the page, notation.js draws sheet music, sound.js plays samples/ (recorded
@@ -70,6 +77,10 @@ What is here
                            with an Additional Assessment Component, English and Irish
   yerra-hub.js             the CBA hub (cba-hub/) and AAC hub (aac-hub/), ?ga for Irish. They read
                            their wording from yerra-cba.js and yerra-aac.js, so edit it there
+  yerra-oral.js            the Oral practice card on the French, German, Irish and Russian pages, and the links under the topics
+                           listed at the top of the file. oral-practice/ has the page: fr.js, de.js, ga.js and ru.js hold the
+                           questions and sample answers, oral.js the page. ?l=fr picks the language, &y=jc Junior Cycle, &ga
+                           Irish wording. Recordings stay in the browser and are never uploaded
   manifest.webmanifest     makes the site installable as an app, with the pictures in icons/. Every page's
                            <head> links to it, so copy that line into any new page. There is no service
                            worker on purpose, so the app always shows the live site
