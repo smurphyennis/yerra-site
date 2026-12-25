@@ -125,7 +125,7 @@ function drawChal(){const n=Q.n,id=Q.id,s=Q.shot,t=s?(fly?fly.t:s.end):0,G=Y(0),
  if(id==="roof"){const a=0,b=cw,y=Y(n.H);box(0,G,cw,GROUND,"#8a5a30");box(0,G,cw,5,"#c98d53");box(a,0,b,y,"#22333a");box(a,y-7,b,7,"#aeb9bd");for(let x=a;x<b;x+=44){ln(x,y-7,x+22,y-24,"#5b7a8c",3);ln(x+22,y-24,x+44,y-7,"#5b7a8c",3)}ln(a,y-24,b,y-24,"#5b7a8c",3);dimY(cw-70,y,G,o.H+" m");person(X(0)-12,G,Math.max(30,1.7*sc),"#2f7fb8")}
  if(id==="apple"){const x=X(n.d);box(x+1.1*sc,Y(n.H*.95),Math.max(9,.5*sc),G-Y(n.H*.95),"#6b4423");for(const[a,b,r]of[[.9,1,1.25],[2.1,.7,1.15],[1.5,1.7,1.35],[.35,1.35,.8]])disc(x+a*sc,Y(n.H+b),r*sc,"#2f7d3f");ln(x,Y(n.H),x,Y(n.H+.75),"#6b4423",2);
   dimX(X(0),x,o.d+" m");ln(x,G,x,Y(n.H),"#ffe29a",1.5,[4,5]);if(!s)say(o.H+" m",x-8,(G+Y(n.H))/2+5,{al:"r",c:"#ffe29a"})}
- if(id==="castle"){const x=X(n.W),w=Math.max(12,1.6*sc),y=Y(n.w);box(x,y,w,G-y,"#9aa3a6");for(let i=0;i<3;i++)box(x-2+i*(w+4-5)/2,y-7,5,8,"#9aa3a6");for(let k=y+10;k<G-3;k+=10)ln(x,k,x+w,k,"#6d777a",1);
+ if(id==="castle"){const x=X(n.W),w=Math.max(8,1.6*sc),y=Y(n.w);box(x,y+5,w,G-y-5,"#9aa3a6");for(let i=0;i<3;i++)box(x+i*(w-w/5)/2,y,w/5,6,"#9aa3a6");for(let k=y+14;k<G-3;k+=10)ln(x,k,x+w,k,"#6d777a",1);
   const r=Math.max(9,1.1*sc);c.fillStyle="#1d2326";c.beginPath();c.arc(X(n.R),G-r*.7,r,0,7);c.fill();box(X(n.R)-r*1.05,G-r*1.75,r*2.1,5,"#3b464b",2);if(Q.won&&!fly)for(let i=0;i<3;i++)disc(X(n.R)+(i-1)*7,G-r*2-6-(i%2)*7,4,"#ffb454");
   dimX(X(0),x,o.W+" m",G+13);ln(X(0),G+13,X(n.R),G+13,"#ffe29a",1.5);ln(X(n.R),G+8,X(n.R),G+18,"#ffe29a",1.5);say(o.R+" m",X(n.R),G+33,{c:"#ffe29a"});if(!s)say(o.w+" m",x-7,y+4,{al:"r",c:"#ffe29a"});
   const L=30,arm=s&&(fly?t>0:true)?70:150;box(X(0)-20,G-8,40,7,"#7a4a22",2);ln(X(0)-12,G-6,X(0),G-24,"#7a4a22",4);ln(X(0)+12,G-6,X(0),G-24,"#7a4a22",4);ln(X(0),G-22,X(0)+L*P.cos(arm),G-22-L*P.sin(arm),"#b07a3e",5)}
@@ -145,7 +145,7 @@ function drawChal(){const n=Q.n,id=Q.id,s=Q.shot,t=s?(fly?fly.t:s.end):0,G=Y(0),
 /* when the throw ends: where it lands, or what it hits first */
 function ending(id,n,s,r){const F=P.facts(s),v=s.u*P.sin(s.a),vx=s.u*P.cos(s.a);let end=F.T,stop=false;
  if(id==="roof"&&r==="hit"){end=(v-Math.sqrt(Math.max(0,v*v-19.6*n.H)))/9.8;stop=true}
- if(id==="castle"&&r==="wall"){end=n.W/vx;stop=true}
+ if(id==="castle"&&r==="wall"){end=n.W/vx;if(P.at(s,end).y>n.w)end=(v+Math.sqrt(v*v-19.6*n.w))/9.8;stop=true}
  if(id==="apple"&&r==="yes")end=n.d/vx;
  if(id==="hoop"){const k=P.C.hoop.cross(n,s.a);if(r==="flat"||r==="rim"){end=k.t;stop=true}else if(r==="yes")end=P.facts({...s,h:n.h-2.45}).T;else{const t=(n.d+.39)/vx,y=P.at(s,t).y;if(t<F.T&&y>2.9&&y<3.95){end=t;stop="board"}}}
  return{end,stop}}

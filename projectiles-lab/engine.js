@@ -29,9 +29,12 @@ roof:{unit:"°",make(){for(;;){const n={u:ri(16,26),H:ri(6,11)},s=Math.sqrt(2*g*
  shot:(n,v)=>({u:n.u,a:v,h:0,g}),judge:(n,v)=>v>90||v<0?["silly",0]:v>n.ans+.06?["hit",0]:v<n.ans-.5?["low",n.H-(n.u*sin(v))**2/2/g]:["yes",0]},
 apple:{unit:"°",make(){for(;;){const n={d:ri(6,14),H:ri(4,9),u:ri(14,24)};n.ans=deg(Math.atan(n.H/n.d));n.t=n.d/(n.u*cos(n.ans));n.y=n.H-g*n.t*n.t/2;if(n.ans<25||n.ans>50||n.y<1.2)continue;return n}},
  shot:(n,v)=>({u:n.u,a:v,h:0,g}),judge:(n,v)=>{if(v>=88||v<0)return["silly",0];const m=n.d*(tan(v)-tan(n.ans));return Math.abs(m)<=.2?["yes",0]:[m>0?"over":"under",Math.abs(m)]}},
-castle:{unit:"°",make(){for(;;){const n={u:ri(24,32),R:ri(50,95)},s=g*n.R/n.u**2;if(s<.72||s>.94)continue;n.low=deg(Math.asin(s))/2;n.ans=90-n.low;n.W=Math.round(n.R*.85);
-  const y=a=>n.W*tan(a)-g*n.W**2/2/(n.u*cos(a))**2;n.w=Math.round(Math.sqrt(y(n.low)*y(n.ans)));if(n.w-y(n.low)<1||y(n.ans)-n.w<1)continue;return n}},
- shot:(n,v)=>({u:n.u,a:v,h:0,g}),judge(n,v){if(v>90||v<0)return["silly",0];const R=n.u**2*sin(2*v)/g,y=v>89?999:n.W*tan(v)-g*n.W**2/2/(n.u*cos(v))**2;if(R>n.W&&y<n.w)return["wall",0];return Math.abs(R-n.R)<=1?["yes",0]:[R<n.R?"short":"long",Math.abs(R-n.R)]}},
+castle:{unit:"°",
+ /* height as it leaves the far side of the wall, which is 1.6 m thick: the lowest point over it, as it's on the way down */
+ over(n,v){const x=n.W+1.6;return v>89?999:x*tan(v)-g*x*x/2/(n.u*cos(v))**2},
+ make(){for(;;){const n={u:ri(24,32),R:ri(50,95)},s=g*n.R/n.u**2;if(s<.72||s>.94)continue;n.low=deg(Math.asin(s))/2;n.ans=90-n.low;n.W=Math.round(n.R*.85);
+  const y=a=>n.W*tan(a)-g*n.W**2/2/(n.u*cos(a))**2;n.w=Math.round(Math.sqrt(y(n.low)*y(n.ans)));if(n.w-y(n.low)<1||P.C.castle.over(n,n.ans)-n.w<1)continue;return n}},
+ shot:(n,v)=>({u:n.u,a:v,h:0,g}),judge(n,v){if(v>90||v<0)return["silly",0];const R=n.u**2*sin(2*v)/g;if(R>n.W&&C.castle.over(n,v)<n.w)return["wall",0];return Math.abs(R-n.R)<=1?["yes",0]:[R<n.R?"short":"long",Math.abs(R-n.R)]}},
 bar:{unit:"m/s",make(){const n={d:ri(25,50),a:pick([30,35,40,50])};n.ans=Math.sqrt(g*n.d**2/(2*cos(n.a)**2*(n.d*tan(n.a)-2.5)));return n},
  shot:(n,v)=>({u:v,a:n.a,h:0,g}),judge(n,v){if(v<=0||v>60)return["fast",0];const y=n.d*tan(n.a)-g*n.d**2/2/(v*cos(n.a))**2;return v<n.ans-.06?[facts({u:v,a:n.a,h:0,g}).R<n.d?"short":"under",y<0?n.d-facts({u:v,a:n.a,h:0,g}).R:2.5-y]:v>n.ans+.25?["more",v-n.ans]:["yes",0]}},
 hoop:{unit:"°",make(){for(;;){const n={u:ri(74,82)/10,d:4.2,h:2.1,H:3.05};n.A=g*n.d**2/2/n.u**2;const D=Math.sqrt(n.d**2-4*n.A*(n.A+n.H-n.h));n.t1=(n.d+D)/2/n.A;n.t2=(n.d-D)/2/n.A;n.ans=deg(Math.atan(n.t1));n.low=deg(Math.atan(n.t2));return n}},
