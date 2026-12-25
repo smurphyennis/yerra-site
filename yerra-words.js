@@ -769,7 +769,7 @@ again|encore, de nouveau|wieder|otra vez|arís
 almost|presque|fast|casi|beagnach
 especially|surtout|besonders|sobre todo|go háirithe
 everyone|tout le monde|alle|todo el mundo|gach duine
-nobody|personne|niemand|nadie|duine ar bith
+nobody|personne|niemand|nadie|duine ar bith (le ní nó níl)
 something|quelque chose|etwas|algo|rud éigin
 nothing|rien|nichts|nada|faic, dada
 thing|la chose|das Ding, Dinge|la cosa|rud m, rudaí

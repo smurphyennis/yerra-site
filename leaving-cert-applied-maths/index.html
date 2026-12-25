@@ -68,7 +68,7 @@ const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),fr=(a,c)=>{if(c<0){a=-a;c=-c}const g=g
 const po=(c,v="x")=>{let s="";c.forEach((k,i)=>{const p=c.length-1-i;if(!k)return;const m=Math.abs(k),t=(m===1&&p?"":n(m))+(p?v+(p>1?`^{${p}}`:""):"");s+=s?(k<0?" − ":" + ")+t:(k<0?"−":"")+t});return s||"0"};
 const br=(p,v="x")=>p?`(${v}${pm(p)})`:v,fac=k=>k<2?1:k*fac(k-1),nCr=(a,r)=>Math.round(fac(a)/fac(r)/fac(a-r)),rad=d=>d*Math.PI/180;
 const phi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989422804*Math.exp(-z*z/2),p=d*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-p:p};
-const N=(q,a,s,t)=>({q,a,s,t:t||1e-4}),C=(q,r,w,s)=>({q,r,w,s}),D2=" Give your answer correct to two decimal places.",D1=" Give your answer correct to one decimal place.",H=f=>{f.h=1;return f};
+const an=q=>String(q).replace(/\b([Aa]) (?=€?(?:8|1[18](?!\d)))/g,"$1n ");const N=(q,a,s,t)=>({q:an(q),a,s,t:t||1e-4}),C=(q,r,w,s)=>({q:an(q),r,w,s}),D2=" Give your answer correct to two decimal places.",D1=" Give your answer correct to one decimal place.",H=f=>{f.h=1;return f};
 const g9=9.8,PT=[[0,1],[1,0],[1,2],[2.4,0],[2.4,2],[3.4,1]],EE=[[0,1],[0,2],[1,2],[1,3],[2,4],[3,4],[1,4],[3,5],[4,5]],LN="ABCDEF",CI="cos",sd=x=>Math.sin(rad(x)),cd=x=>Math.cos(rad(x));
 /* weighted network on six fixed places */
 const mk=r=>{const w=[...Array(13)].map((_,i)=>i+2),s=w.map(x=>[(r||Math.random)(),x]).sort((a,c)=>a[0]-c[0]);return EE.map(([a,c],i)=>[a,c,s[i][1]])};

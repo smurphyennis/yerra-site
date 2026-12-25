@@ -75,7 +75,7 @@ start:function(body,A){var T=A.T,E=A.E,set=SETS[A.folder]||LC,jc=set===JC;
   var up=function(){var x={},nan=false,any=false;L[1].forEach(function(r){if(r[0]==="h"||r[0]==="=")return;var q=num(v[r[0]]==null?"":v[r[0]]);if(q!==null&&isNaN(q)){nan=true;q=0}if(q!==null)any=true;x[r[0]]=q||0});
    L[1].forEach(function(r){if(r[0]!=="=")return;var y=x[r[1]]=r[4](x),el=b.querySelector('[data-t="'+r[1]+'"]'),s=el.children,ng=y<0;s[0].textContent=ng&&r[5]?T(r[5],r[6]):T(r[2],r[3]);s[1].textContent=nan?"":eu(ng&&r[5]?-y:y);s[1].className=ng?"neg":""});
    var o=b.querySelector(".out"),h="";if(nan)h=bad;else if(any&&(lay==="b"||lay==="jb"))h=Math.abs(x.ne-x.em)<.005?T("It balances: total net assets equal capital employed.","Comhardaíonn sé: tá na glansócmhainní iomlána cothrom leis an gcaipiteal in úsáid."):T("It doesn't balance yet. The difference is ","Ní chomhardaíonn sé fós. Is é an difríocht ná ")+eu(Math.abs(x.ne-x.em))+".";
-   else if(any&&(lay==="t"||lay==="jt")&&x.sa>0)h=T("Gross margin: ","Corrlach ollbhrabúis: ")+pc(x.gp/x.sa*100)+(jc?"":T(". Net margin: ",". Glanchorrlach: ")+pc(x.np/x.sa*100))+".";
+   else if(any&&(lay==="t"||lay==="jt")&&x.sa>0)h=T("Gross margin: ","Ollchorrlach: ")+pc(x.gp/x.sa*100)+(jc?"":T(". Net margin: ",". Glanchorrlach: ")+pc(x.np/x.sa*100))+".";
    o.hidden=!h;o.innerHTML="<p>"+h+"</p>"};
   b.querySelector("select").onchange=function(){lay=this.value;accounts(b);b.querySelector("select").focus()};
   b.querySelector(".ac").oninput=function(e){v[e.target.dataset.k]=e.target.value;save();up()};

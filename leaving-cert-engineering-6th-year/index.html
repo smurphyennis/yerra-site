@@ -68,7 +68,7 @@ const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),fr=(a,c)=>{if(c<0){a=-a;c=-c}const g=g
 const po=(c,v="x")=>{let s="";c.forEach((k,i)=>{const p=c.length-1-i;if(!k)return;const m=Math.abs(k),t=(m===1&&p?"":n(m))+(p?v+(p>1?`^{${p}}`:""):"");s+=s?(k<0?" − ":" + ")+t:(k<0?"−":"")+t});return s||"0"};
 const br=(p,v="x")=>p?`(${v}${pm(p)})`:v,fac=k=>k<2?1:k*fac(k-1),nCr=(a,r)=>Math.round(fac(a)/fac(r)/fac(a-r)),rad=d=>d*Math.PI/180;
 const phi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989422804*Math.exp(-z*z/2),p=d*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-p:p};
-const N=(q,a,s,t)=>({q,a,s,t:t||1e-4}),C=(q,r,w,s)=>({q,r,w,s}),D2=" Give your answer correct to two decimal places.",D1=" Give your answer correct to one decimal place.",H=f=>{f.h=1;return f};
+const an=q=>String(q).replace(/\b([Aa]) (?=€?(?:8|1[18](?!\d)))/g,"$1n ");const N=(q,a,s,t)=>({q:an(q),a,s,t:t||1e-4}),C=(q,r,w,s)=>({q:an(q),r,w,s}),D2=" Give your answer correct to two decimal places.",D1=" Give your answer correct to one decimal place.",H=f=>{f.h=1;return f};
 const MC=(q,L,s)=>{const t=P(L);return C(q(t[0]),t[1],[...new Set(L.map(x=>x[1]))].filter(x=>x!==t[1]),[s?s(t):`Answer: ${t[1]}.`])};
 /* pairs both ways: PR(question for a, question for b, [[a,b,why?]]) */
 const PR=(qa,qb,L)=>{const a=()=>{const t=P(L);return C(qa.replace("@",t[0]),t[1],[...new Set(L.map(x=>x[1]))].filter(x=>x!==t[1]),[t[2]||`${t[0]}: ${t[1]}.`])};if(!qb)return[a];return[a,()=>{const t=P(L);return C(qb.replace("@",t[1]),t[0],[...new Set(L.filter(x=>x[1]!==t[1]).map(x=>x[0]))],[t[2]||`${t[1]}: ${t[0]}.`])}]};
@@ -76,7 +76,7 @@ const PR=(qa,qb,L)=>{const a=()=>{const t=P(L);return C(qa.replace("@",t[0]),t[1
 const CL=(q,O)=>()=>{const k=P(Object.keys(O)),x=P(O[k]);return C(q.replace("@",x),k,Object.keys(O).filter(y=>y!==k),[`${x}: ${k}.`])};
 /* true or false: TF([[statement, 1 or 0, why]]) */
 const TF=L=>()=>{const t=P(L);return C("True or false? "+t[0],t[1]?"True":"False",[t[1]?"False":"True"],[t[2]])};
-const A=(q,a,s,d=3)=>({q,a,s,t:Math.abs(a)*.015+1e-12,f:n(+a.toPrecision(d))}),s3=x=>n(+x.toPrecision(3)),shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const A=(q,a,s,d=3)=>({q:an(q),a,s,t:Math.abs(a)*.015+1e-12,f:n(+a.toPrecision(d))}),s3=x=>n(+x.toPrecision(3)),shuffle=a=>[...a].sort(()=>Math.random()-.5);
 /* terms: TM([[term, meaning]]) asks either way */
 const TM=L=>()=>{const t=P(L),o=shuffle(L.filter(x=>x!==t)).slice(0,3);return R(0,1)?C(`What does “${t[0]}” mean?`,t[1],o.map(x=>x[1]),[`${t[0]}: ${t[1]}.`]):C(`Which term matches this? ${t[1][0].toUpperCase()+t[1].slice(1)}`,t[0],o.map(x=>x[0]),[`${t[0]}: ${t[1]}.`])};
 const r2=x=>Math.round(x*100)/100;

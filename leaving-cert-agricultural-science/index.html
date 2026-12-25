@@ -68,7 +68,7 @@ const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),fr=(a,c)=>{if(c<0){a=-a;c=-c}const g=g
 const po=(c,v="x")=>{let s="";c.forEach((k,i)=>{const p=c.length-1-i;if(!k)return;const m=Math.abs(k),t=(m===1&&p?"":n(m))+(p?v+(p>1?`^{${p}}`:""):"");s+=s?(k<0?" − ":" + ")+t:(k<0?"−":"")+t});return s||"0"};
 const br=(p,v="x")=>p?`(${v}${pm(p)})`:v,fac=k=>k<2?1:k*fac(k-1),nCr=(a,r)=>Math.round(fac(a)/fac(r)/fac(a-r)),rad=d=>d*Math.PI/180;
 const phi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989422804*Math.exp(-z*z/2),p=d*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-p:p};
-const N=(q,a,s,t)=>({q,a,s,t:t||1e-4}),C=(q,r,w,s)=>({q,r,w,s}),D2=" Give your answer correct to two decimal places.",D1=" Give your answer correct to one decimal place.",H=f=>{f.h=1;return f};
+const an=q=>String(q).replace(/\b([Aa]) (?=€?(?:8|1[18](?!\d)))/g,"$1n ");const N=(q,a,s,t)=>({q:an(q),a,s,t:t||1e-4}),C=(q,r,w,s)=>({q:an(q),r,w,s}),D2=" Give your answer correct to two decimal places.",D1=" Give your answer correct to one decimal place.",H=f=>{f.h=1;return f};
 const MC=(q,L,s)=>{const t=P(L);return C(q(t[0]),t[1],[...new Set(L.map(x=>x[1]))].filter(x=>x!==t[1]),[s?s(t):`Answer: ${t[1]}.`])};
 /* pairs both ways: PR(question for a, question for b, [[a,b,why?]]) */
 const PR=(qa,qb,L)=>{const a=()=>{const t=P(L);return C(qa.replace("@",t[0]),t[1],[...new Set(L.map(x=>x[1]))].filter(x=>x!==t[1]),[t[2]||`${t[0]}: ${t[1]}.`])};if(!qb)return[a];return[a,()=>{const t=P(L);return C(qb.replace("@",t[1]),t[0],[...new Set(L.filter(x=>x[1]!==t[1]).map(x=>x[0]))],[t[2]||`${t[1]}: ${t[0]}.`])}]};
@@ -76,7 +76,7 @@ const PR=(qa,qb,L)=>{const a=()=>{const t=P(L);return C(qa.replace("@",t[0]),t[1
 const CL=(q,O)=>()=>{const k=P(Object.keys(O)),x=P(O[k]);return C(q.replace("@",x),k,Object.keys(O).filter(y=>y!==k),[`${x}: ${k}.`])};
 /* true or false: TF([[statement, 1 or 0, why]]) */
 const TF=L=>()=>{const t=P(L);return C("True or false? "+t[0],t[1]?"True":"False",[t[1]?"False":"True"],[t[2]])};
-const A=(q,a,s,d=3)=>({q,a,s,t:Math.abs(a)*.015+1e-12,f:n(+a.toPrecision(d))}),s3=x=>n(+x.toPrecision(3)),shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const A=(q,a,s,d=3)=>({q:an(q),a,s,t:Math.abs(a)*.015+1e-12,f:n(+a.toPrecision(d))}),s3=x=>n(+x.toPrecision(3)),shuffle=a=>[...a].sort(()=>Math.random()-.5);
 /* terms: TM([[term, meaning]]) asks either way */
 const TM=L=>()=>{const t=P(L),o=shuffle(L.filter(x=>x!==t)).slice(0,3);return R(0,1)?C(`What does “${t[0]}” mean?`,t[1],o.map(x=>x[1]),[`${t[0]}: ${t[1]}.`]):C(`Which term matches this? ${t[1][0].toUpperCase()+t[1].slice(1)}`,t[0],o.map(x=>x[0]),[`${t[0]}: ${t[1]}.`])};
 const G={
@@ -150,8 +150,8 @@ CL("Ruminant or monogastric? @",{Ruminant:["Cow","Sheep","Goat"],Monogastric:["P
 CL("Is this made by rumen microbes? @",{Yes:["Methane","B vitamins","Fatty acids","Microbial protein"],No:["Wool","Insulin"]})],
 agreproduction:[...PR("How long is gestation? @","",[["Cow","283 days"],["Ewe","149 days"],["Sow","115 days"]]),
 ...PR("Which hormone does this? @","",[["Grows a follicle","FSH"],["Brings on heat","Oestrogen"],["Causes ovulation","LH"],["Holds pregnancy","Progesterone"],["Ends the cycle","Prostaglandin"]]),
-()=>{const d=R(1,9),k=P([["cow",21],["ewe",17],["sow",21]]);return N(`A ${k[0]} was in heat on ${d} October but did not go in calf, lamb or pig. On what date in October is she due in heat again?`,d+k[1],[`The cycle is ${k[1]} days: ${d} + ${k[1]} = ${d+k[1]}.`])},
-()=>{const c=P([50,80,100,120]),r=P([50,55,60,65]);return N(`${c} cows are served and ${r}% hold to first service. How many are in calf?`,c*r/100,[`${c} × ${r/100} = ${n(c*r/100)}.`])}],
+()=>{const d=R(1,9),k=P([["cow",21],["ewe",17],["sow",21]]);return N(`A ${k[0]} was in heat on ${d} October but did not become pregnant. On what date in October is she due in heat again?`,d+k[1],[`The cycle is ${k[1]} days: ${d} + ${k[1]} = ${d+k[1]}.`])},
+()=>{const c=P([60,80,100,120]),r=P([50,55,60,65]);return N(`${c} cows are served and ${r}% hold to first service. How many are in calf?`,c*r/100,[`${c} × ${r/100} = ${n(c*r/100)}.`])}],
 animalgenetics:[()=>{const a=R(20,36)*10,c=R(8,19)*10;return N(`Bull A has an EBI of €${a} and bull B €${c}. A daughter gets half her genes from the bull. On average, how much more per lactation should a daughter of A earn, in euro?`,(a-c)/2,[`Difference = ${a-c}.`,`Half = €${(a-c)/2}.`])},
 ()=>{const L=[["Pp","pp",50],["Pp","Pp",75],["PP","pp",100]],t=P(L);return N(`Polled (P) is dominant over horned (p). What percentage of calves from ${t[0]} × ${t[1]} are polled?`,t[2],["Draw a Punnett square.",`${t[2]}% have at least one P.`])},
 CL("Performance test, progeny test or genomic test? @",{"Performance test":["Weigh the young bull each month"],"Progeny test":["Record the milk of a bull's daughters"],"Genomic test":["Read DNA from a calf's ear"]})],
