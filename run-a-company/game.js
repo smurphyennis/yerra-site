@@ -1,0 +1,138 @@
+/* Run a company: the screen. Rules are in engine.js and wording is in data.js.
+   Each month goes: surprise (some months), plan, report. The game is saved on the device after every step. */
+(()=>{"use strict";
+const Y=YCOE,W=YCOW,GA=/^ga/i.test(document.documentElement.lang)?1:0,box=document.getElementById("game"),KEY="yerra-company",BEST="yerra-company-best",Q=new URLSearchParams(location.search);
+const T=p=>p[GA],U=k=>T(W.u[k]),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=n=>Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,","),eur=n=>(Math.round(n)<0?"−":"")+"€"+num(n),eur2=n=>"€"+n.toFixed(2),mon=i=>T(W.months[i]);
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=null,D=null,phase="setup",tab="pl",fresh=false;
+const save=()=>write(KEY,{S,D,phase});
+const newCode=()=>String(1000+Math.floor(Math.random()*9000));
+
+/* ---------- pictures ---------- */
+const COL={hoodies:["#c8402f","#ffc83d"],bottles:["#0e6a78","#6fd0de"],candles:["#7a4fc0","#ffb347"]};
+const item=(co,x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${{
+ hoodies:`<path d="M14 12L4 22l5 8 5-4v22h28V26l5 4 5-8-10-10-7-4a7 7 0 0 1-14 0z" fill="${c}"/><path d="M21 8a7 7 0 0 0 14 0q-7-8-14 0z" fill="#0003"/><path d="M20 34h16v9H20z" fill="#0002"/>`,
+ bottles:`<rect x="21" y="2" width="14" height="8" rx="2" fill="#24404a"/><path d="M22 10h12v4q6 3 6 10v20q0 4-4 4H20q-4 0-4-4V24q0-7 6-10z" fill="${c}"/><path d="M22 24v18" stroke="#fff8" stroke-width="4" stroke-linecap="round"/>`,
+ candles:`<path d="M28 4q8 9 0 14-8-5 0-14z" fill="#ffb347"/><path d="M28 16v6" stroke="#24404a" stroke-width="2"/><rect x="14" y="21" width="28" height="27" rx="4" fill="${c}"/><rect x="18" y="30" width="20" height="10" rx="2" fill="#fff9"/>`}[co]}</g>`;
+const person=(x,y,c,skin,extra="")=>`<g transform="translate(${x} ${y})"${extra}><circle cx="0" cy="-44" r="9" fill="${skin}"/><path d="M-10 -8v-16q0-9 10-9t10 9v16z" fill="${c}"/><path d="M-5 -8v14M5 -8v14" stroke="#24333a" stroke-width="7"/></g>`;
+const SKIN=["#f0c9a4","#8d5a3b","#d9a273","#5f3a26","#f3d6bd"],COAT=["#2b6cb0","#b83280","#2f855a","#c2571a","#5a4fcf","#0e6a78"];
+/* the shop: the sky and tree follow the month, the shelves show the stock, and the staff and machines are the ones you have */
+function scene(m,h){const w=m<2||m===11?"w":m<5?"s":m<8?"u":"a",sky={w:"#c9dbe6",s:"#bfe3f2",u:"#8fd3f4",a:"#f3d9b1"}[w],leaf={w:"",s:"#8ecb6b",u:"#3f8f4c",a:"#d8772b"}[w],c=COL[S.co],cap=Y.COS[S.co].cap,boxes=Math.min(24,S.stock.n?Math.max(1,Math.round(S.stock.n/cap*24)):0),nm=esc(S.name),fs=Math.min(30,560/Math.max(12,S.name.length));
+ let g=`<rect width="1000" height="270" fill="${sky}"/>${w==="u"||w==="s"?'<circle cx="80" cy="60" r="28" fill="#ffd54a"/>':""}<path d="M0 210Q160 120 330 190T700 170t300 30v80H0z" fill="${{w:"#dfe9ec",s:"#a9d08c",u:"#83bd6b",a:"#c9a45f"}[w]}"/><rect y="236" width="1000" height="34" fill="#7d8a90"/><rect y="230" width="1000" height="8" fill="#b9c3c7"/>`;
+ g+=`<path d="M130 232v-60" stroke="#6b4a2f" stroke-width="12"/>${leaf?`<circle cx="130" cy="140" r="42" fill="${leaf}"/><circle cx="102" cy="160" r="26" fill="${leaf}"/><circle cx="160" cy="158" r="28" fill="${leaf}"/>`:'<path d="M130 176l-26-34M130 168l24-38M130 160l-4-44" stroke="#6b4a2f" stroke-width="6" stroke-linecap="round"/>'}`;
+ if(w==="w")for(let i=0;i<34;i++)g+=`<circle cx="${(i*137)%1000}" cy="${(i*61)%220}" r="3" fill="#fff"/>`;
+ g+=`<rect x="250" y="44" width="620" height="188" fill="${c[0]}"/><rect x="250" y="44" width="620" height="188" fill="#0000" stroke="#0003" stroke-width="4"/><rect x="238" y="32" width="644" height="46" rx="6" fill="#10343d"/><text x="560" y="56" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="700" fill="#ffc83d">${nm}</text>`;
+ g+=`<rect x="272" y="92" width="440" height="126" fill="#fdf3d6"/>`;/* window */
+ for(let r=0;r<3;r++)g+=`<rect x="284" y="${126+r*32}" width="184" height="4" fill="#a57b4a"/>`;
+ for(let i=0;i<boxes;i++){const r=2-Math.floor(i/8);g+=item(S.co,286+(i%8)*22.5,102+r*32,.42,c[i%3===1?1:0])}
+ S.machines.slice(0,3).forEach((_,i)=>{const x=478+i*46;g+=`<rect x="${x}" y="166" width="42" height="46" rx="4" fill="#5b6f78"/><rect x="${x+6}" y="152" width="30" height="16" rx="3" fill="#3b4c54"/><circle cx="${x+12}" cy="182" r="4" fill="#6fdc6a"/><rect x="${x+8}" y="194" width="26" height="6" rx="2" fill="#dfe9ee"/>`});
+ g+=Array.from({length:Math.min(5,S.staff)},(_,i)=>person(628+(i%3)*26+(i>2?13:0),i>2?205:213,"#ffc83d",SKIN[(i+1)%5])).reverse().join("");
+ g+=`<rect x="272" y="92" width="440" height="126" fill="none" stroke="#10343d" stroke-width="6"/><rect x="740" y="98" width="96" height="134" fill="#10343d"/><rect x="750" y="108" width="76" height="66" fill="#fdf3d6"/><circle cx="824" cy="186" r="5" fill="#ffc83d"/>`;
+ if(m===11||m===10&&w!=="u")g+=Array.from({length:16},(_,i)=>`<circle cx="${262+i*40}" cy="${84+(i%2)*5}" r="5" fill="${["#ffc83d","#e0433a","#5fd08a","#6fd0de"][i%4]}"/>`).join("");
+ g+=person(912,244,"#5a4fcf",SKIN[0]);
+ if(h){const n=Math.min(12,Math.ceil((h.sold+h.ordered)/40));for(let i=0;i<n;i++)g+=`<g class="walk" style="--x:-1240px;--t:${5+(i%4)*.7}s;--w:${i*.35}s">${person(1040+i*14,254,COAT[i%6],SKIN[i%5])}</g>`}
+ return`<svg class="scene" viewBox="0 0 1000 270" role="img" aria-label="${nm}, ${mon(Math.min(11,m))}. ${U("stock")}: ${S.stock.n}. ${U("staff")}: ${S.staff}." font-family="Lexend,system-ui,sans-serif">${g}</svg>`}
+
+/* ---------- the parts every month shares ---------- */
+function head(m,h){const y=Y.year(S),f=(a,b,c="",neg)=>`<div><dt>${a}</dt><dd class="${neg?"neg":""}">${b}${c?` <small>${c}</small>`:""}</dd></div>`;
+ return scene(m,h)+`<ol class="strip">${W.short.map((s,i)=>{const x=S.hist[i];return`<li class="${i===m?"now":x?x.net<0?"l":"p":""}"${i===m?' aria-current="step"':""}>${T(s)}</li>`}).join("")}</ol><dl class="facts">${f(U("bank"),eur(S.cash),"",S.cash<0)}${f(U("stock"),num(S.stock.n),U("units"))}${f(U("rep"),Math.round(S.rep),U("of100"))}${f(U("profit"),eur(y.net),"",y.net<0)}</dl>`}
+const topic=k=>{const [jc,lc]=W.ev[k].at,p=S.lvl==="l"?(GA?"../gno/#":"../leaving-cert-business/#")+lc:(GA?"../staidear-gno/#":"../junior-cycle-business/#")+jc;return`<a class="line noprint" href="${p}">${U("learn")}</a>`};
+
+/* ---------- accounts ---------- */
+const n=(v,brk)=>`<td class="n${v<0&&!brk?" neg":""}">${brk&&Math.round(v)?"("+num(v)+")":(v<0?"−":"")+num(v)}</td>`;
+function plTable(list,heads,flash){const p=W.pl,L=S.lvl==="l",r=(k,f,c="",brk)=>`<tr class="${c}"><th scope="row">${T(typeof k==="string"?p[k]:k)}</th>${list.map(x=>n(f(x),brk)).join("")}</tr>`,any=k=>list.some(x=>x[k]);
+ return`<table class="led${flash?" flash":""}"><thead><tr><td></td>${heads.map(h=>`<th scope="col" class="n">${h} €</th>`).join("")}</tr></thead><tbody class="${flash?"flash":""}">${r("sales",x=>x.sales)}${r("open",x=>x.openStock,"in")}${r("purch",x=>x.purchases,"in")}${r("close",x=>x.stockVal===undefined?x.closeStock:x.stockVal,"in",1)}${r("cos",x=>x.cos,"",1)}${r(list.every(x=>x.gross<0)?"grossl":"gross",x=>x.gross,"sum")}${any("claim")?r("claim",x=>x.claim):""}
+ <tr class="hd"><th scope="rowgroup" colspan="${list.length+1}">${T(p.less)}</th></tr>${["wages","running","ads","other"].map(k=>r(k,x=>x[k],"in")).join("")}${L?r("bad",x=>x.bad,"in"):""}${r("interest",x=>x.interest,"in")}${L?r("dep",x=>x.dep,"in"):""}${r("exp",x=>x.expenses,"",1)}${r(list.every(x=>x.net<0)?"netl":"net",x=>x.net,"sum")}${list.some(x=>x.tax)?r("tax",x=>x.tax||0,"",1)+r("after",x=>x.after===undefined?x.net:x.after,"sum"):""}</tbody></table>`}
+function bsTable(cols,heads){const b=W.bs,L=S.lvl==="l",r=(k,f,c="",brk)=>`<tr class="${c}"><th scope="row">${T(b[k])}</th>${cols.map(x=>n(f(x),brk)).join("")}</tr>`,hd=k=>`<tr class="hd"><th scope="rowgroup" colspan="${cols.length+1}">${T(b[k])}</th></tr>`;
+ return`<table class="led"><thead><tr><td></td>${heads.map(h=>`<th scope="col" class="n">${h} €</th>`).join("")}</tr></thead><tbody>${hd("own")}${r("machines",x=>x.assets,"in")}${L?r("dep",x=>x.dep,"in",1):""}${r("stock",x=>x.stock,"in")}${L?r("debt",x=>x.debt,"in"):""}${r("bank",x=>x.bank,"in")}${r("total",x=>x.assets-x.dep+x.stock+x.debt+x.bank,"sum")}${hd("owes")}${r("over",x=>x.over,"in")}${cols.some(x=>x.tax)?r("taxd",x=>x.tax,"in"):""}${r("loan",x=>x.loan,"in")}${r("tl",x=>x.over+x.tax+x.loan)}${r("net",x=>x.net,"sum")}${hd("fin")}${r("cap",x=>x.capital,"in")}${r(cols.every(x=>x.profit<0)?"lossk":"prof",x=>x.profit,"in")}${r("total2",x=>x.capital+x.profit,"sum")}</tbody></table><p class="soft">${T(b.same)}</p>`}
+W.bs.total2=["Total","Iomlán"];
+function cfTable(){const c=W.cf,L=S.lvl==="l",H=W.months.map((_,i)=>S.hist[i]),r=(k,f,cl="")=>`<tr class="${cl}"><th scope="row">${T(c[k])}</th>${H.map(h=>h?n(f(h)):"<td></td>").join("")}</tr>`,tin=h=>h.cashSales+h.fromDebt+h.claim+h.loanIn,tout=h=>h.purchases+h.wages+h.running+h.ads+h.other+h.interest+h.machine+h.repay;
+ return`<table class="cft"><thead><tr><td></td>${W.short.map(s=>`<th scope="col" class="n">${T(s)} €</th>`).join("")}</tr></thead><tbody>${r("cash",h=>h.cashSales)}${L?r("debt",h=>h.fromDebt):""}${H.some(h=>h&&h.claim)?r("claim",h=>h.claim):""}${r("loan",h=>h.loanIn)}${r("tin",tin,"sum")}${r("mat",h=>h.purchases)}${["wages","running","ads","other","interest","machine","repay"].map(k=>r(k,h=>h[k])).join("")}${r("tout",tout,"sum")}${r("net",h=>tin(h)-tout(h))}${r("open",h=>h.open)}${r("close",h=>h.cash,"sum")}</tbody></table><p class="soft">${T(c.note)}</p>`}
+function graphs(){const G=(title,vals,line,lim)=>{const w=700,h=250,l=74,b=26,mx=Math.max(1000,...vals),mn=Math.min(0,...vals,lim?-Y.K.odLimit:0),raw=(mx-mn)/4,p=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].find(k=>k*p>=raw)*p,t=Math.ceil(mx/st)*st,o=Math.floor(mn/st)*st,Yv=v=>10+(h-b-10)*(t-v)/(t-o),cw=(w-l)/12,X=i=>l+cw*(i+.5);let g="";for(let v=o;v<=t;v+=st)g+=`<line x1="${l}" x2="${w}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="var(--line)"/><text x="${l-8}" y="${Yv(v)+5}" text-anchor="end">${eur(v)}</text>`;
+  g+=W.short.map((s,i)=>`<text x="${X(i)}" y="${h-5}" text-anchor="middle">${T(s)}</text>`).join("");
+  if(lim)g+=`<line x1="${l}" x2="${w}" y1="${Yv(-Y.K.odLimit)}" y2="${Yv(-Y.K.odLimit)}" stroke="var(--down)" stroke-width="2" stroke-dasharray="7 5"/><text x="${w-4}" y="${Yv(-Y.K.odLimit)-6}" text-anchor="end" style="fill:var(--down)">${T(W.gr.limit)}</text>`;
+  const tt=(i,v)=>`<title>${mon(i)}: ${eur(v)}</title>`;
+  g+=line?`<path d="M${vals.map((v,i)=>X(i).toFixed(1)+" "+Yv(v).toFixed(1)).join("L")}" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round"/>`+vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Yv(v)}" r="5" fill="var(--act)">${tt(i,v)}</circle>`).join(""):vals.map((v,i)=>`<rect x="${X(i)-cw*.33}" y="${Yv(Math.max(0,v))}" width="${cw*.66}" height="${Math.max(1,Math.abs(Yv(v)-Yv(0)))}" rx="3" fill="${v<0?"var(--down)":"var(--up)"}">${tt(i,v)}</rect>`).join("");
+  g+=`<line x1="${l}" x2="${w}" y1="${Yv(0)}" y2="${Yv(0)}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  return`<figure class="gr"><figcaption>${title}</figcaption><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}: ${vals.map((v,i)=>mon(i)+" "+eur(v)).join(", ")}">${g}</svg></figure>`};
+ return G(T(W.gr.bank),S.hist.map(h=>h.cash),1,1)+G(T(W.gr.profit),S.hist.map(h=>h.net))}
+function books(){if(!S.hist.length)return`<section class="books"><h2>${U("acc")}</h2><p class="soft">${U("noacc")}</p></section>`;return`<section class="books"><h2>${U("acc")}</h2><div class="tabs" role="tablist">${["pl","bs","cf","gr"].map(k=>`<button role="tab" type="button" id="t-${k}" aria-controls="book" data-tab="${k}">${U(k)}</button>`).join("")}</div><div class="book" id="book" role="tabpanel" tabindex="0"></div></section>`}
+function book(){const el=document.getElementById("book");if(!el)return;box.querySelectorAll("[data-tab]").forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});el.setAttribute("aria-labelledby","t-"+tab);
+ const k=S.hist.length,h=S.hist[k-1];el.innerHTML=tab==="pl"?plTable([h,Y.year(S)],[mon(h.m),U("year")],fresh):tab==="bs"?bsTable([Y.balance(S,k),Y.balance(S,k-1)],[T(W.bs.at)+" "+T(W.short[k-1]),k>1?T(W.bs.at)+" "+T(W.short[k-2]):T(W.bs.opened)]):tab==="cf"?cfTable():graphs()}
+function tabs(){box.querySelectorAll("[data-tab]").forEach(b=>{b.onclick=()=>{tab=b.dataset.tab;book()};b.onkeydown=e=>{const o=["pl","bs","cf","gr"],d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;tab=o[(o.indexOf(tab)+d+4)%4];book();document.getElementById("t-"+tab).focus()}});book()}
+const foot=()=>`<div class="foot">${phase==="setup"||phase==="end"?"":`<div id="ag"><button class="line noprint" type="button" data-again>${U("again")}</button></div>`}<p class="soft">${phase==="setup"?"":T(W.end.code)(S.code)+" "}${T(W.foot)}</p></div>`;
+function show(html,quiet){box.innerHTML=html+foot();tabs();const a=box.querySelector("[data-again]");if(a)a.onclick=()=>{const g=document.getElementById("ag");g.innerHTML=`<p><b>${U("sure")}</b></p><div class="row"><button class="line" type="button" data-y>${U("sy")}</button><button class="line" type="button" data-n>${U("sn")}</button></div>`;g.querySelector("[data-y]").onclick=setup;g.querySelector("[data-n]").onclick=draw;g.querySelector("[data-n]").focus()};
+ if(quiet)return;const h=box.querySelector("[data-focus]");if(h){h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)}}
+
+/* ---------- set up ---------- */
+const radio=(nm,v,on,html)=>`<label><input type="radio" name="${nm}" value="${v}"${on?" checked":""}><span>${html}</span></label>`;
+function setup(o){const p=o&&o.co?o:{},was=read(KEY),can=was&&was.S&&was.S.v===1&&was.phase!=="end"&&!S,lvl=p.lvl||(Q.has("lc")?"l":"j"),best=read(BEST)||[];phase="setup";
+ show(`<h1 data-focus>${U("title")}</h1><p style="max-width:62ch;font-size:19px">${U("lead")}</p>${can?`<p><button class="big" type="button" data-cont>${U("cont")}</button></p>`:""}<form class="setup">
+ <fieldset class="wide"><legend>${U("what")}</legend><div class="opts prods">${Object.keys(Y.COS).map((k,i)=>`<label><input type="radio" name="co" value="${k}"${(p.co||"hoodies")===k?" checked":""}><svg viewBox="0 0 56 52" aria-hidden="true">${item(k,0,0,1,COL[k][1])}</svg><b>${T(W.cos[k].n)}</b><small>${T(W.cos[k].d)}</small></label>`).join("")}</div></fieldset>
+ <div><label class="lab" for="nm">${U("name")}</label><input type="text" id="nm" maxlength="24" autocomplete="off" value="${esc(p.name||U("def"))}"></div>
+ <fieldset><legend>${U("level")}</legend><div class="opts">${radio("lvl","j",lvl==="j",U("lj"))}${radio("lvl","l",lvl==="l",U("ll"))}</div><p class="soft" data-lvl></p></fieldset>
+ <fieldset><legend>${U("loan")}</legend><div class="opts">${[0,5000,10000].map(v=>radio("loan",v,(p.loan===undefined?5000:p.loan)===v,eur(v))).join("")}</div><p class="soft">${U("loand")}</p></fieldset>
+ <fieldset><legend>${U("ins")}</legend><div class="opts">${radio("ins",1,p.ins!==false,U("insy"))}${radio("ins",0,p.ins===false,U("insn"))}</div><p class="soft">${U("insd")}</p></fieldset>
+ <div><label class="lab" for="cd">${U("code")}</label><input class="code" type="text" inputmode="numeric" id="cd" maxlength="6" autocomplete="off" value="${esc(p.code||(/^\d{1,6}$/.test(Q.get("code")||"")?Q.get("code"):newCode()))}"><p class="soft">${U("coded")}</p></div>
+ <div style="align-self:center"><button class="big">${U("open")}</button></div></form>${best.length?`<div class="paper"><h2>${T(W.end.mine)}</h2>${bestTable(best)}</div>`:""}`,!o);
+ const f=box.querySelector("form"),lv=()=>f.querySelector("[data-lvl]").textContent=U(f.lvl.value==="l"?"lld":"ljd");lv();f.onchange=lv;const c=box.querySelector("[data-cont]");if(c)c.onclick=()=>{S=was.S;D=was.D;phase=was.phase;draw()};
+ f.onsubmit=e=>{e.preventDefault();S=Y.start({code:document.getElementById("cd").value.replace(/\D/g,"")||newCode(),lvl:f.lvl.value,co:f.co.value,name:document.getElementById("nm").value.trim()||U("def"),ins:f.ins.value==="1",loan:+f.loan.value});tab="pl";month()}}
+const bestTable=b=>`<table class="res"><tbody>${b.map(x=>`<tr><td>${esc(x.name)}</td><td>${T(W.cos[x.co].n)}, ${U(x.lvl==="l"?"ll":"lj")}</td><td class="n">${eur(x.net)}</td></tr>`).join("")}</tbody></table>`;
+
+/* ---------- each month ---------- */
+function month(){Y.draw(S);D={price:S.last.price,make:S.last.make,ads:S.last.ads,qual:S.last.qual,staff:S.staff,machine:false,borrow:false};phase=S.ev?"event":"plan";fresh=false;draw()}
+function draw(){save();({event,plan,report,end})[phase]()}
+function event(){const e=W.ev[S.ev],o=S.evOut,arg=[S.ev==="order"?Math.round(Y.COS[S.co].base*.05)*10:0,S.lvl==="l",eur,o?o.debt:S.debt],s=T(e.s),story=typeof s==="function"?s(...arg):s;
+ show(head(S.m)+`<section class="event"><p class="kick">${U("surprise")}, ${mon(S.m)}</p><h2 data-focus>${T(e.t)}</h2>${o?`<p><b>${T(e.c[o.i])}.</b> ${T(e.o[o.out])}</p><p>${T(e.k)}</p><div class="row" style="margin-top:16px"><button class="big" type="button" data-go>${U("toplan")}</button>${topic(S.ev)}</div>`:`<p>${story}</p><div class="chs">${e.c.map((c,i)=>{const k=Y.EV[S.ev].cost[i];return`<button type="button" data-c="${i}"${Y.canChoose(S,i)?"":" disabled"}>${T(c)}${k?`<span>${U("needs")}: ${eur(k)}</span>`:""}</button>`}).join("")}</div>`}</section>`+books());
+ box.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{Y.choose(S,+b.dataset.c);draw()});const g=box.querySelector("[data-go]");if(g)g.onclick=()=>{phase="plan";draw()}}
+
+function plan(){const c=Y.COS[S.co],m=mon(S.m),maxMake=()=>Math.floor(Math.min(Y.labour(S,5),Y.machineCap(S,true))/10)*10,out=Math.floor(c.rate*S.outX);
+ const dec=(k,lab,min,max,st,hint)=>`<div class="dec"><div class="top"><b id="l-${k}">${lab}</b><output data-o="${k}"></output></div><div class="sl"><button type="button" data-d="${k}" data-s="${-st}" aria-label="${lab}: −${st}">−</button><input type="range" data-k="${k}" min="${min}" max="${max}" step="${st}" aria-labelledby="l-${k}"><button type="button" data-d="${k}" data-s="${st}" aria-label="${lab}: +${st}">+</button></div><p class="soft" data-h="${k}">${hint}</p></div>`;
+ const mx=Math.max(...c.season);
+ show(head(S.m)+`<h2 data-focus>${U("plan")(m)}</h2>${S.order?`<p class="note" data-ord></p>`:""}<div class="two plan"><div>
+ ${dec("price",U("price"),c.min,c.max,1,U("priceh")(c.ref))}${dec("make",U("make"),0,maxMake(),10,"")}${dec("staff",U("staff"),0,5,1,U("staffh")(eur(S.wage),out))}${dec("ads",U("ads"),0,Y.K.adMax,100,U("adsh"))}
+ <fieldset class="dec"><legend class="lab">${U("qual")}</legend><div class="opts">${W.quality.map((q,i)=>radio("qual",i,D.qual===i,T(q))).join("")}</div><p class="soft">${U("qualh")(...[0,1,2].map(i=>eur2(Y.unitCost(S,i))))}</p></fieldset>
+ <div class="dec">${S.machines.length<3?`<label class="tick"><input type="checkbox" data-b="machine"${D.machine?" checked":""}>${U("machine")(T(W.cos[S.co].mc).toLowerCase())}</label>`:""}${S.loan+Y.K.loanStep<=Y.K.loanMax?`<label class="tick"><input type="checkbox" data-b="borrow"${D.borrow?" checked":""}>${U("borrow")}</label>`:""}</div>
+ <div class="dec"><b>${U("busy")}</b><svg viewBox="0 0 480 96" style="display:block;width:100%;max-width:560px;margin-top:8px" role="img" aria-label="${U("busy")}: ${c.season.map((v,i)=>mon(i)+" "+Math.round(v/mx*100)+"%").join(", ")}">${c.season.map((v,i)=>`<rect x="${i*40+4}" y="${74-70*v/mx}" width="32" height="${70*v/mx}" rx="3" fill="${i===S.m?"var(--gold)":"var(--act)"}" ${i===S.m?'stroke="var(--ink)" stroke-width="1.5"':'opacity=".65"'}/><text x="${i*40+20}" y="91" text-anchor="middle" font-size="13" fill="var(--soft)">${T(W.short[i])}</text>`).join("")}</svg></div></div>
+ <div class="check"><h3>${U("check")}</h3><div data-chk></div><p data-warn role="status"></p><button class="big" type="button" data-run style="width:100%">${U("go")(m)}</button><div data-res style="margin-top:18px"></div></div></div>`+books());
+ const q=s=>box.querySelector(s),L=S.lvl==="l";
+ const upd=()=>{const p=Y.plan(S,D),row=(a,b,cl="")=>`<tr class="${cl}"><td>${a}</td><td class="n">${b}</td></tr>`;
+  ["price","make","staff","ads"].forEach(k=>{q(`[data-k=${k}]`).value=D[k];q(`[data-o=${k}]`).textContent=k==="price"||k==="ads"?eur(D[k]):num(D[k])});
+  q("[data-h=make]").textContent=U("makeh")(num(Y.labour(S,D.staff)),num(Y.machineCap(S,D.machine)));
+  if(S.order)q("[data-ord]").textContent=U("order")(S.order.n,eur2(D.price*S.order.f));
+  q("[data-chk]").innerHTML=`<table><tbody>${row(U("mat"),eur(p.mat))}${row(U("ads"),eur(D.ads))}${p.people?row(U("people"),eur(p.people)):""}${p.machine?row(U("newm"),eur(p.machine)):""}${row(U("before"),eur(p.upfront),"sum")}${row(p.borrow?U("havel"):U("have"),eur(Math.max(0,p.room)))}${row(U("later"),eur(p.later))}</tbody></table><p style="margin-top:14px"><b>${U("even")}: ${p.even===null?"–":num(p.even)+" "+U("units")}</b></p><p class="soft">${p.even===null?U("noeven"):U("evenh")(eur(p.fixed),eur(D.price),eur2(p.unit),eur2(p.contrib),num(p.even))+(p.even>S.stock.n+D.make?" "+U("evenx"):"")}</p>`;
+  const w=p.tooMany?"tooMany":p.tooDear?"tooDear":p.room-p.upfront-p.later<0&&p.room-p.upfront-p.later+Math.min(S.stock.n+D.make,Y.expected(S,D))*D.price*(L?.7:1)*.7+S.debt<0?"risk":"",e=q("[data-warn]"),t=w?U(w):"";if(e.textContent!==t)e.textContent=t;e.className=w?"warn":"";q("[data-run]").disabled=p.tooMany||p.tooDear;
+  q("[data-res]").innerHTML=S.known?`<h3>${U("rt")}</h3><table class="res"><thead><tr><th>${U("rp")}</th><th class="n">${U("rc")}</th><th class="n">${U("rs")}</th></tr></thead><tbody>${[-.25,-.12,0,.12,.25].map(f=>{const pr=Math.max(1,Math.round(D.price*(1+f))),x=Math.round(Y.expected(S,{...D,price:pr})/10)*10;return`<tr${f?"":' style="background:var(--mark)"'}><td>${eur(pr)}</td><td class="n">${num(x)}</td><td class="n">${eur(x*pr)}</td></tr>`}).join("")}</tbody></table>`:`<button class="line" type="button" data-rs${S.cash+Y.K.odLimit<Y.K.research?" disabled":""}>${U("research")}</button><p class="soft">${U("researchh")}</p>`;
+  const r=q("[data-rs]");if(r)r.onclick=()=>{Y.research(S);save();q(".facts dd").textContent=eur(S.cash);q(".facts dd").className=S.cash<0?"neg":"";upd()};save()};
+ box.querySelectorAll("[data-k]").forEach(i=>i.oninput=()=>{D[i.dataset.k]=+i.value;upd()});
+ box.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=q(`[data-k=${b.dataset.d}]`);D[b.dataset.d]=Math.max(+i.min,Math.min(+i.max,D[b.dataset.d]+ +b.dataset.s));upd()});
+ box.querySelectorAll("[name=qual]").forEach(i=>i.onchange=()=>{D.qual=+i.value;upd()});box.querySelectorAll("[data-b]").forEach(i=>i.onchange=()=>{D[i.dataset.b]=i.checked;upd()});
+ D.make=Math.min(D.make,maxMake());upd();q("[data-run]").onclick=()=>{if(!Y.run(S,D))return;phase="report";fresh=true;draw()}}
+
+function tips(h){const t=W.tip,o=[],prev=S.hist[S.hist.length-2],stockUp=h.stockVal-h.openStock,L=S.lvl==="l",all=h.sold+h.ordered,fixed=h.expenses,even=h.unitContrib>0?Math.ceil(fixed/h.unitContrib):0;
+ if(h.ordered)o.push(h.ordShort?T(t.ordno):T(t.ordok)(h.ordered,eur(h.sales-h.sold*h.d.price)));
+ if(h.unitContrib<=0)o.push(T(t.lossunit));else if(!h.ordered)o.push(T(all>=even?t.above:t.below)(num(even),num(all)));
+ if(h.lost>Math.max(5,h.dem*.05)&&h.unitContrib>0)o.push(T(t.lost)(num(h.lost),eur(h.lost*h.unitContrib)));
+ if(h.stockN>h.dem*.4&&h.stockVal>500)o.push(T(t.over)(eur(h.stockVal)));
+ const fell=h.open-h.cash;if(h.net>0&&fell>50){const c=[["machine",h.machine-h.loanIn],["stock",stockUp],["debt",L?h.debt-(prev?prev.debt:0):0],["loan",h.repay]].sort((a,b)=>b[1]-a[1])[0];if(c[1]>0)o.push(T(t.profitcash)(eur(h.net),eur(fell),T(t.why[c[0]])))}
+ if(h.cash<0)o.push(T(t.overd)(eur(-h.cash)));
+ if(h.rep-h.repBefore>2.5)o.push(T(t.repup));else if(h.rep-h.repBefore<-1.5)o.push(T(t.repdown));
+ return o.slice(0,4)}
+function report(){const h=S.hist[S.hist.length-1],B=(v,l,c="")=>`<li><b class="${c}">${v}</b>${l}</li>`;
+ show(head(h.m,h)+`<h2 data-focus>${U("report")(mon(h.m))}</h2><ul class="how">${B(num(h.dem),U("wanted"))}${B(num(h.sold+h.ordered),U("sold"))}${B(num(h.stockN),U("left"))}${B(eur(Math.abs(h.net)),U(h.net<0?"netl":"net"),h.net<0?"neg":"")}</ul><ul class="tips">${tips(h).map(x=>`<li>${x}</li>`).join("")}</ul><button class="big" type="button" data-next>${S.over?U("finish"):U("next")(mon(S.m))}</button>`+books());
+ fresh=false;box.querySelector("[data-next]").onclick=()=>{if(S.over){phase="end";const y=Y.year(S),b=read(BEST)||[];if(S.over==="year"){b.push({name:S.name,co:S.co,lvl:S.lvl,code:S.code,net:y.net});b.sort((p,q)=>q.net-p.net);write(BEST,b.slice(0,5))}draw()}else month()}}
+
+function end(){const g=Y.grade(S),E=W.end,y=Y.year(S),k=S.hist.length,b=Y.balance(S,k),L=S.lvl==="l",H=S.hist,srt=[...H].sort((p,q)=>q.net-p.net),hi=srt[0],lo=srt[k-1],miss=H.filter(h=>h.unitContrib>0&&h.lost>0),mn=miss.reduce((a,h)=>a+h.lost,0),mv=miss.reduce((a,h)=>a+h.lost*h.unitContrib,0),ex=["wages","running","ads","other","bad","interest","dep"].map(x=>[x,y[x]]).sort((p,q)=>q[1]-p[1])[0],li=[];
+ li.push(T(hi.net<0?E.bestl:E.best)(mon(hi.m),eur(Math.abs(hi.net))));if(lo.net<0&&lo!==hi)li.push(T(E.worst)(mon(lo.m),eur(-lo.net)));li.push(mn>y.sold*.02?T(E.missed)(num(mn),eur(mv)):T(E.nomiss));if(y.sales)li.push(T(E.big)(T(W.pl[ex[0]]),eur(ex[1]),Math.round(ex[1]/y.sales*100)));if(H[k-1].stockN)li.push(T(E.stock)(num(H[k-1].stockN),eur(H[k-1].stockVal)));li.push(T(E.rep)(Math.round(S.rep)));
+ const R=(a,v,c="")=>v||c?`<tr class="${c}"><td>${T(E.br[a])}</td>${n(v)}</tr>`:"",cl=b.over+b.tax,pc=v=>(v<0?"−":"")+Math.abs(v).toFixed(1)+"%",rat=(q,v)=>`<div><dt>${T(E[q])}</dt><dd>${v}</dd><p class="soft">${T(E.rh[q])}</p></div>`,capE=b.net+b.loan;
+ const heads=[S.over==="year"?U("yearf"):U("year")],best=read(BEST)||[];
+ show(head(k-1)+`<h1 data-focus>${T(E.t[g])}</h1><p style="font-size:19px;max-width:66ch">${T(E.s[g])}</p><div class="row noprint"><button class="big" type="button" data-fresh>${T(E.fresh)}</button><button class="line" type="button" data-same>${T(E.same)}</button><button class="line" type="button" data-print>${T(E.print)}</button></div>
+ <div class="paper"><h2>${T(E.shape)}</h2><ul class="tips">${li.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="paper"><h2>${T(E.final)}: ${esc(S.name)}</h2><div class="fin"><div><h3 style="margin:14px 0 4px">${U("pl")}</h3>${plTable([y],heads)}</div><div><h3 style="margin:14px 0 4px">${U("bs")}</h3>${bsTable([b],[T(W.bs.at)+" "+T(W.short[k-1])])}</div></div></div>
+ ${y.sales?`<div class="paper"><h2>${T(E.ratios)}</h2><dl class="rat">${rat("gm",pc(y.gross/y.sales*100))}${rat("nm",pc(y.net/y.sales*100))}${L?rat("cr",cl?((b.stock+b.debt+b.bank)/cl).toFixed(1)+" : 1":`<span style="font-size:17px">${T(E.none)}</span>`)+(capE>0?rat("roce",pc((y.net+y.interest)/capE*100)):""):""}</dl></div>`:""}
+ <div class="fin"><div class="paper"><h2>${T(E.bridge)}</h2><table class="led" style="margin-top:10px"><tbody>${R("net",y.net," ")}${R("dep",y.dep)}${R("stock",-y.closeStock)}${R("debt",-b.debt)}${R("loan",y.loanIn)}${R("repay",-y.repay)}${R("machine",-y.machine)}${R("ch",y.cash-y.open,"sum")}</tbody></table></div><div class="paper"><h2>${T(E.think)}</h2><ol class="tips">${E.q.map(x=>`<li>${T(x)}</li>`).join("")}</ol></div></div>
+ ${best.length?`<div class="paper noprint"><h2>${T(E.mine)}</h2>${bestTable(best)}</div>`:""}`+books());
+ const o={co:S.co,name:S.name,lvl:S.lvl,loan:S.setup.loan,ins:S.ins},q=s=>box.querySelector(s);q("[data-same]").onclick=()=>setup({...o,code:S.code});q("[data-fresh]").onclick=()=>setup({...o,code:newCode()});q("[data-print]").onclick=()=>window.print()}
+setup();
+})();

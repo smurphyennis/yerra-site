@@ -59,6 +59,10 @@ What is here
                            class-quiz/ is the battle itself (?ga for Irish, ?s=folder picks a subject, &t=topic a topic):
                            subjects.js lists the subjects, quiz.js reads the questions from each subject's own page, so
                            correct a question there. A new subject page needs a line in subjects.js and the script tag
+  yerra-company.js         the links to the Run a company game on the Business, Accounting, Enterprise and Transition Year
+                           pages (topics are listed at the top of the file). run-a-company/ is the game (?ga for Irish,
+                           ?jc or ?lc sets the level, ?code=1234 sets the game code): engine.js holds the rules and
+                           numbers, data.js the words in both languages, game.js the screen
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-explore.js         the Explore (Taiscéal) tab on the five Junior Cycle subjects in Irish: stair, matamaitic,
