@@ -18,6 +18,8 @@ What is here
   jcsp/                    JCSP hub
   an-tsraith-shoisearach/  Junior Cycle as Gaeilge hub
   an-ardteist/             Leaving Cert as Gaeilge hub
+  privacy/                 the privacy page, linked from the front page (mine.js), For parents and For teachers. Update it
+                           whenever the site starts to collect, send or load anything new
   for-parents/             the For parents page, linked from the front page (mine.js). Each year, update its
                            key dates (each one hides itself once it has passed), exam fee and book scheme link
   fonts/                   the fonts, stored here so that no page loads anything from Google. A new page links
