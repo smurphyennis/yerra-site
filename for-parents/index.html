@@ -41,6 +41,10 @@ h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px}
 .paper .lead,.paper .small{color:#46585d}
 .paper a{color:#0b5c69;font-weight:600}
 .small{font-size:15px;margin:16px 0 0}
+.who{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.who img{width:150px;height:auto;border-radius:18px;display:block}
+.who p{margin:0;max-width:62ch}.who p+p{margin-top:10px}
+@media(max-width:560px){.who{grid-template-columns:1fr;gap:16px}.who img{width:120px}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px 36px}
 .two h3{font-size:23px;margin-bottom:8px}
 .two p{margin:0 0 12px;font-size:16px}
@@ -65,9 +69,16 @@ td{font-variant-numeric:tabular-nums}
 <p>A plain guide for parents and guardians: how to use this site with your child, how secondary school assessment works now, the dates to watch and where to get help.</p>
 <nav class="jump" aria-label="On this page"><a href="#site">Using Yerra</a><a href="#exams">Exams explained</a><a href="#dates">Key dates</a><a href="#home">Helping at home</a><a href="#supports">Supports and costs</a><a href="#words">School words</a><a href="#talk">Someone to talk to</a></nav></header>
 
+<section class="paper who" id="who" aria-labelledby="who-h">
+<img src="../sean-murphy-portrait.jpg" alt="Sean Murphy" width="480" height="560">
+<div><h2 id="who-h">Who's behind Yerra?</h2>
+<p>I'm Sean Murphy, a teacher with 20 years' experience of Leaving Cert Maths, Applied Maths and Physics. I also teach the new Leaving Cert Computer Science course, and I have taught Junior Cycle Science and Coding for many years.</p>
+<p>I made Yerra to bring good study resources together in one free place, and I hope it helps your family. <a href="../#about">More about me</a></p></div>
+</section>
+
 <section id="site" aria-labelledby="site-h"><h2 id="site-h">Using Yerra with your child</h2>
 <div class="cards">
-<article class="card"><h3>What it is</h3><p>A free study site for Junior Cycle and Leaving Cert, made by a secondary school teacher. Topics have notes, flashcards and quizzes, and many have something to try out on screen.</p></article>
+<article class="card"><h3>What it is</h3><p>A free study site for Junior Cycle and Leaving Cert, with no sign-up. Topics have notes, flashcards and quizzes, and many have something to try out on screen.</p></article>
 <article class="card"><h3>Where to start</h3><p>Pick <a href="../junior-cycle/">Junior Cycle</a> or <a href="../leaving-cert/">Leaving Cert</a> and open a subject. On the front page, "Choose my subjects" keeps your child's own subjects ready for next time.</p></article>
 <article class="card"><h3>Privacy</h3><p>There is no account to set up. Chosen subjects and ticks are saved only on the device being used, so they won't appear on another phone or computer. Visits to pages are counted, but not who made them.</p></article>
 <article class="card"><h3>In Irish and other programmes</h3><p>There are pages for students learning <a href="../an-tsraith-shoisearach/">Junior Cycle</a> and <a href="../an-ardteist/">Leaving Cert</a> through Irish, and for <a href="../transition-year/">Transition Year</a>, <a href="../lca/">Leaving Cert Applied</a>, <a href="../jcsp/">JCSP</a> and <a href="../aen/">additional educational needs</a>.</p></article>
