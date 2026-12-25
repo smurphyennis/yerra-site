@@ -30,6 +30,9 @@ What is here
                            statistics-lab/ is the same lab as a full page (?ga for Irish)
   yerra-probability.js     the Probability lab tab on the maths probability topics (listed at the top
                            of the file). probability-lab/ is the same lab as a full page (?ga for Irish).
+  yerra-chemlab.js         the Virtual lab tab on the Chemistry and Science topics (listed at the top of the file), and the
+                           link on those subjects' home screens. chemistry-lab/ is the full page (?ga for Irish):
+                           data.js holds the experiments and their words in both languages, lab.js draws and runs them
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-explore.js         the Explore (Taiscéal) tab on the five Junior Cycle subjects in Irish: stair, matamaitic,
