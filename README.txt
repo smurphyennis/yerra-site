@@ -33,6 +33,10 @@ What is here
   yerra-chemlab.js         the Virtual lab tab on the Chemistry and Science topics (listed at the top of the file), and the
                            lab door on those subjects' home screens. chemistry-lab/ is the full page (?ga for Irish):
                            data.js holds the experiments and their words in both languages, lab.js draws and runs them
+  yerra-music.js           the Music studio and Ear trainer cards on the Music pages, and the links under the topics listed at
+                           the top of the file. music-studio/ writes tunes: tune.js holds the music rules and ready-made
+                           openings, studio.js the page, notation.js draws sheet music, sound.js plays samples/ (recorded
+                           instruments). ear-trainer/ uses the same sound and notation. ?ga for Irish on both
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-explore.js         the Explore (Taiscéal) tab on the five Junior Cycle subjects in Irish: stair, matamaitic,
