@@ -49,7 +49,7 @@ const css=`.yg-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margi
 .yg .yg-kb{display:flex;flex-wrap:wrap;gap:6px;max-width:560px;margin:10px 0}.yg .yg-kb button{flex:0 0 44px;padding:6px 0;text-align:center}
 .yg .yg-cardw{border:3px solid #1a5fb4;border-radius:16px;padding:14px 16px;max-width:420px;margin:10px 0}.yg .yg-cardw .yg-big{font:700 26px/1.25 Lexend,system-ui,sans-serif;margin:0 0 8px;overflow-wrap:anywhere}.yg .yg-cardw ul{margin:4px 0 0;padding:0;list-style:none}.yg .yg-cardw li{padding:4px 0;font-size:18px}
 .yg .yg-four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}@media(min-width:560px){.yg .yg-four{grid-template-columns:repeat(4,minmax(0,1fr))}}.yg .yg-four button{min-height:62px;padding:6px 8px;font-size:15px;text-align:center;overflow-wrap:anywhere}
-.yg .yg-wheel{position:relative;width:min(100%,300px);margin:6px auto 10px}.yg .yg-wheel svg{display:block;width:100%;transition:transform 2.6s cubic-bezier(.15,.7,.2,1)}.yg .yg-wheel:before{content:"";position:absolute;z-index:1;left:50%;top:-4px;translate:-50% 0;border:13px solid transparent;border-top:22px solid #c0392b;border-bottom:0}
+.yg .yg-wheel{position:relative;overflow-x:clip;width:min(100%,300px);margin:6px auto 10px}.yg .yg-wheel svg{display:block;width:100%;transition:transform 2.6s cubic-bezier(.15,.7,.2,1)}.yg .yg-wheel:before{content:"";position:absolute;z-index:1;left:50%;top:-4px;translate:-50% 0;border:13px solid transparent;border-top:22px solid #c0392b;border-bottom:0}
 .yg .yg-sky{position:relative;height:330px;overflow:hidden;border:2px solid var(--line,#8888);border-radius:14px;background:linear-gradient(#1a5fb41f,#1a8f4c1f);margin:8px 0}.yg .yg-sky button{position:absolute;top:0;width:31%;padding:8px 6px;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:anywhere;touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.yg .yg-wheel svg{transition:none}}`;
 
@@ -168,7 +168,7 @@ box.append(area,out);go()}};
 /* ---------- 7. Spin a challenge ---------- */
 const spin={id:"spin",n:()=>T("Spin a challenge","Cas an roth"),i:()=>T("Spin the wheel for a key word and a challenge. Play alone, in pairs or as a class.","Cas an roth chun eochairfhocal agus dúshlán a fháil. Imir leat féin, i mbeirteanna nó mar rang."),
 ok:d=>d.K.length>3,
-play(box,d){const G=d.lang?[["Translate",()=>T("Say what it means in English.","Abair cad is brí leis i mBéarla.")],["Act it",()=>T("Act it out. No words!","Léirigh é le geáitsí. Gan focal!")],["Draw it",()=>T("Draw it in 30 seconds.","Tarraing é i 30 soicind.")],["Sentence",()=>T(`Use it in a sentence in ${d.lang}.`,"Úsáid é in abairt.")],["Spell it",()=>T("Look away and spell it out loud.","Féach uaidh agus litrigh os ard é.")],["Three more",()=>T("Say three more words that go with it.","Abair trí fhocal eile a théann leis.")],["Ask it",()=>T(`Ask a question in ${d.lang} with this word in the answer.`,"Cuir ceist a bhfuil an focal seo sa fhreagra.")],["Link it",y=>T(`Use it in one sentence with “${M(y.k)}”.`,`Úsáid é in abairt amháin le “${M(y.k)}”.`)]]
+play(box,d){const G=d.lang?[["Translate",()=>T("Say what it means in English.","Abair cad is brí leis i mBéarla.")],["Act it",()=>T("Act it out. No words!","Léirigh é le geáitsí. Gan focal!")],["Draw it",()=>T("Draw it in 30 seconds.","Tarraing é i 30 soicind.")],["Sentence",()=>T(`Use it in a sentence in ${d.lang}.`,"Úsáid é in abairt.")],["Spell it",()=>T("Look away and spell it out loud.","Féach uaidh agus litrigh os ard é.")],["3 more",()=>T("Say three more words that go with it.","Abair trí fhocal eile a théann leis.")],["Ask it",()=>T(`Ask a question in ${d.lang} with this word in the answer.`,"Cuir ceist a bhfuil an focal seo sa fhreagra.")],["Link it",y=>T(`Use it in one sentence with “${M(y.k)}”.`,`Úsáid é in abairt amháin le “${M(y.k)}”.`)]]
 :[[T("Explain","Mínigh"),()=>T("Explain it in one sentence, in your own words.","Mínigh é in abairt amháin, i d'fhocail féin.")],[T("Draw it","Tarraing"),()=>T("Draw it in 30 seconds. No words or numbers on the page.","Tarraing é i 30 soicind. Gan focail ná uimhreacha ar an leathanach.")],[T("Act it","Aisteoir"),()=>T("Act it out. No words!","Léirigh é le geáitsí. Gan focal!")],[T("Example","Sampla"),()=>T("Give an example, or say where you would meet it.","Tabhair sampla, nó abair cá bhfeicfeá é.")],[T("Teach it","Múin é"),()=>T("Teach it to someone for 30 seconds.","Múin do dhuine eile é ar feadh 30 soicind.")],[T("Link it","Nasc é"),y=>T(`Link it to “${M(y.k)}” in one sentence.`,`Nasc é le “${M(y.k)}” in abairt amháin.`)],[T("Ask it","Ceist"),()=>T("Make up a question with this as the answer.","Cum ceist arb é seo an freagra.")],[T("Exam","Scrúdú"),()=>T("Write a two-mark exam answer about it.","Scríobh freagra scrúdaithe dhá mharc faoi.")]];
 const C=["#1a5fb4","#ffc83d","#1a8f4c","#d9480f"],n=G.length,w=h("div","yg-wheel"),out=say(),bx=h("div","vbox");bx.hidden=true;
 const pt=(a,r)=>[(100+r*Math.sin(a)).toFixed(1),(100-r*Math.cos(a)).toFixed(1)].join(" ");
@@ -201,13 +201,14 @@ const day=()=>{const n=new Date;return Math.floor(Date.UTC(n.getFullYear(),n.get
 /* each topic has its own order of games; the pair moves on every day, and with the swap button */
 const order=(d)=>{const id=String(d.c.t.slug||d.c.t.id||d.title);let s=7;for(const ch of id)s=(s*31+ch.charCodeAt(0))>>>0;const a=GAMES.filter(g=>{try{return g.ok(d)}catch(e){return false}});for(let i=a.length-1;i>0;i--){s=(s*1103515245+12345)>>>0;const j=(s>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return{a,s:s%997}};
 const pair=(o,n)=>{const L=o.a.length,i=(((o.s+n)*2)%L+L)%L;return[o.a[i],o.a[(i+1)%L]]};
-let styled=false;
+let styled=false;const dress=()=>{if(!styled){const s=h("style");s.textContent=css;doc.head.append(s);styled=true}};
 const mount=(el,c,ga)=>{GA=!!ga;const d=info(c),o=order(d);if(o.a.length<2)throw new Error("not enough games for this topic");
-if(!styled){const s=h("style");s.textContent=css;doc.head.append(s);styled=true}
+dress();
 let n=day();const top=h("div","yg-top"),area=h("div");el.textContent="";
 const show=()=>{area.textContent="";pair(o,n).forEach(g=>{const s=h("section","yg ygs-"+g.id),b=h("div");s.append(h("h4","",E(g.n())),h("p","",E(g.i(d))),b);area.append(s);try{g.play(b,d)}catch(e){console.error(e);s.remove()}})};
 top.append(h("span","",T("The two games here change every day.","Athraíonn an dá chluiche anseo gach lá.")));
 if(o.a.length>2)top.append(btn(T("Swap for two other games","Malartaigh iad ar dhá chluiche eile"),()=>{n++;show();const f=area.querySelector("h4");if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}));
 el.append(top,area);show()};
-globalThis.YERRAGAMES={mount,order:c=>order(info(c)).a.map(g=>g.id),play:(id,el,c,ga)=>{GA=!!ga;const g=GAMES.find(x=>x.id===id),b=h("div","yg");el.append(b);g.play(b,info(c))}};
+globalThis.YERRAGAMES={mount,order:c=>order(info(c)).a.map(g=>g.id),/* one game on its own, as "Surprise me" on the front page does */
+play:(id,el,c,ga)=>{GA=!!ga;dress();const g=GAMES.find(x=>x.id===id),d=info(c),s=h("section","yg ygs-"+id),b=h("div");s.append(h("p","",E(g.i(d))),b);el.append(s);g.play(b,d)}};
 })();
