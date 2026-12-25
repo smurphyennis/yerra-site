@@ -91,6 +91,7 @@ const MORE=[
 ["Turing Machine Lab","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Run the simple imaginary machine behind every computer.","turing-machine-lab/"],
 ["Von Neumann Machine","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Look inside a computer as it runs a program, one step at a time.","von-neumann-machine/"],
 ["Bridge builder","Engineering","P2ZTZUz2UAV4gJwZYGfnC9","Design a bridge on a budget, then drive a lorry over it and see where it breaks.","bridge-builder/"],
+["Pulley lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Which side drops, and how fast? Guess, let go and see if you were right.","pulley-lab/"],
 ["Ratio Workshop","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Mix, share and scale to get the hang of ratios.","ratio-workshop/"],
 ["Virtual chemistry lab","JC Science","QKzedLmhLNn89WRXWe1nXN","Mix, heat and test chemicals safely on screen, and see what each one does.","chemistry-lab/?jc"],
 ["Explosions in the chemistry lab","LC Chemistry","4TbvMMnKoRj7ZcQMHNf1mj","Set off reactions you could never try at school, and find out why they go bang.","chemistry-lab/?lc#explosions"],
