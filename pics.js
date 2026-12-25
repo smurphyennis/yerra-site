@@ -44,7 +44,7 @@ const plain=x=>x&&!/[\[\]{}^_`<>]/.test(x);
 const once=(el,f)=>{if(el&&!el._p){el._p=1;f(el)}};
 const run=()=>{const hero=doc.querySelector('.hero');
 /* subject lists on the hub pages */
-doc.querySelectorAll("a.book").forEach(b=>once(b,()=>{const s=b.querySelector("svg"),n=b.querySelector("b").textContent,i=P.b&&P.b[n];if(i===undefined||!s)return;const e=px(i,`--z:${hero?104:190}px;align-self:center;margin:auto;filter:drop-shadow(0 7px 5px #0005)`);s.replaceWith(e)}));
+doc.querySelectorAll("a.book").forEach(b=>once(b,()=>{const s=b.querySelector("svg"),n=b.querySelector("b").textContent,i=P.b&&P.b[n];if(i===undefined||!s)return;const e=px(i,`--z:${hero?"104px":"clamp(92px,15vw,132px)"};align-self:center;margin:auto;filter:drop-shadow(0 7px 5px #0005)`);s.replaceWith(e)}));
 const id=decodeURIComponent(location.hash.slice(1));
 if(P.b){doc.documentElement.classList.add("hub");once(hero,h=>{h.classList.add("ph");const s=scene([]);h.prepend(s)});return}
 doc.querySelectorAll("a.card[href^='#'],button.card,.card[data-id]").forEach(c=>once(c,()=>{const k=(c.getAttribute("href")||"").slice(1),i=P.m&&P.m[k]!==undefined?P.m[k]:P.m?undefined:pick((c.querySelector("h3,b")||c).textContent);if(i===undefined)return;c.classList.add("pc");c.append(px(i))}));
