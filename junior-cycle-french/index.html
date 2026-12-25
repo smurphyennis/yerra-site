@@ -1330,7 +1330,7 @@ T.push({
 id:"francophonie",s:3,lo:["3.1","3.3","3.6"],short:"Francophonie",
 t:"The French-speaking world",fr:"La francophonie",
 sum:[
-"About 320 million people speak French, on every continent. The French-speaking world is called {la francophonie}.",
+"Almost 400 million people speak French, on every continent. The French-speaking world is called {la francophonie}.",
 "In Europe, French is spoken in France, {la Belgique}, {la Suisse}, {le Luxembourg} and {Monaco}.",
 "In North America it's spoken in {le Québec} in Canada, where people call a weekend {la fin de semaine} and a car {un char}!",
 "Many countries in Africa use French: {le Sénégal}, {la Côte d'Ivoire}, {le Mali}, {le Cameroun}, {la République démocratique du Congo}, and French is common in {le Maroc}, {l'Algérie} and {la Tunisie}. Most French speakers in the future will live in Africa.",
@@ -1348,7 +1348,7 @@ quiz:[
 ["On which continent will most French speakers live in the future?",["Africa","Europe","North America","Asia"]],
 ["Which of these is NOT a French-speaking country?",["Portugal","Senegal","Switzerland","Belgium"]],
 ["{La Réunion} is…",["a French island in the Indian Ocean","a meeting in Paris","a Swiss city","a region of Quebec"]],
-["About how many people speak French worldwide?",["320 million","32 million","3 billion","68 million"]],
+["About how many people speak French worldwide?",["400 million","40 million","4 billion","68 million"]],
 ["In Quebec, {la fin de semaine} means…",["the weekend","the end of the year","Friday","the school holidays"]]
 ],
 build:[
@@ -1968,7 +1968,7 @@ route();
 // Pages: #games (menu) and #games/<id>. Best scores are kept in localStorage (<store>-games).
 function GAMES(cfg){
 const ST={
-ga:{games:"Cluichí",gsub:"Cluichí gearra le haghaidh staidéir. Sábháiltear do scór is fearr ar an ngléas seo, ionas gur féidir leat iarracht a dhéanamh é a shárú.",tile:"Rás in aghaidh an chloig: sáraigh do scór is fearr",best:"An scór is fearr",start:"Tosaigh",again:"Imir arís",other:"Roghanna eile",menu:"Na cluichí go léir",score:"Scór",lives:"Saolta",up:"Tá an t-am istigh!",over:"Tá an cluiche thart!",nb:"Scór nua is fearr!",yb:"An scór is fearr agat",runs:"Do chluichí is déanaí",miss:"Cinn le cleachtadh",nomiss:"Botún ar bith. Iontach!",all:"Gach topaic",here:"Anseo",place:"Cá háit a dtéann sé seo ar an líne ama? Brúigh ar bhearna.",first:"Cé acu a tharla ar dtús? Brúigh air.",check:"Seiceáil",hear:"Éist arís",row:"as a chéile",of:"de",solve:"Réitigh:",done:"Chríochnaigh tú gach eachtra!",tap:"Brúigh focal, ansin a bhrí.",setup:"Roghnaigh, ansin brúigh Tosaigh.",sound:"Ní féidir leis an mbrabhsálaí seo labhairt, mar sin níl an cluiche seo ar fáil anseo."},
+ga:{games:"Cluichí",gsub:"Cluichí gearra le haghaidh staidéir. Sábháiltear do scór is fearr ar an ngléas seo, ionas gur féidir leat iarracht a dhéanamh é a shárú.",tile:"Rás in aghaidh an chloig: sáraigh do scór is fearr",best:"An scór is fearr",start:"Tosaigh",again:"Imir arís",other:"Roghanna eile",menu:"Na cluichí go léir",score:"Scór",lives:"Saolta",up:"Tá an t-am istigh!",over:"Tá an cluiche thart!",nb:"Scór nua is fearr!",yb:"An scór is fearr agat",runs:"Do chluichí is déanaí",miss:"Cinn le cleachtadh",nomiss:"Gan aon bhotún. Iontach!",all:"Gach topaic",here:"Anseo",place:"Cá háit a dtéann sé seo ar an líne ama? Brúigh ar bhearna.",first:"Cé acu a tharla ar dtús? Brúigh air.",check:"Seiceáil",hear:"Éist arís",row:"as a chéile",of:"de",solve:"Réitigh:",done:"Chríochnaigh tú gach eachtra!",tap:"Brúigh focal, ansin a bhrí.",setup:"Roghnaigh, ansin brúigh Tosaigh.",sound:"Ní féidir leis an mbrabhsálaí seo labhairt, mar sin níl an cluiche seo ar fáil anseo."},
 en:{games:"Games",gsub:"Quick study games. Each one saves your best score on this device, so you can try to beat it.",tile:"Race the clock and beat your best score",best:"Best",start:"Start",again:"Play again",other:"Other options",menu:"All games",score:"Score",lives:"Lives",up:"Time's up!",over:"Game over!",nb:"New best score!",yb:"Your best",runs:"Your last games",miss:"Ones to practise",nomiss:"No mistakes. Brilliant!",all:"All topics",here:"Here",place:"Where does this go on the timeline? Tap a gap.",first:"Which happened first? Tap it.",check:"Check",hear:"Hear it again",row:"in a row",of:"of",solve:"Solve:",done:"You placed every event!",tap:"Tap a word, then its meaning.",setup:"Choose, then press Start.",sound:"This browser can't speak, so this game isn't available here."}};
 const lg=()=>cfg.lang?cfg.lang():"en";
 const W=k=>cfg.B([ST.ga[k],ST.en[k]]);

@@ -471,7 +471,7 @@ sum:[
 ["Scaoileann breoslaí iontaise dé-ocsaíd charbóin nuair a dhóitear iad, rud a chuireann le hathrú aeráide.","Fossil fuels release carbon dioxide when they are burned, which adds to climate change."],
 ["Tá fuinneamh gaoithe an-tábhachtach in Éirinn mar go mbíonn sé gaofar go minic anseo.","Wind energy is very important in Ireland because it is often windy here."],
 ["Bíonn buntáistí agus míbhuntáistí ag gach foinse, m.sh. ní shéideann an ghaoth i gcónaí agus ní bhíonn an ghrian ag taitneamh san oíche.","Every source has advantages and disadvantages, e.g. the wind does not always blow and the sun does not shine at night."],
-["Is féidir linn fuinneamh a shábháil freisin: inslíocht sa teach, bolgáin LED agus níos lú tiomána.","We can also save energy: insulation in the house, LED bulbs and less driving."]
+["Is féidir linn fuinneamh a shábháil freisin: insliú sa teach, bolgáin LED agus níos lú tiomána.","We can also save energy: insulation in the house, LED bulbs and less driving."]
 ],
 terms:[
 ["foinse fuinnimh","energy source","áit a bhfaighimid fuinneamh","a place we get energy from"],
@@ -485,7 +485,7 @@ terms:[
 ["geoiteirmeach","geothermal","teas ó thaobh istigh den Domhan","heat from inside the Earth"],
 ["móin","peat","breosla donn ón bportach","a brown fuel from the bog"],
 ["tuirbín","turbine","roth a chasann chun gineadóir a thiomáint","a wheel that spins to drive a generator"],
-["inslíocht","insulation","ábhar a choinníonn teas istigh","material that keeps heat in"]
+["insliú","insulation","ábhar a choinníonn teas istigh","material that keeps heat in"]
 ],
 quiz:[
 ["Cé acu díobh seo is foinse inathnuaite?","Which of these is a renewable source?",[["An ghaoth","Wind"],["Gual","Coal"],["Ola","Oil"],["Móin","Peat"]]],
@@ -614,7 +614,7 @@ quiz:[
 steps:{h:["Téann tú bloc oighir go mall. Cuir na céimeanna san ord ceart.","You slowly heat a block of ice. Put the stages in the right order."],x:[
 ["Oighear soladach ag −10 °C","Solid ice at −10 °C"],["Éiríonn an t-oighear níos teo","The ice gets warmer"],["Leánn sé ag 0 °C","It melts at 0 °C"],["Éiríonn an t-uisce níos teo","The water gets warmer"],["Fiuchann sé ag 100 °C","It boils at 100 °C"],["Gal uisce (gás)","Steam (gas)"]]},
 sort:{c:[["Athrú fisiceach","Physical change"],["Athrú ceimiceach","Chemical change"]],items:[
-["Oighear ag leá","Ice melting",0],["Páipéar á dhó","Paper burning",1],["Iarann ag meirgeadh","Iron rusting",1],["Uisce ag fiuchadh","Water boiling",0],["Cáca á bhácáil","Baking a cake",1],["Siúcra ag tuaslagadh","Sugar dissolving",0],["Gloine ag briseadh","Glass breaking",0],["Bainne ag géarú","Milk going sour",1]]}
+["Oighear ag leá","Ice melting",0],["Páipéar á dhó","Paper burning",1],["Iarann ag meirgiú","Iron rusting",1],["Uisce ag fiuchadh","Water boiling",0],["Cáca á bhácáil","Baking a cake",1],["Siúcra ag tuaslagadh","Sugar dissolving",0],["Gloine ag briseadh","Glass breaking",0],["Bainne ag géarú","Milk going sour",1]]}
 });
 
 T.push({
@@ -640,7 +640,7 @@ quiz:[
 ["Tá 8 bprótón in adamh ocsaigine neodrach. Cé mhéad leictreon atá ann?","A neutral oxygen atom has 8 protons. How many electrons does it have?",[["8","8"],["16","16"],["4","4"],["0","0"]]]
 ],
 steps:{h:["Cuir mionsamhlacha an adaimh san ord a ndearnadh iad.","Put the models of the atom in the order they were made."],x:[
-["Dalton: adaimh mar liathróidí beaga soladacha (1803)","Dalton: atoms as tiny solid balls (1803)"],["Thomson: maróg rísíní, leictreoin i liathróid dheimhneach (1897)","Thomson: plum pudding, electrons in a positive ball (1897)"],["Rutherford: núicléas beag dlúth sa lár (1911)","Rutherford: a small dense nucleus in the centre (1911)"],["Bohr: leictreoin i mblaoscanna (1913)","Bohr: electrons in shells (1913)"],["Chadwick: aimsítear an neodrón (1932)","Chadwick: the neutron is discovered (1932)"]]},
+["Dalton: adaimh mar liathróidí beaga soladacha (1803)","Dalton: atoms as tiny solid balls (1803)"],["Thomson: maróg rísíní, leictreoin i liathróid dheimhneach (1904)","Thomson: plum pudding, electrons in a positive ball (1904)"],["Rutherford: núicléas beag dlúth sa lár (1911)","Rutherford: a small dense nucleus in the centre (1911)"],["Bohr: leictreoin i mblaoscanna (1913)","Bohr: electrons in shells (1913)"],["Chadwick: aimsítear an neodrón (1932)","Chadwick: the neutron is discovered (1932)"]]},
 sort:{c:[["Prótón","Proton"],["Neodrón","Neutron"],["Leictreon","Electron"]],items:[
 ["Lucht deimhneach","Positive charge",0],["Gan lucht","No charge",1],["Lucht diúltach","Negative charge",2],["Sna blaoscanna","In the shells",2],["Socraíonn sé an uimhir adamhach","Decides the atomic number",0],["Mais 1 agus é neodrach","Mass 1 and neutral",1],["Mais an-bheag","Tiny mass",2]]}
 });
@@ -1684,7 +1684,7 @@ const slider=(id,lab,min,max,step,val,unit)=>`<label class="sl" for="${id}"><spa
 let stopAnim=null;const anim=f=>{if(stopAnim)stopAnim();let on=true;const loop=()=>{if(!on)return;if(!document.body.contains(f.el)){on=false;return}f.step();requestAnimationFrame(loop)};requestAnimationFrame(loop);stopAnim=()=>{on=false}};
 
 // ---------- Planets ----------
-const PL=[["Mearcair","Mercury",0.38,0.38,0,0.39,"#a8a29e",0],["Véineas","Venus",0.95,0.91,0,0.72,"#e9c46a",0],["An Domhan","Earth",1,1,1,1,"#3a86c8",0],["Mars","Mars",0.53,0.38,2,1.52,"#c8553d",0],["Iúpatar","Jupiter",11.2,2.53,95,5.2,"#d4a373",1],["Satarn","Saturn",9.45,1.07,146,9.6,"#e6cc8f",1],["Úránas","Uranus",4.0,0.89,28,19.2,"#8ecae6",1],["Neiptiún","Neptune",3.9,1.14,16,30.1,"#4361ee",1]];
+const PL=[["Mearcair","Mercury",0.38,0.38,0,0.39,"#a8a29e",0],["Véineas","Venus",0.95,0.91,0,0.72,"#e9c46a",0],["An Domhan","Earth",1,1,1,1,"#3a86c8",0],["Mars","Mars",0.53,0.38,2,1.52,"#c8553d",0],["Iúpatar","Jupiter",11.2,2.53,"100+",5.2,"#d4a373",1],["Satarn","Saturn",9.45,1.07,"280+",9.6,"#e6cc8f",1],["Úránas","Uranus",4.0,0.89,28,19.2,"#8ecae6",1],["Neiptiún","Neptune",3.9,1.14,16,30.1,"#4361ee",1]];
 SIM.planets=el=>{
   let k=2,m=40;
   el.innerHTML=`<h2>${L("Do mheáchan ar na pláinéid","Your weight on the planets")}</h2><p class="note">${L("Roghnaigh pláinéad. Athraíonn do mheáchan ach ní athraíonn do mhais.","Pick a planet. Your weight changes but your mass does not.")}</p>
@@ -1817,7 +1817,7 @@ SIM.ptable=el=>{
 
 // ---------- pH scale ----------
 const PHC=["#d7191c","#e8412a","#f06a2c","#f59a2f","#f7c531","#e3dc3a","#b9d84a","#5cb85c","#2e9e8f","#2f7fbf","#3561b5","#4a46a8","#5b3a9e","#62308f","#5a2580"];
-const PHX=[["Aigéad an ghoile","Stomach acid"],["Aigéad an ghoile","Stomach acid"],["Sú líomóide","Lemon juice"],["Fínéagar","Vinegar"],["Sú oráiste","Orange juice"],["Caife dubh","Black coffee"],["Bainne","Milk"],["Uisce íon","Pure water"],["Fuil","Blood"],["Sóid aráin","Baking soda"],["Gallúnach","Soap"],["Uisce aoil","Limewater"],["Amóinia tí","Household ammonia"],["Bléitse","Bleach"],["Glantóir draenacha","Drain cleaner"]];
+const PHX=[["Aigéad an ghoile","Stomach acid"],["Aigéad an ghoile","Stomach acid"],["Sú líomóide","Lemon juice"],["Fínéagar","Vinegar"],["Sú oráiste","Orange juice"],["Caife dubh","Black coffee"],["Bainne","Milk"],["Uisce íon","Pure water"],["Fuil","Blood"],["Sóid aráin","Baking soda"],["Gallúnach","Soap"],["Amóinia tí","Household ammonia"],["Uisce aoil","Limewater"],["Bléitse","Bleach"],["Glantóir draenacha","Drain cleaner"]];
 SIM.ph=el=>{
   let v=7;
   el.innerHTML=`<h2>${L("An scála pH","The pH scale")}</h2><p class="note">${L("Bog an sleamhnán. Féach ar dhath an táscaire uilíoch agus an litmais.","Move the slider. Watch the colour of universal indicator and litmus.")}</p>

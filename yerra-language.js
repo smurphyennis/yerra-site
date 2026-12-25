@@ -15,7 +15,7 @@
 function plain(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/œ/g,"oe").replace(/[’]/g,"'").trim();}
 function rows(s){return s.trim().split(/\s*\n\s*/);}
 /* A verb list line is "verb = meaning; verb = meaning". */
-function list(s){return s.trim().split(/\s*[;\n]\s*/).filter(Boolean).map(function(x){var p=x.split("=");return[p[0].trim(),p[1].trim()];});}
+function list(s){return s.trim().split(/\s*[;\n]\s*/).filter(Boolean).map(function(x){var i=x.indexOf("=");return[x.slice(0,i).trim(),x.slice(i+1).trim()];});}
 /* Longest key that the verb ends with, so "revenir" finds "venir". */
 function family(table,v){var best="";for(var k in table)if(k.length>best.length&&v.endsWith(k))best=k;return best;}
 function table(s){var t={};rows(s).forEach(function(r){var p=r.split("|");t[p[0]]=p.slice(1);});return t;}
@@ -35,7 +35,7 @@ rester = to stay; entrer = to go in; rentrer = to go home; monter = to go up; to
 danser = to dance; chanter = to sing; marcher = to walk; porter = to wear, to carry; préférer = to prefer; espérer = to hope; répéter = to repeat; appeler = to call; jeter = to throw; payer = to pay
 essayer = to try; envoyer = to send; nettoyer = to clean; oublier = to forget; utiliser = to use; gagner = to win, to earn; dépenser = to spend (money); rencontrer = to meet; inviter = to invite; téléphoner = to phone
 fermer = to close; laver = to wash; ranger = to tidy; partager = to share; changer = to change; expliquer = to explain; montrer = to show; organiser = to organise; protéger = to protect; continuer = to continue
-améliorer = to improve; discuter = to discuss; préparer = to prepare; quitter = to leave (a place); emmener = to bring (a person); se lever = to get up; se laver = to wash yourself; s'habiller = to get dressed; se coucher = to go to bed; s'appeler = to be called
+améliorer = to improve; discuter = to discuss; préparer = to prepare; quitter = to leave (a place); emmener = to take (a person somewhere); se lever = to get up; se laver = to wash yourself; s'habiller = to get dressed; se coucher = to go to bed; s'appeler = to be called
 s'amuser = to have fun; se reposer = to rest; se dépêcher = to hurry; se réveiller = to wake up; se brosser = to brush (your teeth, your hair); se promener = to go for a walk; s'entendre = to get on; s'inquiéter = to worry; s'intéresser = to be interested; se disputer = to argue
 finir = to finish; choisir = to choose; réussir = to succeed, to pass (an exam); grandir = to grow up; remplir = to fill; réfléchir = to think, to reflect; obéir = to obey; grossir = to put on weight; punir = to punish
 attendre = to wait for; vendre = to sell; perdre = to lose; répondre = to answer; entendre = to hear; descendre = to go down; rendre = to give back`);
@@ -186,6 +186,7 @@ function conj(inf){
  var note="";
  if(BOTH.indexOf(v)>=0&&!refl)note="With an object it uses avoir: j'ai "+p.pp+" …";
  if(v==="passer"&&!refl)note="Use avoir for spending time (j'ai passé) and être for passing by (je suis passé(e)).";
+ if(refl&&(v==="brosser"||v==="laver"))note="When les dents, les cheveux or les mains comes after it, the past participle doesn't change: elle s'est "+p.pp+" les "+(v==="laver"?"mains":"dents")+".";
  return{forms:{pres:simple(p.pres),pc:past(et?ET.pres:AV.pres),imp:simple(p.imp),near:near,fut:simple(p.fut),con:simple(p.con),sub:simple(p.sub,true),pqp:past(et?ET.imp:AV.imp)},
   facts:[["Past participle",p.pp],["Past tense uses",et?"être":"avoir"]],note:note,raw:p};
 }
@@ -374,7 +375,7 @@ function base(b,pre){ /* b = verb without its separable prefix */
  if(!r&&ins){core=b.slice(ins[0].length);r=IRR[core];ip=ins[0];}
  if(b==="umgeben"){core="geben";r=IRR.geben;ip="um";}
  /* Look-alikes that are regular. */
- if(r&&ip&&/^(beantragen|beauftragen|verabreden|veranstalten|bewirken|verleiden)$/.test(b)){r=null;}
+ if(r&&ip&&/^(beantragen|beauftragen|verabreden|veranstalten|bewirken|verleiden|bereiten)$/.test(b)){r=null;}
  var s=stemOf(b),e=needsE(s)?"e":"",sib=/[sßzx]$/.test(s),er,du,ich=s+"e",pret,pp;
  if(/eln$/.test(b))ich=s.slice(0,-2)+"le";
  er=s+e+"t";du=sib?s+"t":s+e+"st";
@@ -642,7 +643,7 @@ function conj(v,mode){
    if(v==="bí"&&t==="pres"){return mode==="no"?w.replace(/^bhfuil/,"níl"):"an "+w+"?";}
    if(mode==="no"){
     if(t==="past"){
-     if(dep.past)return"ní "+(v==="bí"?w:v==="feic"?ecl(w):len(w));
+     if(dep.past)return"ní "+(v==="bí"?w:len(w));
      if(v==="faigh")return"ní "+ecl(w);
      if(say)return"ní "+w;
      return"níor "+(auto&&!(odd&&/^(ch|th)/.test(w))?w:len(w));

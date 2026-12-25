@@ -1485,7 +1485,7 @@ t:["Meán, airmheán, modh agus raon","Mean, median, mode and range"],
 sum:[
 ["Is é meán (x̄): suim na luachanna go léir ÷ líon na luachanna. 4, 6, 8 → 18 ÷ 3 = 6.","The mean (x̄): sum of all the values ÷ number of values. 4, 6, 8 → 18 ÷ 3 = 6."],
 ["Is é an t-airmheán an luach láir nuair atá na sonraí in ord. Má tá dhá luach sa lár, faigh an meán atá eatarthu.","The median is the middle value when the data are in order. If there are two middle values, take the mean of them."],
-["Is é an modh an luach is coitianta. D'fhéadfadh níos mó ná modh amháin a bheith ann, nó ceann ar bith.","The mode is the most common value. There may be more than one mode, or none."],
+["Is é an modh an luach is coitianta. D'fhéadfadh níos mó ná modh amháin a bheith ann, nó gan aon cheann.","The mode is the most common value. There may be more than one mode, or none."],
 ["Is é an raon an luach is mó lúide an luach is lú. Taispeánann sé cé chomh scaipthe is atá na sonraí.","The range is the biggest value minus the smallest. It shows how spread out the data are."],
 ["Is féidir le luach aisteach (asluach) an meán a bhogadh go mór, ach is beag an tionchar a bhíonn aige ar an airmheán.","An unusual value (outlier) can move the mean a lot, but has little effect on the median."],
 ["Ón tábla minicíochta: meán = Σ(luach × minicíocht) ÷ Σ(minicíocht).","From a frequency table: mean = Σ(value × frequency) ÷ Σ(frequency)."],
@@ -1920,10 +1920,10 @@ GEN.coord=()=>{
   if(t===0){const mx=(x1+x2)/2,my=(y1+y2)/2;return {q:B2(l=>l?`Find the midpoint of ${pts(1)}. Give x, then y.`:`Faigh lárphointe ${pts(0)}. Tabhair x, ansin y.`),k:"list",a:[mx,my],
     s:[B2(l=>`x: (${N(x1,l)} ${sg(x2,l)}) ÷ 2 = ${N(mx,l)}`),B2(l=>`y: (${N(y1,l)} ${sg(y2,l)}) ÷ 2 = ${N(my,l)}`),B2(l=>`(${N(mx,l)}, ${N(my,l)})`)],h:L2("m.sh. 2, −1·5","e.g. 2, −1.5")}}
   if(t===1){const m=(y2-y1)/(x2-x1);return {q:B2(l=>l?`Find the slope of the line through ${pts(1)}.`:`Faigh fána na líne trí ${pts(0)}.`),k:"num",a:m,
-    s:[L2("m = (y₂ − y₁) ÷ (x₂ − x₁)","m = (y₂ − y₁) ÷ (x₂ − x₁)"),B2(l=>`m = (${N(y2,l)} − ${PB(y1)}) ÷ (${N(x2,l)} − ${PB(x1)}) = ${y2-y1} ÷ ${x2-x1} = ${FR(y2-y1,x2-x1)}`)],h:L2("Is féidir codán a scríobh, m.sh. −2/3","You can type a fraction, e.g. −2/3")}}
+    s:[L2("m = (y₂ − y₁) ÷ (x₂ − x₁)","m = (y₂ − y₁) ÷ (x₂ − x₁)"),B2(l=>`m = (${N(y2,l)} − ${PB(y1)}) ÷ (${N(x2,l)} − ${PB(x1)}) = ${N(y2-y1,l)} ÷ ${PB(x2-x1)} = ${FR(y2-y1,x2-x1)}`)],h:L2("Is féidir codán a scríobh, m.sh. −2/3","You can type a fraction, e.g. −2/3")}}
   const d=Math.hypot(x2-x1,y2-y1),a=rnd(d,1);
   return {q:B2(l=>l?`Find the distance between ${pts(1)} to 1 decimal place.`:`Faigh an fad idir ${pts(0)} go 1 ionad deachúlach.`),k:"num",a,tol:.11,
-    s:[L2(`Athrú x: ${x2-x1}, athrú y: ${y2-y1}`,`Change in x: ${x2-x1}, change in y: ${y2-y1}`),B2(l=>`√(${PB(x2-x1)}² + ${PB(y2-y1)}²) = √${(x2-x1)**2+(y2-y1)**2} = ${N(a,l)}`)]};
+    s:[L2(`Athrú x: ${N(x2-x1,0)}, athrú y: ${N(y2-y1,0)}`,`Change in x: ${N(x2-x1,1)}, change in y: ${N(y2-y1,1)}`),B2(l=>`√(${PB(x2-x1)}² + ${PB(y2-y1)}²) = √${(x2-x1)**2+(y2-y1)**2} = ${N(a,l)}`)]};
 };
 GEN.transform=()=>{
   const x=nz(-8,8),y=nz(-8,8),t=R(0,3);
@@ -1942,14 +1942,14 @@ GEN.growth=()=>{
 };
 GEN.substitute=()=>{
   const a=nz(-5,5),b=nz(-9,9),c=R(-9,9),x=nz(-5,5);const v=a*x*x+b*x+c;
-  const ex=`${a===1?"":a===-1?"−":N(a,1)}x² ${sg(b,1)}x${c?" "+sg(c,1):""}`;
+  const ex=`${a===1?"":a===-1?"−":N(a,1)}x² ${b<0?"−":"+"} ${lin(Math.abs(b),0)}${c?" "+sg(c,1):""}`;
   return {q:B2(l=>l?`If x = ${N(x,1)}, find the value of ${ex}.`:`Más é x = ${N(x,0)}, faigh luach ${ex}.`),k:"num",a:v,
-    s:[L2(`Cuir isteach: ${N(a,0)}${PB(x)}² ${sg(b,0)}${PB(x)}${c?" "+sg(c,0):""}`,`Substitute: ${N(a,1)}${PB(x)}² ${sg(b,1)}${PB(x)}${c?" "+sg(c,1):""}`),L2(`${PB(x)}² = ${x*x}`,`${PB(x)}² = ${x*x}`),L2(`${N(a*x*x,0)} ${sg(b*x,0)}${c?" "+sg(c,0):""} = ${N(v,0)}`,`${N(a*x*x,1)} ${sg(b*x,1)}${c?" "+sg(c,1):""} = ${N(v,1)}`)]};
+    s:[L2(`Cuir isteach: ${N(a,0)}(${N(x,0)})² ${sg(b,0)}(${N(x,0)})${c?" "+sg(c,0):""}`,`Substitute: ${N(a,1)}(${N(x,1)})² ${sg(b,1)}(${N(x,1)})${c?" "+sg(c,1):""}`),L2(`${PB(x)}² = ${x*x}`,`${PB(x)}² = ${x*x}`),L2(`${N(a*x*x,0)} ${sg(b*x,0)}${c?" "+sg(c,0):""} = ${N(v,0)}`,`${N(a*x*x,1)} ${sg(b*x,1)}${c?" "+sg(c,1):""} = ${N(v,1)}`)]};
 };
 GEN.expand=()=>{
   const a=nz(-9,9),b=nz(-9,9),p=a+b,q=a*b;
   return {q:L2(`Leathnaigh (x ${sg(a,0)})(x ${sg(b,0)}) = x² + px + q. Faigh p agus q.`,`Expand (x ${sg(a,1)})(x ${sg(b,1)}) = x² + px + q. Find p and q.`),k:"list",a:[p,q],
-    s:[L2(`x × x = x²`,`x × x = x²`),L2(`x × ${PB(b)} + ${PB(a)} × x = ${lin(p,0)}`,`x × ${PB(b)} + ${PB(a)} × x = ${lin(p,0)}`),L2(`${PB(a)} × ${PB(b)} = ${N(q,0)}`,`${PB(a)} × ${PB(b)} = ${N(q,1)}`),L2(`x² ${p?sg(p,0)+"x":""} ${sg(q,0)}; p = ${N(p,0)}, q = ${N(q,0)}`,`x² ${p?sg(p,1)+"x":""} ${sg(q,1)}; p = ${N(p,1)}, q = ${N(q,1)}`)],h:L2("m.sh. 5, 6","e.g. 5, 6")};
+    s:[L2(`x × x = x²`,`x × x = x²`),L2(`x × ${PB(b)} + ${PB(a)} × x = ${lin(p,0)}`,`x × ${PB(b)} + ${PB(a)} × x = ${lin(p,0)}`),L2(`${PB(a)} × ${PB(b)} = ${N(q,0)}`,`${PB(a)} × ${PB(b)} = ${N(q,1)}`),L2(`x² ${p?(p<0?"− ":"+ ")+lin(Math.abs(p),0)+" ":""}${sg(q,0)}; p = ${N(p,0)}, q = ${N(q,0)}`,`x² ${p?(p<0?"− ":"+ ")+lin(Math.abs(p),0)+" ":""}${sg(q,1)}; p = ${N(p,1)}, q = ${N(q,1)}`)],h:L2("m.sh. 5, 6","e.g. 5, 6")};
 };
 GEN.linear=()=>{
   const x=R(-9,12);let a=nz(-6,9),c=nz(-6,9);while(a===c)c=nz(-6,9);const b=R(-15,15),d=a*x+b-c*x;
@@ -1984,7 +1984,7 @@ GEN.subject=()=>{
     s:[L2(`y ${sg(-c,0)} = ${m}x`,`y ${sg(-c,1)} = ${m}x`),L2(`x = (y ${sg(-c,0)}) ÷ ${m}`,`x = (y ${sg(-c,1)}) ÷ ${m}`),L2(`x = (${N(y,0)} ${sg(-c,0)}) ÷ ${m} = ${N(x,0)}`,`x = (${N(y,1)} ${sg(-c,1)}) ÷ ${m} = ${N(x,1)}`)]};
 };
 GEN.function=()=>{
-  if(Math.random()<.5){const b=R(-6,6),c=R(-9,9),k=R(-5,5),v=k*k+b*k+c;const f=`x² ${b?sg(b,1)+"x ":""}${c?sg(c,1):""}`.trim();
+  if(Math.random()<.5){const b=R(-6,6),c=R(-9,9),k=R(-5,5),v=k*k+b*k+c;const f=`x² ${b?(b<0?"− ":"+ ")+lin(Math.abs(b),0)+" ":""}${c?sg(c,1):""}`.trim();
     return {q:L2(`f(x) = ${f}. Faigh f(${N(k,0)}).`,`f(x) = ${f}. Find f(${N(k,1)}).`),k:"num",a:v,
       s:[L2(`Cuir ${N(k,0)} in ionad x: ${PB(k)}² ${b?sg(b,0)+"("+N(k,0)+") ":""}${c?sg(c,0):""}`,`Put ${N(k,1)} in place of x: ${PB(k)}² ${b?sg(b,1)+"("+N(k,1)+") ":""}${c?sg(c,1):""}`),L2(`= ${k*k} ${sg(b*k,0)} ${sg(c,0)} = ${N(v,0)}`,`= ${k*k} ${sg(b*k,1)} ${sg(c,1)} = ${N(v,1)}`)]}}
   const m=nz(-5,6),c=R(-9,9),a=R(-6,8),v=m*a+c;
@@ -1992,7 +1992,7 @@ GEN.function=()=>{
     s:[L2(`${lin(m,c,"a")} = ${N(v,0)}`,`${lin(m,c,"a")} = ${N(v,1)}`),L2(`${lin(m,0,"a")} = ${N(v-c,0)}`,`${lin(m,0,"a")} = ${N(v-c,1)}`),L2(`a = ${N(v-c,0)} ÷ ${N(m,0)} = ${N(a,0)}`,`a = ${N(v-c,1)} ÷ ${N(m,1)} = ${N(a,1)}`)]};
 };
 GEN.counting=()=>{
-  const a=R(2,6),b=R(2,6),c=R(1,4);const items=pick([["T-léine","T-shirts","bríste","pairs of trousers","hata","hats"],["cúrsa tosaigh","starters","príomhchúrsa","main courses","milseog","desserts"]]);
+  const a=R(2,6),b=R(2,6),c=R(2,4);const items=pick([["T-léine","T-shirts","bríste","pairs of trousers","hata","hats"],["cúrsa tosaigh","starters","príomhchúrsa","main courses","milseog","desserts"]]);
   return {q:L2(`Tá ${a} ${items[0]}, ${b} ${items[2]} agus ${c} ${items[4]} ann. Cé mhéad rogha éagsúil atá ann (ceann amháin de gach ceann)?`,`There are ${a} ${items[1]}, ${b} ${items[3]} and ${c} ${items[5]}. How many different choices (one of each)?`),k:"num",a:a*b*c,
     s:[L2("Bunphrionsabal an chomhairimh: iolraigh","Fundamental principle of counting: multiply"),L2(`${a} × ${b} × ${c} = ${a*b*c}`,`${a} × ${b} × ${c} = ${a*b*c}`)]};
 };
@@ -2193,7 +2193,7 @@ route(false);
 // Pages: #games (menu) and #games/<id>. Best scores are kept in localStorage (<store>-games).
 function GAMES(cfg){
 const ST={
-ga:{games:"Cluichí",gsub:"Cluichí gearra le haghaidh staidéir. Sábháiltear do scór is fearr ar an ngléas seo, ionas gur féidir leat iarracht a dhéanamh é a shárú.",tile:"Rás in aghaidh an chloig: sáraigh do scór is fearr",best:"An scór is fearr",start:"Tosaigh",again:"Imir arís",other:"Roghanna eile",menu:"Na cluichí go léir",score:"Scór",lives:"Saolta",up:"Tá an t-am istigh!",over:"Tá an cluiche thart!",nb:"Scór nua is fearr!",yb:"An scór is fearr agat",runs:"Do chluichí is déanaí",miss:"Cinn le cleachtadh",nomiss:"Botún ar bith. Iontach!",all:"Gach topaic",here:"Anseo",place:"Cá háit a dtéann sé seo ar an líne ama? Brúigh ar bhearna.",first:"Cé acu a tharla ar dtús? Brúigh air.",check:"Seiceáil",hear:"Éist arís",row:"as a chéile",of:"de",solve:"Réitigh:",done:"Chríochnaigh tú gach eachtra!",tap:"Brúigh focal, ansin a bhrí.",setup:"Roghnaigh, ansin brúigh Tosaigh.",sound:"Ní féidir leis an mbrabhsálaí seo labhairt, mar sin níl an cluiche seo ar fáil anseo."},
+ga:{games:"Cluichí",gsub:"Cluichí gearra le haghaidh staidéir. Sábháiltear do scór is fearr ar an ngléas seo, ionas gur féidir leat iarracht a dhéanamh é a shárú.",tile:"Rás in aghaidh an chloig: sáraigh do scór is fearr",best:"An scór is fearr",start:"Tosaigh",again:"Imir arís",other:"Roghanna eile",menu:"Na cluichí go léir",score:"Scór",lives:"Saolta",up:"Tá an t-am istigh!",over:"Tá an cluiche thart!",nb:"Scór nua is fearr!",yb:"An scór is fearr agat",runs:"Do chluichí is déanaí",miss:"Cinn le cleachtadh",nomiss:"Gan aon bhotún. Iontach!",all:"Gach topaic",here:"Anseo",place:"Cá háit a dtéann sé seo ar an líne ama? Brúigh ar bhearna.",first:"Cé acu a tharla ar dtús? Brúigh air.",check:"Seiceáil",hear:"Éist arís",row:"as a chéile",of:"de",solve:"Réitigh:",done:"Chríochnaigh tú gach eachtra!",tap:"Brúigh focal, ansin a bhrí.",setup:"Roghnaigh, ansin brúigh Tosaigh.",sound:"Ní féidir leis an mbrabhsálaí seo labhairt, mar sin níl an cluiche seo ar fáil anseo."},
 en:{games:"Games",gsub:"Quick study games. Each one saves your best score on this device, so you can try to beat it.",tile:"Race the clock and beat your best score",best:"Best",start:"Start",again:"Play again",other:"Other options",menu:"All games",score:"Score",lives:"Lives",up:"Time's up!",over:"Game over!",nb:"New best score!",yb:"Your best",runs:"Your last games",miss:"Ones to practise",nomiss:"No mistakes. Brilliant!",all:"All topics",here:"Here",place:"Where does this go on the timeline? Tap a gap.",first:"Which happened first? Tap it.",check:"Check",hear:"Hear it again",row:"in a row",of:"of",solve:"Solve:",done:"You placed every event!",tap:"Tap a word, then its meaning.",setup:"Choose, then press Start.",sound:"This browser can't speak, so this game isn't available here."}};
 const lg=()=>cfg.lang?cfg.lang():"en";
 const W=k=>cfg.B([ST.ga[k],ST.en[k]]);
