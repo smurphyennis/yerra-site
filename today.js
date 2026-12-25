@@ -88,6 +88,7 @@ const MORE=[
 ["Russian oral practice","LC Russian and Ukrainian","Jp43enqm3CbNJmSNBqwUP7","Answer questions out loud in Russian, then compare with a sample answer.","oral-practice/?l=ru"],
 ["Ukrainian typewriter","LC Ukrainian","KcBKzVuMtcWUw5m6LME3AC","Type your name in English letters and watch it turn into Ukrainian.",W.cyrillic,"uk"],
 ["Branch Quest: the evolution tree","LC Biology","McCyYMPRDmYSZE99jc55Cm","Follow the branches to find where two living things last shared an ancestor.","leaving-cert-biology/branch-quest.html"],
+["Know Your Dinosaurs","JC Science","QKzedLmhLNn89WRXWe1nXN","Match the clues to the dinosaurs, trace their family tree and put them in order of time.","junior-cycle-science/know-your-dinosaurs.html"],
 ["Turing Machine Lab","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Run the simple imaginary machine behind every computer.","turing-machine-lab/"],
 ["Von Neumann Machine","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Look inside a computer as it runs a program, one step at a time.","von-neumann-machine/"],
 ["Bridge builder","Engineering","P2ZTZUz2UAV4gJwZYGfnC9","Design a bridge on a budget, then drive a lorry over it and see where it breaks.","bridge-builder/"],
@@ -125,8 +126,10 @@ const L=all.map((_,k)=>all[k*jump%N]);
 /* the ones this student has seen, so Surprise me doesn't repeat until they have seen them all */
 const KEY="yerra-try-seen";let seen=[];try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))seen=v}catch(e){}
 const saw=n=>{if(!seen.includes(n)){seen.push(n);try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}};
+/* the full games: until they have been seen, every second press of Surprise me on average gives one of these, so they aren't lost in the long list */
+const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Bridge builder","Run a company","You decide: History"];
 const next=k=>{const o=L.filter((p,j)=>j!==k);let c=o.filter(p=>!seen.includes(p[1]));if(!c.length){seen=[];c=o}
-const d=c.filter(p=>INFO[p[1]][0]!==INFO[L[k][1]][0]);if(d.length)c=d;return L.indexOf(c[Math.floor(Math.random()*c.length)])};
+const d=c.filter(p=>INFO[p[1]][0]!==INFO[L[k][1]][0]);if(d.length)c=d;const g=c.filter(p=>GAMES.includes(p[1]));if(g.length&&Math.random()<.5)c=g;return L.indexOf(c[Math.floor(Math.random()*c.length)])};
 /* the day number in Irish time, so it changes at midnight here */
 const day=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Dublin"}));return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
