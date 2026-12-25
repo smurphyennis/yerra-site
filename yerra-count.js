@@ -1,7 +1,8 @@
 /* Counts presses on links from yerra.ie to the claude.ai subject pages.
    Page visits are counted by the GoatCounter tag beside this file; both send
    to yerra.goatcounter.com. In GoatCounter each press shows as
-   "Opened: <subject>". A page missing from NAMES shows its link text. */
+   "Opened: <subject>". A page missing from NAMES shows its link text.
+   It also puts the copyright line at the foot of every page, because this is the one script that every page loads. */
 (function(){
 var NAMES={
  "1XrxSKC1fCGvoGNqUGrsHF": "Leaving Cert Construction 5th Year",
@@ -93,4 +94,14 @@ function count(e){
 }
 document.addEventListener("click",count);
 document.addEventListener("auxclick",count);
+/* the copyright line, on every page but the calculator, which fills its screen. COPYRIGHT.txt has the full wording */
+function notice(){
+  if(window.top!==window||document.querySelector('script[src*="yerra-calc.js"][data-full]')||document.getElementById("yerra-copy"))return;
+  var ga=/^ga/i.test(document.documentElement.lang),p=document.createElement("p"),css=document.createElement("style");
+  p.id="yerra-copy";p.lang=ga?"ga":"en";
+  p.textContent=ga?"© Sean Murphy. Saor in aisce le húsáid sa rang, ní lena athfhoilsiú.":"© Sean Murphy. Free to use in class, not for republishing.";
+  css.textContent="#yerra-copy{box-sizing:border-box;width:100%;margin:0;padding:14px 16px 18px;text-align:center;font-size:12.5px;line-height:1.5;color:inherit;opacity:.8;clear:both}@media(max-width:900px){#yerra-copy{padding-bottom:80px}}@media print{#yerra-copy{display:none}}";
+  document.head.append(css);document.body.append(p);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",notice);else notice();
 })();

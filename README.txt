@@ -1,5 +1,8 @@
 Yerra site: front page, hub pages and subject pages
 ===================================================
+© Sean Murphy. Free to use in class, not for republishing (see COPYRIGHT.txt).
+yerra-count.js puts the same line at the foot of every page except the calculator.
+
 This repo is the only place to edit the site. It was first copied from claude.ai
 pages, which since 23 December 2026 only show a "This page has moved" note.
 
