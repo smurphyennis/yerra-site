@@ -126,6 +126,6 @@ doc.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest(`a[h
 const r=get(REC,[]).filter(x=>x!==id);r.unshift(id);put(REC,r.slice(0,12));setTimeout(draw,50)},true);
 
 /* small footer link back to the card */
-const f=doc.createElement("p");f.className="tfoot";f.innerHTML=`Teachers: notes to check and classroom posters are on the <a href="${A}7uxd4QSJppf8cnAUn7RvrN" target="_blank" rel="noopener">For teachers</a> page. Parents: exams explained, key dates and ways to help are on the <a href="for-parents/" target="_blank" rel="noopener">For parents</a> page.`;
+const f=doc.createElement("p");f.className="tfoot";f.innerHTML=`Teachers: notes to check and classroom posters are on the <a href="${A}7uxd4QSJppf8cnAUn7RvrN" target="_blank" rel="noopener">For teachers</a> page. Parents: exams explained, key dates and ways to help are on the <a href="for-parents/" target="_blank" rel="noopener">For parents</a> page. How the site handles information: <a href="privacy/">Privacy</a>.`;
 {const sg=m.querySelector("#suggest");sg?sg.after(f):m.append(f)}
 }
