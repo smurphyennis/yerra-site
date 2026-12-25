@@ -77,7 +77,7 @@ const css=doc.createElement("style");css.textContent=`
 const z=doc.createElement("section");z.className="zone";z.id="study";z.setAttribute("aria-labelledby","z-h");
 z.innerHTML=`<div class="ztop"><h2 id="z-h">Study zone</h2><button class="zpill zav" data-av aria-label="Choose your avatar"></button><span class="zpill" data-st></span><button class="zpill" data-bd></button><button class="zpill" data-th aria-label="Change theme colour">🎨 Theme</button></div>
 <div class="ztabs" role="tablist">${[["ch","⭐ Daily challenge"],["qf","⏱️ Quick-fire"],["pr","📈 My progress"],["pl","🗓️ Revision planner"],["cd","🃏 60-second cards"],["bg","🏅 Badges"]].map(([k,t],i)=>`<button role="tab" data-t="${k}" aria-selected="${i?"false":"true"}">${t}</button>`).join("")}</div><div class="zp" role="tabpanel" aria-live="polite"></div>`;
-{const nv=m.querySelector("nav");nv?nv.after(z):m.append(z)}
+{const nv=m.querySelector(".srch")||m.querySelector("nav");nv?nv.after(z):m.append(z)}
 const P=z.querySelector(".zp");
 const drawTop=()=>{const s=streak();z.querySelector("[data-av]").textContent=get("ecs-z-av","🦊");z.querySelector("[data-st]").textContent=`🔥 ${s}-day streak`;z.querySelector("[data-bd]").textContent=`🏅 ${earned().length}/${BADGES.length} badges`};
 z.querySelector("[data-bd]").onclick=()=>show("bg");
