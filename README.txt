@@ -57,6 +57,9 @@ What is here
                            file). projectiles-lab/ is the lab (?ga for Irish, #castle opens one challenge, #air turns on air
                            resistance): data.js holds the words in both languages, engine.js picks the numbers and does the
                            sums, lab.js is the screen. Stars are kept only on the student's own device
+  yerra-pulley.js          the links from both Applied Maths pages to the pulley lab (its topics are listed at the top of the file).
+                           pulley-lab/ is the lab (?ga for Irish, #slope opens one set-up): data.js holds the words, working and
+                           questions, engine.js the sums, lab.js the screen
   yerra-music.js           the four music tool cards on the Music pages, and the links under the topics listed at
                            the top of the file. music-studio/ writes tunes: tune.js holds the music rules and ready-made
                            openings, studio.js the page, notation.js draws sheet music, sound.js plays samples/ (recorded
