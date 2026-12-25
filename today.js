@@ -89,6 +89,7 @@ const MORE=[
 ["Ear trainer","LC Music","5JQRhXfrqBhY1koEaMtkgY","Can you name the instrument, the chord or the dance just by listening?","ear-trainer/"],
 ["Trad session","Music","9vqMG47ML57iDoncYE4Whs","Bring in the fiddle, flute, pipes and bodhrán one at a time, then switch from a reel to a jig.","trad-session/"],
 ["Sing it back","LC Music","5JQRhXfrqBhY1koEaMtkgY","Sing a note or a tune and watch your voice draw a line. Nothing is recorded.","sing-it-back/"],
+["Run a company","Business","9ViaBWA5NHXaKVNLChoF3z","You're the boss for 12 months. Set prices, hire staff and see if you can make a profit.","run-a-company/"],
 ["Class quiz battle","Whole class","","Split into teams and battle it out on the whiteboard, in any subject.","class-quiz/"]];
 /* gives each piece the kind of topic it expects */
 const topic=o=>typeof o==="string"||!o?o:{...o,ev:(o.ev||[]).map(e=>({y:e[0],x:e[1],l:String(e[0])})),u:{o:o.o?[o.o]:[]}};
@@ -109,7 +110,7 @@ const day=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Eur
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const q=new URLSearchParams(location.search).get("sim");
 /* the newest ones take every second day from Christmas Day 2026, then the list goes on as usual. To feature another, add its name */
-const NEWEST=["Trad session","Explosions in the chemistry lab","Sing it back","Drawing pad","Music studio","The loudest balloon","Class quiz battle","Ear trainer","Virtual chemistry lab"],FROM=Date.UTC(2026,11,25)/864e5;
+const NEWEST=["Trad session","Explosions in the chemistry lab","Sing it back","Drawing pad","Music studio","The loudest balloon","Class quiz battle","Ear trainer","Virtual chemistry lab","Run a company"],FROM=Date.UTC(2026,11,25)/864e5;
 const onDay=d=>{const k=(d-FROM)/2,j=k>=0&&Number.isInteger(k)&&k<NEWEST.length?L.findIndex(p=>p[1]===NEWEST[k]):-1;return j<0?d%L.length:j};
 const i=q!==null&&!isNaN(+q)?(+q)%L.length:onDay(day());
 const open=p=>{const last=document.activeElement,o=document.createElement("div");o.className="smo";o.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${E(p[1])}"><header><h2>✨ ${E(p[1])}</h2><button data-x>Close ✕</button></header><div class="sb"></div></div>`;document.body.append(o);const b=o.querySelector(".sb");document.body.style.overflow="hidden";
