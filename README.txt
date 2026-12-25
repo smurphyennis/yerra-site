@@ -42,6 +42,10 @@ What is here
                            drawing-pad/ is the pad (?ga for Irish, #ball opens one exercise): data.js holds the exercises
                            and their words in both languages, pad.js the brushes and the drawing screen. Drawings are
                            kept only on the student's own device
+  yerra-bridge.js          the links from the Engineering, Construction and Physics pages to the bridge builder (its topics are
+                           listed at the top of the file). bridge-builder/ is the builder (?ga for Irish, #river opens one level):
+                           data.js holds the levels and their words in both languages, engine.js works out the forces,
+                           bridge.js is the screen. Bridges are kept only on the student's own device
   yerra-music.js           the four music tool cards on the Music pages, and the links under the topics listed at
                            the top of the file. music-studio/ writes tunes: tune.js holds the music rules and ready-made
                            openings, studio.js the page, notation.js draws sheet music, sound.js plays samples/ (recorded
