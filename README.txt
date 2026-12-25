@@ -57,12 +57,13 @@ What is here
                            listed at the top of the file). bridge-builder/ is the builder (?ga for Irish, #river opens one level):
                            data.js holds the levels and their words in both languages, engine.js works out the forces,
                            bridge.js is the screen. Bridges are kept only on the student's own device
-  yerra-amlabs.js          the four labs on the Applied Maths pages: the Labs cards on the home screen, and the links under each
+  yerra-amlabs.js          the five labs on the Applied Maths pages: the Labs cards on the home screen, and the links under each
                            topic. The labs and their topics are listed at the top of the file. Every lab opens in Irish with ?ga, and
                            #name opens one part of it. In each, data.js holds the words in both languages, engine.js the sums and
                            lab.js the screen. Stars are kept only on the student's own device
                            pulley-lab/ (#slope), projectiles-lab/ (#castle, or #air for air resistance), collisions-lab/ (#oblique,
-                           #golf) and circular-lab/ (horizontal and vertical circles: #cone, #loop)
+                           #golf), circular-lab/ (horizontal and vertical circles: #cone, #loop) and critical-path-lab/ (networks,
+                           dummies, floats and Gantt charts: #dummy, #musical, #musical-gantt)
   yerra-music.js           the four music tool cards on the Music pages, and the links under the topics listed at
                            the top of the file. music-studio/ writes tunes: tune.js holds the music rules and ready-made
                            openings, studio.js the page, notation.js draws sheet music, sound.js plays samples/ (recorded

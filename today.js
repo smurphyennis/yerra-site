@@ -108,6 +108,7 @@ const MORE=[
 ["Ear trainer","LC Music","5JQRhXfrqBhY1koEaMtkgY","Can you name the instrument, the chord or the dance just by listening?","ear-trainer/"],
 ["Trad session","Music","9vqMG47ML57iDoncYE4Whs","Bring in the fiddle, flute, pipes and bodhrán one at a time, then switch from a reel to a jig.","trad-session/"],
 ["Sing it back","LC Music","5JQRhXfrqBhY1koEaMtkgY","Sing a note or a tune and watch your voice draw a line. Nothing is recorded.","sing-it-back/"],
+["Critical path lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Can you put on a school musical in 18 days with only two workers? Plan it, then slide the bars.","critical-path-lab/#musical-workers"],
 ["Circular motion lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Loop the loop, take a bend, or swing a bucket of water over your head. Work out the speed, then watch.","circular-lab/"],
 ["Collisions lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Crash two spheres, play a ricochet at mini golf, or stop one dead. Work out the answer, then watch.","collisions-lab/"],
 ["Projectiles lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Get a pumpkin over a castle wall or a sliotar over the bar. Work out the angle, then fire and see.","projectiles-lab/"],
