@@ -33,6 +33,11 @@ const INFO={
 /* the smaller interactives from the Explore tabs, some timelines and processes, and a few full-page tools:
    [name, subject, site, one line for students, what to run (or the page to open), settings for it]. Leave the site empty for something that belongs to no one subject */
 const W=S.parts||{};
+/* the games from the Explore tabs. They need yerra-games.js and the words in game-picks.js, which are fetched the first time one is opened.
+   game(which game, which set of words): the game ids are in yerra-games.js, the sets in game-picks.js */
+const fetched={},need=u=>fetched[u]||(fetched[u]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>{delete fetched[u];s.remove();no(new Error(u))};document.head.append(s)}));
+const game=(id,set)=>el=>{const line=el.previousSibling;el.textContent="Loading the game…";Promise.all([need("yerra-games.js?v=2"),need("game-picks.js")]).then(()=>{if(!el.isConnected)return;const[title,lang,k,q]=YERRAPICKS[set];el.textContent="";/* the game gives its own instructions */line&&line.remove();
+YERRAGAMES.play(id,el,{title,lang,t:{id:set},u:{k:k.map(([k,m])=>({k,m})),q:q.map(([q,r,...w])=>({q,r,w}))}})}).catch(e=>{console.error(e);el.textContent="Sorry, this did not load. Check your internet, then close this and try again."})};
 const MORE=[
 ["Quadratic graph explorer","LC Maths","WoPSVn8n4j7BUDezbGanqX","Slide a, h and k and watch the curve stretch, flip and move.",W.grapher,{title:"Quadratic"}],
 ["Slope explorer: calculus you can see","LC Maths","WoPSVn8n4j7BUDezbGanqX","Move along a curve and watch the tangent tilt. Where is the slope zero?",W.grapher,{title:"Differentiation"}],
@@ -98,6 +103,15 @@ const MORE=[
 ["Trad session","Music","9vqMG47ML57iDoncYE4Whs","Bring in the fiddle, flute, pipes and bodhrán one at a time, then switch from a reel to a jig.","trad-session/"],
 ["Sing it back","LC Music","5JQRhXfrqBhY1koEaMtkgY","Sing a note or a tune and watch your voice draw a line. Nothing is recorded.","sing-it-back/"],
 ["Run a company","Business","9ViaBWA5NHXaKVNLChoF3z","You're the boss for 12 months. Set prices, hire staff and see if you can make a profit.","run-a-company/"],
+["Escape the space station","JC Science","QKzedLmhLNn89WRXWe1nXN","Open four locks with what you know about space, then crack the code on the door. How fast can you get out?",game("escape","space")],
+["Escape room: Ireland 1911 to 1923","History","Su73ssG5Ea1QUAqLRNP1bJ","Four locks, one door code and the years that changed Ireland. Can you get out?",game("escape","rising")],
+["Volcano crossword","Geography","223HXUixxu1kiVzZbZo2vp","A quick crossword on volcanoes and earthquakes. It's different each time.",game("cross","volcano")],
+["Word catch: at the French café","French","3izKU3EBT6uX9ij4z2g228","Tap the right French word before it lands. Catch 10 to win.",game("catch","cafe")],
+["Mystery word: German pets","German","F4PQtjwFsxUfhPkHa6erDT","Guess the hidden German word one letter at a time. You have 7 lives.",game("mystery","pets")],
+["Spin a challenge: food in Irish","Irish","Sq5fuGk95rLfBkj9EgxKz2","Spin the wheel, then draw it, act it or say it as Gaeilge.",game("spin","food")],
+["Spot the slip: immunity","LC Biology","McCyYMPRDmYSZE99jc55Cm","One of these facts has a mistake in it. Can you find it in all five rounds?",game("slip","immunity")],
+["Don't say it: writer's tricks","LC English","Pg3XaWnVGu7iFZaMaXAEtZ","Describe the word to a friend without the banned words. You have 60 seconds.",game("dont","style")],
+["Mystery word: trad music","Music","9vqMG47ML57iDoncYE4Whs","Reels, pipes and more. Guess the hidden word before your 7 lives run out.",game("mystery","trad")],
 ["Class quiz battle","Whole class","","Split into teams and battle it out on the whiteboard, in any subject.","class-quiz/"]];
 /* gives each piece the kind of topic it expects */
 const topic=o=>typeof o==="string"||!o?o:{...o,ev:(o.ev||[]).map(e=>({y:e[0],x:e[1],l:String(e[0])})),u:{o:o.o?[o.o]:[]}};
