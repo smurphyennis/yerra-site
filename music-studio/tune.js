@@ -25,7 +25,7 @@ const sounding=s=>{const B=METRE[s.m].bar,q=slots(s.m),e=Math.max((s.c.reduce((a
 const int=(v,a,b,d)=>Number.isFinite(+v)?Math.max(a,Math.min(b,Math.round(+v))):d,pick=(v,l,d)=>l.includes(v)?v:d;
 const CS=["off","long","beats","broken","oompah","strum"],BS=["off","root","fifth","walk"];
 const drums=m=>METRE[m].bar/2;
-const clean=o=>{o=o&&typeof o==="object"?o:{};const m=pick(o.m,Object.keys(METRE),"4/4"),key=pick(o.key,Object.keys(KEYS),"C"),b=pick(+o.b,[4,8,12,16],8),T=b*METRE[m].bar;
+const clean=o=>{o=o&&typeof o==="object"?o:{};const m=pick(o.m,["4/4","3/4","2/4","6/8"],"4/4"),key=pick(o.key,Object.keys(KEYS),"C"),b=pick(+o.b,[4,8,12,16],8),T=b*METRE[m].bar;
  const s={name:String(o.name||"").slice(0,60),key,m,b,q:int(o.q,40,200,100),fine:o.fine?1:0,inst:pick(o.inst,Object.keys(INST),"piano"),cs:pick(o.cs,CS,"beats"),ci:pick(o.ci,["piano","guitar","harp"],"piano"),bs:pick(o.bs,BS,"root"),
  v:["t","c","b","d"].reduce((a,k)=>(a[k]=int((o.v||{})[k],0,3,2),a),{}),dr:[0,1,2,3].map(i=>Array.from({length:drums(m)},(_,j)=>((o.dr||[])[i]||[])[j]?1:0)),c:Array.from({length:b*slots(m)},(_,i)=>Object.hasOwn(chordsIn(key),(o.c||[])[i])?o.c[i]:""),n:[]};
  (Array.isArray(o.n)?o.n:[]).slice(0,400).forEach(n=>{if(!Array.isArray(n))return;const t=int(n[0],0,T-1,0),d=int(n[1],1,16,4),p=int(n[2],LO,HI,33);let a=int(n[3]||0,-1,1,0);if(Math.abs(base(key,p)+a)>1)a=0;put(s,[t,d,p,a])});
