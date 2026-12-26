@@ -46,6 +46,11 @@ What is here
                            on those subjects' home screens. physics-lab/ is the full page (?ga for Irish, #hooke opens one
                            experiment): data.js holds the experiments, their physics and words in both languages, lab.js
                            draws the apparatus and runs the notebook and graphs
+  yerra-spacelab.js        the Space lab tab on the Earth and space topics of Junior Cycle Science (listed at the top of the file),
+                           and the link on the subject's home screens. space-lab/ is the full page (?ga for Irish, #eclipse
+                           opens one activity): data.js holds the activities, their science and words in both languages,
+                           lab.js draws them and runs the notebook, tasks and graphs. Ticked tasks are kept only on the
+                           student's own device
   yerra-dissect.js         the Virtual dissection tab on the heart topics (listed at the top of the file) and the card on the home
                            screens of Science and Biology. dissection/ is the full page (?ga for Irish, #heart or #eye):
                            draw.js holds the drawings, data.js the steps and words in both languages, lab.js the page
