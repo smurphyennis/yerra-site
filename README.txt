@@ -63,6 +63,12 @@ What is here
                            opens one activity): data.js holds the activities, their science and words in both languages,
                            lab.js draws them and runs the notebook, tasks and graphs. Ticked tasks are kept only on the
                            student's own device
+  yerra-shapeland.js       the Shape the land tab on the map, river, ice and coast topics of Junior Cycle and Leaving Cert Geography
+                           (listed at the top of the file), and the card on those subjects' home screens. shape-the-land/ is the
+                           full page (?ga for Irish, #shape, #rain, #ice or #sea opens one part): data.js holds the words in both
+                           languages, engine.js works out the rivers, floods, ice and sea, view.js draws the land in 3D and app.js
+                           draws the map and cross-section and runs the controls and tasks. Ticked tasks are kept only on the
+                           student's own device
   yerra-dissect.js         the Virtual dissection tab on the heart topics (listed at the top of the file) and the card on the home
                            screens of Science and Biology. dissection/ is the full page (?ga for Irish, #heart or #eye):
                            draw.js holds the drawings, data.js the steps and words in both languages, lab.js the page
@@ -73,6 +79,10 @@ What is here
   yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
                            you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
                            in both languages, decide.js the screens, pics.js the picture credits
+  yerra-dig.js             the links from the Junior Cycle History pages to Dig it up (its topics are listed at the top of the
+                           file). dig-it-up/ is the page (?ga for Irish, #town opens one dig): data.js holds the digs and all
+                           the words in both languages, finds.js the drawings of the finds, trench.js the trench and its
+                           tools, dig.js the other screens
   yerra-detective.js       the links from the four History pages to History detective (its topics are listed at the top of the file).
                            history-detective/ is the page (?ga for Irish, #cork opens one case): data.js holds the cases
                            in both languages, art.js the maps and drawn objects, detective.js the screens, pics.js the
@@ -104,6 +114,11 @@ What is here
                            instruments). ear-trainer/, trad-session/ and sing-it-back/ use the same sound and notation.
                            trad.js holds the traditional tunes and what each player does with them. sing.js listens to the
                            microphone on the device only: nothing is recorded or sent. ?ga for Irish on all four
+                           set-works/ is the listening guide to the Leaving Cert set works (Leaving Cert pages only, ?ga for
+                           Irish, #mozart1 opens one piece). data.js holds the pieces, sections, themes and all words in both
+                           languages, times.js the recordings and when each bar starts, guide.js the page. The Deane and the
+                           Beatles are in copyright: they link to a recording, and students tap along to make their own map.
+                           Group B is examined up to 2028, so the works need changing for the 2029 exam
   yerra-quiz.js            the class quiz battle tile on every subject's home screen, and the button under each topic's Quiz tab.
                            class-quiz/ is the battle itself (?ga for Irish, ?s=folder picks a subject, &t=topic a topic):
                            subjects.js lists the subjects, quiz.js reads the questions from each subject's own page, so

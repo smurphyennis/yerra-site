@@ -75,6 +75,9 @@ const MORE=[
 ["History detective","History","Su73ssG5Ea1QUAqLRNP1bJ","Letters, photos, maps and one source you can't trust. Can you work out what really happened?","history-detective/"],
 ["Walk through time: Dublin","History","Su73ssG5Ea1QUAqLRNP1bJ","Slide from a Viking camp to the ruins of 1916 and walk the streets in 3D.","walk-through-time/"],
 ["You decide: History","History","Su73ssG5Ea1QUAqLRNP1bJ","Sign the Treaty or refuse? Play a real person at a turning point, then see what really happened.","you-decide/"],
+["Dig it up","JC History","Su73ssG5Ea1QUAqLRNP1bJ","Scrape back the soil, lift the finds, date them and work out who lived there.","dig-it-up/"],
+["Dig under Viking Dublin","JC History","Su73ssG5Ea1QUAqLRNP1bJ","A comb, a coin, a toy boat, and one find that shouldn't be there. Can you explain it?","dig-it-up/#town"],
+["What is under the fairy fort?","JC History","Su73ssG5Ea1QUAqLRNP1bJ","Three layers, nearly 4,000 years. Dig down and find out who was here.","dig-it-up/#hill"],
 ["The 20th century: put it in order","LC History","QrvLBR9yL2iHxtgMBtsxSa","Wars, walls and a Moon landing. Which came first?",W.timeline,{ev:[
 [1914,"The First World War begins."],[1917,"The Bolsheviks take power in Russia."],[1919,"The Treaty of Versailles is signed."],[1929,"The Wall Street Crash starts the Great Depression."],[1933,"Hitler becomes Chancellor of Germany."],[1939,"Germany invades Poland and the Second World War begins."],[1944,"Allied troops land in Normandy on D-Day."],[1948,"The state of Israel is declared."],[1961,"The Berlin Wall is built."],[1962,"The Cuban Missile Crisis brings the world close to nuclear war."],[1963,"Martin Luther King gives his “I have a dream” speech."],[1969,"Neil Armstrong walks on the Moon."],[1989,"The Berlin Wall falls."],[1991,"The Soviet Union breaks up."]]}],
 ["The story of computers: put it in order","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","From Ada Lovelace to ChatGPT. Can you put the big moments in order?",W.timeline,{ev:[
@@ -120,11 +123,14 @@ const MORE=[
 ["Fire Newton's cannon","JC Science","QKzedLmhLNn89WRXWe1nXN","Can you put a cannonball into orbit, or send it away from the Earth for ever?","space-lab/#cannon"],
 ["Plan a trip to Mars","JC Science","QKzedLmhLNn89WRXWe1nXN","Your rocket can carry only 40 tonnes. What will you bring, and will the crew get home safe?","space-lab/#mars"],
 ["Earth and space lab","JC Science","QKzedLmhLNn89WRXWe1nXN","Seasons, comets, craters, climate and more: seventeen things to try, with tasks to tick off.","space-lab/"],
+["Shape the land","Geography","223HXUixxu1kiVzZbZo2vp","Build a mountain with your finger, make it rain and watch rivers find their way to the sea.","shape-the-land/"],
+["Send a glacier down a valley","Geography","223HXUixxu1kiVzZbZo2vp","Go back to the Ice Age. What does the ice do to a V-shaped valley?","shape-the-land/#ice"],
 ["Dissect a heart","JC Science","QKzedLmhLNn89WRXWe1nXN","Pick your tool, open both sides and watch the valves beat. No mess, drawings only.","dissection/?jc#heart"],
 ["Dissect an eye","LC Biology","McCyYMPRDmYSZE99jc55Cm","Lift out the lens, peel back the retina and find the shiny layer that makes a cow's eyes glow.","dissection/?lc#eye"],
 ["Drawing pad","Art","VFaHr9mVHozC3u3N77aTjK","Learn to shade a ball, draw a face or mix a colour, one step at a time.","drawing-pad/"],
 ["Music studio","Music","9vqMG47ML57iDoncYE4Whs","Write a tune, add a band and see it as sheet music.","music-studio/"],
 ["Ear trainer","LC Music","5JQRhXfrqBhY1koEaMtkgY","Can you name the instrument, the chord or the dance just by listening?","ear-trainer/"],
+["Set works listening guide","LC Music","5JQRhXfrqBhY1koEaMtkgY","See which theme, key and instruments you are hearing in Mozart, Berlioz, Deane and the Beatles.","set-works/"],
 ["Trad session","Music","9vqMG47ML57iDoncYE4Whs","Bring in the fiddle, flute, pipes and bodhrán one at a time, then switch from a reel to a jig.","trad-session/"],
 ["Sing it back","LC Music","5JQRhXfrqBhY1koEaMtkgY","Sing a note or a tune and watch your voice draw a line. Nothing is recorded.","sing-it-back/"],
 ["Critical path lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Can you put on a school musical in 18 days with only two workers? Plan it, then slide the bars.","critical-path-lab/#musical-workers"],
@@ -141,6 +147,7 @@ const MORE=[
 ["Spot the slip: immunity","LC Biology","McCyYMPRDmYSZE99jc55Cm","One of these facts has a mistake in it. Can you find it in all five rounds?",game("slip","immunity")],
 ["Don't say it: writer's tricks","LC English","Pg3XaWnVGu7iFZaMaXAEtZ","Describe the word to a friend without the banned words. You have 60 seconds.",game("dont","style")],
 ["Mystery word: trad music","Music","9vqMG47ML57iDoncYE4Whs","Reels, pipes and more. Guess the hidden word before your 7 lives run out.",game("mystery","trad")],
+["Conquer Ireland","Any subject","","Master a topic, win its county and see it light up in its county colours. Can you take all 32?","conquer-ireland/"],
 ["Class quiz battle","Whole class","","Split into teams and battle it out on the whiteboard, in any subject.","class-quiz/"]];
 /* gives each piece the kind of topic it expects */
 const topic=o=>typeof o==="string"||!o?o:{...o,ev:(o.ev||[]).map(e=>({y:e[0],x:e[1],l:String(e[0])})),u:{o:o.o?[o.o]:[]}};

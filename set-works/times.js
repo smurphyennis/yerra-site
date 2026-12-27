@@ -1,0 +1,1 @@
+window.SETW_T={};
