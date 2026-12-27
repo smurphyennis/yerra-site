@@ -91,6 +91,7 @@ const MORE=[
 ["Know Your Dinosaurs","JC Science","QKzedLmhLNn89WRXWe1nXN","Match the clues to the dinosaurs, trace their family tree and put them in order of time.","junior-cycle-science/know-your-dinosaurs.html"],
 ["Turing Machine Lab","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Run the simple imaginary machine behind every computer.","turing-machine-lab/"],
 ["Von Neumann Machine","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Look inside a computer as it runs a program, one step at a time.","von-neumann-machine/"],
+["Storm room","Geography","223HXUixxu1kiVzZbZo2vp","A storm is heading for Ireland and you are in charge. Set the warnings, decide on schools and send out the flood crews.","storm-room/"],
 ["Bridge builder","Engineering","P2ZTZUz2UAV4gJwZYGfnC9","Design a bridge on a budget, then drive a lorry over it and see where it breaks.","bridge-builder/"],
 ["Pulley lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Which side drops, and how fast? Guess, let go and see if you were right.","pulley-lab/"],
 ["Ratio Workshop","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Mix, share and scale to get the hang of ratios.","ratio-workshop/"],
