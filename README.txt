@@ -121,8 +121,10 @@ What is here
                            microphone on the device only: nothing is recorded or sent. ?ga for Irish on all four
                            set-works/ is the listening guide to the Leaving Cert set works (Leaving Cert pages only, ?ga for
                            Irish, #mozart1 opens one piece). data.js holds the pieces, sections, themes and all words in both
-                           languages, times.js the recordings and when each bar starts, guide.js the page. The Deane and the
-                           Beatles are in copyright: they link to a recording, and students tap along to make their own map.
+                           languages, times.js what plays and when each section starts, guide.js the page.
+                           Mozart I and II are played by a computer from a CC0 score (audio/). The rest play from YouTube inside
+                           the page, once Play is pressed. The Beatles times only fit the 2009 remasters. audio/ also has a file
+                           for each theme: if a theme in data.js changes, its file must be made again
                            Group B is examined up to 2028, so the works need changing for the 2029 exam
   yerra-quiz.js            the class quiz battle tile on every subject's home screen, and the button under each topic's Quiz tab.
                            class-quiz/ is the battle itself (?ga for Irish, ?s=folder picks a subject, &t=topic a topic):

@@ -167,7 +167,7 @@ P.beatles1={t:["Sgt. Pepper's Lonely Hearts Club Band","Sgt. Pepper's Lonely Hea
 P.beatles2={t:["She's Leaving Home","She's Leaving Home"],topic:"beatles2",
  rows:[[["h1",1],["d1",1]],[["vq",4],["v2",2],["c2",2]],[["lv",1],["jv",1]]],
  facts:[["Style","Stíl"],["A ballad with a string group and harp","Bailéad le grúpa téaduirlisí agus cláirseach"],["Key","Gléas"],["E major","E mór"],["Metre","Amchomhartha"],["3/4","3/4"]],
- rec:[[["Listen on YouTube (2017 mix)","Éist ar YouTube (meascán 2017)"],"https://www.youtube.com/watch?v=MxWhrOwpoqo"]],
+ rec:[[["Listen on YouTube (2009 remaster)","Éist ar YouTube (athmháistriú 2009)"],"https://www.youtube.com/watch?v=VaBPY78D88g"]],
  S:[
  {g:"intro",k:"E",who:"h1",n:["Harp introduction","Réamhrá na cláirsí"],l:["Harp alone, in arpeggios. There are no guitars or drums in this song at all.","An chláirseach ina haonar, in airpéitsí. Níl giotáir ná drumaí ar bith san amhrán seo."]},
  {g:"t1",k:"E",who:"lv h1 vq v2 c2 d1",n:["Verse 1","Véarsa 1"],l:["Paul tells the story, in the pattern A B A B. Listen for the cello countermelody the second time around.","Insíonn Paul an scéal, sa phatrún A B A B. Éist le frithshéis na dordveidhle an dara huair."]},
