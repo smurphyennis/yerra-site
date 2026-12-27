@@ -29,6 +29,7 @@ const WORKS=[
 const MOZ={who:"Liebrecht Vanbeckevoort, Filharmonia Krakowska"},MROWS=[[["hn",2],["bn",2]],[["fl",1],["cl",2]],[["vn",10],["p",1],["va",4],["vc",5]]];
 const P={};
 P.mozart1={t:["Movement I: Allegro","Gluaiseacht I: Allegro"],bars:314,rows:MROWS,topic:"mozart1",
+rec:[[["Listen: movement I, Rudolf Serkin, on YouTube","Éist: gluaiseacht I, Rudolf Serkin, ar YouTube"],"https://www.youtube.com/watch?v=cR-WuqndgxQ"]],
  facts:[["Form","Foirm"],["Sonata form, with a double exposition","Foirm shonáideach, le léiriú dúbailte"],["Key","Gléas"],["A major","A mór"],["Metre","Amchomhartha"],["4/4","4/4"]],
  S:[
  {b:1,g:"t1",k:"A",n:["Theme 1, orchestra","Téama 1, ceolfhoireann"],l:["The strings begin softly. The wind repeat the tune from bar 9. Calm, balanced phrases: this is the Classical style.","Tosaíonn na téaduirlisí go bog. Déanann na gaothuirlisí athrá ar an bhfonn ó bharra 9. Frásaí ciúine cothroma: sin í an stíl Chlasaiceach."]},
@@ -60,6 +61,7 @@ P.mozart1={t:["Movement I: Allegro","Gluaiseacht I: Allegro"],bars:314,rows:MROW
  {q:["Theme 2 in the solo exposition and the recapitulation: what changes?","Téama 2 i léiriú an aonréadaí agus san athléiriú: cad a athraíonn?"],at:[6,13],a:["The piano leads both times, but the key moves from E major to A major, the home key. The rest is very close.","Is é an pianó a threoraíonn an dá uair, ach bogann an gléas ó E mór go A mór, an gléas baile. Tá an chuid eile an-chosúil."]}]};
 
 P.mozart2={t:["Movement II: Adagio","Gluaiseacht II: Adagio"],bars:99,rows:MROWS,topic:"mozart2",
+rec:[[["Listen: movement II, Vladimir Horowitz, on YouTube","Éist: gluaiseacht II, Vladimir Horowitz, ar YouTube"],"https://www.youtube.com/watch?v=Y85rKEEkmHw"]],
  facts:[["Form","Foirm"],["Ternary: A B A1 and coda","Trínártha: A B A1 agus coda"],["Key","Gléas"],["F♯ minor","F♯ mion"],["Metre","Amchomhartha"],["6/8, a siciliana","6/8, siciliana"]],
  S:[
  {b:1,g:"t1",k:"F♯m",n:["Theme 1, piano alone","Téama 1, an pianó ina aonar"],l:["A slow, rocking siciliana rhythm, with sad, wide leaps. Listen for the G major chord near the end: a Neapolitan chord.","Rithim mhall luascach siciliana, le léimeanna leathana brónacha. Éist leis an gcorda G mór gar don deireadh: corda Napólach."]},
@@ -76,6 +78,7 @@ P.mozart2={t:["Movement II: Adagio","Gluaiseacht II: Adagio"],bars:99,rows:MROWS
  {q:["Section A and section B: give two differences.","Cuid A agus cuid B: tabhair dhá dhifríocht."],at:[0,3],a:["Key: F sharp minor, then A major, its relative major. Sound: solo piano, then flute and clarinet over moving triplets. The mood goes from sad to bright.","Gléas: F géar mion, ansin A mór, a mhórghléas gaolmhar. Fuaim: pianó aonair, ansin fliúit agus cláirnéid os cionn tríríní reatha. Athraíonn an t-atmaisféar ó bhrónach go geal."]}]};
 
 P.mozart3={t:["Movement III: Allegro assai","Gluaiseacht III: Allegro assai"],bars:524,rows:MROWS,topic:"mozart3",
+rec:[[["Listen: movement III, Vladimir Horowitz, on YouTube","Éist: gluaiseacht III, Vladimir Horowitz, ar YouTube"],"https://www.youtube.com/watch?v=DFSghwOzSxo"]],
  facts:[["Form","Foirm"],["Sonata-rondo","Sonáidrondó"],["Key","Gléas"],["A major","A mór"],["Metre","Amchomhartha"],["2/2, very fast","2/2, an-tapa"]],
  S:[
  {b:1,g:"t1",k:"A",who:"p",n:["Theme 1, piano","Téama 1, pianó"],l:["The piano jumps straight in, alone: an octave leap, then quick quavers. This is the tune that keeps coming back.","Léimeann an pianó isteach láithreach, ina aonar: léim ochtáibhe, ansin camáin thapa. Seo an fonn a fhilleann arís agus arís."]},
