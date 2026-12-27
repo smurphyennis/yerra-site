@@ -106,7 +106,7 @@ g.fillStyle=ink;g.textAlign="center";g.font="600 14px Lexend,system-ui,sans-seri
 cs.setAttribute("aria-label",P(`The land from A to B, ${F(len)} km. A is at ${Math.round(z[0])} m, the lowest point is ${Math.round(Math.min(...z))} m, the highest is ${Math.round(Math.max(...z))} m and B is at ${Math.round(z[n])} m.`,`An talamh ó A go B, ${F(len)} km. Tá A ag ${Math.round(z[0])} m, tá an pointe is ísle ag ${Math.round(Math.min(...z))} m, an pointe is airde ag ${Math.round(Math.max(...z))} m agus B ag ${Math.round(z[n])} m.`));
 $(".key").innerHTML=gh?`<span><i style="border-color:light-dark(#4a3414,#f1e3c6)"></i>${P("Now","Anois")}</span><span><i style="border-color:light-dark(#c2185b,#ff9bbf);border-top-style:dashed"></i>${P("Before","Roimhe")}</span>`:"";S.zr=[Math.min(...z),Math.max(...z)]}
 /* ---------- tasks that tick themselves ---------- */
-function checks(){const dry=S.wet.every(v=>!v);if(S.rain>=1)tick("river");if(S.rain===3&&!busy){if(S.wet.includes(1))hadFlood=true;else if(hadFlood&&dry&&S.T.length)tick("bank")}
+function checks(){/* a town counts as dry only once it, or the brush, has been let go */const dry=held<0&&!stroke&&S.wet.every(v=>!v);if(S.rain>=1)tick("river");if(S.rain===3&&!busy){if(S.wet.includes(1))hadFlood=true;else if(hadFlood&&dry&&S.T.length)tick("bank")}
 if(S.sea>0&&S.wet.includes(2))tick("port");if(S.sea>=5&&dry&&S.moved)tick("wall");if(S.sea>=10&&S.base==="lowland")tick("low");
 if(S.gl&&S.iced&&!S.ice&&S.sea>0){let n=0;for(const p of S.gl.pts)if(S.w[Math.round(p[1])*N+Math.round(p[0])])n++;if(n>S.gl.S*.3)tick("fjord")}
 if(!S.iced&&S.sea>=8&&S.base==="valley"&&S.vp){const i=S.vp.findIndex(c=>S.w[c]);if(i>=0&&S.vp.length-i>34)tick("ria")}if(lakeN>=lakeAt+5&&S.dug)tick("lake");live()}
