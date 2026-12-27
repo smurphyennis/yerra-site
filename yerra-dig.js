@@ -1,0 +1,21 @@
+/* Links from the two Junior Cycle History pages to Dig it up (dig-it-up/): a card on the subject's home screen, and buttons
+   under the tabs of the topics listed in WHERE. The names in WHERE are dig ids from dig-it-up/data.js. */
+(()=>{"use strict";
+if(window.__yerraDig)return;window.__yerraDig=1;
+const app=document.getElementById("app");if(!app)return;
+const WHERE={seandalaiocht:["town","river","hill"],morphictiur:["river"],luathchriostaiocht:["hill"],bailte:["town"]};
+const NAMES={town:["Under the city street","Faoi shráid na cathrach"],river:["The field by the river","An pháirc cois abhann"],hill:["The bumpy hill","An cnoc cnapánach"]};
+const ga=/^ga/i.test(document.documentElement.lang)||/\/stair\//.test(location.pathname)?1:0,T=p=>p[ga];
+const base=(document.querySelector('script[src*="yerra-dig.js"]')||{}).src||location.origin+"/";
+const to=id=>new URL("dig-it-up/"+(ga?"?ga":"")+(id?"#"+id:""),base).href;
+const css=document.createElement("style");css.textContent=`.ydg-home,.ydg-home:hover{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:18px 0 24px;padding:18px 22px;border-radius:16px;background:#33261a;color:#fff;text-decoration:none}.ydg-home>span{flex:1 1 240px}.ydg-home b{display:block;font:800 26px/1.2 Fraunces,Georgia,serif;margin-bottom:6px}.ydg-home i{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:4px 18px;border-radius:12px;background:#ffc83d;color:#1b1503;font-weight:700;font-style:normal}.ydg-home svg{flex:none;width:250px;max-width:100%;height:auto;margin:0 auto}.ydg-home:focus-visible,.ydg-row a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+.ydg-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 24px}.ydg-row a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:12px;background:#33261a;color:#fff;font-weight:600;text-decoration:none}.ydg-row a:hover{background:#5a4329}
+@media print{.ydg-home,.ydg-row{display:none!important}}`;document.head.append(css);
+/* three layers of soil with a coin, a pot and flints in them, and a trowel */
+const art=`<svg viewBox="0 0 250 160" aria-hidden="true"><clipPath id="ydgc"><rect width="250" height="160" rx="14"/></clipPath><g clip-path="url(#ydgc)"><path d="M0 0H250V160H0z" fill="#cfe3ea"/><path d="M0 34Q60 24 120 34T250 32V160H0z" fill="#7d6144"/><path d="M0 78Q70 68 130 80T250 74V160H0z" fill="#a98447"/><path d="M0 120Q60 112 130 122T250 116V160H0z" fill="#4a4136"/></g><g stroke="#2a2018" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="62" cy="57" r="14" fill="#dcdcd8"/><path d="M56 62V52l6 4 6-4v10z" fill="#92959a"/><path d="M104 88h52c0 30-10 40-26 40s-26-10-26-40z" fill="#a5714c"/><ellipse cx="130" cy="88" rx="26" ry="6" fill="#3a2a20"/><path d="M44 128l12 20-20-2zM74 132l8 18-14-1z" fill="#cfc7b8"/><path d="M178 108l10-40 28 22z" fill="#c9d3d6"/><path d="M204 78l10-14" fill="none"/><path d="M212 66l18-24" fill="none" stroke-width="13"/><path d="M212 66l18-24" fill="none" stroke="#c98a45" stroke-width="7"/></g></svg>`;
+function add(){const id=decodeURIComponent(location.hash.slice(1)).split("/")[0];
+ if(!id||id==="cba"){const s=app.querySelector(".start"),f=!s&&app.querySelector(".strand");if(!(s||f)||app.querySelector(".ydg-home"))return;const a=document.createElement("a");a.className="ydg-home";a.href=to();
+  a.innerHTML=`${art}<span><b>${T(["Dig it up","Tochail leat!"])}</b>${T(["Run your own archaeological dig. Scrape back the layers, date the finds and decide who lived there.","Stiúir do thochailt seandálaíochta féin. Scríob siar na cisil, dátaigh na frítheanna agus socraigh cé a bhí ina gcónaí ann."])}<br><i>${T(["Choose a site","Roghnaigh láithreán"])}</i></span>`;s?s.after(a):f.before(a);return}
+ const tabs=app.querySelector(".tabs");if(!Object.hasOwn(WHERE,id)||!tabs||app.querySelector(".ydg-row"))return;
+ const d=document.createElement("div");d.className="ydg-row";d.innerHTML=`<b>${T(["Dig it up:","Tochail leat:"])}</b>`+WHERE[id].map(x=>`<a href="${to(x)}">${T(NAMES[x])}</a>`).join("");tabs.after(d)}
+new MutationObserver(add).observe(app,{childList:true,subtree:true});addEventListener("hashchange",()=>setTimeout(add));add()})();
