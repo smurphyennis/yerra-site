@@ -1,8 +1,10 @@
 /* Links every subject page to the class quiz battle (class-quiz/): a tile on the subject's home screen, and a button
-   under a topic's Quiz tab that opens the battle on that topic. */
+   under a topic's Quiz tab that opens the battle on that topic. It also loads Conquer Ireland (yerra-conquer.js), which
+   goes on the same pages. */
 (()=>{"use strict";
 if(window.__yerraQuiz)return;window.__yerraQuiz=1;
 const app=document.getElementById("app"),me=document.currentScript;if(!app||!me||self!==top)return;
+{const s=document.createElement("script");s.src=new URL("yerra-conquer.js",me.src).href;document.head.append(s)}
 const dir=location.pathname.split("/").filter(x=>x&&x!=="index.html").pop();if(!dir)return;
 const T=(en,ga)=>/^ga/i.test(document.documentElement.lang)?ga:en;
 const to=t=>new URL("class-quiz/?"+T("","ga&")+"s="+encodeURIComponent(dir)+(t?"&t="+encodeURIComponent(t):""),me.src).href;

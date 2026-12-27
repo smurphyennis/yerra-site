@@ -129,6 +129,7 @@ const MORE=[
 ["Drawing pad","Art","VFaHr9mVHozC3u3N77aTjK","Learn to shade a ball, draw a face or mix a colour, one step at a time.","drawing-pad/"],
 ["Music studio","Music","9vqMG47ML57iDoncYE4Whs","Write a tune, add a band and see it as sheet music.","music-studio/"],
 ["Ear trainer","LC Music","5JQRhXfrqBhY1koEaMtkgY","Can you name the instrument, the chord or the dance just by listening?","ear-trainer/"],
+["Set works listening guide","LC Music","5JQRhXfrqBhY1koEaMtkgY","See which theme, key and instruments you are hearing in Mozart, Berlioz, Deane and the Beatles.","set-works/"],
 ["Trad session","Music","9vqMG47ML57iDoncYE4Whs","Bring in the fiddle, flute, pipes and bodhrán one at a time, then switch from a reel to a jig.","trad-session/"],
 ["Sing it back","LC Music","5JQRhXfrqBhY1koEaMtkgY","Sing a note or a tune and watch your voice draw a line. Nothing is recorded.","sing-it-back/"],
 ["Critical path lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Can you put on a school musical in 18 days with only two workers? Plan it, then slide the bars.","critical-path-lab/#musical-workers"],
@@ -146,6 +147,7 @@ const MORE=[
 ["Don't say it: writer's tricks","LC English","Pg3XaWnVGu7iFZaMaXAEtZ","Describe the word to a friend without the banned words. You have 60 seconds.",game("dont","style")],
 ["Mystery word: trad music","Music","9vqMG47ML57iDoncYE4Whs","Reels, pipes and more. Guess the hidden word before your 7 lives run out.",game("mystery","trad")],
 ["Where in Ireland?","Geography","223HXUixxu1kiVzZbZo2vp","Look at a photo of an Irish landscape, pin it on the map and name the feature. How close can you get?","where-in-ireland/"],
+["Conquer Ireland","Any subject","","Master a topic, win its county and see it light up in its county colours. Can you take all 32?","conquer-ireland/"],
 ["Class quiz battle","Whole class","","Split into teams and battle it out on the whiteboard, in any subject.","class-quiz/"]];
 /* gives each piece the kind of topic it expects */
 const topic=o=>typeof o==="string"||!o?o:{...o,ev:(o.ev||[]).map(e=>({y:e[0],x:e[1],l:String(e[0])})),u:{o:o.o?[o.o]:[]}};
