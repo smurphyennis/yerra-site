@@ -91,6 +91,8 @@ const MORE=[
 ["Know Your Dinosaurs","JC Science","QKzedLmhLNn89WRXWe1nXN","Match the clues to the dinosaurs, trace their family tree and put them in order of time.","junior-cycle-science/know-your-dinosaurs.html"],
 ["Turing Machine Lab","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Run the simple imaginary machine behind every computer.","turing-machine-lab/"],
 ["Von Neumann Machine","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Look inside a computer as it runs a program, one step at a time.","von-neumann-machine/"],
+["Virtual kitchen","Home Economics","H5KUdvNuwM27CaiwMJBBvJ","Cook a dish against the clock, then zoom in to see what the heat is doing inside it.","virtual-kitchen/"],
+["The germ chase: chicken wraps","Home Economics","H5KUdvNuwM27CaiwMJBBvJ","Raw chicken, fresh salad and germ goggles. Can you keep a million germs off the plate?","virtual-kitchen/#chicken"],
 ["Bridge builder","Engineering","P2ZTZUz2UAV4gJwZYGfnC9","Design a bridge on a budget, then drive a lorry over it and see where it breaks.","bridge-builder/"],
 ["Pulley lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Which side drops, and how fast? Guess, let go and see if you were right.","pulley-lab/"],
 ["Ratio Workshop","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Mix, share and scale to get the hang of ratios.","ratio-workshop/"],
@@ -150,7 +152,7 @@ const L=all.map((_,k)=>all[k*jump%N]);
 const KEY="yerra-try-seen";let seen=[];try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))seen=v}catch(e){}
 const saw=n=>{if(!seen.includes(n)){seen.push(n);try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}};
 /* the full games: until they have been seen, every second press of Surprise me on average gives one of these, so they aren't lost in the long list */
-const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Bridge builder","Run a company","You decide: History"];
+const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Virtual kitchen","The germ chase: chicken wraps","Bridge builder","Run a company","You decide: History"];
 const next=k=>{const o=L.filter((p,j)=>j!==k);let c=o.filter(p=>!seen.includes(p[1]));if(!c.length){seen=[];c=o}
 const d=c.filter(p=>INFO[p[1]][0]!==INFO[L[k][1]][0]);if(d.length)c=d;const g=c.filter(p=>GAMES.includes(p[1]));if(g.length&&Math.random()<.5)c=g;return L.indexOf(c[Math.floor(Math.random()*c.length)])};
 /* the day number in Irish time, so it changes at midnight here */
