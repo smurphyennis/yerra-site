@@ -79,13 +79,11 @@ What is here
   yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
                            you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
                            in both languages, decide.js the screens, pics.js the picture credits
-<<<<<<< HEAD
   yerra-where.js           the links from the six Geography pages to Where in Ireland? (its topics are listed at the top of the file).
                            where-in-ireland/ is the game (?ga for Irish, #coast opens one round, #places lists every place):
                            data.js holds the places, features and words in both languages, with photo credits; map.js the
                            county outlines; where.js the screens. A new place needs a line in data.js, with its latitude and
                            longitude, and a 1200 by 800 photo in photos/. Best scores are kept only on the student's own device
-=======
   yerra-dig.js             the links from the Junior Cycle History pages to Dig it up (its topics are listed at the top of the
                            file). dig-it-up/ is the page (?ga for Irish, #town opens one dig): data.js holds the digs and all
                            the words in both languages, finds.js the drawings of the finds, trench.js the trench and its
@@ -94,7 +92,6 @@ What is here
                            history-detective/ is the page (?ga for Irish, #cork opens one case): data.js holds the cases
                            in both languages, art.js the maps and drawn objects, detective.js the screens, pics.js the
                            picture credits. Progress is kept only on the student's own device
->>>>>>> origin/main
   yerra-bridge.js          the links from the Engineering, Construction and Physics pages to the bridge builder (its topics are
                            listed at the top of the file). bridge-builder/ is the builder (?ga for Irish, #river opens one level):
                            data.js holds the levels and their words in both languages, engine.js works out the forces,
