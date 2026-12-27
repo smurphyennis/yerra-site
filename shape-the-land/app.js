@@ -44,7 +44,7 @@ el.append(host);const c3=$(".c3"),c2=$(".c2"),cs=$(".cs"),ov=document.createElem
 try{view=YVIEW(c3)}catch(e){console.error(e)}
 if(!view)$(".view").innerHTML=`<p style="padding:16px;color:#16272e">${P("This device can't show the 3D view. You can still shape the land on the map.","Ní féidir leis an ngléas seo an radharc 3D a thaispeáint. Is féidir leat an talamh a mhúnlú ar an léarscáil fós.")}</p>`;
 /* ---------- working out the land after a change ---------- */
-function recalc(full){const h=S.h;S.w=Y.sea(h,S.sea);S.F=Y.flow(h,S.w);const mn=Y.least(S.rain),lk=S.lakes=Y.lakes(h,S.w,S.F,S.iced?30:Math.min(110,mn)),fd=Y.flood(h,S.w,S.F,S.rain,mn),lv=S.lv,kd=S.kind;let nl=0;
+function recalc(full){const h=S.h;S.w=Y.sea(h,S.sea);S.F=Y.flow(h,S.w);const mn=Y.least(S.rain),lk=S.lakes=Y.lakes(h,S.w,S.F,S.iced?30:160),fd=Y.flood(h,S.w,S.F,S.rain,mn),lv=S.lv,kd=S.kind;let nl=0;
 for(let c=0;c<M;c++){if(S.w[c]){lv[c]=S.sea;kd[c]=0}else if(lk[c]>-900||fd[c]>-900){lv[c]=Math.max(lk[c],fd[c]);kd[c]=fd[c]>lk[c]?1:0;if(lk[c]>-900)nl++}else lv[c]=-999}
 /* the edge of the water: carry its level one cell further, so that the shore is drawn where the land rises above it */
 const o=[];for(let c=0;c<M;c++){if(lv[c]>-900)continue;const x=c%N,y=c/N|0;let b=-999,k=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Z=y+j;if(X<0||Z<0||X>=N||Z>=N)continue;const n=Z*N+X;if(lv[n]>b){b=lv[n];k=kd[n]}}o.push(c,b>-900&&b<h[c]+25?b:h[c]-20,k)}for(let i=0;i<o.length;i+=3){lv[o[i]]=o[i+1];kd[o[i]]=o[i+2]}
