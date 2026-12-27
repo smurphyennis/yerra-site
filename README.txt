@@ -79,6 +79,10 @@ What is here
   yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
                            you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
                            in both languages, decide.js the screens, pics.js the picture credits
+  yerra-dig.js             the links from the Junior Cycle History pages to Dig it up (its topics are listed at the top of the
+                           file). dig-it-up/ is the page (?ga for Irish, #town opens one dig): data.js holds the digs and all
+                           the words in both languages, finds.js the drawings of the finds, trench.js the trench and its
+                           tools, dig.js the other screens
   yerra-detective.js       the links from the four History pages to History detective (its topics are listed at the top of the file).
                            history-detective/ is the page (?ga for Irish, #cork opens one case): data.js holds the cases
                            in both languages, art.js the maps and drawn objects, detective.js the screens, pics.js the
