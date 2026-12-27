@@ -63,6 +63,12 @@ What is here
                            opens one activity): data.js holds the activities, their science and words in both languages,
                            lab.js draws them and runs the notebook, tasks and graphs. Ticked tasks are kept only on the
                            student's own device
+  yerra-shapeland.js       the Shape the land tab on the map, river, ice and coast topics of Junior Cycle and Leaving Cert Geography
+                           (listed at the top of the file), and the card on those subjects' home screens. shape-the-land/ is the
+                           full page (?ga for Irish, #shape, #rain, #ice or #sea opens one part): data.js holds the words in both
+                           languages, engine.js works out the rivers, floods, ice and sea, view.js draws the land in 3D and app.js
+                           draws the map and cross-section and runs the controls and tasks. Ticked tasks are kept only on the
+                           student's own device
   yerra-dissect.js         the Virtual dissection tab on the heart topics (listed at the top of the file) and the card on the home
                            screens of Science and Biology. dissection/ is the full page (?ga for Irish, #heart or #eye):
                            draw.js holds the drawings, data.js the steps and words in both languages, lab.js the page

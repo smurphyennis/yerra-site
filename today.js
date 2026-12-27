@@ -119,6 +119,8 @@ const MORE=[
 ["Fire Newton's cannon","JC Science","QKzedLmhLNn89WRXWe1nXN","Can you put a cannonball into orbit, or send it away from the Earth for ever?","space-lab/#cannon"],
 ["Plan a trip to Mars","JC Science","QKzedLmhLNn89WRXWe1nXN","Your rocket can carry only 40 tonnes. What will you bring, and will the crew get home safe?","space-lab/#mars"],
 ["Earth and space lab","JC Science","QKzedLmhLNn89WRXWe1nXN","Seasons, comets, craters, climate and more: seventeen things to try, with tasks to tick off.","space-lab/"],
+["Shape the land","Geography","223HXUixxu1kiVzZbZo2vp","Build a mountain with your finger, make it rain and watch rivers find their way to the sea.","shape-the-land/"],
+["Send a glacier down a valley","Geography","223HXUixxu1kiVzZbZo2vp","Go back to the Ice Age. What does the ice do to a V-shaped valley?","shape-the-land/#ice"],
 ["Dissect a heart","JC Science","QKzedLmhLNn89WRXWe1nXN","Pick your tool, open both sides and watch the valves beat. No mess, drawings only.","dissection/?jc#heart"],
 ["Dissect an eye","LC Biology","McCyYMPRDmYSZE99jc55Cm","Lift out the lens, peel back the retina and find the shiny layer that makes a cow's eyes glow.","dissection/?lc#eye"],
 ["Drawing pad","Art","VFaHr9mVHozC3u3N77aTjK","Learn to shade a ball, draw a face or mix a colour, one step at a time.","drawing-pad/"],

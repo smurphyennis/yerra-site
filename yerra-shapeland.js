@@ -1,0 +1,29 @@
+/* The Shape the land tab on the map, river, ice and coast topics of Junior Cycle and Leaving Cert Geography, English and Irish,
+   listed in WHERE with the part each one opens, and a card on the subject's home screen. The activity itself is shape-the-land/
+   (data.js, engine.js, view.js and app.js), which is only loaded when the tab is opened. shape-the-land/ is the same activity as
+   a full page: ?ga for Irish, and #shape, #rain, #ice or #sea opens that part. Works like yerra-spacelab.js */
+(()=>{"use strict";
+if(window.__yerraShape)return;window.__yerraShape=1;
+const app=document.getElementById("app");if(!app)return;
+const WHERE={comhrianta:"shape",aibhneacha:"rain",bainistiu:"rain",oighear:"ice",farraige:"sea","athru-aeraide":"sea",mapskills:"shape",rivers:"rain",management:"rain",glaciation:"ice",coasts:"sea",isostasy:"sea",climatechange:"sea"},ga=()=>/^ga/i.test(document.documentElement.lang||""),base=(document.currentScript||{}).src||"/yerra-shapeland.js",at=p=>new URL("shape-the-land/"+p,base).href;
+let lab=null,ready=null;
+const load=()=>ready||(ready=["data.js","engine.js","view.js","app.js"].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=at(f);s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)})),Promise.resolve()).catch(e=>{ready=null;throw e}));
+const css=document.createElement("style");css.textContent=`.yn-on>:not(.yerra-shapeland):not(.yn-msg){display:none!important}
+.yn-home,.yn-home:hover{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:18px 0;padding:16px 20px;border-radius:16px;background:#10343d;color:#fff;text-decoration:none}.yn-home>span{flex:1 1 230px}.yn-home b{display:block;font-size:24px;line-height:1.2;margin-bottom:6px}.yn-home i{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:4px 18px;border-radius:12px;background:#ffc83d;color:#1b1503;font-weight:700;font-style:normal}.yn-home:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+.yn-home svg{flex:none;width:230px;max-width:100%;height:auto;margin:0 auto}.yn-sea{transition:transform 1.6s ease-in-out}.yn-home:hover .yn-sea,.yn-home:focus-visible .yn-sea{transform:translateY(-22px)}
+@media(prefers-reduced-motion:reduce){.yn-sea{transition:none}.yn-home:hover .yn-sea,.yn-home:focus-visible .yn-sea{transform:none}}`;document.head.append(css);
+/* a hill with its contour lines, by the sea: the picture on the way in from the home screen. The sea rises while the pointer or the keyboard is on it */
+const pic=()=>`<svg viewBox="0 0 240 150" aria-hidden="true"><defs><clipPath id="yn-c"><rect width="240" height="150" rx="12"/></clipPath></defs><g clip-path="url(#yn-c)"><rect width="240" height="150" fill="#cfe3ea"/><path d="M0 128Q40 122 62 92T112 30Q128 14 146 34T186 80T240 96V150H0Z" fill="#7fae52"/><path d="M84 66Q100 48 112 30Q128 14 146 34Q156 50 168 66Q126 78 84 66Z" fill="#a98a5e"/><path d="M106 38Q128 6 149 38Q128 46 106 38Z" fill="#f3f6f8"/><g fill="none" stroke="#7d3f14" stroke-width="2.2"><path d="M106 38Q128 46 149 38M95 53Q128 64 158 53M83 67Q126 80 169 67M69 84Q124 98 190 84M50 104Q124 116 240 101"/></g><path class="yn-sea" d="M-10 124q15-7 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V200H-10Z" fill="#2f86b5" opacity=".88"/></g></svg>`;
+function tab(){const id=decodeURIComponent(location.hash.slice(1));
+ if(!id||id==="cba"||id==="aac"){const s=app.querySelector(".start")||app.querySelector(".hero"),m=s&&(s.classList.contains("start")?s:app.querySelector("main"));if(!m||app.querySelector(".yn-home"))return;
+  const g=ga(),d=document.createElement("a");d.className="yn-home";d.href=at(g?"?ga":"");d.innerHTML=pic()+(g?"<span><b>Múnlaigh an talamh</b>Tóg sléibhte in 3D, cuir tús leis an mbáisteach, seol oighearshruth síos gleann agus ardaigh an fharraige.<br><i>Tosaigh ag múnlú</i></span>":"<span><b>Shape the land</b>Build mountains in 3D, make it rain, send a glacier down a valley and raise the sea.<br><i>Start shaping</i></span>");
+  s===m?s.after(d):m.prepend(d);return}
+ if(!Object.hasOwn(WHERE,id))return;const bar=app.querySelector(".tabs.tt,.tabs[role=tablist]"),pane=document.getElementById("pane")||document.getElementById("body");if(!bar||!pane||bar.querySelector(".yn-tab"))return;
+ const jc=bar.getAttribute("role")==="tablist",on=jc?"aria-selected":"aria-pressed",b=document.createElement("button");b.type="button";b.className="yn-tab";b.textContent=ga()?"Múnlaigh an talamh":"Shape the land";if(jc)b.setAttribute("role","tab");b.setAttribute(on,"false");bar.append(b);
+ const others=()=>[...bar.querySelectorAll("button")].filter(x=>x!==b),shut=()=>{if(lab){lab.close();lab=null}pane.querySelectorAll(".yn-msg").forEach(x=>x.remove())};
+ b.onclick=e=>{e.stopPropagation();if(b.getAttribute(on)==="true")return;const was=others().find(x=>x.getAttribute(on)==="true");if(was&&/^y[a-z]-tab$/.test(was.className))was.click();
+  others().forEach(x=>x.setAttribute(on,"false"));b.setAttribute(on,"true");pane.classList.add("yn-on");shut();const m=document.createElement("p");m.className="yn-msg";m.setAttribute("role","status");m.textContent=ga()?"Á lódáil…":"Loading…";pane.append(m);
+  load().then(()=>{if(b.getAttribute(on)!=="true"||!pane.isConnected||lab)return;m.remove();lab=YSHAPE.mount(pane,{ga:ga(),open:WHERE[id]})},()=>{m.textContent=ga()?"Níorbh fhéidir an ghníomhaíocht a lódáil. Seiceáil do nasc agus bain triail eile as.":"This couldn't load. Check your connection and try again.";b.setAttribute(on,"false")})};
+ bar.addEventListener("click",e=>{const x=e.target.closest("button");if(!x||x===b||!pane.classList.contains("yn-on"))return;b.setAttribute(on,"false");pane.classList.remove("yn-on");shut()},true)}
+new MutationObserver(tab).observe(app,{childList:true,subtree:true});addEventListener("hashchange",()=>setTimeout(tab));tab();
+})();
