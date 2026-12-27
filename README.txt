@@ -86,6 +86,11 @@ What is here
                            instruments). ear-trainer/, trad-session/ and sing-it-back/ use the same sound and notation.
                            trad.js holds the traditional tunes and what each player does with them. sing.js listens to the
                            microphone on the device only: nothing is recorded or sent. ?ga for Irish on all four
+                           set-works/ is the listening guide to the Leaving Cert set works (Leaving Cert pages only, ?ga for
+                           Irish, #mozart1 opens one piece). data.js holds the pieces, sections, themes and all words in both
+                           languages, times.js the recordings and when each bar starts, guide.js the page. The Deane and the
+                           Beatles are in copyright: they link to a recording, and students tap along to make their own map.
+                           Group B is examined up to 2028, so the works need changing for the 2029 exam
   yerra-quiz.js            the class quiz battle tile on every subject's home screen, and the button under each topic's Quiz tab.
                            class-quiz/ is the battle itself (?ga for Irish, ?s=folder picks a subject, &t=topic a topic):
                            subjects.js lists the subjects, quiz.js reads the questions from each subject's own page, so
