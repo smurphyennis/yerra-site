@@ -54,6 +54,10 @@ What is here
                            and the link on the subject's home screens. agscience-lab/ is the full page (?ga for Irish, #silage
                            opens one activity): data.js holds the activities and their words in both languages, lab.js draws
                            them and runs the notebook, the graphs and the farm safety walk
+  yerra-storm.js           the link to the Storm room on the Geography home screens, and the button on the topics listed at the
+                           top of the file. storm-room/ is the page (?ga for Irish, #wind, #rain or #tide opens one storm):
+                           data.js holds all the wording in both languages, engine.js the sums, map.js the map (copied from
+                           tools/map.js) and storm.js the screens
   yerra-spacelab.js        the Space lab tab on the Earth and space topics of Junior Cycle Science (listed at the top of the file),
                            and the link on the subject's home screens. space-lab/ is the full page (?ga for Irish, #eclipse
                            opens one activity): data.js holds the activities, their science and words in both languages,
@@ -69,6 +73,10 @@ What is here
   yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
                            you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
                            in both languages, decide.js the screens, pics.js the picture credits
+  yerra-detective.js       the links from the four History pages to History detective (its topics are listed at the top of the file).
+                           history-detective/ is the page (?ga for Irish, #cork opens one case): data.js holds the cases
+                           in both languages, art.js the maps and drawn objects, detective.js the screens, pics.js the
+                           picture credits. Progress is kept only on the student's own device
   yerra-bridge.js          the links from the Engineering, Construction and Physics pages to the bridge builder (its topics are
                            listed at the top of the file). bridge-builder/ is the builder (?ga for Irish, #river opens one level):
                            data.js holds the levels and their words in both languages, engine.js works out the forces,

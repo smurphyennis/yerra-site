@@ -1,0 +1,17 @@
+/* Links from the Geography pages to the Storm room (storm-room/): a banner on the subject's home screen, and a button under
+   the tabs of the topics listed in WHERE. The names in WHERE are storm ids from storm-room/data.js ("" lets the student choose). */
+(()=>{"use strict";
+if(window.__yerraStorm)return;window.__yerraStorm=1;
+const app=document.getElementById("app");if(!app)return;
+const WHERE={"teagmhas-aimsire":"",aibhneacha:"rain",farraige:"tide",pressure:"wind",management:"rain",rivers:"rain",coasts:"tide",climateresponse:""};
+const NAMES={"":["Storm room: run the emergency response","Seomra na stoirme: stiúir an fhreagairt éigeandála"],wind:["Storm room: the big wind","Seomra na stoirme: an ghaoth mhór"],rain:["Storm room: the slow soaker","Seomra na stoirme: an bháisteach throm"],tide:["Storm room: the high tide","Seomra na stoirme: an lán mara"]};
+const src=(document.querySelector('script[src*="yerra-storm.js"]')||{}).src||location.origin+"/",G=()=>/^ga/i.test(document.documentElement.lang)||/\/tireolaiocht/.test(location.pathname)?1:0,to=id=>new URL("storm-room/"+(G()?"?ga":"")+(id?"#"+id:""),src).href;
+const css=document.createElement("style");css.textContent=`.ys-home,.ys-home:hover{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:18px 0;padding:18px 20px;border-radius:16px;background:#0c2a36;color:#fff;text-decoration:none}.ys-home>span{flex:1 1 230px}.ys-home b{display:block;font-size:24px;line-height:1.2;margin-bottom:6px}.ys-home i{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:4px 18px;border-radius:12px;background:#ffc83d;color:#1b1503;font-weight:700;font-style:normal}.ys-home img{flex:0 1 240px;width:240px;max-width:100%;height:auto;border-radius:10px;margin:0 auto}.ys-home:focus-visible,.ys-row a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+.ys-row{margin:4px 0 24px}.ys-row a{display:inline-flex;align-items:center;min-height:46px;padding:6px 18px;border-radius:12px;background:#0c2a36;color:#fff;font-weight:600;text-decoration:none}.ys-row a:hover{background:#17465a}@media print{.ys-home,.ys-row{display:none!important}}`;document.head.append(css);
+const pic=()=>`<img src="${new URL("storm-room/storm.webp",src)}" alt="" width="480" height="300" loading="lazy">`;
+function add(){const id=decodeURIComponent(location.hash.slice(1)).split("/")[0],g=G();
+ if(!id||id==="cba"||id==="aac"){if(app.querySelector(".ys-home"))return;const s=app.querySelector(".start"),f=!s&&app.querySelector(".strand");if(!(s||f))return;const a=document.createElement("a");a.className="ys-home";a.href=to("");
+  a.innerHTML=pic()+(g?"<span><b>Seomra na stoirme</b>Tá stoirm ag teacht. Socraigh na rabhaidh, déan cinneadh faoi scoileanna agus cuir amach na foirne tuile.<br><i>Oscail seomra na stoirme</i></span>":"<span><b>Storm room</b>A storm is on the way. Set the warnings, decide on schools and send out the flood crews.<br><i>Open the storm room</i></span>");s?s.after(a):f.before(a);return}
+ const tabs=app.querySelector(".tabs.tt,.tabs[role=tablist]");if(!Object.hasOwn(WHERE,id)||!tabs||app.querySelector(".ys-row"))return;
+ const d=document.createElement("div");d.className="ys-row";d.innerHTML=`<a href="${to(WHERE[id])}">${NAMES[WHERE[id]][g]}</a>`;tabs.after(d)}
+new MutationObserver(add).observe(app,{childList:true,subtree:true});addEventListener("hashchange",()=>setTimeout(add));add()})();
