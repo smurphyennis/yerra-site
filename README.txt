@@ -73,6 +73,10 @@ What is here
   yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
                            you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
                            in both languages, decide.js the screens, pics.js the picture credits
+  yerra-detective.js       the links from the four History pages to History detective (its topics are listed at the top of the file).
+                           history-detective/ is the page (?ga for Irish, #cork opens one case): data.js holds the cases
+                           in both languages, art.js the maps and drawn objects, detective.js the screens, pics.js the
+                           picture credits. Progress is kept only on the student's own device
   yerra-bridge.js          the links from the Engineering, Construction and Physics pages to the bridge builder (its topics are
                            listed at the top of the file). bridge-builder/ is the builder (?ga for Irish, #river opens one level):
                            data.js holds the levels and their words in both languages, engine.js works out the forces,
