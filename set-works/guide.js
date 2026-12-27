@@ -60,7 +60,7 @@ function piece(id){stop();const p=D.P[id],S=p.S,n=S.length,A=timed(id),V=T[id].y
  const seatsOf=i=>{if(A&&A.who&&anyBar&&A.bt){const a=S[i].b,b=i<n-1?S[i+1].b:p.bars+1,c={};for(let k=a;k<b;k++)barSeats(A,k).forEach(z=>c[z]=(c[z]||0)+1);return Object.keys(c).filter(z=>c[z]>=(b-a)*.25)}return(S[i].who||p.rows.flat().map(z=>z[0]).join(" ")).split(" ")};
  const light=l=>{const k=l.join();if(k===shown)return;shown=k;$$(".sw-seat",box).forEach(g=>g.classList.toggle("on",l.includes(g.dataset.k)))};
  const say=(i,bar)=>{if(i!==cur){cur=i;const s=S[i],h=hidden.on;
-   chips.innerHTML=h?`<span style="background:#3c2968">${P("Which section is this?","Cén chuid í seo?")}</span>`:`<span style="background:${col(s)};color:#1c1133">${E(gname(id,s.g))}</span><span class="k">${E(kname(s.k))}</span>${anyBar?'<span class="bno"></span>':""}`;
+   chips.innerHTML=h?`<span>${P("Which section is this?","Cén chuid í seo?")}</span>`:`<span><i style="background:${col(s)}"></i>${E(gname(id,s.g))}</span><span>${id==="deane"?P("Anchor: ","Ancaire: "):s.k==="–"?"":P("Key: ","Gléas: ")}${E(kname(s.k))}</span>${anyBar?'<span class="bno"></span>':""}`;
    $("#nm").textContent=h?P("Work it out by ear","Oibrigh amach é de réir na cluaise"):L(s.n);$("#ls").textContent=h?P("Listen for the tune, the key and the instruments. Press the section on the strip to check.","Éist leis an bhfonn, leis an ngléas agus leis na huirlisí. Brúigh an chuid ar an stríoc chun seiceáil."):L(s.l);
    $$("button",rib).forEach((b,j)=>{b.classList.toggle("on",j===i);b.toggleAttribute("aria-current",j===i)})}
   const b=$(".bno",chips);if(b)b.textContent=P("Bar ","Barra ")+(bar||S[i].b)};

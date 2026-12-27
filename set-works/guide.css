@@ -12,7 +12,8 @@
 .sw-hall button[aria-pressed=true]{background:#7fd8be;color:#12291f}
 .sw-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center}
 .sw-now{min-height:236px}.sw-now h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}.sw-now p{font-size:17px;max-width:52ch;margin:0}
-.sw-chips{display:flex;flex-wrap:wrap;gap:8px}.sw-chips span{padding:3px 12px;border-radius:99px;font-weight:600;font-size:15px}.sw-chips .k{border:1.5px solid #8d7ab8}.sw-chips .bno{color:#d9cdf0;padding-left:2px;font-variant-numeric:tabular-nums}
+/* plain words, so that they are not taken for buttons */
+.sw-chips{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:16px;color:#e5dcf5}.sw-chips i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}.sw-chips .bno{font-variant-numeric:tabular-nums}
 .sw-stage svg{display:block;width:100%;height:auto}.sw-seat circle{fill:#4a3a70;transition:fill .15s}.sw-seat text{fill:#ab9ccb;font:500 13px Lexend,system-ui,sans-serif;text-anchor:middle;transition:fill .15s}.sw-seat.on circle{fill:var(--gold)}.sw-seat.on text{fill:#fff;font-weight:600}
 .sw-ribbon{position:relative;display:flex;gap:3px;margin:22px 0 10px;height:64px}
 .sw-hall .sw-ribbon button{flex:1 1 0;min-width:0;min-height:0;height:100%;padding:0 6px;border-radius:7px;color:#1c1133;background:var(--g);opacity:.78;justify-content:center;font-size:14px;line-height:1.15;overflow:hidden}
