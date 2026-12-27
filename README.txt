@@ -69,6 +69,10 @@ What is here
   yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
                            you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
                            in both languages, decide.js the screens, pics.js the picture credits
+  yerra-dig.js             the links from the Junior Cycle History pages to Dig it up (its topics are listed at the top of the
+                           file). dig-it-up/ is the page (?ga for Irish, #town opens one dig): data.js holds the digs and all
+                           the words in both languages, finds.js the drawings of the finds, trench.js the trench and its
+                           tools, dig.js the other screens
   yerra-bridge.js          the links from the Engineering, Construction and Physics pages to the bridge builder (its topics are
                            listed at the top of the file). bridge-builder/ is the builder (?ga for Irish, #river opens one level):
                            data.js holds the levels and their words in both languages, engine.js works out the forces,
