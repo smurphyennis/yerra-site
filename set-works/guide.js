@@ -1,4 +1,4 @@
-/* The page for the set works listening guide. data.js holds the words, times.js the recordings and when each bar or section starts.
+/* The page for the set works listening guide. Raise ?v= in index.html when these files change, so browsers do not mix old and new. data.js holds the words, times.js the recordings and when each bar or section starts.
    One Play button plays a sound file or a YouTube video, and the strip, words and seats follow it. Where no times are known, the
    student moves the strip along with Next section. */
 (()=>{"use strict";
