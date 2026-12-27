@@ -69,6 +69,12 @@ What is here
   yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
                            you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
                            in both languages, decide.js the screens, pics.js the picture credits
+  yerra-walktime.js        the links from the four History pages to Walk through time (its topics are listed at the top of the file).
+                           walk-through-time/ is the 3D Dublin (?ga for Irish, #1275 opens one year, ?test lets a test script
+                           drive it): data.js holds the words in both languages, with the sources; city.js the land, streets,
+                           buildings and people of each year; kit.js the drawing tools; app.js the screen, camera and search.
+                           three.min.js is the parts of three.js 0.170 (MIT) that app.js uses, bundled with esbuild, so a new
+                           three.js feature needs a new bundle. card.webp is the banner picture
   yerra-bridge.js          the links from the Engineering, Construction and Physics pages to the bridge builder (its topics are
                            listed at the top of the file). bridge-builder/ is the builder (?ga for Irish, #river opens one level):
                            data.js holds the levels and their words in both languages, engine.js works out the forces,
