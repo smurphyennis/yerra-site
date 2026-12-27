@@ -73,6 +73,7 @@ const MORE=[
 ["Irish history: put it in order","History","Su73ssG5Ea1QUAqLRNP1bJ","From Clontarf to the Good Friday Agreement. Can you get the order right?",W.timeline,{ev:[
 [1014,"Brian Boru's army wins the Battle of Clontarf."],[1169,"The first Normans land in Wexford."],[1601,"The Irish and Spanish lose the Battle of Kinsale."],[1607,"The Flight of the Earls: Ulster chiefs leave Ireland."],[1690,"William of Orange wins the Battle of the Boyne."],[1798,"The United Irishmen rebel."],[1829,"Catholic Emancipation is won by Daniel O'Connell's campaign."],[1845,"Potato blight arrives and the Great Famine begins."],[1879,"The Land League is founded in Co. Mayo."],[1916,"The Easter Rising takes place in Dublin."],[1919,"The First Dáil meets in the Mansion House."],[1922,"The Irish Free State is set up."],[1937,"Voters approve a new constitution, Bunreacht na hÉireann."],[1973,"Ireland joins the EEC, now the European Union."],[1998,"The Good Friday Agreement is signed."]]}],
 ["History detective","History","Su73ssG5Ea1QUAqLRNP1bJ","Letters, photos, maps and one source you can't trust. Can you work out what really happened?","history-detective/"],
+["Walk through time: Dublin","History","Su73ssG5Ea1QUAqLRNP1bJ","Slide from a Viking camp to the ruins of 1916 and walk the streets in 3D.","walk-through-time/"],
 ["You decide: History","History","Su73ssG5Ea1QUAqLRNP1bJ","Sign the Treaty or refuse? Play a real person at a turning point, then see what really happened.","you-decide/"],
 ["Dig it up","JC History","Su73ssG5Ea1QUAqLRNP1bJ","Scrape back the soil, lift the finds, date them and work out who lived there.","dig-it-up/"],
 ["Dig under Viking Dublin","JC History","Su73ssG5Ea1QUAqLRNP1bJ","A comb, a coin, a toy boat, and one find that shouldn't be there. Can you explain it?","dig-it-up/#town"],
@@ -161,7 +162,7 @@ const L=all.map((_,k)=>all[k*jump%N]);
 const KEY="yerra-try-seen";let seen=[];try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))seen=v}catch(e){}
 const saw=n=>{if(!seen.includes(n)){seen.push(n);try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}};
 /* the full games: until they have been seen, every second press of Surprise me on average gives one of these, so they aren't lost in the long list */
-const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Virtual kitchen","The germ chase: chicken wraps","Bridge builder","Run a company","You decide: History","History detective"];
+const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Virtual kitchen","The germ chase: chicken wraps","Bridge builder","Run a company","You decide: History","History detective","Walk through time: Dublin"];
 const next=k=>{const o=L.filter((p,j)=>j!==k);let c=o.filter(p=>!seen.includes(p[1]));if(!c.length){seen=[];c=o}
 const d=c.filter(p=>INFO[p[1]][0]!==INFO[L[k][1]][0]);if(d.length)c=d;const g=c.filter(p=>GAMES.includes(p[1]));if(g.length&&Math.random()<.5)c=g;return L.indexOf(c[Math.floor(Math.random()*c.length)])};
 /* the day number in Irish time, so it changes at midnight here */
@@ -169,7 +170,7 @@ const day=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Eur
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const q=new URLSearchParams(location.search).get("sim");
 /* the newest ones take every second day from Christmas Day 2026, then the list goes on as usual. To feature another, add its name */
-const NEWEST=["Trad session","Explosions in the chemistry lab","Sing it back","Drawing pad","Music studio","The loudest balloon","Class quiz battle","Ear trainer","Virtual chemistry lab","Run a company","You decide: History"],FROM=Date.UTC(2026,11,25)/864e5;
+const NEWEST=["Trad session","Explosions in the chemistry lab","Sing it back","Drawing pad","Music studio","The loudest balloon","Class quiz battle","Ear trainer","Virtual chemistry lab","Run a company","You decide: History","Walk through time: Dublin"],FROM=Date.UTC(2026,11,25)/864e5;
 const onDay=d=>{const k=(d-FROM)/2,j=k>=0&&Number.isInteger(k)&&k<NEWEST.length?L.findIndex(p=>p[1]===NEWEST[k]):-1;return j<0?d%L.length:j};
 const i=q!==null&&!isNaN(+q)?(+q)%L.length:onDay(day());
 const open=p=>{const last=document.activeElement,o=document.createElement("div");o.className="smo";o.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${E(p[1])}"><header><h2>✨ ${E(p[1])}</h2><button data-x>Close ✕</button></header><div class="sb"></div></div>`;document.body.append(o);const b=o.querySelector(".sb");document.body.style.overflow="hidden";
