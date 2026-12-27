@@ -30,15 +30,11 @@ const applyTheme=()=>{const t=THEMES[get("ecs-z-theme","teal")]||THEMES.teal;doc
 /* ---------- badges ---------- */
 const st=()=>({days:days.length,streak:streak(),best:Math.max(bestStreak(days),streak()),ch:Object.values(get("ecs-z-ch",{})).filter(x=>x===1).length,
  qf:get("ecs-z-qfn",0),top:Math.max(0,...Object.values(get("ecs-z-best",{}))),groups:Object.keys(get("ecs-z-best",{})).length,
- plan:!!get("ecs-z-plan",null),cards:get("ecs-z-cards",0),fav:get("ecs-fav",[]).length,theme:get("ecs-z-themed",0),opens:Object.values(get("ecs-z-opens",{})).reduce((a,b)=>a+b,0),
- /* Conquer Ireland (conquer-ireland/): the best map so far */
- co:Math.max(0,...maps().map(m=>m[1].n)),pr:Math.max(0,...maps().map(m=>m[1].p))});
-const maps=()=>Object.entries(get("yerra-conquer",{})).filter(m=>m[1]&&m[1].n>=0).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+ plan:!!get("ecs-z-plan",null),cards:get("ecs-z-cards",0),fav:get("ecs-fav",[]).length,theme:get("ecs-z-themed",0),opens:Object.values(get("ecs-z-opens",{})).reduce((a,b)=>a+b,0)});
 const BADGES=[["👋","First visit","Open the Study zone",s=>s.days>=1],["🔥","On fire","3-day streak",s=>s.best>=3],["⚡","Week warrior","7-day streak",s=>s.best>=7],["🏆","Unstoppable","30-day streak",s=>s.best>=30],
 ["✅","Challenger","Get a daily challenge right",s=>s.ch>=1],["🎯","Sharp shooter","7 daily challenges right",s=>s.ch>=7],["⏱️","Quick off the mark","Play a quick-fire round",s=>s.qf>=1],["💯","Double figures","Score 10 in a quick-fire round",s=>s.top>=10],
 ["🚀","Speed demon","Score 15 in a quick-fire round",s=>s.top>=15],["🌈","All-rounder","Play quick-fire in 6 subjects",s=>s.groups>=6],["🗓️","Planner","Make a revision plan",s=>s.plan],["🃏","Card shark","Read 10 cards",s=>s.cards>=10],
-["📚","My subjects","Choose your subjects",s=>s.fav>=1],["🎨","Style","Pick a theme or avatar",s=>s.theme>=1],["🧭","Explorer","Open 20 subject pages from here",s=>s.opens>=20],
-["🚩","First county","Win a county in Conquer Ireland",s=>s.co>=1],["🛡️","Province champion","Win every county in one province",s=>s.pr>=1],["🗺️","All-Ireland champion","Win all 32 counties in one subject",s=>s.co>=32]];
+["📚","My subjects","Choose your subjects",s=>s.fav>=1],["🎨","Style","Pick a theme or avatar",s=>s.theme>=1],["🧭","Explorer","Open 20 subject pages from here",s=>s.opens>=20]];
 const earned=()=>{const s=st();return BADGES.filter(b=>b[3](s))};
 let lastCount=get("ecs-z-badgen",0);
 const toast=t=>{const d=doc.createElement("div");d.className="ztoast";d.setAttribute("role","status");d.textContent=t;doc.body.append(d);setTimeout(()=>d.remove(),3800)};
@@ -80,7 +76,7 @@ const css=doc.createElement("style");css.textContent=`
 /* ---------- shell ---------- */
 const z=doc.createElement("section");z.className="zone";z.id="study";z.setAttribute("aria-labelledby","z-h");
 z.innerHTML=`<div class="ztop"><h2 id="z-h">Study zone</h2><button class="zpill zav" data-av aria-label="Choose your avatar"></button><span class="zpill" data-st></span><button class="zpill" data-bd></button><button class="zpill" data-th aria-label="Change theme colour">🎨 Theme</button></div>
-<div class="ztabs" role="tablist">${[["ch","⭐ Daily challenge"],["qf","⏱️ Quick-fire"],["pr","📈 My progress"],["pl","🗓️ Revision planner"],["cd","🃏 60-second cards"],["ci","🗺️ Conquer Ireland"],["bg","🏅 Badges"]].map(([k,t],i)=>`<button role="tab" data-t="${k}" aria-selected="${i?"false":"true"}">${t}</button>`).join("")}</div><div class="zp" role="tabpanel" aria-live="polite"></div>`;
+<div class="ztabs" role="tablist">${[["ch","⭐ Daily challenge"],["qf","⏱️ Quick-fire"],["pr","📈 My progress"],["pl","🗓️ Revision planner"],["cd","🃏 60-second cards"],["bg","🏅 Badges"]].map(([k,t],i)=>`<button role="tab" data-t="${k}" aria-selected="${i?"false":"true"}">${t}</button>`).join("")}</div><div class="zp" role="tabpanel" aria-live="polite"></div>`;
 {const nv=m.querySelector(".srch")||m.querySelector("nav");nv?nv.after(z):m.append(z)}
 const P=z.querySelector(".zp");
 const drawTop=()=>{const s=streak();z.querySelector("[data-av]").textContent=get("ecs-z-av","🦊");z.querySelector("[data-st]").textContent=`🔥 ${s}-day streak`;z.querySelector("[data-bd]").textContent=`🏅 ${earned().length}/${BADGES.length} badges`};
@@ -148,9 +144,6 @@ pl(){const saved=get("ecs-z-plan",null),fav=new Set(saved?saved.subs:get("ecs-fa
 cd(){const gs=myGroups(),pool=CARDS.filter(c=>gs.includes(c[0])),L=pool.length?pool:CARDS;let i=Math.floor(Math.random()*L.length);
  const draw=()=>{const c=L[i%L.length];P.innerHTML=`<div class="zcard"><small>${E(c[0])} · 60-second card ${i%L.length+1} of ${L.length}</small><h4>${E(c[1])}</h4><ul>${c[2].map(x=>`<li>${E(x)}</li>`).join("")}</ul></div><div class="zrow"><button class="zbtn" data-p>← Back</button><button class="zbtn go" data-n>Next card →</button></div>`;
   put("ecs-z-cards",get("ecs-z-cards",0)+1);checkNew();P.querySelector("[data-n]").onclick=()=>{i++;draw()};P.querySelector("[data-p]").onclick=()=>{i=(i-1+L.length)%L.length;draw()}};draw()},
-/* ---------- Conquer Ireland ---------- */
-ci(){const M=maps(),nm=d=>d.replace(/-/g," ").replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/\b(And|Of)\b/g,c=>c.toLowerCase());
- P.innerHTML=`<h3>Conquer Ireland</h3><p>Master a topic to win its county. Every subject has its own map, and the goal is all 32 counties.</p>${M.length?`<div class="zgrid">${M.map(([d,m])=>`<a class="zitem" style="color:inherit" href="conquer-ireland/?s=${E(d)}"><b>${E(nm(d))}</b><small>${m.n} of 32 counties</small><div class="zbar"><i style="width:${m.n/.32}%"></i></div></a>`).join("")}</div>`:""}<div class="zrow"><a class="zbtn go" style="text-decoration:none;display:inline-flex;align-items:center" href="conquer-ireland/">${M.length?"Start another map":"Pick a subject"}</a></div>`},
 /* ---------- badges ---------- */
 bg(){const s=st();P.innerHTML=`<h3>Badges</h3><p>You have ${earned().length} of ${BADGES.length}. Keep your streak going by visiting every day.</p><div class="zgrid">${BADGES.map(b=>`<div class="zbadge${b[3](s)?"":" off"}"><span aria-hidden="true">${b[0]}</span><div><b>${E(b[1])}</b><small>${E(b[2])}</small></div></div>`).join("")}</div>`}
 };

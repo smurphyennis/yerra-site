@@ -147,7 +147,6 @@ const MORE=[
 ["Spot the slip: immunity","LC Biology","McCyYMPRDmYSZE99jc55Cm","One of these facts has a mistake in it. Can you find it in all five rounds?",game("slip","immunity")],
 ["Don't say it: writer's tricks","LC English","Pg3XaWnVGu7iFZaMaXAEtZ","Describe the word to a friend without the banned words. You have 60 seconds.",game("dont","style")],
 ["Mystery word: trad music","Music","9vqMG47ML57iDoncYE4Whs","Reels, pipes and more. Guess the hidden word before your 7 lives run out.",game("mystery","trad")],
-["Conquer Ireland","Any subject","","Master a topic, win its county and see it light up in its county colours. Can you take all 32?","conquer-ireland/"],
 ["Class quiz battle","Whole class","","Split into teams and battle it out on the whiteboard, in any subject.","class-quiz/"]];
 /* gives each piece the kind of topic it expects */
 const topic=o=>typeof o==="string"||!o?o:{...o,ev:(o.ev||[]).map(e=>({y:e[0],x:e[1],l:String(e[0])})),u:{o:o.o?[o.o]:[]}};
