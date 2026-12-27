@@ -136,6 +136,7 @@ const MORE=[
 ["Spot the slip: immunity","LC Biology","McCyYMPRDmYSZE99jc55Cm","One of these facts has a mistake in it. Can you find it in all five rounds?",game("slip","immunity")],
 ["Don't say it: writer's tricks","LC English","Pg3XaWnVGu7iFZaMaXAEtZ","Describe the word to a friend without the banned words. You have 60 seconds.",game("dont","style")],
 ["Mystery word: trad music","Music","9vqMG47ML57iDoncYE4Whs","Reels, pipes and more. Guess the hidden word before your 7 lives run out.",game("mystery","trad")],
+["Where in Ireland?","Geography","223HXUixxu1kiVzZbZo2vp","Look at a photo of an Irish landscape, pin it on the map and name the feature. How close can you get?","where-in-ireland/"],
 ["Class quiz battle","Whole class","","Split into teams and battle it out on the whiteboard, in any subject.","class-quiz/"]];
 /* gives each piece the kind of topic it expects */
 const topic=o=>typeof o==="string"||!o?o:{...o,ev:(o.ev||[]).map(e=>({y:e[0],x:e[1],l:String(e[0])})),u:{o:o.o?[o.o]:[]}};
@@ -150,7 +151,7 @@ const L=all.map((_,k)=>all[k*jump%N]);
 const KEY="yerra-try-seen";let seen=[];try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))seen=v}catch(e){}
 const saw=n=>{if(!seen.includes(n)){seen.push(n);try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}};
 /* the full games: until they have been seen, every second press of Surprise me on average gives one of these, so they aren't lost in the long list */
-const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Bridge builder","Run a company","You decide: History"];
+const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Bridge builder","Run a company","You decide: History","Where in Ireland?"];
 const next=k=>{const o=L.filter((p,j)=>j!==k);let c=o.filter(p=>!seen.includes(p[1]));if(!c.length){seen=[];c=o}
 const d=c.filter(p=>INFO[p[1]][0]!==INFO[L[k][1]][0]);if(d.length)c=d;const g=c.filter(p=>GAMES.includes(p[1]));if(g.length&&Math.random()<.5)c=g;return L.indexOf(c[Math.floor(Math.random()*c.length)])};
 /* the day number in Irish time, so it changes at midnight here */
