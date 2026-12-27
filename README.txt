@@ -54,10 +54,20 @@ What is here
                            and the link on the subject's home screens. agscience-lab/ is the full page (?ga for Irish, #silage
                            opens one activity): data.js holds the activities and their words in both languages, lab.js draws
                            them and runs the notebook, the graphs and the farm safety walk
+  yerra-storm.js           the link to the Storm room on the Geography home screens, and the button on the topics listed at the
+                           top of the file. storm-room/ is the page (?ga for Irish, #wind, #rain or #tide opens one storm):
+                           data.js holds all the wording in both languages, engine.js the sums, map.js the map (copied from
+                           tools/map.js) and storm.js the screens
   yerra-spacelab.js        the Space lab tab on the Earth and space topics of Junior Cycle Science (listed at the top of the file),
                            and the link on the subject's home screens. space-lab/ is the full page (?ga for Irish, #eclipse
                            opens one activity): data.js holds the activities, their science and words in both languages,
                            lab.js draws them and runs the notebook, tasks and graphs. Ticked tasks are kept only on the
+                           student's own device
+  yerra-shapeland.js       the Shape the land tab on the map, river, ice and coast topics of Junior Cycle and Leaving Cert Geography
+                           (listed at the top of the file), and the card on those subjects' home screens. shape-the-land/ is the
+                           full page (?ga for Irish, #shape, #rain, #ice or #sea opens one part): data.js holds the words in both
+                           languages, engine.js works out the rivers, floods, ice and sea, view.js draws the land in 3D and app.js
+                           draws the map and cross-section and runs the controls and tasks. Ticked tasks are kept only on the
                            student's own device
   yerra-dissect.js         the Virtual dissection tab on the heart topics (listed at the top of the file) and the card on the home
                            screens of Science and Biology. dissection/ is the full page (?ga for Irish, #heart or #eye):
@@ -69,10 +79,22 @@ What is here
   yerra-youdecide.js       the links from the four History pages to You decide (its topics are listed at the top of the file).
                            you-decide/ is the page (?ga for Irish, #treaty opens one story): data.js holds the stories
                            in both languages, decide.js the screens, pics.js the picture credits
+  yerra-dig.js             the links from the Junior Cycle History pages to Dig it up (its topics are listed at the top of the
+                           file). dig-it-up/ is the page (?ga for Irish, #town opens one dig): data.js holds the digs and all
+                           the words in both languages, finds.js the drawings of the finds, trench.js the trench and its
+                           tools, dig.js the other screens
+  yerra-detective.js       the links from the four History pages to History detective (its topics are listed at the top of the file).
+                           history-detective/ is the page (?ga for Irish, #cork opens one case): data.js holds the cases
+                           in both languages, art.js the maps and drawn objects, detective.js the screens, pics.js the
+                           picture credits. Progress is kept only on the student's own device
   yerra-bridge.js          the links from the Engineering, Construction and Physics pages to the bridge builder (its topics are
                            listed at the top of the file). bridge-builder/ is the builder (?ga for Irish, #river opens one level):
                            data.js holds the levels and their words in both languages, engine.js works out the forces,
                            bridge.js is the screen. Bridges are kept only on the student's own device
+  yerra-kitchen.js         the links from the Home Economics pages to the virtual kitchen (its topics are listed at the top of the
+                           file). virtual-kitchen/ is the kitchen (?ga for Irish, #scones opens one dish): model.js is how heat
+                           and germs behave, dishes.js the four dishes with their words in both languages, scene.js draws the
+                           room, zoom.js the microscope and app.js the page. Best scores stay on the student's own device
   yerra-amlabs.js          the five labs on the Applied Maths pages: the Labs cards on the home screen, and the links under each
                            topic. The labs and their topics are listed at the top of the file. Every lab opens in Irish with ?ga, and
                            #name opens one part of it. In each, data.js holds the words in both languages, engine.js the sums and

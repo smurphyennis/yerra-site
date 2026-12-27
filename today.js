@@ -72,7 +72,11 @@ const MORE=[
 ["Parts of a flower","JC Science","QKzedLmhLNn89WRXWe1nXN","Tap each part to see what it does, then test yourself.",W.diagram,{dg:"flower"}],
 ["Irish history: put it in order","History","Su73ssG5Ea1QUAqLRNP1bJ","From Clontarf to the Good Friday Agreement. Can you get the order right?",W.timeline,{ev:[
 [1014,"Brian Boru's army wins the Battle of Clontarf."],[1169,"The first Normans land in Wexford."],[1601,"The Irish and Spanish lose the Battle of Kinsale."],[1607,"The Flight of the Earls: Ulster chiefs leave Ireland."],[1690,"William of Orange wins the Battle of the Boyne."],[1798,"The United Irishmen rebel."],[1829,"Catholic Emancipation is won by Daniel O'Connell's campaign."],[1845,"Potato blight arrives and the Great Famine begins."],[1879,"The Land League is founded in Co. Mayo."],[1916,"The Easter Rising takes place in Dublin."],[1919,"The First Dáil meets in the Mansion House."],[1922,"The Irish Free State is set up."],[1937,"Voters approve a new constitution, Bunreacht na hÉireann."],[1973,"Ireland joins the EEC, now the European Union."],[1998,"The Good Friday Agreement is signed."]]}],
+["History detective","History","Su73ssG5Ea1QUAqLRNP1bJ","Letters, photos, maps and one source you can't trust. Can you work out what really happened?","history-detective/"],
 ["You decide: History","History","Su73ssG5Ea1QUAqLRNP1bJ","Sign the Treaty or refuse? Play a real person at a turning point, then see what really happened.","you-decide/"],
+["Dig it up","JC History","Su73ssG5Ea1QUAqLRNP1bJ","Scrape back the soil, lift the finds, date them and work out who lived there.","dig-it-up/"],
+["Dig under Viking Dublin","JC History","Su73ssG5Ea1QUAqLRNP1bJ","A comb, a coin, a toy boat, and one find that shouldn't be there. Can you explain it?","dig-it-up/#town"],
+["What is under the fairy fort?","JC History","Su73ssG5Ea1QUAqLRNP1bJ","Three layers, nearly 4,000 years. Dig down and find out who was here.","dig-it-up/#hill"],
 ["The 20th century: put it in order","LC History","QrvLBR9yL2iHxtgMBtsxSa","Wars, walls and a Moon landing. Which came first?",W.timeline,{ev:[
 [1914,"The First World War begins."],[1917,"The Bolsheviks take power in Russia."],[1919,"The Treaty of Versailles is signed."],[1929,"The Wall Street Crash starts the Great Depression."],[1933,"Hitler becomes Chancellor of Germany."],[1939,"Germany invades Poland and the Second World War begins."],[1944,"Allied troops land in Normandy on D-Day."],[1948,"The state of Israel is declared."],[1961,"The Berlin Wall is built."],[1962,"The Cuban Missile Crisis brings the world close to nuclear war."],[1963,"Martin Luther King gives his “I have a dream” speech."],[1969,"Neil Armstrong walks on the Moon."],[1989,"The Berlin Wall falls."],[1991,"The Soviet Union breaks up."]]}],
 ["The story of computers: put it in order","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","From Ada Lovelace to ChatGPT. Can you put the big moments in order?",W.timeline,{ev:[
@@ -91,6 +95,9 @@ const MORE=[
 ["Know Your Dinosaurs","JC Science","QKzedLmhLNn89WRXWe1nXN","Match the clues to the dinosaurs, trace their family tree and put them in order of time.","junior-cycle-science/know-your-dinosaurs.html"],
 ["Turing Machine Lab","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Run the simple imaginary machine behind every computer.","turing-machine-lab/"],
 ["Von Neumann Machine","Computer Science and Coding","LWnv39B1kuVGAPdVcLq88q","Look inside a computer as it runs a program, one step at a time.","von-neumann-machine/"],
+["Virtual kitchen","Home Economics","H5KUdvNuwM27CaiwMJBBvJ","Cook a dish against the clock, then zoom in to see what the heat is doing inside it.","virtual-kitchen/"],
+["The germ chase: chicken wraps","Home Economics","H5KUdvNuwM27CaiwMJBBvJ","Raw chicken, fresh salad and germ goggles. Can you keep a million germs off the plate?","virtual-kitchen/#chicken"],
+["Storm room","Geography","223HXUixxu1kiVzZbZo2vp","A storm is heading for Ireland and you are in charge. Set the warnings, decide on schools and send out the flood crews.","storm-room/"],
 ["Bridge builder","Engineering","P2ZTZUz2UAV4gJwZYGfnC9","Design a bridge on a budget, then drive a lorry over it and see where it breaks.","bridge-builder/"],
 ["Pulley lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Which side drops, and how fast? Guess, let go and see if you were right.","pulley-lab/"],
 ["Ratio Workshop","JC Maths","R35wzrBMqRvkYXWBHaTcqo","Mix, share and scale to get the hang of ratios.","ratio-workshop/"],
@@ -115,6 +122,8 @@ const MORE=[
 ["Fire Newton's cannon","JC Science","QKzedLmhLNn89WRXWe1nXN","Can you put a cannonball into orbit, or send it away from the Earth for ever?","space-lab/#cannon"],
 ["Plan a trip to Mars","JC Science","QKzedLmhLNn89WRXWe1nXN","Your rocket can carry only 40 tonnes. What will you bring, and will the crew get home safe?","space-lab/#mars"],
 ["Earth and space lab","JC Science","QKzedLmhLNn89WRXWe1nXN","Seasons, comets, craters, climate and more: seventeen things to try, with tasks to tick off.","space-lab/"],
+["Shape the land","Geography","223HXUixxu1kiVzZbZo2vp","Build a mountain with your finger, make it rain and watch rivers find their way to the sea.","shape-the-land/"],
+["Send a glacier down a valley","Geography","223HXUixxu1kiVzZbZo2vp","Go back to the Ice Age. What does the ice do to a V-shaped valley?","shape-the-land/#ice"],
 ["Dissect a heart","JC Science","QKzedLmhLNn89WRXWe1nXN","Pick your tool, open both sides and watch the valves beat. No mess, drawings only.","dissection/?jc#heart"],
 ["Dissect an eye","LC Biology","McCyYMPRDmYSZE99jc55Cm","Lift out the lens, peel back the retina and find the shiny layer that makes a cow's eyes glow.","dissection/?lc#eye"],
 ["Drawing pad","Art","VFaHr9mVHozC3u3N77aTjK","Learn to shade a ball, draw a face or mix a colour, one step at a time.","drawing-pad/"],
@@ -151,7 +160,7 @@ const L=all.map((_,k)=>all[k*jump%N]);
 const KEY="yerra-try-seen";let seen=[];try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))seen=v}catch(e){}
 const saw=n=>{if(!seen.includes(n)){seen.push(n);try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}};
 /* the full games: until they have been seen, every second press of Surprise me on average gives one of these, so they aren't lost in the long list */
-const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Bridge builder","Run a company","You decide: History"];
+const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Virtual kitchen","The germ chase: chicken wraps","Bridge builder","Run a company","You decide: History","History detective"];
 const next=k=>{const o=L.filter((p,j)=>j!==k);let c=o.filter(p=>!seen.includes(p[1]));if(!c.length){seen=[];c=o}
 const d=c.filter(p=>INFO[p[1]][0]!==INFO[L[k][1]][0]);if(d.length)c=d;const g=c.filter(p=>GAMES.includes(p[1]));if(g.length&&Math.random()<.5)c=g;return L.indexOf(c[Math.floor(Math.random()*c.length)])};
 /* the day number in Irish time, so it changes at midnight here */
