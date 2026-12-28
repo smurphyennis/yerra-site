@@ -105,7 +105,9 @@ What is here
   yerra-engine.js          the links from the Engineering pages to the Engine workshop (its topics are listed at the top of the
                            file). engine-workshop/ is the workshop (?ga for Irish, #run opens the four strokes, #fix the repair
                            jobs): data.js holds the words in both languages, the order parts come off and the faults, model.js
-                           draws the 3D engine, sound.js makes the sounds, app.js is the screen
+                           draws the small engine, sound.js makes the sounds, app.js is the screen. car/ is the four-cylinder
+                           car engine (#run, #sys): car.js draws it and data-car.js holds its words; kit.js is the 3D code that
+                           both engines share
   yerra-kitchen.js         the links from the Home Economics pages to the virtual kitchen (its topics are listed at the top of the
                            file). virtual-kitchen/ is the kitchen (?ga for Irish, #scones opens one dish): model.js is how heat
                            and germs behave, dishes.js the four dishes with their words in both languages, scene.js draws the
