@@ -134,6 +134,10 @@ What is here
                            pages (topics are listed at the top of the file). run-a-company/ is the game (?ga for Irish,
                            ?jc or ?lc sets the level, ?code=1234 sets the game code): engine.js holds the rules and
                            numbers, data.js the words in both languages, game.js the screen
+  yerra-theatre.js         the Virtual theatre banner and buttons on the two Junior Cycle English pages (topics are listed at the
+                           top of the file). virtual-theatre/ is the page, in English only: data.js holds the scenes, wording and how
+                           each choice changes the mood, stage.js the 3D theatre and actors, sound.js the sounds and music, theatre.js
+                           the screens, voices/ the spoken lines and cues.js their lengths
   yerra-year.js            the links from the two Junior Cycle Business pages to Survive the year (topics are listed at the top of
                            the file). survive-the-year/ is the game (?ga for Irish, ?code=1234 sets the game code): engine.js
                            holds the rules and numbers, data.js the words in both languages, room.js the drawing of the room,
