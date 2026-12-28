@@ -137,6 +137,7 @@ const MORE=[
 ["Circular motion lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Loop the loop, take a bend, or swing a bucket of water over your head. Work out the speed, then watch.","circular-lab/"],
 ["Collisions lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Crash two spheres, play a ricochet at mini golf, or stop one dead. Work out the answer, then watch.","collisions-lab/"],
 ["Projectiles lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Get a pumpkin over a castle wall or a sliotar over the bar. Work out the angle, then fire and see.","projectiles-lab/"],
+["Survive the year","JC Business","9ViaBWA5NHXaKVNLChoF3z","Your first job, your first rent and a phone full of messages. Can you live on your wages for 12 months?","survive-the-year/"],
 ["Run a company","Business","9ViaBWA5NHXaKVNLChoF3z","You're the boss for 12 months. Set prices, hire staff and see if you can make a profit.","run-a-company/"],
 ["Escape the space station","JC Science","QKzedLmhLNn89WRXWe1nXN","Open four locks with what you know about space, then crack the code on the door. How fast can you get out?",game("escape","space")],
 ["Escape room: Ireland 1911 to 1923","History","Su73ssG5Ea1QUAqLRNP1bJ","Four locks, one door code and the years that changed Ireland. Can you get out?",game("escape","rising")],
@@ -162,7 +163,7 @@ const L=all.map((_,k)=>all[k*jump%N]);
 const KEY="yerra-try-seen";let seen=[];try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))seen=v}catch(e){}
 const saw=n=>{if(!seen.includes(n)){seen.push(n);try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}};
 /* the full games: until they have been seen, every second press of Surprise me on average gives one of these, so they aren't lost in the long list */
-const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Virtual kitchen","The germ chase: chicken wraps","Bridge builder","Run a company","You decide: History","Where in Ireland?","History detective","Walk through time: Dublin"];
+const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Virtual kitchen","The germ chase: chicken wraps","Bridge builder","Run a company","Survive the year","You decide: History","Where in Ireland?","History detective","Walk through time: Dublin"];
 const next=k=>{const o=L.filter((p,j)=>j!==k);let c=o.filter(p=>!seen.includes(p[1]));if(!c.length){seen=[];c=o}
 const d=c.filter(p=>INFO[p[1]][0]!==INFO[L[k][1]][0]);if(d.length)c=d;const g=c.filter(p=>GAMES.includes(p[1]));if(g.length&&Math.random()<.5)c=g;return L.indexOf(c[Math.floor(Math.random()*c.length)])};
 /* the day number in Irish time, so it changes at midnight here */
@@ -170,7 +171,7 @@ const day=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Eur
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const q=new URLSearchParams(location.search).get("sim");
 /* the newest ones take every second day from Christmas Day 2026, then the list goes on as usual. To feature another, add its name */
-const NEWEST=["Trad session","Explosions in the chemistry lab","Sing it back","Drawing pad","Music studio","The loudest balloon","Class quiz battle","Ear trainer","Virtual chemistry lab","Run a company","You decide: History","Walk through time: Dublin"],FROM=Date.UTC(2026,11,25)/864e5;
+const NEWEST=["Trad session","Explosions in the chemistry lab","Sing it back","Drawing pad","Music studio","The loudest balloon","Class quiz battle","Ear trainer","Virtual chemistry lab","Run a company","Survive the year","You decide: History","Walk through time: Dublin"],FROM=Date.UTC(2026,11,25)/864e5;
 const onDay=d=>{const k=(d-FROM)/2,j=k>=0&&Number.isInteger(k)&&k<NEWEST.length?L.findIndex(p=>p[1]===NEWEST[k]):-1;return j<0?d%L.length:j};
 const i=q!==null&&!isNaN(+q)?(+q)%L.length:onDay(day());
 const open=p=>{const last=document.activeElement,o=document.createElement("div");o.className="smo";o.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${E(p[1])}"><header><h2>✨ ${E(p[1])}</h2><button data-x>Close ✕</button></header><div class="sb"></div></div>`;document.body.append(o);const b=o.querySelector(".sb");document.body.style.overflow="hidden";
