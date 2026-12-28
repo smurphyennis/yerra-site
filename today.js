@@ -149,7 +149,6 @@ const MORE=[
 ["Don't say it: writer's tricks","LC English","Pg3XaWnVGu7iFZaMaXAEtZ","Describe the word to a friend without the banned words. You have 60 seconds.",game("dont","style")],
 ["Mystery word: trad music","Music","9vqMG47ML57iDoncYE4Whs","Reels, pipes and more. Guess the hidden word before your 7 lives run out.",game("mystery","trad")],
 ["Where in Ireland?","Geography","223HXUixxu1kiVzZbZo2vp","Look at a photo of an Irish landscape, pin it on the map and name the feature. How close can you get?","where-in-ireland/"],
-["Virtual theatre","JC English","7CQhQxEreRpWY5Tag48h5U","Direct Shakespeare on a 3D stage. Change the light, the sound or how a line is said, and watch the audience react.","virtual-theatre/"],
 ["Class quiz battle","Whole class","","Split into teams and battle it out on the whiteboard, in any subject.","class-quiz/"]];
 /* gives each piece the kind of topic it expects */
 const topic=o=>typeof o==="string"||!o?o:{...o,ev:(o.ev||[]).map(e=>({y:e[0],x:e[1],l:String(e[0])})),u:{o:o.o?[o.o]:[]}};
@@ -164,7 +163,7 @@ const L=all.map((_,k)=>all[k*jump%N]);
 const KEY="yerra-try-seen";let seen=[];try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))seen=v}catch(e){}
 const saw=n=>{if(!seen.includes(n)){seen.push(n);try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}};
 /* the full games: until they have been seen, every second press of Surprise me on average gives one of these, so they aren't lost in the long list */
-const GAMES=["Virtual theatre","Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Virtual kitchen","The germ chase: chicken wraps","Bridge builder","Run a company","Survive the year","You decide: History","Where in Ireland?","History detective","Walk through time: Dublin"];
+const GAMES=["Know Your Dinosaurs","Branch Quest: the evolution tree","Escape the space station","Escape room: Ireland 1911 to 1923","Volcano crossword","Word catch: at the French café","Virtual kitchen","The germ chase: chicken wraps","Bridge builder","Run a company","Survive the year","You decide: History","Where in Ireland?","History detective","Walk through time: Dublin"];
 const next=k=>{const o=L.filter((p,j)=>j!==k);let c=o.filter(p=>!seen.includes(p[1]));if(!c.length){seen=[];c=o}
 const d=c.filter(p=>INFO[p[1]][0]!==INFO[L[k][1]][0]);if(d.length)c=d;const g=c.filter(p=>GAMES.includes(p[1]));if(g.length&&Math.random()<.5)c=g;return L.indexOf(c[Math.floor(Math.random()*c.length)])};
 /* the day number in Irish time, so it changes at midnight here */
@@ -172,7 +171,7 @@ const day=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Eur
 const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const q=new URLSearchParams(location.search).get("sim");
 /* the newest ones take every second day from Christmas Day 2026, then the list goes on as usual. To feature another, add its name */
-const NEWEST=["Trad session","Explosions in the chemistry lab","Sing it back","Drawing pad","Music studio","The loudest balloon","Class quiz battle","Ear trainer","Virtual chemistry lab","Run a company","Survive the year","You decide: History","Walk through time: Dublin","Virtual theatre"],FROM=Date.UTC(2026,11,25)/864e5;
+const NEWEST=["Trad session","Explosions in the chemistry lab","Sing it back","Drawing pad","Music studio","The loudest balloon","Class quiz battle","Ear trainer","Virtual chemistry lab","Run a company","Survive the year","You decide: History","Walk through time: Dublin"],FROM=Date.UTC(2026,11,25)/864e5;
 const onDay=d=>{const k=(d-FROM)/2,j=k>=0&&Number.isInteger(k)&&k<NEWEST.length?L.findIndex(p=>p[1]===NEWEST[k]):-1;return j<0?d%L.length:j};
 const i=q!==null&&!isNaN(+q)?(+q)%L.length:onDay(day());
 const open=p=>{const last=document.activeElement,o=document.createElement("div");o.className="smo";o.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${E(p[1])}"><header><h2>✨ ${E(p[1])}</h2><button data-x>Close ✕</button></header><div class="sb"></div></div>`;document.body.append(o);const b=o.querySelector(".sb");document.body.style.overflow="hidden";
