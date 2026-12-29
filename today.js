@@ -100,6 +100,7 @@ const MORE=[
 ["The germ chase: chicken wraps","Home Economics","H5KUdvNuwM27CaiwMJBBvJ","Raw chicken, fresh salad and germ goggles. Can you keep a million germs off the plate?","virtual-kitchen/#chicken"],
 ["Storm room","Geography","223HXUixxu1kiVzZbZo2vp","A storm is heading for Ireland and you are in charge. Set the warnings, decide on schools and send out the flood crews.","storm-room/"],
 ["Bridge builder","Engineering","P2ZTZUz2UAV4gJwZYGfnC9","Design a bridge on a budget, then drive a lorry over it and see where it breaks.","bridge-builder/"],
+["Test yourself","LC Physical Education","UGD5zTSck7b2xwVbskcH6T","How fast do you react, how high do you jump and how long can you stand on one leg? Find out with your phone.","test-yourself/"],
 ["Wind turbine lab","LC Physics","CVE9WBBeqYV6DSrfFjiER9","Run a 3D wind turbine by hand through an Atlantic storm. Can you beat its computer?","wind-turbine/"],
 ["Engine workshop","Engineering","P2ZTZUz2UAV4gJwZYGfnC9","Take a 3D engine to pieces, put it back together and start it. Can you get every part on in the right order?","engine-workshop/"],
 ["Car engine workshop","Engineering","P2ZTZUz2UAV4gJwZYGfnC9","See through a 3D car engine and follow its oil, coolant and exhaust, then watch four cylinders fire in turn. Which one is next?","engine-workshop/car/"],

@@ -113,6 +113,11 @@ What is here
                            physics.js is how the turbine behaves (no drawing, so it runs in Node), data.js the words in both
                            languages, questions.js the exam-style questions, scene.js the 3D picture, sound.js the sounds and
                            app.js the screens. It uses engine-workshop/three.min.js. Best shift scores stay on the student's device
+  yerra-testme.js          the links from the four PE pages to Test yourself (its topics are listed at the top of the file).
+                           test-yourself/ is the activity (?ga for Irish, #react, #jump, #balance, #results, #plan and #trust open
+                           one part): motion.js turns the phone's sensor readings into jump height and sway (no drawing, so it
+                           runs in Node), data.js holds the words in both languages, figures.js the drawings and app.js the
+                           screens. Results stay on the student's own device
   yerra-kitchen.js         the links from the Home Economics pages to the virtual kitchen (its topics are listed at the top of the
                            file). virtual-kitchen/ is the kitchen (?ga for Irish, #scones opens one dish): model.js is how heat
                            and germs behave, dishes.js the four dishes with their words in both languages, scene.js draws the
