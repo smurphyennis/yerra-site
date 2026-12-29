@@ -16,13 +16,13 @@ function kit(n){if(kits[n])return kits[n];const c=document.createElement("canvas
 function make(d,k,opt={}){const wi=k==="f"?1:0,who=d.who[k],rig=MLRIG.RIG(who),group=new X.Group(),bones=d.bones.map(()=>{const b=new X.Bone();b.matrixAutoUpdate=false;b.matrixWorldAutoUpdate=false;return b}),sk=new X.Skeleton(bones,bones.map(()=>new X.Matrix4()));
  const S=(c,r,o={})=>new X.MeshStandardMaterial({color:c,roughness:r,metalness:0,...o}),mats={skin:S("#fff",.62,{vertexColors:true}),jersey:S("#fff",.85,{map:kit("jersey"),alphaTest:.5,side:X.DoubleSide}),shorts:S("#fff",.85,{map:kit("shorts"),alphaTest:.5,side:X.DoubleSide}),socks:S("#fff",.9,{map:kit("socks"),alphaTest:.5,side:X.DoubleSide}),boots:S("#fff",.45,{vertexColors:true}),eyes:S("#fff",.25,{map:tex(d,"eyes")}),brow:S("#4a3020",.9,{map:tex(d,"brow"),transparent:true,depthWrite:false}),["hair_"+k]:S(k==="f"?"#d8a878":"#c89a70",.7,{map:tex(d,"hair_"+k),alphaTest:.42,side:X.DoubleSide})};
  // the see-through body: brighter at its edges
- const ghost=new X.MeshBasicMaterial({color:opt.ghost||"#7fd3e6",transparent:true,opacity:1,depthWrite:false,blending:X.AdditiveBlending});ghost.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nvarying float vRim;").replace("#include <begin_vertex>","#include <begin_vertex>\nvec3 oN=normal;").replace("#include <project_vertex>",`#include <project_vertex>
+ const ghost=new X.MeshBasicMaterial({color:opt.ghost||"#7fd3e6",transparent:true,opacity:1,depthWrite:false,blending:opt.ghost?X.NormalBlending:X.AdditiveBlending});ghost.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nvarying float vRim;").replace("#include <begin_vertex>","#include <begin_vertex>\nvec3 oN=normal;").replace("#include <project_vertex>",`#include <project_vertex>
 #ifdef USE_SKINNING
 vec3 sN=(skinMatrix*vec4(oN,0.)).xyz;
 #else
 vec3 sN=oN;
 #endif
-vRim=1.-abs(dot(normalize(normalMatrix*sN),normalize(-mvPosition.xyz)));`);s.fragmentShader=s.fragmentShader.replace("#include <common>","#include <common>\nvarying float vRim;").replace("#include <opaque_fragment>","diffuseColor.a=.05+.75*pow(vRim,2.6);outgoingLight=diffuseColor.rgb*diffuseColor.a;\n#include <opaque_fragment>")};
+vRim=1.-abs(dot(normalize(normalMatrix*sN),normalize(-mvPosition.xyz)));`);s.fragmentShader=s.fragmentShader.replace("#include <common>","#include <common>\nvarying float vRim;").replace("#include <opaque_fragment>",(opt.ghost?"diffuseColor.a=.16+.8*pow(vRim,1.7);":"diffuseColor.a=.05+.75*pow(vRim,2.6);outgoingLight=diffuseColor.rgb*diffuseColor.a;")+"\n#include <opaque_fragment>");};if(opt.ghost)ghost.customProgramCacheKey=()=>"outline";
  // three only works out skinMatrix for unlit materials when it needs normals, so ask for it
  ghost.defines={USE_ENVMAP:0};delete ghost.defines.USE_ENVMAP;
  const meshes=[];for(const p of d.parts){if(p.who!==undefined&&p.who!==wi)continue;const m=new X.SkinnedMesh(geo(d,p,wi),mats[p.mat]);m.bind(sk,new X.Matrix4());m.frustumCulled=false;m.castShadow=true;m.userData={mat:mats[p.mat],name:p.name};meshes.push(m);group.add(m)}

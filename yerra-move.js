@@ -1,0 +1,17 @@
+/* Links from the four Leaving Cert PE pages to the Movement lab (movement-lab/): a banner on the subject's home screen, and a row under
+   the tabs of the topics listed in WHERE. The names in WHERE are the part that opens: a movement, then a tab. Works like yerra-testme.js. */
+(()=>{"use strict";
+if(window.__yerraMove)return;window.__yerraMove=1;
+const app=document.getElementById("app");if(!app)return;
+const WHERE={muscles:"kick/muscles",analysis:"puck",skilled:"kick/fix",coach:"puck/fix",safety:"jump/fix"};
+const ga=/^ga/i.test(document.documentElement.lang)?1:0,T=p=>p[ga];
+const src=(document.querySelector('script[src*="yerra-move.js"]')||{}).src||location.origin+"/",to=id=>new URL("movement-lab/"+(ga?"?ga":"")+(id?"#"+id:""),src).href;
+const css=document.createElement("style");css.textContent=`.ym-home,.ym-home:hover{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:18px 0;padding:16px 20px;border-radius:16px;background:#10343d;color:#fff;text-decoration:none}.ym-home>span{flex:1 1 230px}.ym-home b{display:block;font-size:24px;line-height:1.2;margin-bottom:6px}.ym-home i{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:4px 18px;border-radius:12px;background:#ffc83d;color:#1b1503;font-weight:700;font-style:normal}.ym-home img{flex:none;width:300px;max-width:100%;height:auto;margin:0 auto;border-radius:12px}.ym-home:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+.ym-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 20px}.ym-row a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:12px;background:#10343d;color:#fff;font-weight:600;text-decoration:none}.ym-row a:hover{background:#24505c}
+@media print{.ym-home,.ym-row{display:none!important}}`;document.head.append(css);
+function add(){const id=decodeURIComponent(location.hash.slice(1)).split("/")[0];
+ if(!id||id==="cba"||id==="aac"){const s=app.querySelector(".start")||app.querySelector("main");if(!s||app.querySelector(".ym-home"))return;const a=document.createElement("a");a.className="ym-home";a.href=to();
+  a.innerHTML=`<img src="${new URL("movement-lab/card.webp",src).href}" width="300" height="200" alt=""><span><b>${T(["Movement lab","Saotharlann gluaiseachta"])}</b>${T(["A 3D player takes a hurling puck, a free kick, a sprint start and a jump. Slow it down, look inside at the muscles, then find the faults and fix them.","Déanann imreoir 3T poc iomána, cic saor, tosú ráibe agus léim. Moilligh é, féach istigh ar na matáin, ansin aimsigh na lochtanna agus ceartaigh iad."])}<br><i>${T(["Open the lab","Oscail an tsaotharlann"])}</i></span>`;s.classList.contains("start")?s.after(a):s.prepend(a);return}
+ const tabs=app.querySelector(".tabs.tt,.tabs[role=tablist],.tabs");if(!Object.hasOwn(WHERE,id)||!tabs||app.querySelector(".ym-row"))return;
+ const d=document.createElement("div");d.className="ym-row";d.innerHTML=`<b>${T(["Try it out:","Bain triail as:"])}</b><a href="${to(WHERE[id])}">${T(/fix/.test(WHERE[id])?["Find the fault and fix it","Aimsigh an locht agus ceartaigh é"]:/muscles/.test(WHERE[id])?["See the muscles working in 3D","Féach ar na matáin ag obair in 3T"]:["Movement lab in 3D","Saotharlann gluaiseachta in 3T"])}</a>`;tabs.after(d)}
+new MutationObserver(add).observe(app,{childList:true,subtree:true});addEventListener("hashchange",()=>setTimeout(add));add()})();

@@ -160,6 +160,13 @@ What is here
                            and numbers (no screen code, so it runs in Node), data.js the words in both languages and the county
                            colours, match.js the jerseys and the pitch, team.js the screens. The season is kept only on the
                            student's own device
+  yerra-move.js            the links from the four PE pages to the Movement lab (its topics are listed at the top of the file).
+                           movement-lab/ is the lab (?ga for Irish, #kick or #kick/fix opens a movement and a tab): moves.js holds
+                           the four movements and their faults as key positions, rig.js turns them into a moving body (no drawing,
+                           so it runs in Node), figure.js the two players, inside.js the bones and muscles, scene.js the 3D
+                           picture, data.js the words in both languages, questions.js the questions and app.js the screens.
+                           athlete.bin and athlete.json are the bodies, made from MakeHuman (CC0). It has its own three.min.js.
+                           Best Fix it scores stay on the student's own device
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-explore.js         the Explore (Taiscéal) tab on the five Junior Cycle subjects in Irish: stair, matamaitic,

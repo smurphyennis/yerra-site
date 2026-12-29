@@ -31,7 +31,7 @@ const com=new X.Mesh(new X.SphereGeometry(.042,20,14),new X.MeshBasicMaterial({m
 let trace=null;
 /* ---- players ---- */
 const figs={},ins={},gh={};let F=null,I=null,Gh=null,cur=null,inside=false;
-const fig=w=>figs[w]||(figs[w]=(()=>{const f=MLFIG.make(data,w);S.add(f.group);return f})()),insd=w=>ins[w]||(ins[w]=(()=>{const f=MLINSIDE.make(fig(w).rig);S.add(f.group);return f})()),ghost=w=>gh[w]||(gh[w]=(()=>{const f=MLFIG.make(data,w,{ghost:"#ffc83d",only:1});f.look("ghost");S.add(f.group);return f})());
+const fig=w=>figs[w]||(figs[w]=(()=>{const f=MLFIG.make(data,w);S.add(f.group);return f})()),insd=w=>ins[w]||(ins[w]=(()=>{const f=MLINSIDE.make(fig(w).rig);S.add(f.group);return f})()),ghost=w=>gh[w]||(gh[w]=(()=>{const f=MLFIG.make(data,w,{ghost:"#ffb000",only:1});f.look("ghost");S.add(f.group);return f})());
 const rds={};const ready=(k,w,f=-1)=>{const id=k+w+f;return rds[id]||(rds[id]=MLRIG.ready(fig(w).rig,MLMOVES[k],f<0?null:MLFAULTS[k][f]))};
 // where the ball is struck, and where it goes
 function flight(k,rd,f,base){const m=MLMOVES[k];if(!m.hit)return null;const H=rd.at(m.hit),K=rd.K;let p0;if(k==="puck")p0=V.add(V.add(H.hur.p,H.hur.d,.80),V.col(H.hur.R,0),.045);else{p0=base?base.p0:V.add(V.add(V.mix(H.B.footR.p,H.B.ballR.p,.45),V.col(H.B.footR.R,1),.05),[0,0,.10]);p0=[p0[0],.11,p0[2]]}
@@ -46,7 +46,7 @@ function see(on){inside=on;const k=cur.k;F.look(on?"ghost":"kit");F.wear(k==="pu
 /* ---- camera ---- */
 const VIEWS={side:[-90,6],front:[0,7],back:[180,10],top:[-90,78]},HOME={puck:[-128,9],kick:[-128,8],sprint:[-82,7],jump:[-42,5]};
 const C={az:-120,el:8,d:4,to:null,tgt:new X.Vector3(0,.95,0),aim:null},goal=(a,e)=>{C.to=[a,e]};
-let W=0,H=0;function size(){const r=cv.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(w===W&&h===H||!w)return;W=w;H=h;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);cam.aspect=w/h;cam.setViewOffset(w,h,0,-26,w,h);cam.updateProjectionMatrix()}
+let W=0,H=0;function size(){const r=cv.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(w===W&&h===H||!w)return;W=w;H=h;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);cam.aspect=w/h;cam.setViewOffset(w,h,0,-Math.min(26,h*.05),w,h);cam.updateProjectionMatrix()}
 function frame(t,o={}){size();const c=cur,m=c.m,tt=Math.min(t,m.dur),s=c.rd.at(tt),K=c.K;c.s=s;F.set(s);if(inside)I.set(s,o.on||{});if(Gh)Gh.set(c.model.at(tt));
  if(s.hur){hurl.visible=true;F.place(hurl,{R:s.hur.R,p:s.hur.p})}else hurl.visible=false;const b=ballAt(t);sl.visible=!!b&&c.k==="puck";fb.visible=!!b&&c.k==="kick";if(b){const B=c.k==="puck"?sl:fb;B.position.set(...b);const far=Math.max(1,(b[2]-3)/9);B.scale.setScalar(far);if(t>m.hit)B.rotation.set(-(t-m.hit)*14,0,0);else B.rotation.set(0,c.k==="kick"?-.9:0,0)}
  com.visible=!!o.com;com.position.set(...s.com);com.scale.setScalar(K);
@@ -54,7 +54,7 @@ function frame(t,o={}){size();const c=cur,m=c.m,tt=Math.min(t,m.dur),s=c.rd.at(t
  if(o.trace&&!trace){const pts=[],a=m.hit?m.hit-.42:c.k==="sprint"?1.4:.3,e=m.hit?m.hit+.5:m.dur;for(let u=a;u<=e;u+=.02)pts.push(new X.Vector3(...point(c.k,c.rd.at(u),m.hit?"tool":"com")));trace=new X.Mesh(new X.TubeGeometry(new X.CatmullRomCurve3(pts),120,.008,6),new X.MeshBasicMaterial({color:"#e0452c"}));S.add(trace)}if(trace)trace.visible=!!o.trace;
  // the camera follows the player, not the ball
  if(C.to){const k=o.still?1:.14,da=((C.to[0]-C.az+540)%360)-180;C.az+=da*k;C.el+=(C.to[1]-C.el)*k;if(Math.abs(da)<.3&&Math.abs(C.to[1]-C.el)<.3)C.to=null}
- const up=c.k==="jump"?1.44:.96,tg=C.aim?C.aim:[s.hip[0]*(c.k==="puck"?.72:.8),up*K,s.hip[2]+(c.k==="sprint"?.15:0)],q=o.still?1:.16;C.tgt.x+=(tg[0]-C.tgt.x)*q;C.tgt.y+=(tg[1]-C.tgt.y)*q;C.tgt.z+=(tg[2]-C.tgt.z)*q;
+ const up=c.k==="jump"?1.3:.96,tg=C.aim?C.aim:[s.hip[0]*(c.k==="puck"?.72:.8),up*K,s.hip[2]+(c.k==="sprint"?.15:0)],q=o.still?1:.16;C.tgt.x+=(tg[0]-C.tgt.x)*q;C.tgt.y+=(tg[1]-C.tgt.y)*q;C.tgt.z+=(tg[2]-C.tgt.z)*q;
  const asp=W/H,need=(c.k==="jump"?1.5:1.12)*(asp<.95?Math.max(1,.95/asp*.92):1),D=C.d*need,a=C.az*Math.PI/180,e=C.el*Math.PI/180;cam.position.set(C.tgt.x+Math.sin(a)*Math.cos(e)*D,Math.max(.12,C.tgt.y+Math.sin(e)*D),C.tgt.z+Math.cos(a)*Math.cos(e)*D);if(c.k==="jump"&&!inside){cam.position.x=Math.max(-8.6,Math.min(8.6,cam.position.x));cam.position.z=Math.max(-8.6,Math.min(8.6,cam.position.z))}cam.lookAt(C.tgt);
  sun.position.set(C.tgt.x-3.2,7,C.tgt.z-2.4);sun.target.position.copy(C.tgt);R.render(S,cam);return s}
 const proj=p=>{const v=new X.Vector3(...p).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H,v.z<1]};
