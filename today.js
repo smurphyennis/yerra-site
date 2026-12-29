@@ -141,6 +141,7 @@ const MORE=[
 ["Circular motion lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Loop the loop, take a bend, or swing a bucket of water over your head. Work out the speed, then watch.","circular-lab/"],
 ["Collisions lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Crash two spheres, play a ricochet at mini golf, or stop one dead. Work out the answer, then watch.","collisions-lab/"],
 ["Projectiles lab","LC Applied Maths","VuSsNKbBJsxyAnHrngLcQo","Get a pumpkin over a castle wall or a sliotar over the bar. Work out the angle, then fire and see.","projectiles-lab/"],
+["Manage the team","LC Physical Education","UGD5zTSck7b2xwVbskcH6T","You're the county manager for 16 weeks. Train them, rest them, pick the tactics and peak for the final.","manage-the-team/"],
 ["Survive the year","JC Business","9ViaBWA5NHXaKVNLChoF3z","Your first job, your first rent and a phone full of messages. Can you live on your wages for 12 months?","survive-the-year/"],
 ["Run a company","Business","9ViaBWA5NHXaKVNLChoF3z","You're the boss for 12 months. Set prices, hire staff and see if you can make a profit.","run-a-company/"],
 ["Escape the space station","JC Science","QKzedLmhLNn89WRXWe1nXN","Open four locks with what you know about space, then crack the code on the door. How fast can you get out?",game("escape","space")],

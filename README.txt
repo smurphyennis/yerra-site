@@ -155,6 +155,11 @@ What is here
                            holds the rules and numbers, data.js the words in both languages, room.js the drawing of the room,
                            year.js the screens. The wages, tax, USC and PRSI are the 2027 rates: change TAX in engine.js each
                            January, and the figures in data.js that mention them (prsiup, foot, rentcredit)
+  yerra-team.js            the links from the four PE pages to Manage the team (its topics are listed at the top of the file).
+                           manage-the-team/ is the game (?ga for Irish, ?code=1234 sets the game code): engine.js holds the rules
+                           and numbers (no screen code, so it runs in Node), data.js the words in both languages and the county
+                           colours, match.js the jerseys and the pitch, team.js the screens. The season is kept only on the
+                           student's own device
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-explore.js         the Explore (Taiscéal) tab on the five Junior Cycle subjects in Irish: stair, matamaitic,
