@@ -108,6 +108,11 @@ What is here
                            draws the small engine, sound.js makes the sounds, app.js is the screen. car/ is the four-cylinder
                            car engine (#run, #sys): car.js draws it and data-car.js holds its words; kit.js is the 3D code that
                            both engines share
+  yerra-wind.js            the links from the Leaving Cert Physics pages to the Wind turbine lab (its topics are listed at the top of
+                           the file). wind-turbine/ is the lab (?ga for Irish, #inside, #graph, #shift and #quiz open one part):
+                           physics.js is how the turbine behaves (no drawing, so it runs in Node), data.js the words in both
+                           languages, questions.js the exam-style questions, scene.js the 3D picture, sound.js the sounds and
+                           app.js the screens. It uses engine-workshop/three.min.js. Best shift scores stay on the student's device
   yerra-kitchen.js         the links from the Home Economics pages to the virtual kitchen (its topics are listed at the top of the
                            file). virtual-kitchen/ is the kitchen (?ga for Irish, #scones opens one dish): model.js is how heat
                            and germs behave, dishes.js the four dishes with their words in both languages, scene.js draws the
