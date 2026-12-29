@@ -11,7 +11,7 @@ Upload everything in this folder to the top level of the yerra.ie web space
 database or server code, so any web host or static hosting service will do.
 
 What is here
-  index.html (+ bank.js fun.js mine.js pics.js pics.webp search.js sims.js today.js xmas.js)
+  index.html (+ bank.js fun.js mine.js pics.js pics.webp search.js sims.js today.js)
                            front page ("Yerra: study smarter")
   junior-cycle/            Junior Cycle hub
   leaving-cert/            Leaving Cert hub
