@@ -113,6 +113,11 @@ What is here
                            physics.js is how the turbine behaves (no drawing, so it runs in Node), data.js the words in both
                            languages, questions.js the exam-style questions, scene.js the 3D picture, sound.js the sounds and
                            app.js the screens. It uses engine-workshop/three.min.js. Best shift scores stay on the student's device
+  yerra-testme.js          the links from the four PE pages to Test yourself (its topics are listed at the top of the file).
+                           test-yourself/ is the activity (?ga for Irish, #react, #jump, #balance, #results, #plan and #trust open
+                           one part): motion.js turns the phone's sensor readings into jump height and sway (no drawing, so it
+                           runs in Node), data.js holds the words in both languages, figures.js the drawings and app.js the
+                           screens. Results stay on the student's own device
   yerra-kitchen.js         the links from the Home Economics pages to the virtual kitchen (its topics are listed at the top of the
                            file). virtual-kitchen/ is the kitchen (?ga for Irish, #scones opens one dish): model.js is how heat
                            and germs behave, dishes.js the four dishes with their words in both languages, scene.js draws the
@@ -150,6 +155,11 @@ What is here
                            holds the rules and numbers, data.js the words in both languages, room.js the drawing of the room,
                            year.js the screens. The wages, tax, USC and PRSI are the 2027 rates: change TAX in engine.js each
                            January, and the figures in data.js that mention them (prsiup, foot, rentcredit)
+  yerra-team.js            the links from the four PE pages to Manage the team (its topics are listed at the top of the file).
+                           manage-the-team/ is the game (?ga for Irish, ?code=1234 sets the game code): engine.js holds the rules
+                           and numbers (no screen code, so it runs in Node), data.js the words in both languages and the county
+                           colours, match.js the jerseys and the pitch, team.js the screens. The season is kept only on the
+                           student's own device
   yerra-games.js           the eight games in the Explore section of every subject page.
                            Each pics.js loads it; if it's missing, the word web shows instead
   yerra-explore.js         the Explore (Taiscéal) tab on the five Junior Cycle subjects in Irish: stair, matamaitic,
