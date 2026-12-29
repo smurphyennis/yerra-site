@@ -4,6 +4,7 @@
    piece of text is [English, Irish]. A page's address with #aac opens the panel.
    Ticks are saved in the browser under "yerra-aac" and are shared by the English
    and Irish pages of a subject.
+   "own" lists yerra.ie tutorials to show under "Topics here that help".
    "res" lists free resources by other people: [link, title, who made it, type and
    note]. A page's 2027-only ones can carry a year as a fifth item, which hides
    them after that brief's "until" date. Computer Science and History have ordinary
@@ -269,7 +270,8 @@ steps:[[["Read the brief","Léigh an treoir"],0,["List every requirement. Pick a
 marksNote:0,
 tips:[["Choose a small idea that works over a big one that doesn't.","Is fearr smaoineamh beag a oibríonn ná ceann mór nach n-oibríonn."],["Back up your work every day.","Déan cúltaca de do chuid oibre gach lá."],OWN,AI],
 ticks:[["I have listed every requirement in the brief","Rinne mé liosta de gach riachtanas sa treoir"],["I have a clear problem and data to work with","Tá fadhb shoiléir agus sonraí agam"],["The basic requirements work","Oibríonn na bunriachtanais"],["My log has dates and reasons","Tá dátaí agus cúiseanna i mo log"],["My report and video are within the limits","Tá mo thuairisc agus mo fhíseán laistigh de na teorainneacha"],["Everything works on another computer with no internet","Oibríonn gach rud ar ríomhaire eile gan idirlíon"]],
-topics:["coursework"],
+topics:["coursework","website"],
+own:[["../flask-by-doing/",["Flask, by doing","Flask, trína dhéanamh"],["Build a small web app with Python and Flask, step by step.","Tóg aip bheag ghréasáin le Python agus Flask, céim ar chéim."]]],
 res:[[YT+"fkzoF3HOP-A",["Coursework 2027: your first mistake, and good ideas","Obair chúrsa 2027: an chéad bhotún, agus smaointe maithe"],"Danny Murray",["Video, 11 minutes. Watch it before you pick your project.","Físeán, 11 nóiméad. Féach air sula roghnaíonn tú do thionscadal."],2027],
 [YT+"xHpgmjuA8fI",["Coursework 2027 report: the investigation","Tuairisc 2027: an taighde"],"Danny Murray",["Video, 15 minutes.","Físeán, 15 nóiméad."],2027],
 [YT+"b7ANaoNDqXk",["The whole coursework explained","An obair chúrsa ar fad mínithe"],"Danny Murray",["Video, 24 minutes. Made for the 2026 project, so the theme and requirements are different.","Físeán, 24 nóiméad. Rinneadh do thionscadal 2026 é, mar sin tá an téama agus na riachtanais difriúil."]],
@@ -339,7 +341,7 @@ function resources(c){
  var a=(c.res||[]).filter(function(x){return!x[4]||live(c)});
  return a.length?"<p>"+W("resp")+"</p><ul>"+a.map(function(x){return'<li><a href="'+x[0]+'" target="_blank" rel="noopener">'+T(x[1])+"</a>"+W("en")+"<br><small>"+x[2]+". "+T(x[3])+"</small></li>"}).join("")+"</ul>":""}
 function part(c,i){
- var b=live(c)?c.brief:0,tl=topicLinks(c.topics),
+ var b=live(c)?c.brief:0,tl=topicLinks(c.topics)+(c.own||[]).map(function(x){return'<li><a href="'+x[0]+'">'+T(x[1])+"</a>"+W("en")+"<br><small>"+T(x[2])+"</small></li>"}).join(""),
  links=c.links.filter(function(x){return!x[2]||live(c)}).map(function(x){return[url(x[0]),T(x[1])]}).concat([["https://www.examinations.ie/scr/",W("sec")]]);
  var hub=cw?"":'<p><a href="../aac-hub/'+(L?"?ga":"")+'">'+W("hub")+"</a></p>";
  return'<details data-i="'+i+'"'+(open[i]?" open":"")+"><summary><b>"+T(c.name)+"</b><span>"+c.pct+"% "+W("of")+' · <i data-n="'+i+'">'+count(c,i)+"</i></span></summary><div>"+
