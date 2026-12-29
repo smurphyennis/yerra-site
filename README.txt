@@ -171,7 +171,8 @@ What is here
                            <head> links to it, so copy that line into any new page. There is no service
                            worker on purpose, so the app always shows the live site
   yerra-app.js             the "Get the app" button and guide on the front page (yerra.ie/#app opens it)
-  yerra-count.js           counts presses on links that still go to claude.ai
+  yerra-count.js           counts presses on links that still go to claude.ai, and loads the Umami counter
+                           once UMAMI_ID is filled in
 
 Links
   Links between the front page, the hubs and the subject pages stay on yerra.ie

@@ -92,6 +92,19 @@ function count(e){
   var name=NAMES[m[1]]||(a.textContent||"").replace(/\s+/g," ").trim().slice(0,60)||m[1];
   if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"Opened: "+name,title:name,event:true});
 }
+/* Umami, a second counter that also shows towns, on trial beside GoatCounter. It runs only once its website ID is filled in here,
+   and to stop it, empty the ID. Like GoatCounter it skips pages shown inside another page, and browsers that opted out
+   with yerra.ie/#toggle-goatcounter. It leaves out anything after ? or # in the address, and forgets each visitor daily.
+   The privacy page describes all this, so change both together. */
+var UMAMI_ID="";
+function umami(){
+  if(!UMAMI_ID||window.top!==window||!/^(www\.)?yerra\.ie$/.test(location.hostname))return;
+  try{if(location.hash==="#toggle-goatcounter"||localStorage.getItem("skipgc")==="t")return}catch(e){}
+  var s=document.createElement("script"),o={"website-id":UMAMI_ID,"exclude-search":"true","exclude-hash":"true","salt-rotation":"daily"};
+  for(var k in o)s.setAttribute("data-"+k,o[k]);
+  s.async=true;s.src="https://cloud.umami.is/script.js";document.head.append(s);
+}
+umami();
 document.addEventListener("click",count);
 document.addEventListener("auxclick",count);
 /* the copyright line, on every page but the calculator, which fills its screen. COPYRIGHT.txt has the full wording */
